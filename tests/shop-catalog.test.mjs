@@ -706,3 +706,13 @@ test('shop phone width: summary plates wrap, stage text shrinks, no sideways scr
   assert.ok(page.includes('width=device-width,initial-scale=1'),
     'viewport stays phone-sized');
 });
+
+test('shop keyboard focus and phone safe area: visible ring, notch avoided', () => {
+  assert.ok(page.includes(':focus-visible{outline:3px solid #fde68a'),
+    'Tab focus ring is visible on buttons, summary, search and links');
+  assert.ok(page.includes('env(safe-area-inset-left)'), 'left notch avoided');
+  assert.ok(page.includes('env(safe-area-inset-right)'), 'right notch avoided');
+  assert.ok(page.includes('env(safe-area-inset-bottom)'), 'home bar avoided');
+  assert.ok(page.includes('viewport-fit=cover'), 'safe area needs cover viewport');
+  assert.ok(page.includes('żółtą ramkę fokusu'), 'hint tells the player');
+});
