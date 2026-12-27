@@ -9,7 +9,7 @@ first word usually an adjective (Greasy Grove, Coney Crossroads, Pleasant Park).
 Pawverse names keep that rhythm, original, no 1:1 copied Fortnite names outside
 these research notes. Original assets only, mechanics/layout parity.
 
-## Map shape observation (Jan, 2026-12-27)
+## Map shape observation (2026-12-27)
 Fortnite islands are irregular, weird shapes, not geometric circles. Coastline
 has bays, peninsulas, inlets; biomes (snow, desert, jungle, city) split the map
 into quarters; a river/lake system cuts through the middle; roads connect POIs.
@@ -103,5 +103,5 @@ in the same spots.
 
 Every POI: at least several buildings, sign with name, minimap label, loot
 inside the POI radius, chests scaled with POI size. Enterable interiors with
-stairs/furniture are a separate slice (Jan: every house enterable, modelled
+stairs/furniture are a separate slice (every house enterable, modelled
 inside) - tracked with the interiors work.

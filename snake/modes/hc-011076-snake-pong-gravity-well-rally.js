@@ -1,4 +1,4 @@
-// New era handcrafted per-mode rules file (Jan correction 2026-12-26).
+// New era handcrafted per-mode rules file (Design correction 2026-12-26).
 // One long separate file per Snake mode, almost a separate game.
 // No new old-style pack modes are authored any more. This mode owns its
 // name, description, balance, rules, hybrid family and tempo, and its

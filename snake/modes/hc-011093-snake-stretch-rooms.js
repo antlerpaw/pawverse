@@ -1,5 +1,5 @@
 // New era handcrafted per-mode rules file, modern mechanics batch (DAO 2026-12-26).
-// Jan rule: no thirty variants of one family, only new modern mechanics,
+// Design rule: no thirty variants of one family, only new modern mechanics,
 // consulted on #gadka before the batch. One long separate file per mode,
 // almost a separate game, true 3D map, snake is the hero object.
 export default {
@@ -16,7 +16,7 @@ export default {
     "scoring": "Apples are worth 1 points and add 1 segment(s). Combo, golden apples and mode DNA systems apply as flagged, and hybrid events can bank bonus points.",
     "arena": "True 3D stretch map geometry in the three.js scene, 6 obstacles, tick 90 ms, flags 1 (wrap=1 fog=2 mirror=4 ghost=8 golden=16 shield=32 deer=64 intern=128 shrink=256), hazard 0, hybrid tempo x0.94.",
     "special": "The arena walls are elastic. Hook a wall ring with your head and pull: the room stretches, apples slide downhill toward the slack side and deer lose their footing on the slope. Stretch too far and the wall snaps back, flinging everything, including you, to the opposite side. Short pulls are tools, long pulls are weather. Eat 11 apples and snap a wall at least once without dying. Pull, eat on the slope, let go before the snap.",
-    "study": "Modern mechanic from DAO consultation 2026-12-26, Jan rule: no thirty variants of one family, only new mechanics, inspiration researched online. Original code, names and assets only."
+    "study": "Modern mechanic from DAO consultation 2026-12-26, Design rule: no thirty variants of one family, only new mechanics, inspiration researched online. Original code, names and assets only."
   },
   "tuple": [
     "hc-011093-snake-stretch-rooms",

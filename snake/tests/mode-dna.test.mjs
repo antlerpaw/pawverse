@@ -1,4 +1,4 @@
-// Jan's audit: modes must differ in gameplay, not only description/one number.
+// Design audit: modes must differ in gameplay, not only description/one number.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

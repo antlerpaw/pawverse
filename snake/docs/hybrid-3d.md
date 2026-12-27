@@ -1,6 +1,6 @@
 # Hybrid modes are true 3D maps
 
-Jan example, 2026-12-26: chess must be a 3D chessboard map and you steer
+Design example, 2026-12-26: chess must be a 3D chessboard map and you steer
 the snake to move the pieces. The old flat canvas playfields are gone.
 Every New era hybrid map is geometry in the existing three.js scene
 under a perspective camera. The canvas overlay is Material 3 Expressive

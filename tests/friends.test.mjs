@@ -4,7 +4,7 @@ const ctx={};vm.createContext(ctx);vm.runInContext(src,ctx);
 const P=ctx.PawSocial;
 const h=fs.readFileSync(new URL('../modes/lobby.html',import.meta.url),'utf8');
 
-test('solo podium = only the player (Jan bug: 4 visible in solo)',()=>{
+test('solo podium = only the player (bug: 4 visible in solo)',()=>{
  const s=P.seed();
  assert.equal(P.slots(s,'Solo',true).length,1);
  assert.equal(P.slots(s,'Solo',true)[0].name,'guest');

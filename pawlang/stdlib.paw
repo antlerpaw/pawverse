@@ -88,7 +88,7 @@ fn draw_cell(gx: int, gy: int, color: int) -> void {
 // Ground paint (decor, cloud shade, pitch lines, storm): two strips
 // that never touch the cell center pixel. The 3D host samples the
 // center to decide voxels, so ground stays flat and only entities
-// (draw_cell) stand up. Jan 2026-12-27: cloud shade as raised cells
+// (draw_cell) stand up. 2026-12-27: cloud shade as raised cells
 // filled half the Snake board with green cylinders, snake invisible.
 fn draw_ground_cell(gx: int, gy: int, color: int) -> void {
     draw_rect(gx * 20 + 1, gy * 20 + 1, 18, 7, color);

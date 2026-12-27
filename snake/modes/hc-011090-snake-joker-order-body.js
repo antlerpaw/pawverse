@@ -1,5 +1,5 @@
 // New era handcrafted per-mode rules file, modern mechanics batch (DAO 2026-12-26).
-// Jan rule: no thirty variants of one family, only new modern mechanics,
+// Design rule: no thirty variants of one family, only new modern mechanics,
 // consulted on #gadka before the batch. One long separate file per mode,
 // almost a separate game, true 3D map, snake is the hero object.
 export default {
@@ -16,7 +16,7 @@ export default {
     "scoring": "Apples are worth 1 points and add 2 segment(s). Combo, golden apples and mode DNA systems apply as flagged, and hybrid events can bank bonus points.",
     "arena": "True 3D joker map geometry in the three.js scene, 4 obstacles, tick 86 ms, flags 16 (wrap=1 fog=2 mirror=4 ghost=8 golden=16 shield=32 deer=64 intern=128 shrink=256), hazard 0, hybrid tempo x1.0.",
     "special": "Every apple adds a joker segment with its own trick: multiplier, shield spark, golden scent, slow deer. When you eat, jokers trigger in body order from head to tail, so a multiplier sitting before a golden joker pays far more than the same pair reversed. Eating in a tight coil reorders nothing, but shedding length by looping past the tail shrine rotates the whole line. Eat 12 apples and trigger a three joker chain in one bite. Order is the build, length is the deck.",
-    "study": "Modern mechanic from DAO consultation 2026-12-26, Jan rule: no thirty variants of one family, only new mechanics, inspiration researched online. Original code, names and assets only."
+    "study": "Modern mechanic from DAO consultation 2026-12-26, Design rule: no thirty variants of one family, only new mechanics, inspiration researched online. Original code, names and assets only."
   },
   "tuple": [
     "hc-011090-snake-joker-order-body",

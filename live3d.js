@@ -96,7 +96,7 @@ async function init() {
   let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('pawverse-lang') || 'pl';
   if (!['pl','en','sz'].includes(lang)) lang = 'pl';
   const save = JSON.parse(localStorage.getItem('pawverse') || '{"xp":0}');
-  save.visited = save.visited || []; save.bones = save.bones || 0; save.skin = save.skin || '#f9a8d4'; save.name = save.name || 'jan';
+  save.visited = save.visited || []; save.bones = save.bones || 0; save.skin = save.skin || '#f9a8d4'; save.name = save.name || 'paw';
   const persist = () => localStorage.setItem('pawverse', JSON.stringify(save));
   const addXP = n => { save.xp = (save.xp||0)+n; persist(); };
 

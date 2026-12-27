@@ -1367,7 +1367,7 @@ document.querySelectorAll('#touch button').forEach(b=>{
 // direction queue, floating joystick, or tap zones. D-pad above reacts
 // on pointer down. Research and comparison in docs/mobile-controls.md.
 const ARROWS={'0,-1':'▲','0,1':'▼','-1,0':'◀','1,0':'▶'};
-function flashArrow(dir,x,y){/* Jan 2026-12-27: no arrows flashing on swipe, D-pad arrows are enough */}
+function flashArrow(dir,x,y){/* 2026-12-27: no arrows flashing on swipe, D-pad arrows are enough */}
 let hintShown=false;
 function showTouchHint(){if(hintShown||!(matchMedia('(pointer:coarse)').matches||innerWidth<700))return;
   const h=$('touchhint');const text={hybrid:SETTINGS.hideDpad?'👆 Swipe anywhere to turn. D-pad hidden in Settings':'👆 Swipe anywhere to turn, or use the D-pad',

@@ -392,7 +392,7 @@ body:has(#booterror) #bugbtn{display:none!important}
 
 /* Rhythm song select and results: same role tokens, search pill,
    chip mods, FAB play with press morph, emphasized grade. The skewed
-   carousel stays as the osu-style identity Jan asked to keep 1:1. */
+   carousel stays as the osu-style identity, kept 1:1. */
 body #songselect,#rhythmresults{color:var(--md-sys-color-on-surface);
   background:radial-gradient(circle at 18% 18%,
     color-mix(in srgb,var(--md-sys-color-tertiary-container) 72%,transparent),

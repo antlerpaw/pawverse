@@ -64,7 +64,7 @@ Pełnej kopii wiki nie hostujemy (prawa autorskie) - trzymamy notatki + linki.
   BR harvest/build/edit/storm/POI wnętrza/teren/mobile landscape.
 
 ## Luki (next)
-- Online party/accounts na VPS (API gotowe, deploy po karcie Jana).
+- Online party/accounts na VPS (API gotowe, deploy na VPS).
 - Compete kalendarz/bookmark, Career replaye i filtry sezonów.
 - Shop sekcje zależne od trybu, gift do znajomego.
 - BR: reboot van, pojazdy, 100 graczy online, ranked.

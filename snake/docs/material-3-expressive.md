@@ -1,7 +1,7 @@
 # Material 3 Expressive research
 
 Date: 2026-12-26. Factual summary only, no bulk copied text or assets.
-Sources are cited by URL. Jan rejected the previous Snake pass as not
+Sources are cited by URL. The previous Snake pass was not
 Material 3 Expressive, and he was right: semantic color roles alone are
 baseline Material 3, not the expressive expansion.
 

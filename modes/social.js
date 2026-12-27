@@ -6,7 +6,7 @@
 // shared `pawverse` localStorage blob under S.social.
 (function (root) {
   'use strict';
-  // No hardcoded people (Jan): friends are real PawAccounts usernames.
+  // No hardcoded people: friends are real PawAccounts usernames.
   var ROSTER = {};
   function seed() {
     return {

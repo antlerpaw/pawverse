@@ -1,6 +1,6 @@
 // Antler & Paw mascot picker. Original chibi drawings in code, Live2D-style
 // layered SVG with bobbing and blinking. No copied game models, no AI graphics.
-// Inspired by gacha archetypes Jan asked for: Genshin, Uma, Arknights, Blue Archive.
+// Inspired by gacha archetypes: Genshin, Uma, Arknights, Blue Archive.
 (function () {
   var CHARS = [
     { id:'oguri', name:'Oguri', tag:'Uma style', hair:'#c9ccd6', hair2:'#9aa0b4', eye:'#5b7fb8', outfit:'#3b4a7a', accent:'#d94f70', style:'long', acc:'horse', lines:['Oguri ready. Run, rush, win.','Snack break after the final kill.','Bed first, glory second.'] },

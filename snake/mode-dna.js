@@ -1,5 +1,5 @@
 // Mode DNA: every explicit mode entry drives MANY coupled gameplay systems,
-// not one number. Jan's audit (2026-12-25): modes must actually differ in
+// not one number. Design audit (2026-12-25): modes must actually differ in
 // play, not only in description or a single parameter. The authored tuple
 // (tick, obstacles, flags, apple, growth, hazard, timer, target, ai) plus
 // the mode's own identity seed derive: a stable obstacle layout pattern,

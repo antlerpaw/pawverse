@@ -2,7 +2,7 @@
 
 Play: https://antlerpaw.github.io/pawverse/pawlang/ (`?mode=hybrid|battle|rocket|snake|puppygirl`)
 
-Jan asked for Pawverse modes in PawLang, web-compiled somehow. This is
+Pawverse modes in PawLang, web-compiled somehow. This is
 that: the mode logic is PawLang source, compiled to WebAssembly, run in
 the browser. No JavaScript game logic, no transpiling PawLang to JS.
 

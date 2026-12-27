@@ -1,5 +1,5 @@
 // New era handcrafted per-mode rules file, swarm 2026-12-27 15:15.
-// Jan rule: no thirty variants of one family, only new mechanics.
+// Design rule: no thirty variants of one family, only new mechanics.
 // One long separate file per mode, almost a separate game, true 3D
 // map, snake is the hero object. Hand drawn procedural props only.
 export default {

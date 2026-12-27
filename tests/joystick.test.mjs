@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 
-// Convention (Jan 2026-12-27): joystick up = forward away from camera,
+// Convention (2026-12-27): joystick up = forward away from camera,
 // down = toward camera, left/right match screen, camera-relative.
 test('BR right vector is screen right, not inverted', () => {
   const s = read('modes/battle-royale-3d.js');

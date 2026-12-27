@@ -1,5 +1,5 @@
 // True 3D hybrid maps for the New era modes (2026-12-26).
-// Jan example: chess is a 3D chessboard map and you steer the snake to
+// Design example: chess is a 3D chessboard map and you steer the snake to
 // move the pieces. Every hybrid map here is geometry in the existing
 // three.js scene under a perspective camera, never a flat 2D overlay.
 // The 3D snake is the controller: its head selects, pushes, strikes and
@@ -1085,7 +1085,7 @@ export function createHybrid3D(THREE,scene,arena=21){
   }
 
   // ----- modern mechanics batch (DAO consultation 2026-12-26) -----
-  // Jan rule: no thirty variants of one family. Each kind below is a
+  // Design rule: no thirty variants of one family. Each kind below is a
   // different modern mechanic with its own 3D props and its own rule.
   function modernBase(kind,title,instruction){
     slab(0x241f31,0xffd166);

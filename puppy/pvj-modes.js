@@ -1,5 +1,5 @@
 // Puppygirl vs Jelenie modes (Antler & Paw Labs)
-// Migration in progress (Jan 2026-12-26): no new old-style modes.
+// Migration in progress (2026-12-26): no new old-style modes.
 // Rewritten modes live in long separate files under modes/ and replace
 // their old entries below by id. Old modes stay under Browse all modes.
 import {PERFILE_BY_ID,NEW_ERA_IDS,NEW_ERA_LABEL,NEW_ERA_SET,isNewEraMode} from './modes-perfile.js';

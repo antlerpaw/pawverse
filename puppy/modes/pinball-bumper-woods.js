@@ -1,4 +1,4 @@
-// New era handcrafted per-mode rules file (Jan correction 2026-12-26).
+// New era handcrafted per-mode rules file (Design correction 2026-12-26).
 // One long separate file per Puppygirl mode, almost a separate game.
 // No old-style pack entry, no parametric clone: this file owns the name,
 // description, balance, rules and the special system the engine runs.

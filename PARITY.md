@@ -116,7 +116,7 @@ hc-011226, archerywind, deadreckon, zdrag, siphonhead, seedstrat,
 affinage), 11,226 total, 199 new era per-mode files, 11,027 still old.
 Manifest hashes refreshed for changed Snake files and the six new mode
 files added.
-Post-absorption locker round (2026-12-27, Jan: every game supports
+Post-absorption locker round (2026-12-27, every game supports
 battle-pass rewards): `snake/index.html` + `puppy/index.html` gained the
 shared `../locker.js` badge script; manifest hashes refreshed. Mode data
 and counts untouched.

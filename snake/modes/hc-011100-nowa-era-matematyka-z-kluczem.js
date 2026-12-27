@@ -1,4 +1,4 @@
-// New era handcrafted per-mode rules file (DAO 2026-12-26, Sara order
+// New era handcrafted per-mode rules file (DAO 2026-12-26, design order
 // 2026-12-27). One long separate file per mode, almost a separate game,
 // true 3D map, snake is the hero object. New mechanic, no variant/reskin
 // (proposal #890-#892). Hand drawn procedural props only, zero AI graphics.

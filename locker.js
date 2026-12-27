@@ -1,6 +1,6 @@
 // PawLocker: shared battle-pass cosmetics for EVERY Pawverse mode and every
 // antlerpaw game (same origin antlerpaw.github.io => shared localStorage).
-// Cosmetic only, earned only, no real money. Jan rule: every game supports
+// Cosmetic only, earned only, no real money. Design rule: every game supports
 // battle-pass rewards + a customization system if it has cosmetics.
 // Usage: <script src=".../pawverse/locker.js" data-game="rocket"></script>
 // 3D modes read PawLocker.colors() / PawLocker.loadout() and apply in scene.

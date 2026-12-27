@@ -152,7 +152,7 @@ fn draw(tick: int) -> void {
     draw_cell(apple_x, apple_y, apple_c);
     scene_entity(3, apple_x, apple_y, 0, pulse(tick, 40));
     // Body gradient: yellow head, pink through violet tail. Never
-    // green on the green meadow (Jan: to nie snake).
+    // green on the green meadow.
     let i: int = length - 1;
     while (i >= 0) {
         let c: int = mix_color(16361684, 10980346, i, 10);

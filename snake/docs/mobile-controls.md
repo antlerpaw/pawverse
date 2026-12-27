@@ -1,6 +1,6 @@
 # Mobile controls research
 
-Date: 2026-12-26. Jan asked for the best phone controls, checked against
+Date: 2026-12-26. Phone controls checked against
 other web snake games in a phone sized devtools view.
 
 Method note, honest: external pages were read as text and their control

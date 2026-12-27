@@ -1,6 +1,6 @@
 // Pawverse shop / skins / battle pass / locker.
 // Cosmetic only: PawCoins are earned in game, never sold. No lootboxes,
-// no pay-to-win, no real money anywhere (Jan + DAO rule).
+// no pay-to-win, no real money anywhere (DAO rule).
 export const SKINS=[
  {id:'pink', name:'Puppy Pink', dress:'#f472b6', hair:'#7c2d12', accent:'#ec4899', price:0, rarity:'Common'},
  {id:'sky', name:'Mofumofu Sky', dress:'#38bdf8', hair:'#e0f2fe', accent:'#0284c7', price:200, rarity:'Rare'},
@@ -18,7 +18,7 @@ export const SKINS=[
 ];
 export const PASS_PRICE=500; // PawCoins, earned only
 export const TIER_XP=200;
-// Six mode passes (Jan: separate like Fortnite BR / Music / Lego passes).
+// Six mode passes (separate like Fortnite BR / Music / Lego passes).
 // Rewards are real cosmetics per mode, not only coins.
 const R=(kind,name,extra={})=>({kind,name,...extra});
 export const PASSES=[
