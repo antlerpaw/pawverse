@@ -696,3 +696,13 @@ test('all summary plate slow confirm: PawLang owned/ready/wish/daily/next/state,
     new Set()),0,'whole catalog yours');
   assert.equal(ready(300,start),4,'plate moves no coins by itself');
 });
+
+test('shop phone width: summary plates wrap, stage text shrinks, no sideways scroll', () => {
+  assert.ok(page.includes('overflow-wrap:anywhere'), 'long PawLang names wrap');
+  assert.ok(page.includes('.stagebox>div:last-child{flex:1 1 220px;min-width:0}'),
+    'stage plate column can shrink on a phone');
+  assert.ok(page.includes('@media(max-width:359px){.grid{grid-template-columns:1fr}}'),
+    'tiny phones get one calm column');
+  assert.ok(page.includes('width=device-width,initial-scale=1'),
+    'viewport stays phone-sized');
+});
