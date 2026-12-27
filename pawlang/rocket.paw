@@ -1,0 +1,163 @@
+// Rocket Paw for Pawverse, written in PawLang, compiled to
+// WebAssembly by pawc-wasm (antlerpaw/pawlang). Original car soccer,
+// zero copied assets. Grid 32x24, integer physics in cells.
+// Keys: 1 up, 2 down, 3 left, 4 right, 5 boost, 6 restart.
+// First to 5 goals. Deer AI guards the right goal.
+
+let car_x: int = 6;
+let car_y: int = 12;
+let ai_x: int = 25;
+let ai_y: int = 12;
+let ball_x: int = 16;
+let ball_y: int = 12;
+let ball_vx: int = 1;
+let ball_vy: int = 0;
+let boost: int = 50;
+let me: int = 0;
+let foe: int = 0;
+let score_val: int = 0;
+let started: int = 0;
+let over: int = 0;
+
+fn abs_i(v: int) -> int {
+    if (v < 0) { return 0 - v; }
+    return v;
+}
+fn clamp_i(v: int, lo: int, hi: int) -> int {
+    if (v < lo) { return lo; }
+    if (v > hi) { return hi; }
+    return v;
+}
+fn sign_i(v: int) -> int {
+    if (v > 0) { return 1; }
+    if (v < 0) { return -1; }
+    return 0;
+}
+
+fn reset_kickoff() -> void {
+    car_x = 6;
+    car_y = 12;
+    ai_x = 25;
+    ai_y = 12;
+    ball_x = 16;
+    ball_y = 12;
+    ball_vx = 1;
+    ball_vy = 0;
+}
+
+fn init() -> void {
+    boost = 50;
+    me = 0;
+    foe = 0;
+    score_val = 0;
+    started = 0;
+    over = 0;
+    reset_kickoff();
+}
+
+fn hit_ball(from_x: int, from_y: int, power: int) -> void {
+    ball_vx = sign_i(ball_x - from_x) * power;
+    if (ball_vx == 0) { ball_vx = power; }
+    ball_vy = sign_i(ball_y - from_y);
+}
+
+fn step() -> void {
+    if (started == 0 || over == 1) { return; }
+    boost = clamp_i(boost + 1, 0, 100);
+    // Deer AI chases a point right of the ball.
+    if (ai_x < ball_x + 2) { ai_x = ai_x + 1; }
+    if (ai_x > ball_x + 2) { ai_x = ai_x - 1; }
+    if (ai_y < ball_y) { ai_y = ai_y + 1; }
+    if (ai_y > ball_y) { ai_y = ai_y - 1; }
+    ai_x = clamp_i(ai_x, 2, 29);
+    ai_y = clamp_i(ai_y, 1, 22);
+    if (abs_i(car_x - ball_x) <= 1 && abs_i(car_y - ball_y) <= 1) {
+        hit_ball(car_x, car_y, 1);
+    }
+    if (abs_i(ai_x - ball_x) <= 1 && abs_i(ai_y - ball_y) <= 1) {
+        hit_ball(ai_x, ai_y, 1);
+    }
+    ball_x = ball_x + ball_vx;
+    ball_y = ball_y + ball_vy;
+    if (ball_y < 1) { ball_y = 1; ball_vy = 1; }
+    if (ball_y > 22) { ball_y = 22; ball_vy = -1; }
+    if (ball_x <= 0 && ball_y >= 9 && ball_y <= 14) {
+        foe = foe + 1;
+        if (foe >= 5) { over = 1; }
+        reset_kickoff();
+        return;
+    }
+    if (ball_x >= 31 && ball_y >= 9 && ball_y <= 14) {
+        me = me + 1;
+        score_val = score_val + 100;
+        if (me >= 5) { over = 1; }
+        reset_kickoff();
+        return;
+    }
+    if (ball_x < 1) { ball_x = 1; ball_vx = 1; }
+    if (ball_x > 30) { ball_x = 30; ball_vx = -1; }
+}
+
+fn cell(gx: int, gy: int, color: int) -> void {
+    let yy: int = 0;
+    while (yy < 18) {
+        let xx: int = 0;
+        while (xx < 18) {
+            fb_pixel(gx * 20 + 1 + xx, gy * 20 + 1 + yy, color);
+            xx = xx + 1;
+        }
+        yy = yy + 1;
+    }
+}
+
+fn draw() -> void {
+    fb_clear(2575661);
+    let y: int = 9;
+    while (y <= 14) {
+        cell(0, y, 16361684);
+        cell(31, y, 3718648);
+        y = y + 1;
+    }
+    let x: int = 0;
+    while (x < 32) {
+        cell(x, 0, 16777215);
+        cell(x, 23, 16777215);
+        x = x + 1;
+    }
+    cell(ai_x, ai_y, 11105359);
+    cell(car_x, car_y, 15485081);
+    cell(ball_x, ball_y, 16777215);
+}
+
+fn frame(tick: int, key: int) -> int {
+    if (key == 6 || key == 7) { init(); }
+    if (over == 0 && key >= 1 && key <= 5) { started = 1; }
+    if (key == 1) { car_y = clamp_i(car_y - 1, 1, 22); }
+    if (key == 2) { car_y = clamp_i(car_y + 1, 1, 22); }
+    if (key == 3) { car_x = clamp_i(car_x - 1, 1, 30); }
+    if (key == 4) { car_x = clamp_i(car_x + 1, 1, 30); }
+    if (key == 5 && boost >= 10) {
+        boost = boost - 10;
+        car_x = clamp_i(car_x + 2, 1, 30);
+        if (abs_i(car_x - ball_x) <= 1 && abs_i(car_y - ball_y) <= 1) {
+            hit_ball(car_x, car_y, 2);
+        }
+    }
+    if (tick % 7 == 0) { step(); }
+    draw();
+    return score_val;
+}
+
+fn score() -> int { return score_val; }
+fn get_me() -> int { return me; }
+fn get_foe() -> int { return foe; }
+fn get_boost() -> int { return boost; }
+fn get_ball_x() -> int { return ball_x; }
+fn is_over() -> int { return over; }
+
+fn main() -> int {
+    init();
+    say("Rocket Paw, PawLang wasm");
+    draw();
+    return score_val;
+}

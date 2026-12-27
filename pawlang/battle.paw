@@ -1,0 +1,239 @@
+// Battle Royale Paw for Pawverse, written in PawLang, compiled to
+// WebAssembly by pawc-wasm (antlerpaw/pawlang). Original mode, zero
+// copied assets. Grid 32x24. Bots/loot/walls in linear memory.
+// Keys: 1 up, 2 down, 3 left, 4 right, 5 shoot, 6 build wall,
+// 7 restart. 20 fighters, loot, shrinking zone, last paw standing.
+
+let px: int = 16;
+let py: int = 12;
+let hp: int = 100;
+let ammo: int = 30;
+let wood: int = 50;
+let score_val: int = 0;
+let alive: int = 1;
+let started: int = 0;
+let zone: int = 15;
+let wall_n: int = 0;
+let tick_n: int = 0;
+
+fn bot_x(i: int) -> int { return peek(4096 + i * 4); }
+fn bot_y(i: int) -> int { return peek(8192 + i * 4); }
+fn bot_hp(i: int) -> int { return peek(12288 + i * 4); }
+fn set_bot(i: int, x: int, y: int, h: int) -> void {
+    poke(4096 + i * 4, x);
+    poke(8192 + i * 4, y);
+    poke(12288 + i * 4, h);
+}
+fn loot_x(i: int) -> int { return peek(16384 + i * 4); }
+fn loot_y(i: int) -> int { return peek(20480 + i * 4); }
+fn loot_k(i: int) -> int { return peek(24576 + i * 4); }
+fn set_loot(i: int, x: int, y: int, k: int) -> void {
+    poke(16384 + i * 4, x);
+    poke(20480 + i * 4, y);
+    poke(24576 + i * 4, k);
+}
+fn wall_x(i: int) -> int { return peek(28672 + i * 4); }
+fn wall_y(i: int) -> int { return peek(32768 + i * 4); }
+
+fn abs_i(v: int) -> int {
+    if (v < 0) { return 0 - v; }
+    return v;
+}
+fn clamp_i(v: int, lo: int, hi: int) -> int {
+    if (v < lo) { return lo; }
+    if (v > hi) { return hi; }
+    return v;
+}
+fn alive_bots() -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 19) {
+        if (bot_hp(i) > 0) { n = n + 1; }
+        i = i + 1;
+    }
+    return n;
+}
+
+fn init() -> void {
+    px = 16;
+    py = 12;
+    hp = 100;
+    ammo = 30;
+    wood = 50;
+    score_val = 0;
+    alive = 1;
+    started = 0;
+    zone = 15;
+    wall_n = 0;
+    tick_n = 0;
+    let i: int = 0;
+    while (i < 19) {
+        set_bot(i, 1 + rand_below(30), 1 + rand_below(22), 60);
+        i = i + 1;
+    }
+    i = 0;
+    while (i < 24) {
+        set_loot(i, rand_below(32), rand_below(24), i % 3);
+        i = i + 1;
+    }
+}
+
+fn shoot() -> void {
+    if (ammo <= 0 || alive == 0) { return; }
+    ammo = ammo - 1;
+    let best: int = -1;
+    let best_d: int = 999;
+    let i: int = 0;
+    while (i < 19) {
+        if (bot_hp(i) > 0) {
+            let d: int = abs_i(bot_x(i) - px) + abs_i(bot_y(i) - py);
+            if (d < best_d) { best_d = d; best = i; }
+        }
+        i = i + 1;
+    }
+    if (best >= 0 && best_d <= 8) {
+        let h: int = bot_hp(best) - 34;
+        set_bot(best, bot_x(best), bot_y(best), h);
+        if (h <= 0) { score_val = score_val + 100; }
+    }
+}
+
+fn build_wall() -> void {
+    if (wood < 10 || wall_n >= 64 || alive == 0) { return; }
+    wood = wood - 10;
+    poke(28672 + wall_n * 4, px);
+    poke(32768 + wall_n * 4, clamp_i(py - 1, 0, 23));
+    wall_n = wall_n + 1;
+}
+
+fn near_wall() -> int {
+    let i: int = 0;
+    while (i < wall_n) {
+        if (abs_i(wall_x(i) - px) + abs_i(wall_y(i) - py) <= 1) {
+            return 1;
+        }
+        i = i + 1;
+    }
+    return 0;
+}
+
+fn step() -> void {
+    if (alive == 0 || started == 0) { return; }
+    tick_n = tick_n + 1;
+    if (tick_n % 40 == 0 && zone > 4) { zone = zone - 1; }
+    if (abs_i(px - 16) > zone || abs_i(py - 12) > zone) {
+        hp = hp - 2;
+    }
+    let i: int = 0;
+    while (i < 24) {
+        if (loot_k(i) >= 0 && loot_x(i) == px && loot_y(i) == py) {
+            if (loot_k(i) == 0) { ammo = ammo + 20; }
+            if (loot_k(i) == 1) { hp = clamp_i(hp + 30, 0, 100); }
+            if (loot_k(i) == 2) { wood = wood + 40; }
+            score_val = score_val + 5;
+            set_loot(i, loot_x(i), loot_y(i), -1);
+        }
+        i = i + 1;
+    }
+    i = 0;
+    while (i < 19) {
+        if (bot_hp(i) > 0) {
+            let tx: int = px;
+            let ty: int = py;
+            if (abs_i(bot_x(i) - 16) > zone || abs_i(bot_y(i) - 12) > zone) {
+                tx = 16;
+                ty = 12;
+            }
+            let nx: int = bot_x(i);
+            let ny: int = bot_y(i);
+            if (tick_n % 2 == 0) {
+                if (abs_i(tx - nx) >= abs_i(ty - ny)) {
+                    if (tx > nx) { nx = nx + 1; }
+                    if (tx < nx) { nx = nx - 1; }
+                } else {
+                    if (ty > ny) { ny = ny + 1; }
+                    if (ty < ny) { ny = ny - 1; }
+                }
+            }
+            set_bot(i, clamp_i(nx, 0, 31), clamp_i(ny, 0, 23), bot_hp(i));
+            let d: int = abs_i(nx - px) + abs_i(ny - py);
+            if (d <= 3 && tick_n % 6 == 0 && near_wall() == 0) {
+                hp = hp - 3;
+            }
+        }
+        i = i + 1;
+    }
+    if (hp <= 0) { alive = 0; }
+}
+
+fn cell(gx: int, gy: int, color: int) -> void {
+    let yy: int = 0;
+    while (yy < 18) {
+        let xx: int = 0;
+        while (xx < 18) {
+            fb_pixel(gx * 20 + 1 + xx, gy * 20 + 1 + yy, color);
+            xx = xx + 1;
+        }
+        yy = yy + 1;
+    }
+}
+
+fn draw() -> void {
+    fb_clear(2575661);
+    // Zone border.
+    let x: int = clamp_i(16 - zone, 0, 31);
+    while (x <= clamp_i(16 + zone, 0, 31)) {
+        cell(x, clamp_i(12 - zone, 0, 23), 12616956);
+        cell(x, clamp_i(12 + zone, 0, 23), 12616956);
+        x = x + 1;
+    }
+    let i: int = 0;
+    while (i < 24) {
+        if (loot_k(i) == 0) { cell(loot_x(i), loot_y(i), 16436245); }
+        if (loot_k(i) == 1) { cell(loot_x(i), loot_y(i), 16361684); }
+        if (loot_k(i) == 2) { cell(loot_x(i), loot_y(i), 11565637); }
+        i = i + 1;
+    }
+    i = 0;
+    while (i < wall_n) {
+        cell(wall_x(i), wall_y(i), 9133620);
+        i = i + 1;
+    }
+    i = 0;
+    while (i < 19) {
+        if (bot_hp(i) > 0) { cell(bot_x(i), bot_y(i), 11105359); }
+        i = i + 1;
+    }
+    cell(px, py, 16361684);
+    if (alive == 0) { cell(px, py, 16711680); }
+}
+
+fn frame(tick: int, key: int) -> int {
+    if (key == 7) { init(); }
+    if (alive == 1 && key >= 1 && key <= 6) { started = 1; }
+    if (key == 1) { py = clamp_i(py - 1, 0, 23); }
+    if (key == 2) { py = clamp_i(py + 1, 0, 23); }
+    if (key == 3) { px = clamp_i(px - 1, 0, 31); }
+    if (key == 4) { px = clamp_i(px + 1, 0, 31); }
+    if (key == 5) { shoot(); }
+    if (key == 6) { build_wall(); }
+    if (tick % 10 == 0) { step(); }
+    draw();
+    return score_val;
+}
+
+fn score() -> int { return score_val; }
+fn is_alive() -> int { return alive; }
+fn get_hp() -> int { return hp; }
+fn get_ammo() -> int { return ammo; }
+fn get_wood() -> int { return wood; }
+fn get_alive() -> int { return alive_bots() + alive; }
+fn get_px() -> int { return px; }
+fn get_zone() -> int { return zone; }
+
+fn main() -> int {
+    init();
+    say("Battle Royale Paw, PawLang wasm");
+    draw();
+    return score_val;
+}

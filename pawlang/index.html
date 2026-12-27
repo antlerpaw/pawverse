@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pawverse PawLang - modes compiled to WebAssembly</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(160deg,#1a0b2e,#14532d);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px}
+h1{margin:0;font-size:clamp(24px,6vw,40px)}a{color:#fbcfe8}
+.sub{opacity:.92;text-align:center;max-width:640px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+button{border:0;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;background:#fff;color:#1e1b4b}
+button.on{background:#ec4899;color:#fff}
+#hud{background:rgba(0,0,0,.6);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px;min-height:34px;text-align:center}
+canvas{width:min(96vw,640px);aspect-ratio:4/3;image-rendering:pixelated;background:#000;border:3px solid rgba(255,255,255,.35);border-radius:16px;touch-action:none}
+#pad{display:grid;grid-template-columns:repeat(3,62px);gap:6px;touch-action:none}
+#pad button{height:56px;border-radius:16px;background:rgba(249,168,212,.92);color:#2b1030;font-size:22px;padding:0}
+#pad .act{background:#facc15;font-size:15px}
+#log{font-family:monospace;opacity:.85;min-height:1.2em}
+</style></head><body>
+<header><h1>Pawverse PawLang</h1></header>
+<div class="sub">Every mode below is written in <b>PawLang</b> and compiled to
+<b>WebAssembly</b> for the web (pawc-wasm, no JS transpiling). The page is a
+thin host: framebuffer, keys, random. <a href="../">Pawverse lobby</a> ·
+<a href="https://github.com/antlerpaw/pawverse/tree/main/pawlang">.paw sources</a></div>
+<div class="modes">
+<button data-app="snake">Snake</button>
+<button data-app="puppygirl">Puppygirl</button>
+<button data-app="hybrid" class="on">Hybrid</button>
+<button data-app="battle">Battle Royale</button>
+<button data-app="rocket">Rocket Paw</button>
+</div>
+<div id="hud">loading wasm...</div>
+<canvas id="screen" width="640" height="480"></canvas>
+<div id="pad">
+<span></span><button data-key="1" aria-label="Up">▲</button><span></span>
+<button data-key="3" aria-label="Left">◀</button><button data-key="2" aria-label="Down">▼</button><button data-key="4" aria-label="Right">▶</button>
+<button class="act" data-key="6">BUILD/RESTART</button><button class="act" data-key="5">ACTION</button><button class="act" data-key="7">RESTART</button>
+</div>
+<div class="sub">WASD/arrows move · Space = action (shoot/boost) · B = build ·
+R = restart · swipe on the canvas works too. Hybrid waits for your first move.</div>
+<div id="log"></div>
+<script>
+"use strict";
+const canvas=document.getElementById("screen"),ctx=canvas.getContext("2d");
+const img=ctx.createImageData(640,480),hud=document.getElementById("hud"),logEl=document.getElementById("log");
+let memory=null,current=null,appName="hybrid",tick=0,pendingKey=0;
+function setPixel(x,y,color){if(x<0||x>=640||y<0||y>=480)return;const o=(y*640+x)*4;
+ img.data[o]=(color>>16)&255;img.data[o+1]=(color>>8)&255;img.data[o+2]=color&255;img.data[o+3]=255;}
+const env={print_i32:v=>{logEl.textContent=v;},
+ print_str:(ptr,len)=>{logEl.textContent=new TextDecoder().decode(new Uint8Array(memory.buffer,ptr,len));},
+ fb_pixel:setPixel,
+ fb_clear:color=>{for(let y=0;y<480;y++)for(let x=0;x<640;x++)setPixel(x,y,color);},
+ key_poll:()=>pendingKey,rand_below:n=>Math.floor(Math.random()*n)};
+async function loadApp(name){appName=name;tick=0;pendingKey=0;
+ document.querySelectorAll("[data-app]").forEach(b=>b.classList.toggle("on",b.dataset.app===name));
+ const res=await fetch("wasm/"+name+".wasm");
+ const {instance}=await WebAssembly.instantiate(await res.arrayBuffer(),{env});
+ memory=instance.exports.memory;current=instance.exports;current.main();}
+document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>loadApp(b.dataset.app)));
+const KEYMAP={ArrowUp:1,KeyW:1,ArrowDown:2,KeyS:2,ArrowLeft:3,KeyA:3,ArrowRight:4,KeyD:4,Space:5,KeyB:6,KeyR:7};
+addEventListener("keydown",e=>{if(KEYMAP[e.code]){pendingKey=KEYMAP[e.code];e.preventDefault();}});
+document.querySelectorAll("#pad button").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();pendingKey=+b.dataset.key;}));
+let ts=null;
+canvas.addEventListener("touchstart",e=>{ts=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});
+canvas.addEventListener("touchend",e=>{if(!ts)return;const dx=e.changedTouches[0].clientX-ts[0],dy=e.changedTouches[0].clientY-ts[1];
+ if(Math.max(Math.abs(dx),Math.abs(dy))<12)pendingKey=5;
+ else if(Math.abs(dx)>Math.abs(dy))pendingKey=dx>0?4:3;else pendingKey=dy>0?2:1;ts=null;},{passive:true});
+function hudText(){const e=current;if(!e)return"";
+ if(appName==="snake")return `SNAKE score=${e.score()} len=${e.get_length()} ${e.is_alive()?"":"DEAD - R restart"}`;
+ if(appName==="puppygirl")return `PUPPYGIRL score=${e.score()} lives=${e.get_lives()}`;
+ if(appName==="hybrid")return `HYBRID score=${e.score()} len=${e.get_length()} deer=${e.get_deer_n()} ${e.is_alive()?(e.is_started()?"":"swipe/D-pad/WASD to start"):"DEAD - RESTART"}`;
+ if(appName==="battle")return `BR hp=${e.get_hp()} ammo=${e.get_ammo()} wood=${e.get_wood()} alive=${e.get_alive()} zone=${e.get_zone()} score=${e.score()} ${e.is_alive()?"":"ELIMINATED"}`;
+ return `ROCKET PAW ${e.get_me()}:${e.get_foe()} boost=${e.get_boost()} score=${e.score()} ${e.is_over()?"FULL TIME - RESTART":""}`;}
+function loop(){if(current&&current.frame){current.frame(tick,pendingKey);pendingKey=0;tick++;
+ ctx.putImageData(img,0,0);hud.textContent=hudText();}
+ requestAnimationFrame(loop);}
+const start=new URLSearchParams(location.search).get("mode");
+loadApp(["snake","puppygirl","hybrid","battle","rocket"].includes(start)?start:"hybrid").then(loop);
+</script></body></html>
