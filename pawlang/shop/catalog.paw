@@ -630,6 +630,37 @@ fn shop_coin_earn_say_state(state: int) -> void {
     if (state == 5) { say("play slowly, coins only from playing"); }
 }
 
+// Pass slow path (Osaka): pass skins say their whole road plainly:
+// free tiers, XP from playing, tier 10 unlock, no PawCoins and no
+// real money, preview free the whole way. No timer, no FOMO.
+// State: 0 no such skin, 1 yours, 2 pass path, 3 coins path instead.
+// Path only reads: never buys, equips, stamps or moves coins.
+fn shop_pass_path_state(i: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 2; }
+    return 3;
+}
+
+fn shop_pass_path_tier(i: int) -> int {
+    if (shop_skin_pass(i) >= 0) { return 10; }
+    return 0;
+}
+
+// Tiers still to go from current tier, clamped; 0 off the pass path.
+fn shop_pass_path_left(i: int, tier: int) -> int {
+    if (shop_skin_pass(i) < 0) { return 0; }
+    if (tier >= 10) { return 0; }
+    if (tier < 0) { return 10; }
+    return 10 - tier;
+}
+
+fn shop_pass_say_state(state: int) -> void {
+    if (state == 1) { say("yours already"); }
+    if (state == 2) { say("free tiers, XP only, tier 10, preview free"); }
+    if (state == 3) { say("coins path, not a pass skin"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

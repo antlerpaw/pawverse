@@ -52,7 +52,7 @@ tylko przy udanym zakupie, a kupiona rzecz ląduje w szafce poniżej i da się z
 Ceny te same co zawsze, rotacja niczego nie ukrywa.</p><ol id="daily"></ol><p class="note" style="padding:0" id="daily-note" role="status" aria-live="polite"></p></section>
 <section class="stage" aria-label="Przymierzalnia"><h2>👀 Przymierzalnia</h2>
 <div class="stagebox"><div class="preview" aria-hidden="true"><div class="model" id="stage-model"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
-<div><h3 id="stage-name" style="margin:4px 0"></h3><p><span class="trybadge" id="stage-badge" role="status" aria-live="polite"></span></p><p id="stage-why" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-price" role="status" aria-live="polite" style="margin:4px 0;font-weight:800"></p><p id="stage-earn" role="status" aria-live="polite" style="margin:4px 0"></p>
+<div><h3 id="stage-name" style="margin:4px 0"></h3><p><span class="trybadge" id="stage-badge" role="status" aria-live="polite"></span></p><p id="stage-why" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-price" role="status" aria-live="polite" style="margin:4px 0;font-weight:800"></p><p id="stage-earn" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-pass" role="status" aria-live="polite" style="margin:4px 0"></p>
 <p class="note" style="padding:0">Przymiarka tylko pokazuje kolory na dużym modelu: nie kupuje,
 nie zakłada i nie zdejmuje monet. Założyć da się tylko to, co masz w szafce
 (PawLang <code>shop_preview_result</code> vs <code>shop_equip_result</code>).</p></div></div></section>
@@ -142,6 +142,12 @@ const coinEarn=i=>{const s=SKINS[i];
  if(!miss)return '🐾 powolna podpowiedź monet: stać cię już teraz, bez pośpiechu';
  const steps=Math.ceil(miss/50);
  return '🐾 powolna podpowiedź monet: brakuje '+miss+' 🐾, to '+steps+' małych kroków po 50; monetki tylko z grania (XP, kości, darmowe tiery passów), bez timera i bez prawdziwych pieniędzy, przymiarka dalej za darmo';};
+// Mirror of PawLang shop_pass_path_state/tier/left: free tiers, XP
+// only, tier 10 unlock, no PawCoins, preview free, path only reads.
+const passPath=i=>{const s=SKINS[i];
+ if(owned.has(i))return '🌸 powolna ścieżka passa: już twój, nic nie trzeba przechodzić';
+ if(s[1]==='pass')return '🌸 powolna ścieżka passa: '+s[6]+' · darmowe tiery, tylko XP z grania, odblokowanie na tierze 10, bez PawCoins i bez prawdziwych pieniędzy, bez timera, przymiarka za darmo całą drogę';
+ return '🌸 powolna ścieżka passa: to nie jest rzecz z passa, tu działa ścieżka monetek';};
 function render(){
  document.getElementById('coins').textContent='🐾 '+coins+' PawCoins';
  const shown=SKINS.map((s,i)=>i).filter(i=>matchFilter(i)&&matchSearch(i)).sort((a,b)=>sortKey(a)-sortKey(b)||a-b);
@@ -163,7 +169,7 @@ function render(){
   const dis=isEq||pass||(!isOwned&&missing>0);
   return `<article class="card${FEATURED.has(i)?' featured':''}${preview===i?' selected':''}">${FEATURED.has(i)?'<span class="today">☀️ dziś w rotacji</span>':''}${preview===i?'<span class="trybadge">👀 przymierzasz powoli · '+tryBadge(i)+'</span><br>':''}<div class="preview" aria-hidden="true"><div class="model" style="--dress:${s[3]};--hair:${s[4]};--accent:${s[5]}"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
   <h2>${s[0]}</h2><span class="chip ${s[1]}">${s[1]}</span>
-  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div><div class="why">${priceBreak(i)}</div><div class="why">${coinEarn(i)}</div>
+  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div><div class="why">${priceBreak(i)}</div><div class="why">${coinEarn(i)}</div><div class="why">${passPath(i)}</div>
   <button class="try" data-p="${i}" aria-pressed="${preview===i}">👀 Przymierz</button>
   <button class="try" data-w="${i}" aria-pressed="${wish.has(i)}">${wish.has(i)?'♥ na liście życzeń':'♡ pieczątka życzeń'}</button>
   <button data-i="${i}" ${dis?'disabled':''}>${label}</button>
@@ -197,6 +203,7 @@ function renderStage(){
  document.getElementById('stage-why').textContent=state+' · '+s[6];
  document.getElementById('stage-price').textContent=priceBreak(preview)+' · rozkład tylko czyta, nie kupuje (PawLang shop_price_breakdown_state)';
  document.getElementById('stage-earn').textContent=coinEarn(preview)+' · podpowiedź tylko czyta, nie kupuje (PawLang shop_coin_earn_state)';
+ document.getElementById('stage-pass').textContent=passPath(preview)+' · ścieżka tylko czyta, nie kupuje (PawLang shop_pass_path_state)';
 }
 function act(i){ preview=i;
  const s=SKINS[i],msg=document.getElementById('msg');

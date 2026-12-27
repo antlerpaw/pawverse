@@ -330,3 +330,21 @@ test('coin-earn slow hint: PawLang state/missing/steps, only reads', () => {
   assert.deepEqual([steps(7,100),steps(3,300),steps(6,300),
     steps(1,300),steps(10,0)],[1,2,18,0,0]);
 });
+
+test('pass slow path: PawLang state/tier/left, only reads', () => {
+  for (const fn of ['shop_pass_path_state','shop_pass_path_tier',
+    'shop_pass_path_left','shop_pass_say_state'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-pass"'), 'path visible on stage');
+  assert.ok(page.includes('powolna ścieżka passa'), 'path names itself');
+  assert.ok(page.includes('darmowe tiery, tylko XP z grania'));
+  assert.ok(page.includes('bez PawCoins i bez prawdziwych pieniędzy'));
+  assert.ok(page.includes('ścieżka tylko czyta, nie kupuje'));
+  // mirror: 0 invalid,1 owned,2 pass path,3 coins path
+  const st=(i,owned)=>i<0||i>11?0:owned.has(i)?1:i>=10?2:3;
+  const left=(i,tier)=>i<10?0:tier>=10?0:tier<0?10:10-tier;
+  assert.deepEqual([st(0,new Set([0])),st(10,new Set([0])),
+    st(1,new Set([0])),st(99,new Set())],[1,2,3,0]);
+  assert.deepEqual([left(10,0),left(10,4),left(10,10),left(10,-3),
+    left(1,4)],[10,6,0,10,0]);
+});
