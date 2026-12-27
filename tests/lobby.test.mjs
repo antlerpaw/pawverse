@@ -22,3 +22,14 @@ test('ready launches selected mode with options, WoT soon disabled',()=>{
  assert.ok(h.includes("ready.disabled=!!m.soon"));
  assert.ok(h.includes('battle-royale.html?build='));
 });
+
+test('bottom sheet: swipe down reveals image tiles, tap switches mode',()=>{
+ assert.ok(h.includes('id="modesheet"'));assert.ok(h.includes('SWIPE DOWN / TAP OBRAZEK'));
+ assert.ok(h.includes('sheetpeek'));assert.ok(h.includes('sheet-grid'));
+ assert.ok(h.includes('tapSheetMode'));assert.ok(h.includes('data-sheet-mode'));
+ assert.ok(h.includes('dy>64')); // swipe down on lobby scene opens sheet
+ assert.ok(h.includes("setSheet(Math.abs(dy)>42)")); // drag handle either way opens
+ assert.ok(h.includes('aria-expanded'));assert.ok(h.includes("get('sheet')"));
+ for(const id of['br','snake','puppy','rocket','hybrid','music','brick','pawlans','wot'])
+  assert.ok(h.includes("'"+id+"'"),id);
+});

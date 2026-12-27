@@ -14,8 +14,8 @@ test('discover mode switcher has image tiles for all modes', () => {
   assert.match(html, /previewPan/);
 });
 
-test('change mode opens discover, options are exclusive radio groups', () => {
-  assert.match(html, /change'\)\.onclick=\(\)=>show\('discover'\)/);
+test('change mode opens bottom sheet, options are exclusive radio groups', () => {
+  assert.match(html, /change'\)\.onclick=\(\)=>setSheet\(true\)/);
   assert.match(html, /role="radiogroup"/);
   assert.ok(html.includes("o[g]=v"));
   assert.match(html, /selbtn/);

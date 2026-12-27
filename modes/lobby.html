@@ -200,6 +200,51 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 .divbar{height:14px;background:#0b1226;border-radius:99px;overflow:hidden;max-width:1180px;margin:8px auto}
 .divbar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#a855f7,#fde047)}
 @media(max-width:760px){.tier-row{grid-template-columns:42px 1fr 1fr;gap:6px}.tier-row .rw{padding:8px;font-size:13px}}
+
+/* Bottom mode sheet: swipe down in lobby / drag handle, tap image tile */
+#modesheet{position:fixed;left:0;right:0;bottom:0;z-index:9;height:min(80dvh,740px);transform:translateY(calc(100% - 98px));transition:transform .34s cubic-bezier(.2,.9,.25,1.15);background:linear-gradient(180deg,#172554f2,#0b1226f7 34%);backdrop-filter:blur(14px);border-top:3px solid #fde047;border-radius:30px 30px 0 0;box-shadow:0 -22px 60px #000a;display:flex;flex-direction:column}
+#modesheet.open{transform:translateY(0)}
+#modesheet.dragging{transition:none}
+#sheethead{flex:0 0 98px;display:flex;align-items:center;gap:12px;padding:10px 16px 12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#sheethead:active{cursor:grabbing}
+#sheettoggle{flex:0 0 auto;border:0;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer;padding:2px 4px;min-width:150px}
+#sheettoggle .grab{display:block;width:72px;height:7px;border-radius:99px;background:#fff;margin:0 auto 8px;box-shadow:0 2px 8px #0008}
+#sheettoggle b{font-size:22px;font-style:italic;letter-spacing:.5px}
+#sheettoggle small{display:block;color:#fde047;font-weight:900;font-size:11px;letter-spacing:.4px;margin-top:2px}
+#sheettoggle .chev{display:inline-block;margin-left:8px;font-size:20px;transition:transform .25s}
+#modesheet.open #sheettoggle .chev{transform:rotate(180deg)}
+#sheetpeek{flex:1;display:flex;gap:10px;overflow-x:auto;padding:4px 2px;scrollbar-width:none;touch-action:pan-x}
+#sheetpeek::-webkit-scrollbar{display:none}
+.sheet-mini{flex:0 0 118px;height:66px;border:3px solid #fff3;border-radius:16px;overflow:hidden;padding:0;position:relative;cursor:pointer;background:#111827;color:#fff;font:inherit}
+.sheet-mini svg{width:100%;height:100%;display:block}
+.sheet-mini span{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;background:#0b1226c9;font-size:10px;font-weight:1000;font-style:italic;text-align:left;white-space:nowrap;overflow:hidden}
+.sheet-mini.sel{border-color:#fde047;box-shadow:0 0 0 3px #fde04766}
+#sheetbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 26px;touch-action:pan-y}
+#sheetbody h2{margin:2px auto 4px;max-width:1180px;font-style:italic;font-size:clamp(26px,5vw,42px)}
+#sheetbody>p{margin:0 auto 14px;max-width:1180px;opacity:.9;font-weight:700}
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-width:1180px;margin:auto}
+.sheet-tile{position:relative;border:3px solid #fff3;border-radius:24px 24px 24px 8px;overflow:hidden;padding:0;cursor:pointer;background:#111827;color:#fff;font:inherit;text-align:left;transition:transform .16s,border-color .16s}
+.sheet-tile:active{transform:scale(.97)}
+.sheet-tile.sel{border-color:#fde047;box-shadow:0 0 0 3px #fde04777,0 18px 40px #000a}
+.sheet-tile .art{aspect-ratio:16/9;overflow:hidden}.sheet-tile .art svg{width:100%;height:100%;display:block}
+.sheet-tile .meta{padding:12px 14px 14px}.sheet-tile b{font-style:italic;font-size:19px}.sheet-tile .small{display:block;margin-top:3px}
+.sheet-tile .tag{position:absolute;top:10px;left:10px;z-index:2;background:#fde047;color:#422006;font-weight:1000;font-size:11px;padding:4px 9px;border-radius:99px}
+.sheet-tile .tap{position:absolute;top:10px;right:10px;z-index:2;background:#0b1226cc;font-weight:1000;font-size:11px;padding:5px 9px;border-radius:99px}
+#mode{bottom:114px}#homebar{bottom:112px}#chat{bottom:112px}#level{bottom:196px}#emotebtn{bottom:282px}#emotewheel{bottom:334px}
+#bg,#party{touch-action:none}
+@media(max-height:520px){#mode{transform:scale(.76);transform-origin:bottom left}#party{bottom:40%}}
+@media(max-width:760px){
+ #modesheet{height:84dvh;transform:translateY(calc(100% - 98px))}
+ #modesheet.open{transform:translateY(0)}
+ #sheethead{padding:9px 10px 11px;gap:7px}
+ #sheettoggle{min-width:112px}#sheettoggle b{font-size:18px}#sheettoggle small{font-size:9px}
+ .sheet-mini{flex-basis:104px;height:62px}
+ #sheetbody{padding:2px 12px 22px}
+ .sheet-grid{grid-template-columns:repeat(2,1fr);gap:11px}
+ .sheet-tile b{font-size:14px}.sheet-tile .meta{padding:9px 10px 11px}.sheet-tile .small{font-size:11px}
+ #mode{bottom:108px}#party{bottom:52%}#level{bottom:auto}
+ #emotebtn{top:178px;bottom:auto}
+}
 </style></head><body class="pv-lobby">
 <div id="scene">
 <svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -238,6 +283,13 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 </div><button id="ready">READY!</button></section>
 
 <aside id="chat" aria-label="party chat"><div id="chatlog"><div><b>party</b> chat</div></div><form id="chatform"><input id="chatin" placeholder="Party chat..." maxlength="120" aria-label="Party chat"><button>›</button></form></aside>
+<section id="modesheet" aria-label="Wybór trybu - swipe i tapnij obrazek">
+<div id="sheethead">
+<button id="sheettoggle" aria-expanded="false" aria-controls="sheetbody"><span class="grab"></span><b>TRYBY</b><span class="chev">⌃</span><small>SWIPE DOWN / TAP OBRAZEK</small></button>
+<div id="sheetpeek" aria-label="Tryby - obrazki"></div>
+</div>
+<div id="sheetbody"><h2>WYBIERZ TRYB</h2><p>Tapnij obrazek, lobby zmieni tryb. Swipe down na uchwycie zamyka.</p><div class="sheet-grid" id="sheetgrid"></div></div>
+</section>
 <section id="panel" hidden><div id="panelbody"></div></section>
 </div>
 <script src="accounts.js?v=1"></script><script src="api-client.js?v=1"></script><script src="social.js?v=2"></script><script>
@@ -300,7 +352,7 @@ function renderMode(){const m=MODES[modeId],o=opts(modeId);S.lobby.mode=modeId;
  ready.disabled=!!m.soon;ready.textContent=m.soon?'SOON 🛡️':'READY!';
  document.querySelectorAll('#homebar a').forEach(a=>a.classList.toggle('on',a.dataset.mode===modeId));
  const news=document.querySelector('#news p');if(news)news.textContent=m.desc;
- document.body.dataset.mode=modeId;const na=document.querySelector('#news .art');if(na)na.textContent=m.icon;party();save()}
+ document.body.dataset.mode=modeId;const na=document.querySelector('#news .art');if(na)na.textContent=m.icon;party();renderSheet();save()}
 
 const ART={br:['SEASON PAW','20 in match','#38bdf8','#16a34a','island'],snake:['11,220 MODES','Solo / Versus','#14532d','#22c55e','snake'],puppy:['406 MODES','Solo','#ec4899','#7c3aed','puppy'],rocket:['CAR SOCCER','1v1-3v3','#0ea5e9','#f59e0b','rocket'],hybrid:['SNAKE x PUPPY','Solo','#a855f7','#ec4899','hybrid'],music:['MUSIC PASS','Solo / Score','#312e81','#ec4899','music'],brick:['BRICK PASS','Sandbox','#65a30d','#92400e','brick'],bedwars:['DISTRICT','Teams','#0369a1','#ef4444','bed'],skyblock:['DISTRICT','Island','#7dd3fc','#65a30d','sky'],aura:['DISTRICT','Solo','#4c1d95','#a855f7','aura'],pawlans:['DAILY WORD','Solo / Streak','#4a0e2e','#ff2e88','letters'],pawlang:['WASM','Solo','#111827','#22c55e','code'],wot:['DAO VOTE','Soon','#365314','#78716c','tank']};
 function tileArt(id){const m=MODES[id],[tag,players,c1,c2,art]=ART[id];const scene={
@@ -320,6 +372,51 @@ tank:'<path d="M0 222 H400 V260 H0Z" fill="#3f3f46"/><rect x="85" y="155" width=
 }[art]||'';
  return `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${m.name} original tile art"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="260" fill="url(#g${id})"/>${scene}</svg>`}
 function optChips(id){const m=MODES[id],o=opts(id);return m.groups.map(([g,label,vals])=>selectorHTML(g,label,vals,o[g])).join('')+(m.fill?fillSelector(o):'')}
+
+// Bottom sheet mode picker (Fortnite lobby style): peek image row at the
+// bottom, swipe down in the lobby or drag/tap the handle to reveal big
+// image tiles, tap a tile to switch the lobby mode.
+const SHEET_IDS=['br','snake','puppy','rocket','hybrid','music','brick','pawlans','bedwars','skyblock','aura','pawlang','wot'];
+function renderSheet(){
+ const peek=document.getElementById('sheetpeek'),grid=document.getElementById('sheetgrid');
+ if(!peek||!grid)return;
+ peek.innerHTML=SHEET_IDS.map(id=>`<button class="sheet-mini ${id===modeId?'sel':''}" data-sheet-mode="${id}" onclick="tapSheetMode('${id}')" aria-label="${MODES[id].name}">${tileArt(id)}<span>${MODES[id].icon} ${MODES[id].name}</span></button>`).join('');
+ grid.innerHTML=SHEET_IDS.map(id=>{const x=MODES[id];return `<button class="sheet-tile ${id===modeId?'sel':''}" data-sheet-mode="${id}" onclick="tapSheetMode('${id}')" aria-pressed="${id===modeId}"><span class="tag">${ART[id][0]}</span><span class="tap">${id===modeId?'WYBRANY ✓':'TAP'}</span><div class="art">${tileArt(id)}</div><div class="meta"><b>${x.icon} ${x.name}</b><span class="small">${x.desc}</span></div></button>`}).join('');
+}
+window.setSheet=open=>{const s=document.getElementById('modesheet');if(!s)return;
+ s.classList.toggle('open',!!open);s.style.transform='';
+ document.getElementById('sheettoggle').setAttribute('aria-expanded',String(!!open))};
+window.tapSheetMode=id=>{modeId=id;S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,6);save();renderMode();setSheet(false);show('play')};
+function initSheet(){
+ const sheet=document.getElementById('modesheet'),head=document.getElementById('sheethead');
+ let drag=null;
+ head.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.sheet-mini'))return;
+  drag={y:e.clientY,open:sheet.classList.contains('open'),moved:false};
+  sheet.classList.add('dragging');head.setPointerCapture(e.pointerId)});
+ head.addEventListener('pointermove',e=>{if(!drag)return;
+  const dy=e.clientY-drag.y;if(Math.abs(dy)>6)drag.moved=true;
+  const closed=sheet.offsetHeight-98,base=drag.open?0:closed;
+  const y=Math.max(0,Math.min(closed,base+dy));
+  sheet.style.transform=`translateY(${y}px)`});
+ const end=e=>{if(!drag)return;const dy=e.clientY-drag.y,was=drag.open,moved=drag.moved;drag=null;
+  sheet.classList.remove('dragging');sheet.style.transform='';
+  if(!moved){setSheet(!was);return}
+  if(was)setSheet(dy<60);else setSheet(Math.abs(dy)>42)};
+ head.addEventListener('pointerup',end);head.addEventListener('pointercancel',end);
+ // Swipe down anywhere on the lobby scene reveals the image tiles.
+ let sceneY=null;
+ const scene=document.getElementById('scene');
+ scene.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,a,input,textarea,select,header,#mode,#panel,#modesheet,#chat,#homebar,#emotewheel')){sceneY=null;return}
+  sceneY=e.clientY});
+ scene.addEventListener('pointerup',e=>{if(sceneY===null)return;
+  const dy=e.clientY-sceneY;sceneY=null;
+  if(dy>64)setSheet(true)});
+ addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false)});
+ const sq=new URLSearchParams(location.search).get('sheet');
+ if(sq==='1'||sq==='open')setSheet(true);
+}
 window.setOpt=(g,v)=>{const o=opts(modeId);if(g==='fill')o.fill=v==='Fill';else o[g]=v;renderMode();if(!document.getElementById('panel').hidden)show('discover')};
 window.filterTiles=q=>{q=q.toLowerCase();document.querySelectorAll('.shelf .tile').forEach(t=>t.style.display=t.textContent.toLowerCase().includes(q)?'':'none')};
 window.pickMode=(id,play)=>{modeId=id;S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,6);save();renderMode();show(play?'play':'discover')};
@@ -497,12 +594,12 @@ window.cloudPut=()=>{PawAccounts.putSave(ME.name,S);alert('Saved to @'+ME.name)}
 window.cloudGet=()=>{const d=PawAccounts.getSave(ME.name);if(!d)return alert('No cloud save yet');Object.assign(S,d);save();render();renderMode();alert('Loaded')};
 window.cloudExport=()=>{PawAccounts.putSave(ME.name,S);document.getElementById('exportcode').value=PawAccounts.exportCode(ME.name)};
 window.cloudImport=e=>{e.preventDefault();try{PawAccounts.importCode(ME.name,document.getElementById('importcode').value);syncMe();cloudGet()}catch(err){alert(err.message)}return false};
-function show(tab){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+function show(tab){if(tab!=='play'&&window.setSheet)setSheet(false);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
  const panel=document.getElementById('panel');
  if(tab==='play'){panel.hidden=true;return}
  panel.hidden=false;document.getElementById('panelbody').innerHTML=PANELS[tab]()}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
-document.getElementById('change').onclick=()=>show('discover');
+document.getElementById('change').onclick=()=>setSheet(true);
 document.getElementById('ready').onclick=()=>readyMode();
 document.getElementById('chatform').onsubmit=e=>{e.preventDefault();const v=chatin.value.trim();if(!v)return;
  chatlog.innerHTML+='<div><b>'+SOC.self+'</b> '+v.replace(/</g,'&lt;')+'</div>';chatin.value='';chatlog.scrollTop=999;
@@ -510,7 +607,7 @@ document.getElementById('chatform').onsubmit=e=>{e.preventDefault();const v=chat
 const qp=new URLSearchParams(location.search);const q=qp.get('tab');
 if(qp.get('party')){const o=opts(modeId);const m=MODES[modeId];const g=m.groups.find(([k])=>k==='party');
  if(g){const q=qp.get('party').toLowerCase(),alias={duo:'duos',trio:'trios',squad:'squads'}[q]||q;const v=g[2].find(x=>x.toLowerCase()===alias);if(v)o.party=v}}
-render();renderMode();if(q&&PANELS[q])show(q);
+render();renderMode();initSheet();if(q&&PANELS[q])show(q);
 </script><script src="../rig.js?v=1"></script><script type="module">import('../shop.js').then(m=>{window.PawShop=m;const t=new URLSearchParams(location.search).get('tab');if(t==='pass')show('pass')}).catch(()=>{});
 // Live 3D skin preview (original procedural puppygirl, Three.js vendored).
 import * as THREE from '../snake/vendor/three.module.js';
