@@ -304,6 +304,26 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 @media(max-width:760px){#islanddetails .wrap{padding:12px 12px 34px}#islanddetails .hero{aspect-ratio:16/11}#islanddetails .cols{grid-template-columns:1fr}#islanddetails .select{font-size:25px;padding:14px}}
 
 @media(max-width:760px){#friendsbtn{font-size:0;padding:7px 9px}#friendsbtn::after{content:'👥';font-size:16px}header{padding:0 8px;gap:2px}}
+
+#queue{position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,#1e1b4b,#0b1226 70%);display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+#queue[hidden]{display:none}
+#queue .qart{width:min(520px,92vw);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px #0009;animation:qfloat 3.2s ease-in-out infinite}
+#queue .qart svg{width:100%;height:auto;display:block}
+@keyframes qfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#queue h2{font-size:clamp(26px,6vw,44px);margin:16px 0 4px;letter-spacing:.04em}
+#queue .qphase{font-size:clamp(15px,3.6vw,20px);color:#fde047;font-weight:800;min-height:1.4em}
+#queue .qsub{color:#c7d2fe;margin:4px 0 14px}
+#queue .qbar{width:min(520px,92vw);height:16px;background:#ffffff2b;border-radius:99px;overflow:hidden;margin:auto}
+#queue .qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fde047,#ec4899);border-radius:99px;transition:width .12s linear}
+#queue .qtip{max-width:520px;margin:14px auto 0;color:#e0e7ff;min-height:2.6em}
+#queue .qdots span{display:inline-block;width:12px;height:12px;border-radius:50%;background:#fde047;margin:0 4px;animation:qdot 1s infinite}
+#queue .qdots span:nth-child(2){animation-delay:.18s}#queue .qdots span:nth-child(3){animation-delay:.36s}
+@keyframes qdot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
+#queue .qcancel{margin-top:16px;background:#ef4444;color:#fff;border:0;border-radius:14px;padding:12px 28px;font-weight:900;font-size:16px;cursor:pointer}
+#queue .qfound{animation:qfound .5s ease}
+@keyframes qfound{0%{transform:scale(.8)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media (orientation:landscape) and (max-height:500px){#queue .qart{width:min(290px,55vw)}#queue h2{font-size:26px;margin:8px 0 2px}#queue .qtip{min-height:1.3em;margin-top:8px}}
+@media (prefers-reduced-motion:reduce){#queue .qart,#queue .qdots span{animation:none}}
 </style></head><body class="pv-lobby">
 <div id="scene">
 <svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -350,9 +370,10 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 <div id="sheetbody"><h2>WYBIERZ TRYB</h2><p>Tapnij obrazek: otworzą się szczegóły wyspy jak w Fortnite. Dopiero żółty WYBIERZ zmienia tryb. Swipe down na uchwycie zamyka.</p><div class="sheet-grid" id="sheetgrid"></div></div>
 </section>
 <section id="islanddetails" hidden aria-label="Szczegóły wyspy"><div class="wrap" id="detailsbody"></div></section>
+<section id="queue" hidden aria-label="Matchmaking"><div><div class="qart" id="qart"></div><h2 id="qtitle">MATCHMAKING</h2><div class="qphase" id="qphase">Searching for players</div><div class="qdots" id="qdots"><span></span><span></span><span></span></div><p class="qsub" id="qsub"></p><div class="qbar"><i id="qfill"></i></div><p class="qtip" id="qtip"></p><button class="qcancel" id="qcancel">CANCEL</button></div></section>
 <section id="panel" hidden><div id="panelbody"></div></section>
 </div>
-<script src="accounts.js?v=1"></script><script src="api-client.js?v=1"></script><script src="social.js?v=2"></script><script>
+<script src="accounts.js?v=1"></script><script src="api-client.js?v=1"></script><script src="social.js?v=2"></script><script src="matchmaking.js?v=1"></script><script>
 const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins??300;S.owned=S.owned||['pink'];S.equipped=S.equipped||'pink';S.claimed=S.claimed||[];
 const save=()=>localStorage.setItem('pawverse',JSON.stringify(S));
 const SOC=PawSocial.ensure(S);
@@ -522,7 +543,25 @@ window.setOpt=(g,v)=>{const id=detailsId||modeId,o=opts(id);if(g==='fill')o.fill
 window.filterTiles=q=>{q=q.toLowerCase();document.querySelectorAll('.shelf .tile').forEach(t=>t.style.display=t.textContent.toLowerCase().includes(q)?'':'none')};
 window.pickMode=(id,play)=>{modeId=id;S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,6);save();renderMode();show(play?'play':'discover')};
 window.toggleFav=(e,id)=>{e.stopPropagation();S.favs=S.favs||[];S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):[...S.favs,id];save();if(detailsId)openDetails(id,1);else show('discover')};
-window.readyMode=()=>{const m=MODES[modeId];S.history=[{mode:m.name,when:new Date().toLocaleDateString()},...(S.history||[])].slice(0,20);S.recent=[modeId,...(S.recent||[]).filter(x=>x!==modeId)].slice(0,6);save();if(m.url)location.href=m.url(opts(modeId))+'&members='+encodeURIComponent( [SOC.self,...SOC.party].join(','))};
+let queueTimer=null;
+window.cancelQueue=()=>{if(queueTimer)clearInterval(queueTimer);queueTimer=null;document.getElementById('queue').hidden=true};
+window.readyMode=()=>{const m=MODES[modeId];if(!m.url)return;S.history=[{mode:m.name,when:new Date().toLocaleDateString()},...(S.history||[])].slice(0,20);S.recent=[modeId,...(S.recent||[]).filter(x=>x!==modeId)].slice(0,6);save();
+ const dest=m.url(opts(modeId))+'&members='+encodeURIComponent([SOC.self,...SOC.party].join(','));
+ const q=document.getElementById('queue');q.hidden=false;
+ document.getElementById('qart').innerHTML=tileArt(modeId);
+ document.getElementById('qtitle').textContent=m.icon+' '+m.name;
+ const fast=new URLSearchParams(location.search).get('queue')==='fast';
+ const queue=PawMatchmaking.createQueue({mode:modeId,partySize:1+SOC.party.length,searchMs:fast?300:2600,loadMs:fast?300:2200});
+ document.getElementById('qcancel').onclick=()=>{queue.cancel();cancelQueue()};
+ const t0=performance.now();let lastPhase='';
+ queueTimer=setInterval(()=>{const s=queue.tick(performance.now()-t0+t0);const phase=document.getElementById('qphase'),sub=document.getElementById('qsub'),tip=document.getElementById('qtip');
+  document.getElementById('qfill').style.width=Math.round(s.progress*100)+'%';
+  if(s.phase!==lastPhase){lastPhase=s.phase;phase.classList.remove('qfound');void phase.offsetWidth;if(s.phase==='found')phase.classList.add('qfound')}
+  if(s.phase==='searching'){phase.textContent='🔎 Searching for players...';sub.textContent=s.players+' / '+s.target+' players · queue '+(s.elapsedMs/1000).toFixed(1)+'s · '+(opts(modeId).fill?'Fill on':'No Fill');tip.textContent=''}
+  else if(s.phase==='found'){phase.textContent='✅ Match found!';sub.textContent=s.players+' / '+s.target+' players ready';tip.textContent=''}
+  else if(s.phase==='loading'){phase.textContent='🚌 Loading island...';sub.textContent='Connecting to Pawverse server · '+s.players+' players';tip.textContent='💡 '+s.tip}
+  else if(s.phase==='done'){clearInterval(queueTimer);queueTimer=null;location.href=dest}
+ },120)};
 function char(kind,main){
  const skin=(ITEMS.find(i=>i[0]===S.equipped)||ITEMS[0])[3];
  const body=main?skin:{deer:'#b45309',novel:'#334155',cloud:'#a78bfa',puppy:'#ec4899'}[kind];
@@ -735,6 +774,7 @@ function show(tab){if(tab!=='play'&&window.setSheet)setSheet(false);document.que
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 document.getElementById('change').onclick=()=>setSheet(true);
 document.getElementById('ready').onclick=()=>readyMode();
+if(new URLSearchParams(location.search).get('queue')==='demo')setTimeout(()=>readyMode(),400);
 document.getElementById('chatform').onsubmit=e=>{e.preventDefault();const v=chatin.value.trim();if(!v)return;
  chatlog.innerHTML+='<div><b>'+SOC.self+'</b> '+v.replace(/</g,'&lt;')+'</div>';chatin.value='';chatlog.scrollTop=999;
  setTimeout(()=>{chatlog.innerHTML+='<div><b>party</b> ready check</div>';chatlog.scrollTop=999},700)};
