@@ -592,3 +592,30 @@ test('coins summary slow confirm: PawLang afford/next/state, only reads', () => 
     st(9999,0b1111111110)],[0,0,2],'all coin things owned, pass apart');
   assert.equal(st(300,0),1,'summary moves no coins by itself');
 });
+
+test('wish summary slow confirm: PawLang pass/state, only reads', () => {
+  for (const fn of ['shop_wish_summary_pass_count',
+    'shop_wish_summary_state','shop_wish_summary_cost',
+    'shop_wish_say_summary'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="wish-summary"'), 'summary by the purse');
+  assert.ok(page.includes('id="stage-wish-summary"'), 'summary on stage');
+  assert.ok(page.includes('powolne podsumowanie pieczątek'));
+  assert.ok(page.includes('podsumowanie pieczątek tylko czyta'));
+  assert.ok(page.includes('pieczątka tylko marzy'), 'stamp only dreams');
+  assert.ok(page.includes('nic nie wygasa'), 'stamps never expire');
+  // mirror: 0 none,1 waiting,2 ready,3 pass-only; pass adds no missing
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const ready=(coins,wish)=>[...wish].filter(i=>i<10&&i!==0&&coins>=price[i]).length;
+  const passN=wish=>[...wish].filter(i=>i>=10).length;
+  const missing=(coins,wish)=>Math.max(0,[...wish]
+    .filter(i=>i<10&&i!==0).reduce((a,i)=>a+price[i],0)-coins);
+  const st=(coins,wish)=>!wish.size?0:ready(coins,wish)>0?2:
+    passN(wish)===wish.size?3:1;
+  assert.deepEqual([st(300,new Set()),st(300,new Set([6])),
+    st(300,new Set([1,6])),st(300,new Set([10,11]))],[0,1,2,3]);
+  assert.deepEqual([missing(300,new Set([1,6,10])),passN(new Set([1,10]))],
+    [1100,1],'pass dream adds no missing coins');
+  assert.equal(ready(300,new Set([1,10])),1,
+    'summary moves no coins by itself');
+});

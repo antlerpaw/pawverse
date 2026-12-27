@@ -1127,6 +1127,43 @@ fn shop_coins_say_summary(state: int) -> void {
     if (state == 2) { say("every coin thing owned, pass separate, summary only reads"); }
 }
 
+// Wish summary slow confirm (Osaka): one calm line gathering all
+// stamps: how many dreams, how many ready now, how much missing
+// together, how many are pass dreams. Summary only reads: it never
+// buys, equips, stamps, hides or moves coins, stamps never expire.
+// State: 0 no stamps yet, 1 stamps waiting, play slowly,
+//        2 some stamped thing ready now, no rush,
+//        3 only pass dreams stamped, coins cannot buy them.
+fn shop_wish_summary_pass_count(wish: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        if (shop_wish_has(wish, i) == 1 && shop_skin_pass(i) >= 0) { n = n + 1; }
+        i = i + 1;
+    }
+    return n;
+}
+
+fn shop_wish_summary_state(coins: int, mask: int, wish: int) -> int {
+    if (shop_wish_count(wish) == 0) { return 0; }
+    if (shop_wish_ready_count(coins, mask, wish) > 0) { return 2; }
+    if (shop_wish_summary_pass_count(wish) == shop_wish_count(wish)) { return 3; }
+    return 1;
+}
+
+// Reading the wish summary itself costs nothing.
+fn shop_wish_summary_cost(wish: int) -> int {
+    if (wish < 0) { return 0; }
+    return 0;
+}
+
+fn shop_wish_say_summary(state: int) -> void {
+    if (state == 0) { say("no wish stamps yet, summary only reads"); }
+    if (state == 1) { say("wish stamps waiting, play slowly, summary only reads"); }
+    if (state == 2) { say("some wish ready now, no rush, summary only reads"); }
+    if (state == 3) { say("only pass dreams stamped, summary only reads"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
