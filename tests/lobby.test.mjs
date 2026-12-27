@@ -5,8 +5,8 @@ test('lobby per mode: BR Snake Puppy Hybrid Rocket Music Brick WoT',()=>{
   assert.ok(h.includes(m+':{name:'),m);
  for(const n of['BATTLE ROYALE PAW','SNAKE 3D','PUPPYGIRL VS JELENIE','HYBRID PAW','ROCKET PAW','PAW RHYTHM','PAWCRAFT / BRICK','PAW TANKS'])
   assert.ok(h.includes(n),n);
- assert.ok(h.includes("get('mode')"));assert.ok(h.includes('CHANGE MODE - pick a lobby'));
- assert.ok(h.includes('lobby.html?mode=${id}'));
+ assert.ok(h.includes("get('mode')"));assert.ok(h.includes("show('discover')")); // CHANGE MODE opens Discover tiles
+ assert.ok(h.includes('pickMode'));
 });
 test('option groups exclusive radio, Fill toggle solo-disabled',()=>{
  assert.ok(h.includes("['build','BUILD',['Build','Zero Build']]"));
