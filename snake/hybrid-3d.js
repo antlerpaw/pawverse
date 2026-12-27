@@ -33,8 +33,9 @@ export const HYBRID_KINDS={
   'hc-011215':'espresso', 'hc-011216':'canopyflare', 'hc-011217':'turbineyaw', 'hc-011218':'pushback', 'hc-011219':'coxswain', 'hc-011220':'firstlayer',
   'hc-011221':'archerywind', 'hc-011222':'deadreckon', 'hc-011223':'zdrag', 'hc-011224':'siphonhead', 'hc-011225':'seedstrat', 'hc-011226':'affinage',
   'hc-011227':'tidegauge', 'hc-011228':'annealing', 'hc-011229':'lunardistance', 'hc-011230':'reefing', 'hc-011231':'marbling', 'hc-011232':'electroplate',
+  'hc-011233':'compostheat', 'hc-011234':'chocolatetemper', 'hc-011235':'aquaponics', 'hc-011236':'solderreflow', 'hc-011237':'snowmaking', 'hc-011238':'silkreeling',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98, 'hc-011173':1.04, 'hc-011174':0.96, 'hc-011175':1, 'hc-011176':1.08, 'hc-011177':1.12, 'hc-011178':0.94, 'hc-011179':1.02, 'hc-011180':0.96, 'hc-011181':0.98, 'hc-011182':0.94, 'hc-011183':1.06, 'hc-011184':1, 'hc-011185':0.98, 'hc-011186':1, 'hc-011187':1.04, 'hc-011188':1.08, 'hc-011189':0.96, 'hc-011190':1.02, 'hc-011191':0.96, 'hc-011192':1.04, 'hc-011193':0.94, 'hc-011194':1.0, 'hc-011195':1.08, 'hc-011196':1.02, 'hc-011197':0.98, 'hc-011198':0.94, 'hc-011199':1.0, 'hc-011200':0.96, 'hc-011201':1.06, 'hc-011202':1.02, 'hc-011203':0.98, 'hc-011204':1.04, 'hc-011205':0.96, 'hc-011206':1.1, 'hc-011207':1.0, 'hc-011208':0.94, 'hc-011209':0.98, 'hc-011210':1.04, 'hc-011211':0.96, 'hc-011212':1.02, 'hc-011213':0.94, 'hc-011214':1.06, 'hc-011215':0.98, 'hc-011216':1.04, 'hc-011217':1.0, 'hc-011218':0.94, 'hc-011219':1.08, 'hc-011220':0.96, 'hc-011221':1.0, 'hc-011222':0.96, 'hc-011223':0.98, 'hc-011224':1.02, 'hc-011225':0.94, 'hc-011226':0.96, 'hc-011227':0.98, 'hc-011228':0.94, 'hc-011229':1.0, 'hc-011230':1.06, 'hc-011231':0.96, 'hc-011232':1.02};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98, 'hc-011173':1.04, 'hc-011174':0.96, 'hc-011175':1, 'hc-011176':1.08, 'hc-011177':1.12, 'hc-011178':0.94, 'hc-011179':1.02, 'hc-011180':0.96, 'hc-011181':0.98, 'hc-011182':0.94, 'hc-011183':1.06, 'hc-011184':1, 'hc-011185':0.98, 'hc-011186':1, 'hc-011187':1.04, 'hc-011188':1.08, 'hc-011189':0.96, 'hc-011190':1.02, 'hc-011191':0.96, 'hc-011192':1.04, 'hc-011193':0.94, 'hc-011194':1.0, 'hc-011195':1.08, 'hc-011196':1.02, 'hc-011197':0.98, 'hc-011198':0.94, 'hc-011199':1.0, 'hc-011200':0.96, 'hc-011201':1.06, 'hc-011202':1.02, 'hc-011203':0.98, 'hc-011204':1.04, 'hc-011205':0.96, 'hc-011206':1.1, 'hc-011207':1.0, 'hc-011208':0.94, 'hc-011209':0.98, 'hc-011210':1.04, 'hc-011211':0.96, 'hc-011212':1.02, 'hc-011213':0.94, 'hc-011214':1.06, 'hc-011215':0.98, 'hc-011216':1.04, 'hc-011217':1.0, 'hc-011218':0.94, 'hc-011219':1.08, 'hc-011220':0.96, 'hc-011221':1.0, 'hc-011222':0.96, 'hc-011223':0.98, 'hc-011224':1.02, 'hc-011225':0.94, 'hc-011226':0.96, 'hc-011227':0.98, 'hc-011228':0.94, 'hc-011229':1.0, 'hc-011230':1.06, 'hc-011231':0.96, 'hc-011232':1.02, 'hc-011233':0.98, 'hc-011234':1.0, 'hc-011235':1.02, 'hc-011236':1.04, 'hc-011237':1.06, 'hc-011238':0.96};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -5439,10 +5440,238 @@ export function createHybrid3D(THREE,scene,arena=21){
     return st}
 
 
+  function buildCompostheat(){
+    const st=modernBase('compostheat','Compost Thermophilic Turn','Greens, browns, water, oxygen, heat');
+    add(box(17,0.3,17,0x26351c),0,0.15,0);
+    const pile=add(cone(4.6,4.2,0x5d4037,{emissive:0xff6d00,emissiveIntensity:0.15}),0,2.1,-3.4);
+    add(box(0.35,4.4,0.35,0x90a4ae),3.4,2.6,-3.4);
+    const steam=[0,1,2].map(i=>add(cyl(0.5+i*0.25,0.5+i*0.25,1.6,0xeceff1,{transparent:true,opacity:0.55}),-1+i,5+i*0.9,-3.4));
+    const pads=[[-6,'GREENS'],[-2,'BROWNS'],[2,'TURN'],[6,'CURE']].map(([x,name])=>{
+      ringAt(x,6,1.7,0xaed581);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let greens=0,browns=0,turns=0,heat=20,round=0,msg=0,last=-1;
+    const ratio=()=>greens===0?99:browns/greens;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const fed=greens>0&&ratio()>=2&&ratio()<=4;
+      heat=clamp(heat+info.dt*(fed?2.2:-0.8),18,72);
+      pile.material.emissiveIntensity=0.1+Math.max(0,heat-35)*0.02;
+      steam.forEach((s,i)=>{s.visible=heat>45;s.position.y=5+i*0.9+Math.sin(info.t*2+i)*0.2});
+      if(heat>=70){heat=45;greens=0;
+        events.push({type:'judge',label:'CORE COOKED DRY - GREENS BURNT OFF, REBUILD'})}
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'CORE '+Math.round(heat)+'C GREENS '+greens+' BROWNS '+browns+' TURNS '+turns+'/2 PILE '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){greens++;events.push({type:'judge',label:'GREENS IN, NITROGEN FOR THE MICROBES '+greens})}
+        else if(on===1){browns++;events.push({type:'judge',label:'BROWNS IN, CARBON AND AIR POCKETS '+browns})}
+        else if(greens===0)events.push({type:'judge',label:'NOTHING TO TURN - FEED GREENS FIRST'});
+        else if(ratio()<2)events.push({type:'judge',label:'SLIMY AND SOUR - MORE BROWNS THAN GREENS'});
+        else if(ratio()>4)events.push({type:'judge',label:'ALL CARBON, NO FUEL - ADD GREENS'});
+        else if(heat<45)events.push({type:'judge',label:'PILE STILL COLD - LET IT HEAT BEFORE TURNING'});
+        else{turns++;heat=Math.max(40,heat-9);
+          events.push({type:'judge',label:'TURNED, OXYGEN BACK IN, HEAT DUMPED '+turns+'/2'})}
+        if(on===3){
+          if(turns<2)events.push({type:'judge',label:!greens?'BUILD THE PILE FIRST':ratio()<2?'SOUR PILE WILL NOT CURE':ratio()>4?'UNCOOKED BROWNS WILL NOT CURE':'TURN TWICE BEFORE CURING'});
+          else{round++;greens=0;browns=0;turns=0;heat=20;
+            events.push({type:'judge',label:'DARK, EARTHY, FINISHED COMPOST '+round+'/2'});
+            if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'COMPOST TRUE')}}}}}
+      last=on};
+    return st}
+  function buildChocolatetemper(){
+    const st=modernBase('chocolatetemper','Chocolate Temper Crystal Curve','Melt, cool, seed, rewarm, snap');
+    add(box(17,0.3,17,0x2b1a12),0,0.15,0);
+    add(cyl(3.6,3.6,2.2,0x8d6e63),-3,1.4,-3.4);
+    const choc=add(cyl(3.1,3.1,0.5,0x4e2a1a,{emissive:0x6d3b22,emissiveIntensity:0.5}),-3,2.6,-3.4);
+    const bar=add(box(4.6,0.5,3,0x5d3420,{emissive:0x8a5a33,emissiveIntensity:0.15}),3.6,1.2,-3.4);
+    const pads=[[-6,'MELT'],[-2,'COOL'],[2,'SEED'],[6,'MOULD']].map(([x,name])=>{
+      ringAt(x,6,1.7,0xd7a86e);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let temp=20,melted=false,seeded=false,round=0,msg=0,last=-1;
+    const work=()=>round?[30,32]:[31,33];
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      choc.material.emissiveIntensity=0.2+clamp(temp-20,0,30)*0.03;
+      bar.material.emissiveIntensity=seeded?0.75:0.15;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'CHOCOLATE '+temp+'C '+(melted?'CRYSTALS OUT':'OLD CRYSTALS IN')+' '+(seeded?'FORM V SEEDED':'UNSEEDED')+' WORK '+work()[0]+'-'+work()[1]+'C BATCH '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){temp=temp>=50?20:temp+10;if(temp>=45){melted=true;seeded=false}
+          events.push({type:'judge',label:'BATH NOW '+temp+'C'+(melted?', EVERY CRYSTAL MELTED OUT':'')})}
+        else if(on===1){if(!melted)events.push({type:'judge',label:'OLD CRYSTALS SURVIVE - MELT FULLY FIRST'});
+          else{temp=Math.max(24,temp-4);
+            events.push({type:'judge',label:'COOLING TO '+temp+'C, SEED CRYSTALS GROW'})}}
+        else if(on===2){if(!melted)events.push({type:'judge',label:'SEED IN UNMELTED CHOCOLATE IS JUST LUMPS'});
+          else if(temp>30)events.push({type:'judge',label:'TOO WARM, SEED MELTS ON CONTACT - COOL MORE'});
+          else if(temp<26)events.push({type:'judge',label:'TOO COLD, UNSTABLE FORMS FLOOD IN - REWARM'});
+          else{seeded=true;temp=work()[0]+1;
+            events.push({type:'judge',label:'FORM V SEEDED, REWARMED TO '+temp+'C'})}}
+        else if(!seeded)events.push({type:'judge',label:!melted?'GREY BLOOM GUARANTEED - MELT FIRST':'NO FORM V, NO SNAP - SEED IT'});
+        else if(temp<work()[0]||temp>work()[1])events.push({type:'judge',label:'OUT OF WORKING WINDOW - THICK OR BLOOMED'});
+        else{round++;temp=20;melted=false;seeded=false;
+          events.push({type:'judge',label:'GLOSSY BAR, CLEAN SNAP '+round+'/2'});
+          if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'TEMPER TRUE')}}}}
+      last=on};
+    return st}
+  function buildAquaponics(){
+    const st=modernBase('aquaponics','Aquaponics Nitrogen Cycle','Feed, bacteria, plants, clear water');
+    add(box(17,0.3,17,0x10262b),0,0.15,0);
+    add(box(8.4,2.6,4.6,0x0288d1,{transparent:true,opacity:0.6,emissive:0x0277bd,emissiveIntensity:0.6}),-3.4,1.6,-3.4);
+    const fish=add(cone(0.8,2.4,0xffab40,{emissive:0xff8f00,emissiveIntensity:0.7}),-3.4,1.8,-3.4);
+    fish.rotation.z=Math.PI/2;
+    add(box(6.4,1,4.4,0x33691e),4.2,2.8,-3.4);
+    const greens=[-1,0,1].map(i=>add(cone(0.9,2.2,0x69f0ae,{emissive:0x2e7d32,emissiveIntensity:0.6}),4.2+i*1.9,4.3,-3.4));
+    const pads=[[-6,'FEED'],[-2,'BACTERIA'],[2,'PLANTS'],[6,'TEST']].map(([x,name])=>{
+      ringAt(x,6,1.7,0x4fc3f7);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let ammonia=0,nitrite=0,nitrate=0,plants=0,round=0,msg=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      fish.position.x=-3.4+Math.sin(info.t*1.4)*2.2;
+      fish.rotation.y=Math.cos(info.t*1.4)>0?0:Math.PI;
+      greens.forEach((g,i)=>{g.visible=plants>i;g.scale.setScalar(0.8+nitrate*0.12)});
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'AMMONIA '+ammonia+' NITRITE '+nitrite+' NITRATE '+nitrate+' PLANTS '+plants+'/3 SYSTEM '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){ammonia++;
+          events.push({type:'judge',label:ammonia>3?'OVERFED, AMMONIA SPIKING, FISH GASP':'FISH FED, AMMONIA '+ammonia})}
+        else if(on===1){if(ammonia===0&&nitrite===0)events.push({type:'judge',label:'BACTERIA STARVE WITHOUT WASTE - FEED FIRST'});
+          else if(ammonia>0){ammonia--;nitrite++;
+            events.push({type:'judge',label:'AMMONIA BACTERIA WORK, NITRITE '+nitrite})}
+          else{nitrite--;nitrate++;
+            events.push({type:'judge',label:'NITRITE BACTERIA WORK, NITRATE '+nitrate})}}
+        else if(on===2){if(plants>=3)events.push({type:'judge',label:'BED FULL, HARVEST BEFORE MORE SEEDLINGS'});
+          else{plants++;events.push({type:'judge',label:'SEEDLING IN, ROOTS IN THE FLOW '+plants+'/3'})}}
+        else if(ammonia>0)events.push({type:'judge',label:'AMMONIA PRESENT - BACTERIA NOT CAUGHT UP'});
+        else if(nitrite>0)events.push({type:'judge',label:'NITRITE PRESENT - SECOND COLONY LAGGING'});
+        else if(plants<3)events.push({type:'judge',label:'NITRATE HAS NOWHERE TO GO - PLANT THE BED'});
+        else if(nitrate<2)events.push({type:'judge',label:'PLANTS HUNGRY - FEED THE LOOP MORE'});
+        else{round++;ammonia=0;nitrite=0;nitrate=0;plants=0;
+          events.push({type:'judge',label:'CLEAR WATER, FED PLANTS, CALM FISH '+round+'/2'});
+          if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'CYCLE TRUE')}}}}
+      last=on};
+    return st}
+  function buildSolderreflow(){
+    const st=modernBase('solderreflow','Solder Reflow Profile','Ramp, soak, peak, cool in order');
+    add(box(17,0.3,17,0x1c2420),0,0.15,0);
+    add(box(13,3.2,5.4,0x546e7a),0,2.2,-3.6);
+    const glow=add(box(12.2,0.5,4.6,0xff6d00,{emissive:0xff6d00,emissiveIntensity:0.2}),0,1.1,-3.6);
+    const board=add(box(4.2,0.35,3,0x1b5e20,{emissive:0x69f0ae,emissiveIntensity:0.35}),-4.5,1.55,-3.6);
+    const pads=[[-6,'RAMP'],[-2,'SOAK'],[2,'PEAK'],[6,'COOL']].map(([x,name])=>{
+      ringAt(x,6,1.7,0xffab40);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let temp=25,stage=0,round=0,msg=0,last=-1;
+    const peak=()=>round?245:220;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      glow.material.emissiveIntensity=0.15+clamp(temp-25,0,230)*0.004;
+      board.position.x=-4.5+stage*3;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'BOARD '+temp+'C STAGE '+['RAMP','SOAK','PEAK','COOL','DONE'][stage]+' PEAK TARGET '+peak()+'C BOARD '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){if(stage>0)events.push({type:'judge',label:'ALREADY PAST RAMP - PROFILE ONLY GOES FORWARD'});
+          else{temp+=35;
+            if(temp>150){temp=25;events.push({type:'judge',label:'RAMPED TOO FAST, PARTS TOMBSTONED - RESTART'})}
+            else events.push({type:'judge',label:'RAMPING GENTLY, BOARD '+temp+'C'})}}
+        else if(on===1){if(stage>1)events.push({type:'judge',label:'SOAK IS BEHIND YOU - KEEP THE PROFILE MOVING'});
+          else if(temp<120)events.push({type:'judge',label:'TOO COLD TO SOAK - RAMP FIRST'});
+          else{stage=2;temp=160;
+            events.push({type:'judge',label:'SOAKED, FLUX ACTIVE, BOARD EVEN AT 160C'})}}
+        else if(on===2){if(stage<2)events.push({type:'judge',label:'PEAK WITHOUT SOAK - FLUX NEVER WOKE'});
+          else if(stage>2)events.push({type:'judge',label:'PEAK ALREADY HELD - COOL IT NOW'});
+          else{temp+=30;
+            if(temp>peak()+25){temp=25;stage=0;
+              events.push({type:'judge',label:'COOKED THE BOARD - PROFILE RESTARTS'})}
+            else if(temp>=peak()){stage=3;
+              events.push({type:'judge',label:'LIQUIDUS REACHED, JOINTS WET AND SHINE'})}
+            else events.push({type:'judge',label:'CLIMBING TO PEAK, BOARD '+temp+'C'})}}
+        else if(stage<3)events.push({type:'judge',label:stage<1?'COLD BOARD, NOTHING TO COOL':stage<2?'COOLING MID RAMP CRACKS JOINTS':'SOLDER NEVER MELTED - PEAK FIRST'});
+        else{round++;temp=25;stage=0;
+          events.push({type:'judge',label:'FINE GRAIN, BRIGHT JOINTS, BOARD DONE '+round+'/2'});
+          if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'REFLOW TRUE')}}}}
+      last=on};
+    return st}
+  function buildSnowmaking(){
+    const st=modernBase('snowmaking','Snowmaking Wet-Bulb Window','Wet bulb, water, hang time, snow');
+    add(box(17,0.3,17,0x16232e),0,0.15,0);
+    add(cyl(0.35,0.35,5.6,0x90a4ae),-5,2.8,-3.4);
+    const gun=add(cyl(0.9,1.2,3.4,0xffd166,{emissive:0xffb300,emissiveIntensity:0.5}),-4,5.6,-3.4);
+    gun.rotation.z=1.1;
+    const plume=add(cone(2.6,9,0xe1f5fe,{transparent:true,opacity:0.55,emissive:0xb3e5fc,emissiveIntensity:0.6}),2.5,4.4,-3.4);
+    plume.rotation.z=1.85;
+    const pile=add(cone(3.6,2.6,0xffffff,{emissive:0xe1f5fe,emissiveIntensity:0.35}),5,1.3,-3.4);
+    const pads=[[-6,'WETBULB'],[-2,'WATER'],[2,'AIM'],[6,'GROOM']].map(([x,name])=>{
+      ringAt(x,6,1.7,0xb3e5fc);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let wetbulb=-6,water=2,aimed=false,snow=0,round=0,msg=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      wetbulb=clamp(wetbulb+info.dt*(round?0.09:0.05),-10,0);
+      plume.visible=aimed;plume.scale.setScalar(0.6+water*0.16);
+      pile.scale.setScalar(0.5+snow*0.16);
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'WET BULB '+wetbulb.toFixed(1)+'C WATER '+water+' '+(aimed?'PLUME FLYING':'GUN PARKED')+' SNOW '+snow+'/4 NIGHT '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){events.push({type:'judge',label:wetbulb<=-4?'WET BULB '+wetbulb.toFixed(1)+'C, DROPLETS WILL FREEZE':'WET BULB '+wetbulb.toFixed(1)+'C, MARGINAL AIR, EASE WATER'})}
+        else if(on===1){water=water>=6?1:water+1;
+          events.push({type:'judge',label:'WATER FLOW NOW '+water})}
+        else if(wetbulb>-2)events.push({type:'judge',label:'WET BULB TOO WARM - THAT IS RAIN, NOT SNOW'});
+        else if(water>Math.abs(wetbulb)+1){snow=Math.max(0,snow-1);aimed=false;
+          events.push({type:'judge',label:'TOO MUCH WATER FOR THIS AIR - SLUSH PILE'});
+        }
+        else{aimed=true;snow++;
+          events.push({type:'judge',label:'DROPLETS FROZE IN FLIGHT, SNOW '+snow+'/4'})}
+        if(on===3){
+          if(snow<4)events.push({type:'judge',label:!aimed?'NO SNOW TO GROOM - AIM THE GUN':'PILE TOO THIN TO GROOM, MAKE MORE'});
+          else{round++;wetbulb=-6;water=2;aimed=false;snow=0;
+            events.push({type:'judge',label:'CORDUROY GROOMED BEFORE DAWN '+round+'/2'});
+            if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'SNOW TRUE')}}}}}
+      last=on};
+    return st}
+  function buildSilkreeling(){
+    const st=modernBase('silkreeling','Silk Reeling Cocoon Bath','Soften, find ends, reel even thread');
+    add(box(17,0.3,17,0x2a2118),0,0.15,0);
+    add(cyl(3.8,3.8,2,0x8d6e63),-3.4,1.2,-3.4);
+    const bath=add(cyl(3.3,3.3,0.45,0xffecb3,{emissive:0xffd166,emissiveIntensity:0.45}),-3.4,2.3,-3.4);
+    const cocoons=[0,1,2,3,4].map(i=>add(cyl(0.55,0.55,1.3,0xfff8e1,{emissive:0xffe082,emissiveIntensity:0.5}),-5+i*0.95,2.8,-3.4));
+    const reel=add(cyl(1.9,1.9,0.6,0xd7a86e,{emissive:0xffd166,emissiveIntensity:0.4}),4,3,-3.4);
+    reel.rotation.x=Math.PI/2;
+    const pads=[[-6,'BATH'],[-2,'BRUSH'],[2,'JOIN'],[6,'REEL']].map(([x,name])=>{
+      ringAt(x,6,1.7,0xffe082);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let temp=60,ends=0,joined=0,length=0,round=0,msg=0,last=-1;
+    const want=()=>round?4:6;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      bath.material.emissiveIntensity=0.25+clamp(temp-50,0,45)*0.012;
+      cocoons.forEach((c,i)=>{c.visible=joined>i;c.position.y=2.8+Math.sin(info.t*2.4+i)*0.12});
+      reel.rotation.y=info.t*(joined?1.6:0.2);
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'BATH '+temp+'C ENDS '+ends+' FILAMENTS '+joined+'/'+want()+' REELED '+length+'/4 BATCH '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){temp=temp>=95?55:temp+10;
+          events.push({type:'judge',label:'BATH NOW '+temp+'C'+(temp>90?', SERICIN COOKING OFF TOO FAST':'')})}
+        else if(temp<70)events.push({type:'judge',label:'SERICIN STILL GLUED SHUT - WARM THE BATH'});
+        else if(temp>90){ends=0;joined=0;
+          events.push({type:'judge',label:'FILAMENTS BROKE IN HOT BATH - COOL AND REBRUSH'})}
+        else if(on===1){ends++;
+          events.push({type:'judge',label:'TRUE END FOUND BY BRUSHING '+ends})}
+        else if(on===2){if(ends<=joined)events.push({type:'judge',label:'NO FREE END TO JOIN - BRUSH MORE COCOONS'});
+          else if(joined>=want())events.push({type:'judge',label:'THREAD ALREADY AT COUNT - REEL IT'});
+          else{joined++;
+            events.push({type:'judge',label:'FILAMENT JOINED, THREAD NOW '+joined+'/'+want()})}}
+        else if(joined<want())events.push({type:'judge',label:joined===0?'NOTHING ON THE REEL - JOIN FILAMENTS':'THREAD TOO THIN, COCOON DROPPED - JOIN MORE'});
+        else{length++;if(length<4)joined=Math.max(0,joined-2);
+          events.push({type:'judge',label:'EVEN THREAD REELED '+length+'/4'+(length<4?', COCOONS SPENT, REPLACE THEM':'')});
+          if(length>=4){round++;temp=60;ends=0;joined=0;length=0;
+            events.push({type:'judge',label:'LUSTROUS SKEIN OFF THE REEL '+round+'/2'});
+            if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'SILK TRUE')}}}}}
+      last=on};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail,dominotopple:buildDominotopple,ikebana:buildIkebana,clepsydra:buildClepsydra,pressedflower:buildPressedflower,divingbell:buildDivingbell,dreamcatcher:buildDreamcatcher,docking:buildDocking,gelbands:buildGelbands,pcrcycle:buildPcrcycle,packetttl:buildPacketttl,planetarium:buildPlanetarium,ropebridge:buildRopebridge,calligraphy:buildCalligraphy, headway:buildHeadway, changering:buildChangering, lifostack:buildLifostack, morsekey:buildMorsekey, tacking:buildTacking, foucault:buildFoucault, braille:buildBraille, knitting:buildKnitting, organstops:buildOrganstops, greenwave:buildGreenwave, harmonics:buildHarmonics, astrolabe:buildAstrolabe, mycelium:buildMycelium, brewery:buildBrewery, falconry:buildFalconry, resurfacer:buildResurfacer, goko:buildGoko, fresnel:buildFresnel, lockstitch:buildLockstitch, hiveframe:buildHiveframe, funicular:buildFunicular, darkroom:buildDarkroom, cablestay:buildCablestay, espresso:buildEspresso, canopyflare:buildCanopyflare, turbineyaw:buildTurbineyaw, pushback:buildPushback, coxswain:buildCoxswain, firstlayer:buildFirstlayer, archerywind:buildArcherywind, deadreckon:buildDeadreckon, zdrag:buildZdrag, siphonhead:buildSiphonhead, seedstrat:buildSeedstrat, affinage:buildAffinage, tidegauge:buildTidegauge, annealing:buildAnnealing, lunardistance:buildLunardistance, reefing:buildReefing, marbling:buildMarbling, electroplate:buildElectroplate};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail,dominotopple:buildDominotopple,ikebana:buildIkebana,clepsydra:buildClepsydra,pressedflower:buildPressedflower,divingbell:buildDivingbell,dreamcatcher:buildDreamcatcher,docking:buildDocking,gelbands:buildGelbands,pcrcycle:buildPcrcycle,packetttl:buildPacketttl,planetarium:buildPlanetarium,ropebridge:buildRopebridge,calligraphy:buildCalligraphy, headway:buildHeadway, changering:buildChangering, lifostack:buildLifostack, morsekey:buildMorsekey, tacking:buildTacking, foucault:buildFoucault, braille:buildBraille, knitting:buildKnitting, organstops:buildOrganstops, greenwave:buildGreenwave, harmonics:buildHarmonics, astrolabe:buildAstrolabe, mycelium:buildMycelium, brewery:buildBrewery, falconry:buildFalconry, resurfacer:buildResurfacer, goko:buildGoko, fresnel:buildFresnel, lockstitch:buildLockstitch, hiveframe:buildHiveframe, funicular:buildFunicular, darkroom:buildDarkroom, cablestay:buildCablestay, espresso:buildEspresso, canopyflare:buildCanopyflare, turbineyaw:buildTurbineyaw, pushback:buildPushback, coxswain:buildCoxswain, firstlayer:buildFirstlayer, archerywind:buildArcherywind, deadreckon:buildDeadreckon, zdrag:buildZdrag, siphonhead:buildSiphonhead, seedstrat:buildSeedstrat, affinage:buildAffinage, tidegauge:buildTidegauge, annealing:buildAnnealing, lunardistance:buildLunardistance, reefing:buildReefing, marbling:buildMarbling, electroplate:buildElectroplate, compostheat:buildCompostheat, chocolatetemper:buildChocolatetemper, aquaponics:buildAquaponics, solderreflow:buildSolderreflow, snowmaking:buildSnowmaking, silkreeling:buildSilkreeling};
   return{
     group,
     get state(){return state},

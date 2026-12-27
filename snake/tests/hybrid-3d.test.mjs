@@ -69,15 +69,15 @@ test('black engine replies with a legal move',()=>{
 
 test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
-    ['abacus','accordion','affinage','annealing','anttrail','archerywind','astrolabe','auction','audio','avalanche','ballast','beam','bomb','bonsai','bookbinder','boomerang','braille','breakout','brewery','bullet','cablestay','calligraphy','calving','canallock','canopyflare','centrifuge',
-     'changering','chess','choir','clepsydra','comet','constellation','coxswain','crevasse','curlingsweep','current','darkroom','deadreckon','deck','dice','digbrush','divingbell','docking','domeslit','dominotopple','dreamcatcher',
+    ['abacus','accordion','affinage','annealing','anttrail','aquaponics','archerywind','astrolabe','auction','audio','avalanche','ballast','beam','bomb','bonsai','bookbinder','boomerang','braille','breakout','brewery','bullet','cablestay','calligraphy','calving','canallock','canopyflare','centrifuge',
+     'changering','chess','chocolatetemper','choir','clepsydra','comet','compostheat','constellation','coxswain','crevasse','curlingsweep','current','darkroom','deadreckon','deck','dice','digbrush','divingbell','docking','domeslit','dominotopple','dreamcatcher',
      'dyemix','echomoth','electroplate','elevator','escapement','espresso','falconry','falling','fallow','ferryhaul','firebreak','fireflyjar','firstlayer','floe','foucault','fresnel','funicular','geargap','gelbands','glassblow','goko','graft','greenwave','harmonics','headway','hiveframe','icecore','ikebana','impossible','irrigation',
      'joker','kilncones','kite','knitting','ladderheights','levee','lifostack','lockstitch','loom','lunardistance','magnet','marbling','marionette','marketscale',
      'mathkey','maze','mines','mistvents','morsekey','mycelium','organstops','origami','orrery','oven','packetttl','pcrcycle','perspective','pianotune','pinball','pintumbler','planetarium',
-     'pocket','pollinate','pong','portalboss','possess','pottery','pressedflower','pressure','pushback','quench','reefing','resurfacer','ropebridge','roundabout','seeddrill','seedstrat','seismograph','semaphore','shadow','sheepdog','siphonhead',
-     'slingshot','sluice','smoker','sokoban','sonar','sorting','sourdoughfold','spotlight','stretch',
+     'pocket','pollinate','pong','portalboss','possess','pottery','pressedflower','pressure','pushback','quench','reefing','resurfacer','ropebridge','roundabout','seeddrill','seedstrat','seismograph','semaphore','shadow','sheepdog','silkreeling','siphonhead',
+     'slingshot','sluice','smoker','snowmaking','sokoban','solderreflow','sonar','sorting','sourdoughfold','spotlight','stretch',
      'switchyard','tacking','taiko','tidalbore','tidegauge','tightrope','timeloop','tower','trebuchet','triangulate','tuganchor','turbineyaw','turnstile','typewriter','vent','vine','waggle','windmill','zdrag']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,202);
+  assert.equal(Object.keys(HYBRID_KINDS).length,208);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -216,6 +216,13 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011230-snake-sail-reefing-gust-front'),'reefing');
   assert.equal(kindOf('hc-011231-snake-paper-marbling-bath'),'marbling');
   assert.equal(kindOf('hc-011232-snake-copper-electroplating-bath'),'electroplate');
+  // swarm 2026-12-27 18:13: six more new families, no variants
+  assert.equal(kindOf('hc-011233-snake-compost-thermophilic-turn'),'compostheat');
+  assert.equal(kindOf('hc-011234-snake-chocolate-temper-crystal-curve'),'chocolatetemper');
+  assert.equal(kindOf('hc-011235-snake-aquaponics-nitrogen-cycle'),'aquaponics');
+  assert.equal(kindOf('hc-011236-snake-solder-reflow-profile'),'solderreflow');
+  assert.equal(kindOf('hc-011237-snake-snowmaking-wet-bulb-window'),'snowmaking');
+  assert.equal(kindOf('hc-011238-snake-silk-reeling-cocoon-bath'),'silkreeling');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{

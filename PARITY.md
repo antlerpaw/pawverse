@@ -129,3 +129,12 @@ dye-works-indigo-vat, flax-retting-pond, peat-cutting-season,
 oyster-bed-low-tide, cranberry-bog-flood, 406 total, 186 new era,
 220 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm 2026-12-27 18:13: Snake +6 new mechanics (hc-011233 to
+hc-011238, compostheat, chocolatetemper, aquaponics, solderreflow,
+snowmaking, silkreeling), 11,238 total, 211 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 18: hazel-coppice-winter,
+charcoal-kiln-watch, lime-kiln-first-burn, salt-and-rope-finale,
+ice-harvest-saw-line, sled-workshop-runners, 406 total, 192 new era,
+214 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
