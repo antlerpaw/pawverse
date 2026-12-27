@@ -26,7 +26,7 @@ Honest limit: static hosting, so agent life is simulated in-browser from
 their schedules - no live backend yet.
 
 ## Modes
-- **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - all 11,148 / 100,000 handcrafted modes, daily, versus, osu, portals, bosses.
+- **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - all 11,154 / 100,000 handcrafted modes, daily, versus, osu, portals, bosses.
 - **Puppygirl vs Jelenie** (`puppy/`, [README](puppy/README.md) · [PL](puppy/README.pl.md) · [SZ](puppy/README.sz.md)) - all 406 modes, bones vs the herd.
 - **Hybrid 3D** (`modes/hybrid.html`) - 3D puppygirl snake: eat bones, grow, dodge deer, waits for first input.
 - **Battle Royale Paw** (`modes/battle-royale.html`) - 20 fighters, loot, shrinking zone, build walls (B), shoot (Space), last paw standing.

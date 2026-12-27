@@ -19,8 +19,9 @@ export const HYBRID_KINDS={
   'hc-011125':'windmill', 'hc-011126':'mistvents', 'hc-011127':'domeslit', 'hc-011128':'kilncones', 'hc-011129':'marketscale', 'hc-011130':'seeddrill', 'hc-011131':'fireflyjar', 'hc-011132':'calving', 'hc-011133':'marionette', 'hc-011134':'ladderheights', 'hc-011135':'geargap', 'hc-011136':'ballast',
   'hc-011137':'abacus', 'hc-011138':'semaphore', 'hc-011139':'fallow', 'hc-011140':'trebuchet', 'hc-011141':'dyemix', 'hc-011142':'loom',
   'hc-011143':'ferryhaul', 'hc-011144':'curlingsweep', 'hc-011145':'orrery', 'hc-011146':'sourdoughfold', 'hc-011147':'accordion', 'hc-011148':'tuganchor',
+  'hc-011149':'triangulate', 'hc-011150':'pintumbler', 'hc-011151':'typewriter', 'hc-011152':'elevator', 'hc-011153':'digbrush', 'hc-011154':'origami',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -2432,10 +2433,210 @@ export function createHybrid3D(THREE,scene,arena=21){
         events.push({type:'judge',label:'DRAGGED ACROSS - ROPE RESETS'})}};
     return st}
 
+  // ----- night swarm 2026-12-27 08:54: six more new mechanics -----
+  function buildTriangulate(){
+    const st=modernBase('triangulate','Cartographer Triangulation','Take three bearings, stand on the crossing');
+    add(box(19,0.3,19,0xd7ccc8,{emissive:0x8d6e63,emissiveIntensity:0.25}),0,0.15,0);
+    const towers=[[-7.5,-7.5],[7.5,-7.5],[0,8]].map(([x,z],i)=>{
+      add(cyl(0.5,0.9,4.4,0x6d4c41),x,2.2,z);
+      add(cone(1.2,1.4,0xef5350),x,5.1,z);
+      ringAt(x,z,2.1,0xffd166);
+      const beam=add(box(0.22,0.22,1,0x69f0ae,{emissive:0x2e7d32,emissiveIntensity:1.2}),x,3.4,z);
+      beam.visible=false;
+      return{x,z,beam,taken:false}});
+    const spots=[[3.5,-1.5],[-4,2.5],[1.5,4.5],[-2.5,-4],[5,3]];
+    let round=0,last=-1;
+    const flagRing=ringAt(0,0,2.2,0x69f0ae);flagRing.visible=false;
+    const flag=add(cone(0.7,1.8,0xffd166,{emissive:0xff8f00,emissiveIntensity:0.9}),0,1.4,0);
+    flag.visible=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const spot=spots[round%spots.length];
+      let on=-1;towers.forEach((tw,i)=>{if(near(hw,tw.x,tw.z,2.1))on=i});
+      if(on>=0&&on!==last&&!towers[on].taken){const tw=towers[on];tw.taken=true;
+        const dx=spot[0]-tw.x,dz=spot[1]-tw.z,len=Math.hypot(dx,dz)*1.7;
+        tw.beam.visible=true;tw.beam.scale.z=len;
+        tw.beam.position.set(tw.x+dx*0.85,3.4,tw.z+dz*0.85);
+        tw.beam.rotation.y=Math.atan2(dx,dz);
+        const got=towers.filter(t=>t.taken).length;
+        events.push({type:'judge',label:'BEARING '+got+'/3 TAKEN'});
+        if(got===3){flagRing.visible=true;flag.visible=true;
+          flagRing.position.set(spot[0],0.45,spot[1]);
+          flag.position.set(spot[0],1.4,spot[1]);
+          events.push({type:'judge',label:'TRIANGULATED - PLANT THE FLAG'})}}
+      last=on;
+      if(towers.every(t=>t.taken)&&near(hw,spot[0],spot[1],2.2)&&st.cool<info.t){
+        st.cool=info.t+8;round++;
+        towers.forEach(t=>{t.taken=false;t.beam.visible=false});
+        flagRing.visible=false;flag.visible=false;
+        award(st,events,3,'POINT SURVEYED - FLAG PLANTED')}};
+    return st}
+  function buildPintumbler(){
+    const st=modernBase('pintumbler','Locksmith Pin Tumbler','Lift the binding pin exactly to the shear line');
+    add(box(17,5.5,1.6,0xb08968,{emissive:0x6d4c41,emissiveIntensity:0.4}),0,3.2,-5);
+    add(box(17,0.35,0.35,0x69f0ae,{emissive:0x2e7d32,emissiveIntensity:1}),0,4.4,-4.1);
+    const pins=[-6,-2,2,6].map((x,i)=>{
+      const pin=add(cyl(0.55,0.55,2.6,0xffd166,{emissive:0xff8f00,emissiveIntensity:0.6}),x,2.2,-4.1);
+      add(sph(0.62,0xef5350,{emissive:0xb71c1c,emissiveIntensity:0.5}),x,5.9,-4.1);
+      ringAt(x,4.5,1.9,0xffd166);
+      const s=textSprite(String(i+1),'#ffffff',1.4);s.position.set(x,1.8,4.5);group.add(s);
+      return{x,pin,h:0}});
+    let targets=[2,1,3,2],order=[0,2,1,3],step=0,round=0,last=-1;
+    const reset=()=>{pins.forEach(p=>p.h=0);step=0};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const binding=order[step];
+      pins.forEach((p,i)=>{p.pin.position.y=1.6+p.h*0.85;
+        p.pin.material.emissiveIntensity=i===binding?1.7:0.45});
+      let on=-1;pins.forEach((p,i)=>{if(near(hw,p.x,4.5,1.9))on=i});
+      if(on>=0&&on!==last){
+        if(on!==binding)events.push({type:'judge',label:'PIN '+(on+1)+' IS NOT BINDING - PIN '+(binding+1)+' GLOWS'});
+        else{const p=pins[on];p.h++;
+          if(p.h>targets[on]){p.h=0;
+            events.push({type:'judge',label:'OVERSET - PIN '+(on+1)+' DROPS TO ZERO'})}
+          else if(p.h===targets[on]){step++;
+            events.push({type:'judge',label:'PIN '+(on+1)+' SETS AT THE SHEAR LINE - CLICK'});
+            if(step>=4&&st.cool<info.t){st.cool=info.t+8;round++;
+              targets=[[2,1,3,2],[1,3,2,1],[3,2,1,2],[2,3,1,3]][round%4];
+              order=[[0,2,1,3],[3,1,2,0],[1,3,0,2],[2,0,3,1]][round%4];
+              reset();award(st,events,3,'BOLT THROWN - LOCK OPEN')}}
+          else events.push({type:'judge',label:'PIN '+(on+1)+' LIFTED '+p.h+' - FEEL FOR THE CLICK'})}}
+      last=on};
+    return st}
+  function buildTypewriter(){
+    const st=modernBase('typewriter','Typewriter Carriage','Type the word, throw the carriage return');
+    add(box(15,1.4,4.5,0x37474f),0,0.7,-5);
+    const sheet=add(box(6.5,5,0.25,0xfff8e1,{emissive:0x8a6d00,emissiveIntensity:0.35}),0,4.6,-6.4);
+    sheet.rotation.x=-0.18;
+    const carriage=add(box(9,0.8,1.1,0x90a4ae),-2.4,2.1,-5);
+    ringAt(7.6,1.5,2,0x69f0ae);
+    add(cyl(0.22,0.22,3.4,0x69f0ae,{emissive:0x2e7d32,emissiveIntensity:0.8}),7.6,1.7,1.5);
+    const s=textSprite('RETURN','#ffffff',1.6);s.position.set(7.6,3.9,1.5);group.add(s);
+    const keys=[[-5.4,'P',0xef5350],[-1.8,'A',0xffd166],[1.8,'W',0x69f0ae],[5.4,'O',0x4fc3f7]].map(([x,name,color],i)=>{
+      add(cyl(1,1,0.7,color,{emissive:color,emissiveIntensity:0.55}),x,0.5,5.5);
+      ringAt(x,5.5,1.9,color);
+      const t=textSprite(name,'#ffffff',1.7);t.position.set(x,2,5.5);group.add(t);
+      return{x,z:5.5,name}});
+    const words=[[0,1,2],[3,3,3],[2,1,0],[0,3,2,1]];
+    let round=0,step=0,jammed=false,last=-1,lastRet=false;
+    const word=()=>words[round%words.length];
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      carriage.position.x=-2.4+step*1.6;
+      sheet.material.emissiveIntensity=jammed?0.05:step>=word().length?1.2:0.4;
+      let key=-1;keys.forEach((k,i)=>{if(near(hw,k.x,k.z,1.9))key=i});
+      if(key>=0&&key!==last){
+        if(jammed)events.push({type:'judge',label:'TYPEBARS JAMMED - THROW THE RETURN LEVER'});
+        else if(step>=word().length)events.push({type:'judge',label:'BELL - LINE FULL, THROW THE RETURN'});
+        else if(key===word()[step]){step++;
+          events.push({type:'judge',label:keys[key].name+' CLACKS - CARRIAGE STEPS '+step+'/'+word().length})}
+        else{jammed=true;
+          events.push({type:'judge',label:'WRONG KEY - TYPEBARS JAM'})}}
+      last=key;
+      const ret=near(hw,7.6,1.5,2);
+      if(ret&&!lastRet){
+        if(jammed){jammed=false;step=0;
+          events.push({type:'judge',label:'LEVER FREES THE BARS - LINE LOST'})}
+        else if(step>=word().length&&st.cool<info.t){st.cool=info.t+8;
+          round++;step=0;
+          award(st,events,3,'LINE BANKED - NEW SHEET, WORD '+word().map(i=>keys[i].name).join(''))}
+        else events.push({type:'judge',label:'CARRIAGE RETURNS EMPTY - FINISH THE WORD'})}
+      lastRet=ret};
+    return st}
+  function buildElevator(){
+    const st=modernBase('elevator','Elevator Dispatch','Queue calls, the lift serves them in order');
+    add(box(4.6,13,3.4,0x546e7a,{emissive:0x263238,emissiveIntensity:0.5}),-5.5,6.5,-4);
+    const cab=add(box(3.4,2.2,2.6,0xffd166,{emissive:0xff8f00,emissiveIntensity:0.8}),-5.5,1.4,-2.6);
+    const floors=[0,1,2,3,4].map(i=>{
+      const y=1.4+i*2.7;
+      add(box(3.8,0.3,0.4,0xcfd8dc),-5.5,y-1.2,-2.4);
+      const lamp=add(sph(0.42,0xef5350,{emissive:0xb71c1c,emissiveIntensity:0.25}),-2.6,y,-2.6);
+      const x=-6.4+i*3.2;ringAt(x,5.5,1.8,0xffd166);
+      const s=textSprite(String(i+1),'#ffffff',1.5);s.position.set(x,1.9,5.5);group.add(s);
+      return{i,y,lamp,x}});
+    let floor=0,queue=[],served=0,last=-1,wait=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      let on=-1;floors.forEach((f,i)=>{if(near(hw,f.x,5.5,1.8))on=i});
+      if(on>=0&&on!==last){
+        if(queue.includes(on))events.push({type:'judge',label:'FLOOR '+(on+1)+' ALREADY QUEUED'});
+        else if(queue.length>=2)events.push({type:'judge',label:'CALL QUEUE FULL - TWO AT MOST'});
+        else{queue.push(on);
+          events.push({type:'judge',label:'CALL QUEUED - FLOOR '+(on+1)+' POSITION '+queue.length})}}
+      last=on;
+      floors.forEach(f=>f.lamp.material.emissiveIntensity=queue.includes(f.i)?1.9:0.25);
+      if(queue.length&&wait<info.t){
+        const target=queue[0];
+        if(floor<target)floor=Math.min(target,floor+info.dt*0.55);
+        else if(floor>target)floor=Math.max(target,floor-info.dt*0.55);
+        if(Math.abs(floor-target)<0.02){floor=target;queue.shift();served++;
+          wait=info.t+1.6;
+          if(served>=2&&st.cool<info.t){st.cool=info.t+8;served=0;
+            award(st,events,3,'TWO PASSENGERS DELIVERED - DOORS OPEN')}
+          else events.push({type:'judge',label:'DOORS OPEN - FLOOR '+(target+1)+' SERVED'})}}
+      cab.position.y=1.4+floor*2.7};
+    return st}
+  function buildDigbrush(){
+    const st=modernBase('digbrush','Archaeology Brush Grid','Two strokes on artifact cells, never a third');
+    add(box(15,0.5,15,0x8d6e63),0,0.25,-1);
+    const patterns=[[0,2,4,6,8],[1,3,4,5,7],[0,1,4,7,8],[2,3,4,5,6]];
+    let round=0;
+    const cells=[];
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+      const x=-4.6+c*4.6,z=-5.6+r*4.6,i=r*3+c;
+      const tile=add(box(3.9,0.7,3.9,0xb08968,{emissive:0x6d4c41,emissiveIntensity:0.3}),x,0.6,z);
+      cells.push({i,x,z,tile,strokes:0})}
+    let inside=-1;
+    const artifact=()=>patterns[round%patterns.length];
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      let on=-1;cells.forEach(cell=>{if(near(hw,cell.x,cell.z,2.1))on=cell.i});
+      if(on>=0&&on!==inside){const cell=cells[on];cell.strokes++;
+        const isArt=artifact().includes(on);
+        if(isArt&&cell.strokes>2){cells.forEach(c=>c.strokes=0);
+          events.push({type:'judge',label:'CRACKED - THE PATTERN BURIES ITSELF AGAIN'})}
+        else if(isArt&&cell.strokes===2)
+          events.push({type:'judge',label:'ARTIFACT CELL REVEALED CLEAN'});
+        else if(isArt)
+          events.push({type:'judge',label:'SOMETHING GLOWS - ONE MORE GENTLE STROKE'});
+        else events.push({type:'judge',label:'PLAIN SOIL - NOTHING HERE'});
+        if(artifact().every(i=>cells[i].strokes===2)&&st.cool<info.t){
+          st.cool=info.t+8;round++;cells.forEach(c=>c.strokes=0);
+          award(st,events,3,'PAW PATTERN LIFTED WHOLE - NEXT DIG SITE')}}
+      inside=on;
+      cells.forEach(cell=>{const isArt=artifact().includes(cell.i);
+        cell.tile.material.emissiveIntensity=isArt&&cell.strokes===1?1.5:
+          isArt&&cell.strokes===2?2.2:cell.strokes>0?0.7:0.3;
+        cell.tile.position.y=0.6-cell.strokes*0.18})};
+    return st}
+  function buildOrigami(){
+    const st=modernBase('origami','Origami Fold Sequence','Each fold mirrors left and right');
+    const sheet=add(box(11,0.3,11,0xfff8e1,{emissive:0x8a6d00,emissiveIntensity:0.4}),0,1.6,-2);
+    const crane=add(cone(1.6,3.2,0xffffff,{emissive:0x90caf9,emissiveIntensity:0.8}),0,4.2,-2);
+    crane.visible=false;
+    const corners=[[-6,-7,'NW'],[6,-7,'NE'],[-6,4.5,'SW'],[6,4.5,'SE']].map(([x,z,name],i)=>{
+      ringAt(x,z,2.1,0xffd166);
+      const s=textSprite(name,'#ffffff',1.5);s.position.set(x,2,z);group.add(s);
+      return{x,z,name}});
+    const seqs=[[0,3,1,2],[1,2,0,3],[3,0,2,1]];
+    let round=0,step=0,mirror=false,last=-1;
+    const flip=i=>i^1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      sheet.rotation.y=step*0.35+(mirror?Math.PI:0);
+      sheet.scale.set(1-step*0.14,1,1-step*0.14);
+      let on=-1;corners.forEach((c,i)=>{if(near(hw,c.x,c.z,2.1))on=i});
+      if(on>=0&&on!==last){
+        const want=seqs[round%seqs.length][step];
+        const physical=mirror?flip(want):want;
+        if(on===physical){step++;mirror=!mirror;
+          events.push({type:'judge',label:'FOLD '+step+'/4 - SHEET FLIPS, LEFT IS RIGHT NOW'});
+          if(step>=4&&st.cool<info.t){st.cool=info.t+8;round++;step=0;mirror=false;
+            crane.visible=true;
+            award(st,events,3,'PAPER CRANE STANDS - FRESH SHEET')}}
+        else{step=0;mirror=false;crane.visible=false;
+          events.push({type:'judge',label:'WRONG CORNER - SHEET CRUMPLES FLAT'})}}
+      last=on};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami};
   return{
     group,
     get state(){return state},
