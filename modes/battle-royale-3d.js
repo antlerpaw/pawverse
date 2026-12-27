@@ -14,11 +14,11 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 $('game').append(renderer.domElement);
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x79c7e3);scene.fog=new THREE.Fog(0x9fd8ef,70,190);
-const camera=new THREE.PerspectiveCamera(innerWidth<innerHeight?70:58,innerWidth/innerHeight,.1,400);camera.position.set(0,8,31);
+scene.background=new THREE.Color(0x79c7e3);scene.fog=new THREE.Fog(0x9fd8ef,95,340);
+const camera=new THREE.PerspectiveCamera(innerWidth<innerHeight?70:58,innerWidth/innerHeight,.1,700);camera.position.set(0,8,31);
 scene.add(new THREE.HemisphereLight(0xd8f4ff,0x3f7a3a,2.2));
 const sun=new THREE.DirectionalLight(0xfff2cc,3);sun.position.set(45,70,25);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-120;sun.shadow.camera.right=120;sun.shadow.camera.top=120;sun.shadow.camera.bottom=-120;
 scene.add(sun);
 
 const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
@@ -37,18 +37,19 @@ function cyl(parent,x,y,z,r1,r2,h,c,seg=14){
 
 // Island with readable hills, paths, houses, trees, rocks and loot spots.
 const island=new THREE.Group();scene.add(island);
-const ground=new THREE.Mesh(new THREE.CircleGeometry(92,72),mat(0x58a94c,1));
+const ISLAND_R=150;const ground=new THREE.Mesh(new THREE.CircleGeometry(ISLAND_R,96),mat(0x58a94c,1));
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;island.add(ground);
-const beach=new THREE.Mesh(new THREE.RingGeometry(88,104,72),mat(0xe8d49a,1));
+const beach=new THREE.Mesh(new THREE.RingGeometry(146,170,96),mat(0xe8d49a,1));
 beach.rotation.x=-Math.PI/2;beach.position.y=-.04;beach.receiveShadow=true;island.add(beach);
-const water=new THREE.Mesh(new THREE.CircleGeometry(220,48),new THREE.MeshStandardMaterial({color:0x1597c9,roughness:.25,metalness:.05}));
+const water=new THREE.Mesh(new THREE.CircleGeometry(420,64),new THREE.MeshStandardMaterial({color:0x1597c9,roughness:.25,metalness:.05}));
 water.rotation.x=-Math.PI/2;water.position.y=-.45;scene.add(water);
-for(let i=0;i<26;i++){
-  const a=i/26*Math.PI*2,r=rand(25,78),h=ball(island,Math.cos(a)*r,-rand(2,4),Math.sin(a)*r,rand(7,15),i%2?0x65b957:0x4d9c48,1,.28,1);
+for(let i=0;i<44;i++){
+  const a=i/44*Math.PI*2,r=rand(30,138),h=ball(island,Math.cos(a)*r,-rand(2,4),Math.sin(a)*r,rand(7,15),i%2?0x65b957:0x4d9c48,1,.28,1);
   h.receiveShadow=true;
 }
-for(let i=0;i<9;i++)box(island,0,.025,-72+i*18,5,.05,15,0xcbb27a);
-for(let i=0;i<9;i++)box(island,-72+i*18,.03,0,15,.05,5,0xd8bf83);
+for(let i=0;i<17;i++)box(island,0,.025,-144+i*18,5,.05,15,0xcbb27a);
+for(let i=0;i<17;i++)box(island,-144+i*18,.03,0,15,.05,5,0xd8bf83);
+for(let i=0;i<13;i++){const t=-132+i*22;box(island,t,.02,t*.72,16,.05,4,0xd8bf83,.62);box(island,t,.02,-t*.72,16,.05,4,0xcbb27a,-.62)}
 
 const colliders=[]; // {x,z,r}
 const harvestables=[];
@@ -63,22 +64,23 @@ function house(x,z,ry,wall,roof){
   box(g,3.2,6,0,.8,2,.8,0x9a6a55);
   colliders.push({x,z,r:5.4});return g;
 }
-house(-28,-24,.3,0xf6d7a8,0xb84a62);house(27,-30,-.25,0xbfe3ff,0x6d4ac8);
-house(-34,25,-.4,0xffc7d6,0x8b3d5c);house(34,26,.35,0xd9f2c2,0x2f7d5b);
-house(0,-52,0,0xfff0b8,0xd97706);house(-54,-2,1.2,0xe7d4ff,0x7c3aed);house(55,2,-1.1,0xcffafe,0x0e7490);
+house(-28,-24,.3,0xf6d7a8,0xb84a62);house(27,-30,-.25,0xbfe3ff,0x6d4ac8);house(-34,25,-.4,0xffc7d6,0x8b3d5c);house(34,26,.35,0xd9f2c2,0x2f7d5b);house(0,-52,0,0xfff0b8,0xd97706);house(-54,-2,1.2,0xe7d4ff,0x7c3aed);house(55,2,-1.1,0xcffafe,0x0e7490);
 
+const POI_SPOTS=[[-104,-78,30],[-30,-28,26],[0,48,20],[112,52,26],[-96,74,26],[-118,8,26],[62,-104,28],[88,-52,26],[-58,-112,24],[118,-18,24],[-38,112,26],[34,34,24],[104,108,24],[-8,-128,24],[52,118,24],[0,-6,22],[-66,42,24],[-52,-44,24]];
+const nearPOISpot=(x,z,m=0)=>POI_SPOTS.some(([px,pz,r])=>Math.hypot(x-px,z-pz)<r*.82+m);
 function tree(x,z,s=1){
   const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);island.add(g);
   cyl(g,0,1.8,0,.32,.48,3.6,0x7a4a2b);
   ball(g,0,4.7,0,2.2,0x2f8f46);ball(g,-1.3,3.9,.3,1.5,0x3da653);ball(g,1.25,4,-.25,1.55,0x27803f);
   colliders.push({x,z,r:.75*s});harvestables.push({x,z,hp:450,maxHp:450,mesh:g,kind:'tree',mat:'wood',yield:7});return g;
 }
-for(let i=0;i<85;i++){
-  const a=rand(0,Math.PI*2),r=rand(13,84),x=Math.cos(a)*r,z=Math.sin(a)*r;
-  if(Math.abs(x)<6||Math.abs(z)<6)continue;tree(x,z,rand(.75,1.45));
+for(let i=0;i<190;i++){
+  const a=rand(0,Math.PI*2),r=rand(13,142),x=Math.cos(a)*r,z=Math.sin(a)*r;
+  if(Math.abs(x)<6||Math.abs(z)<6||nearPOISpot(x,z))continue;tree(x,z,rand(.75,1.45));
 }
-for(let i=0;i<34;i++){
-  const a=rand(0,Math.PI*2),r=rand(15,84),x=Math.cos(a)*r,z=Math.sin(a)*r;
+for(let i=0;i<70;i++){
+  const a=rand(0,Math.PI*2),r=rand(15,142),x=Math.cos(a)*r,z=Math.sin(a)*r;
+  if(nearPOISpot(x,z,-4))continue;
   const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(.7,1.8),0),mat(0x8b939e,1));
   rock.position.set(x,.55,z);rock.rotation.set(rand(0,3),rand(0,3),rand(0,3));rock.castShadow=rock.receiveShadow=true;island.add(rock);
   colliders.push({x,z,r:1.15});harvestables.push({x,z,hp:400,maxHp:400,mesh:rock,kind:'rock',mat:'brick',yield:6});
@@ -88,24 +90,80 @@ function metalProp(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rot
  box(g,0,.75,0,4.4,1.1,2,0x38bdf8);box(g,-.3,1.55,0,2.2,.8,1.8,0x1e3a5f);
  for(const sx of[-1.5,1.5])for(const sz of[-1,1]){const w=cyl(g,sx,.42,sz,.42,.42,.25,0x111827,12);w.rotation.x=Math.PI/2}
  colliders.push({x,z,r:2.2});harvestables.push({x,z,hp:500,maxHp:500,mesh:g,kind:'car',mat:'metal',yield:5});}
-[[-18,38,.4],[20,40,-.3],[-42,-38,1],[44,-42,.2],[8,-34,.9],[-8,64,-.6]].forEach(a=>metalProp(...a));
+[[-18,38,.4],[20,40,-.3],[-42,-38,1],[44,-42,.2],[8,-34,.9],[-8,64,-.6],[-96,72,.8],[102,-64,-.5],[-118,-44,.2],[88,96,1.1]].forEach(a=>metalProp(...a));
 function container(x,z,ry,c){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
  box(g,0,1.5,0,7,3,2.6,c);for(let i=-3;i<=3;i++)box(g,i,1.5,1.34,.18,2.8,.08,0x334155);
  colliders.push({x,z,r:3});harvestables.push({x,z,hp:600,maxHp:600,mesh:g,kind:'container',mat:'metal',yield:5});}
-container(-58,34,.5,0x0ea5e9);container(58,38,-.4,0xf97316);container(38,-58,.1,0x22c55e);
+container(-58,34,.5,0x0ea5e9);container(58,38,-.4,0xf97316);container(38,-58,.1,0x22c55e);container(112,54,.2,0xec4899);container(104,62,-.15,0xfacc15);container(120,44,.45,0x38bdf8);
 // Paw tower landmark.
 const tower=new THREE.Group();tower.position.set(0,0,48);island.add(tower);
 cyl(tower,0,7,0,3.2,4.2,14,0x8b5cf6,8);cyl(tower,0,15,0,4.8,3.4,2.4,0xec4899,8);
 ball(tower,0,18,0,2.2,0xffd166);colliders.push({x:0,z:48,r:4.5});
 
-// Handmade POI: 18 named places, salt mine with white crystal walls + mine carts.
-const POI=[['Kopalnia Soli',-62,-52],['Paw Plaza',0,0],['Jeleni Las',-45,18],['Kosciany Port',62,34],['Rozowa Latarnia',68,-18],['Zamek Cwela',-20,-64],['Farma Marchewek',34,58],['Stacja Paw',18,-38],['Wulkan Puppy',-66,52],['Lodowa Zatoka',58,64],['Pustynia Kota',44,-64],['Bagna Debila',-58,66],['Wieza Osaki',0,48],['Biblioteka Pedala',-34,-28],['Tory Rocket',52,8],['Stadion Tanks',-52,-8],['Jaskinia Krysztalow',24,34],['Wyspa Emotek',-14,62]];
-window.__pawPoi=POI;
-POI.forEach(([name,x,z],i)=>{const g=new THREE.Group();g.position.set(x,0,z);island.add(g);
- box(g,0,2.2,0,.35,4.4,.35,0x7c4a21);box(g,0,4.6,0,5.2,1.1,.25,i%2?0xec4899:0x38bdf8);
- if(i===0){for(let k=0;k<8;k++)box(g,-4+k*1.1,1+k%3,-3,1,2+k%3,1,0xffffff);box(g,3,.6,2,2.4,1,1.4,0x475569);box(g,-3,.6,2,2.4,1,1.4,0x64748b)}
- else if(i%3===0)house(x+6,z+5,i,0xfff7ed,0xec4899);else if(i%3===1)tree(x+5,z-4,1.4);else container(x+6,z+4,i,0xf59e0b);
+
+// ---- Handmade POIs: huge island, named places like a real BR map ----
+// Each POI is hand-built from original props, with sign, minimap name and loot tier.
+const POIS=[];
+function sign(x,z,name,color='#ec4899'){
+  const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');
+  g.fillStyle='#101828dd';g.beginPath();g.roundRect(6,18,500,92,26);g.fill();
+  g.strokeStyle=color;g.lineWidth=8;g.stroke();g.fillStyle='#fff';g.font='900 44px system-ui';
+  g.textAlign='center';g.textBaseline='middle';g.fillText(name.toUpperCase(),256,66);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+  sp.position.set(x,11,z);sp.scale.set(17,4.25,1);scene.add(sp);return sp;
+}
+function poi(name,x,z,r,chests,color,build){const P={name,x,z,r,chests,color};POIS.push(P);build(x,z);sign(x,z,name,color);return P}
+function crystal(x,z,s=1,c=0xffffff){const g=new THREE.Group();g.position.set(x,0,z);island.add(g);
+  for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(rand(.7,1.5)*s,0),mat(i%2?0xfbcfe8:c,.35));
+   m.position.set(rand(-1.4,1.4)*s,rand(.8,1.9)*s,rand(-1.4,1.4)*s);m.scale.y=2.1;m.rotation.set(rand(-.3,.3),rand(0,3),rand(-.3,.3));m.castShadow=true;g.add(m)}
+  colliders.push({x,z,r:1.6*s});harvestables.push({x,z,hp:500,maxHp:500,mesh:g,kind:'salt',mat:'brick',yield:8});return g}
+function lamp(x,z,c=0xffd166){cyl(island,x,2.2,z,.12,.16,4.4,0x334155,8);ball(island,x,4.7,z,.42,c);colliders.push({x,z,r:.4})}
+function fenceRun(x,z,n,ry,c=0x8a5a2b){for(let i=0;i<n;i++){const px=x+Math.cos(ry)*i*2.2,pz=z-Math.sin(ry)*i*2.2;box(island,px,.8,pz,.22,1.6,.22,c);if(i<n-1)box(island,px+Math.cos(ry)*1.1,1.15,pz-Math.sin(ry)*1.1,2.3,.16,.14,c,ry)}}
+// KOPALNIA SOLI: terraced salt benches, brine pools, tunnel mouth, rails+cart, headframe.
+poi('Kopalnia Soli',-104,-78,30,5,'#f9a8d4',(x,z)=>{
+  for(let i=0;i<5;i++){const t=cyl(island,x,0.5+i*.85,z,26-i*3.6,27-i*3.6,1.1,i%2?0xfdf2f8:0xfbcfe8,36);t.receiveShadow=true}
+  for(const [dx,dz,r] of [[-14,10,7],[13,12,5.5],[4,-16,6]]){const pool=cyl(island,x+dx,1.15,z+dz,r,r,.25,0x67e8f9,28);pool.material.roughness=.15}
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2;crystal(x+Math.cos(a)*rand(10,22),z+Math.sin(a)*rand(10,22),rand(.8,1.7))}
+  for(let i=0;i<7;i++){const pile=new THREE.Mesh(new THREE.ConeGeometry(rand(2,3.6),rand(2.2,3.8),18),mat(0xffffff,.95));pile.position.set(x+rand(-20,20),1.4,z+rand(-18,18));pile.castShadow=pile.receiveShadow=true;island.add(pile)}
+  // tunnel mouth in salt wall + timber frame
+  box(island,x,4.2,z-24,17,8.4,5,0xfdf2f8);box(island,x,3,z-21.4,7.5,6,1.2,0x1f2937);
+  const arch=cyl(island,x,6,z-21.2,3.9,3.9,1,0x111827,20);arch.rotation.x=Math.PI/2;
+  for(const sx of[-4.2,4.2])box(island,x+sx,3.2,z-20.8,.7,6.4,.7,0x7a4a2b);box(island,x,6.7,z-20.8,9.4,.8,.8,0x7a4a2b);
+  colliders.push({x,z:z-24,r:7});
+  // rails + salt cart rolling out of the mine
+  for(const sx of[-.8,.8])box(island,x+sx,.35,z-8,.18,.18,26,0x64748b);
+  for(let i=0;i<9;i++)box(island,x,.22,z-19+i*3,2.6,.16,.7,0x7a4a2b);
+  const cart=new THREE.Group();cart.position.set(x,0,z-6);island.add(cart);
+  box(cart,0,1.15,0,2.6,1.5,3.4,0x475569);const salt=new THREE.Mesh(new THREE.ConeGeometry(1.35,1.5,14),mat(0xffffff,.95));salt.position.y=2.3;cart.add(salt);
+  for(const sx of[-1,1])for(const sz of[-1.25,1.25]){const w=cyl(cart,sx*.85,.45,sz,.45,.45,.22,0x111827,14);w.rotation.z=Math.PI/2}
+  colliders.push({x,z:z-6,r:2});
+  // headframe tower with pulley + cable
+  for(const sx of[-3,3])for(const sz of[-3,3]){const leg=cyl(island,x+16+sx*.55,6,z+2+sz*.55,.28,.36,12.5,0x7a4a2b,8);leg.rotation.z=sx*.09;leg.rotation.x=-sz*.09}
+  box(island,x+16,12.6,z+2,5.4,.7,5.4,0x8a5a2b);const wheel=cyl(island,x+16,11.4,z+2,1.7,1.7,.5,0x334155,20);wheel.rotation.z=Math.PI/2;
+  cyl(island,x+16,6,z+2,.06,.06,11,0x111827,6);box(island,x+16,.9,z+2,2.4,1.8,2.4,0xf59e0b);
+  colliders.push({x:x+16,z:z+2,r:3.4});lamp(x-8,z+18,0xf9a8d4);lamp(x+9,z+16,0xf9a8d4);lamp(x,z+24,0x67e8f9);
 });
+poi('Łapkowe Miasto',-30,-28,26,5,'#f59e0b',(x,z)=>{house(x-13,z-9,.2,0xfde68a,0xb45309);house(x+12,z-11,-.3,0xfbcfe8,0x9d174d);house(x-11,z+12,-.15,0xbfdbfe,0x1d4ed8);house(x+13,z+11,.35,0xbbf7d0,0x166534);cyl(island,x,2.6,z,3.4,3.8,.5,0x94a3b8,20);ball(island,x,3.6,z,1.15,0xec4899);lamp(x-7,z);lamp(x+7,z);lamp(x,z-7);lamp(x,z+7)});
+poi('Różowa Wieża',0,48,20,4,'#ec4899',(x,z)=>{for(let i=0;i<8;i++){const a=i/8*Math.PI*2;tree(x+Math.cos(a)*13,z+Math.sin(a)*13,1.15)}fenceRun(x-13,z+13,12,0,0xec4899);lamp(x-6,z+8,0xf9a8d4);lamp(x+6,z+8,0xf9a8d4)});
+poi('Port Kontenerów',112,52,26,5,'#38bdf8',(x,z)=>{container(x-9,z-12,.15,0x7c3aed);container(x+8,z-10,-.2,0x16a34a);container(x-4,z+13,.5,0xdc2626);const crane=new THREE.Group();crane.position.set(x,0,z);island.add(crane);for(const sx of[-6,6])box(crane,sx,9,0,.8,18,.8,0xf59e0b);box(crane,0,18.4,0,17,.9,.9,0xf59e0b);cyl(crane,3,13.5,0,.06,.06,9,0x111827,6);box(crane,3,8.6,0,5.5,2.4,2.6,0x0ea5e9);colliders.push({x,z,r:5});lamp(x-12,z+6,0x7dd3fc);lamp(x+12,z+6,0x7dd3fc)});
+poi('Farma Kości',-96,74,26,4,'#a3e635',(x,z)=>{house(x-10,z-8,.4,0xfef3c7,0x92400e);box(island,x+11,4,z-9,10,8,9,0xb91c1c);const br=box(island,x+11,9.2,z-9,11.4,.6,10.4,0x7f1d1d);box(island,x+11,3,z-4.4,4.5,6,.3,0x451a03);colliders.push({x:x+11,z:z-9,r:6});for(let i=0;i<6;i++){box(island,x-14+i*5,.35,z+9,4.2,.5,7,i%2?0xfacc15:0x84cc16)}for(let i=0;i<8;i++)ball(island,x+rand(-15,15),.55,z+rand(2,16),.75,0xffffff,1.6,.55,.7);fenceRun(x-16,z+18,15,0);fenceRun(x-16,z-16,15,0)});
+poi('Las Szyszek',-118,8,26,3,'#22c55e',(x,z)=>{for(let i=0;i<26;i++)tree(x+rand(-20,20),z+rand(-20,20),rand(.9,1.8));for(let i=0;i<10;i++)ball(island,x+rand(-18,18),.5,z+rand(-18,18),.8,0x92400e,.8,1.25,.8)});
+poi('Jezioro Mgły',62,-104,28,4,'#67e8f9',(x,z)=>{const lake=cyl(island,x,.18,z,19,19,.35,0x38bdf8,40);lake.material.roughness=.12;cyl(island,x,.5,z,6,7,.7,0x65b957,24);tree(x,z,1.5);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;ball(island,x+Math.cos(a)*20,.5,z+Math.sin(a)*20,rand(1,2),0x94a3b8)}lamp(x-16,z+12,0xa5f3fc);lamp(x+16,z+12,0xa5f3fc)});
+poi('Zamek Kintsugi',88,-52,26,5,'#facc15',(x,z)=>{for(const [dx,dz] of [[-11,-11],[11,-11],[-11,11],[11,11]]){cyl(island,x+dx,7,z+dz,3.2,3.8,14,0xe7e5e4,12);const roof=new THREE.Mesh(new THREE.ConeGeometry(4.4,5,12),mat(0x7c3aed));roof.position.set(x+dx,16.5,z+dz);roof.castShadow=true;island.add(roof);colliders.push({x:x+dx,z:z+dz,r:3.8})}box(island,x,5,z-11,19,10,3,0xd6d3d1);box(island,x,5,z+11,19,10,3,0xd6d3d1);box(island,x-11,5,z,3,10,19,0xe7e5e4);box(island,x+11,5,z,3,10,19,0xe7e5e4);for(let i=0;i<7;i++)box(island,x-9+i*3,10.8,z-11,1.6,1.8,3.2,0xf59e0b);box(island,x,3.4,z-12.7,5,6.8,.5,0x451a03);ball(island,x,12.5,z,2,0xfacc15);colliders.push({x,z:z-11,r:6},{x,z:z+11,r:6})});
+poi('Stacja Balonowa',-58,-112,24,4,'#f472b6',(x,z)=>{cyl(island,x,.6,z,13,14,1.2,0x64748b,32);for(let i=0;i<3;i++){const bx=x-11+i*11;ball(island,bx,8.5,z-6,3.6,[0xec4899,0x38bdf8,0xf59e0b][i],1,1.12,1);box(island,bx,3.6,z-6,3,2,3.6,0x8a5a2b);colliders.push({x:bx,z:z-6,r:2.4})}house(x,z+12,0,0xfbcfe8,0x9d174d);lamp(x-12,z+8,0xf9a8d4);lamp(x+12,z+8,0xf9a8d4)});
+poi('Plaża Muszelek',118,-18,24,3,'#fda4af',(x,z)=>{for(let i=0;i<9;i++){const ux=x+rand(-16,16),uz=z+rand(-14,14);cyl(island,ux,1.7,uz,.09,.12,3.4,0xffffff,8);const um=new THREE.Mesh(new THREE.ConeGeometry(2.6,1.1,12),mat([0xec4899,0x38bdf8,0xf59e0b][i%3]));um.position.set(ux,3.7,uz);um.castShadow=true;island.add(um);box(island,ux+.8,.18,uz+1.6,3.4,.22,1.7,[0xfbcfe8,0xbae6fd,0xfde68a][i%3],rand(0,3))}for(let i=0;i<14;i++)ball(island,x+rand(-18,18),.3,z+rand(-16,16),.55,0xfff7ed,1.3,.5,1)});
+poi('Wzgórze Jeleni',-38,112,26,4,'#fb923c',(x,z)=>{for(let i=0;i<5;i++)ball(island,x+rand(-14,14),-1.5,z+rand(-12,12),rand(8,13),0x65b957,1,.42,1);for(let i=0;i<7;i++){const dx=x+rand(-15,15),dz=z+rand(-13,13);ball(island,dx,2.1,dz,1.25,0xa9744f,1.35,.85,.8);ball(island,dx+1.7,3,dz,.62,0xb98a5e);for(const s of[-1,1]){const a=cyl(island,dx+1.7+s*.25,4.1,dz+s*.3,.05,.08,1.5,0xe8d8b0,6);a.rotation.z=-.4;a.rotation.x=s*.35}colliders.push({x:dx,z:dz,r:1.4})}for(let i=0;i<12;i++)tree(x+rand(-19,19),z+rand(-17,17),rand(.8,1.3))});
+poi('Rynek Paw',34,34,24,5,'#a78bfa',(x,z)=>{for(let i=0;i<8;i++){const a=i/8*Math.PI*2,sx=x+Math.cos(a)*13,sz=z+Math.sin(a)*13;box(island,sx,1.4,sz,4.6,2.8,3.4,[0xec4899,0x38bdf8,0xf59e0b,0x22c55e][i%4],-a);const aw=box(island,sx,3.4,sz,5.4,.35,4.2,0xffffff,-a);colliders.push({x:sx,z:sz,r:2.8})}cyl(island,x,2.2,z,3,3.6,.6,0x38bdf8,22);ball(island,x,4.6,z,1.3,0xf472b6);lamp(x-8,z-8,0xc4b5fd);lamp(x+8,z+8,0xc4b5fd)});
+poi('Elektrownia Aura',104,108,24,4,'#c084fc',(x,z)=>{for(let i=0;i<3;i++){const tx=x-12+i*12;cyl(island,tx,8,z-6,3.4,4.2,16,0xcbd5e1,18);ball(island,tx,17.2,z-6,2.2,0xa855f7);colliders.push({x:tx,z:z-6,r:4.2})}for(let i=0;i<6;i++){box(island,x-15+i*6,2.4,z+10,3.6,4.8,3,0x334155);ball(island,x-15+i*6,5.4,z+10,.8,0xe879f9)}lamp(x,z+16,0xe879f9)});
+poi('Lodowa Grota',-8,-128,24,4,'#bae6fd',(x,z)=>{for(let i=0;i<16;i++)crystal(x+rand(-18,18),z+rand(-15,15),rand(1,2.1),0xe0f2fe);box(island,x,5,z-16,20,10,6,0xe0f2fe);box(island,x,3.6,z-12.6,8,7.2,1.2,0x082f49);const arch=cyl(island,x,7,z-12.4,4.2,4.2,1,0x0c4a6e,20);arch.rotation.x=Math.PI/2;colliders.push({x,z:z-16,r:7});const ice=cyl(island,x+8,.25,z+9,9,9,.4,0xa5f3fc,30);ice.material.roughness=.1});
+poi('Świątynia Kości',52,118,24,4,'#fde68a',(x,z)=>{for(let i=0;i<6;i++){const px=x-12.5+i*5;cyl(island,px,5,z-8,1,1.2,10,0xfef3c7,12);cyl(island,px,5,z+8,1,1.2,10,0xfef3c7,12);colliders.push({x:px,z:z-8,r:1.2},{x:px,z:z+8,r:1.2})}box(island,x,11,z,30,1.6,20,0xf59e0b);const ped=new THREE.Mesh(new THREE.ConeGeometry(16,5,4),mat(0xb45309));ped.position.set(x,14.2,z);ped.rotation.y=Math.PI/4;ped.scale.z=.62;ped.castShadow=true;island.add(ped);ball(island,x,3.2,z,2.1,0xffffff,1.5,.8,1);lamp(x-10,z,0xfde68a);lamp(x+10,z,0xfde68a)});
+
+poi('Paw Plaza',0,-6,22,5,'#f472b6',(x,z)=>{cyl(island,x,.5,z,12,13,1,0xe7d4ff,32);ball(island,x,5.2,z,2.6,0xec4899);cyl(island,x,2.4,z,.5,.7,4.8,0x7c3aed,12);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;lamp(x+Math.cos(a)*10,z+Math.sin(a)*10,0xf9a8d4)}colliders.push({x,z,r:2})});
+poi('Wulkan Puppy',-66,42,24,4,'#f97316',(x,z)=>{const v=new THREE.Mesh(new THREE.ConeGeometry(17,15,28),mat(0x57534e,.95));v.position.set(x,7.5,z);v.castShadow=v.receiveShadow=true;island.add(v);cyl(island,x,15.2,z,4.6,5.6,1,0xf97316,24);for(let i=0;i<7;i++){const a=i/7*Math.PI*2;box(island,x+Math.cos(a)*11,3.2,z+Math.sin(a)*11,2.2,6.5,2.2,0xea580c,a)}colliders.push({x,z,r:13})});
+poi('Stadion Tanks',-52,-44,24,4,'#84cc16',(x,z)=>{cyl(island,x,.45,z,16,17,.9,0x65a30d,36);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;box(island,x+Math.cos(a)*17,2.4,z+Math.sin(a)*17,7,4.8,2.4,i%2?0x365314:0x84cc16,-a)}for(const dx of[-8,8]){box(island,x+dx,1.2,z,6.5,1.6,3.4,0x4d7c0f);box(island,x+dx,2.6,z,3.4,1.4,2.8,0x365314);cyl(island,x+dx+(dx<0?4.4:-4.4),2.8,z,.28,.28,5.5,0x1a2e05,10).rotation.z=Math.PI/2;colliders.push({x:x+dx,z,r:3.6})}lamp(x-14,z-12,0xd9f99d);lamp(x+14,z+12,0xd9f99d)});
+window.__pawPoi=POIS.map(P=>[P.name,P.x,P.z]);
+function nearestPOI(pos){let best=null,bd=1e9;for(const P of POIS){const d=Math.hypot(P.x-pos.x,P.z-pos.z);if(d<bd){bd=d;best=P}}return{poi:best,dist:bd}}
+let currentPOI='';
 
 // Original procedural character: puppygirl for player, deer rivals for bots.
 function character(kind,dress,hair){
@@ -166,7 +224,7 @@ const RARITY=[['Common',0x9ca3af,1],['Rare',0x38bdf8,1.15],['Epic',0xa855f7,1.3]
 function makeWeapon(type,rarity=0){const w=WEAPONS[type];return{type,...w,rarity,rarityName:RARITY[rarity][0],color:RARITY[rarity][1],dmg:Math.round(w.dmg*RARITY[rarity][2]),ammo:w.mag,reserve:type==='sniper'?15:120}}
 const _save=JSON.parse(localStorage.getItem('pawverse')||'{}');
 const _hex=(c,d)=>{const n=parseInt(String(c||'').replace('#',''),16);return Number.isFinite(n)?n:d};
-const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0x7c2d12)),pos:V3(-52,44,-52),velY:0,hp:100,shield:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
+const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0x7c2d12)),pos:V3(-118,52,-118),velY:0,hp:100,shield:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
 const weapon=()=>player.weapons[player.wi];
 const _lo=window.PawLocker?PawLocker.colors():{};const _load=window.PawLocker?PawLocker.loadout():{};
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,_hex(_lo.trail,0xec4899),1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
@@ -180,7 +238,7 @@ const trailPts=[];const trailLine=new THREE.Line(new THREE.BufferGeometry(),new 
 const botNames=['debil','pedał','osaka','jelen','łapa','chmura','kintsugi','aura','paw','szyszka','mgła','błysk','sarna','rogacz','śnieżka','piorun','kotka','lisica','wydra'];
 const bots=[];
 for(let i=0;i<19;i++){
-  const a=i/19*Math.PI*2+rand(-.15,.15),r=rand(38,76);
+  const a=i/19*Math.PI*2+rand(-.15,.15),r=rand(55,132);
   const pos=V3(Math.cos(a)*r,rand(28,44),Math.sin(a)*r);
   const mesh=character('deer',[0x2563eb,0x16a34a,0x9333ea,0xea580c,0x0891b2][i%5],0x451a03);
   mesh.position.copy(pos);
@@ -195,9 +253,9 @@ function chest(x,z){
   box(g,0,.78,.61,.38,.48,.12,0xffd166);ball(g,0,1.65,0,.22,0xffe66d);
   loot.push({mesh:g,pos:V3(x,0,z),kind:'chest',taken:false});
 }
-[[-24,-18],[23,-24],[-29,20],[29,21],[4,-46],[-48,4],[49,-4],[0,42],[-12,58],[14,58]].forEach(p=>chest(p[0],p[1]));
-for(let i=0;i<58;i++){
-  const a=rand(0,Math.PI*2),r=rand(8,80),x=Math.cos(a)*r,z=Math.sin(a)*r;
+for(const P of POIS)for(let i=0;i<P.chests;i++){const a=i/P.chests*Math.PI*2+.5;chest(P.x+Math.cos(a)*P.r*.55,P.z+Math.sin(a)*P.r*.55)}chest(0,0);chest(-12,58);chest(14,-58);
+for(let i=0;i<110;i++){
+  const a=rand(0,Math.PI*2),r=rand(8,140),x=Math.cos(a)*r,z=Math.sin(a)*r;
   const kind=['ammo','shield','med','wood','weapon','weapon'][i%6];
   if(kind==='weapon'){
     const type=['smg','scatter','sniper','rifle'][i%4],rarity=Math.min(3,Math.floor(Math.random()*Math.random()*4));
@@ -212,7 +270,7 @@ for(let i=0;i<58;i++){
 }
 
 // Storm wall.
-let stormR=92,stormTarget=92,stormTimer=45;
+let stormR=ISLAND_R,stormTarget=ISLAND_R,stormTimer=45;
 const storm=new THREE.Mesh(new THREE.CylinderGeometry(1,1,55,72,1,true),
   new THREE.MeshBasicMaterial({color:0xa855f7,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));
 storm.position.y=27;scene.add(storm);
@@ -494,7 +552,7 @@ function shoot(){
 }
 
 function collide(pos,r=.75){
-  const d=Math.hypot(pos.x,pos.z);if(d>88){pos.x*=88/d;pos.z*=88/d}
+  const d=Math.hypot(pos.x,pos.z);if(d>ISLAND_R-4){pos.x*=(ISLAND_R-4)/d;pos.z*=(ISLAND_R-4)/d}
   for(const c of[...colliders,...builds.filter(b=>b.mode==='wall')]){
     const dx=pos.x-c.x,dz=pos.z-c.z,dist=Math.hypot(dx,dz),min=c.r+r;
     if(dist>0&&dist<min){pos.x=c.x+dx/dist*min;pos.z=c.z+dz/dist*min}
@@ -551,11 +609,17 @@ function frame(now){
   if(player.phase!=='ground')return;
   const l=loot.find(x=>!x.taken&&Math.hypot(x.pos.x-player.pos.x,x.pos.z-player.pos.z)<4);
   const h=harvestables.find(x=>x.hp>0&&Math.hypot(x.x-player.pos.x,x.z-player.pos.z)<4.2);const sd=supplyDrops.find(d=>!d.opened&&d.landed&&Math.hypot(d.pos.x-player.pos.x,d.pos.z-player.pos.z)<7);
+  const near=nearestPOI(player.pos);const poiName=near.dist<near.poi.r?near.poi.name:'';
+  if(poiName&&poiName!==currentPOI){currentPOI=poiName;banner(poiName.toUpperCase(),1800);feed('entered '+poiName)}else if(!poiName)currentPOI='';
   $('prompt').textContent=sd?'SUPPLY DROP - walk to open':l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('PICK harvest '+h.mat+' · tap ◎ weak x2'):'';
 }
 function drawMap(){
-  const c=$('map'),x=c.getContext('2d'),S=c.width,k=S/210;
-  x.clearRect(0,0,S,S);x.fillStyle='#2f7d3a';x.beginPath();x.arc(S/2,S/2,92*k,0,7);x.fill();
+  const c=$('map'),x=c.getContext('2d'),S=c.width,k=S/330;
+  x.clearRect(0,0,S,S);x.fillStyle='#1597c9';x.fillRect(0,0,S,S);x.fillStyle='#e8d49a';x.beginPath();x.arc(S/2,S/2,166*k,0,7);x.fill();x.fillStyle='#2f7d3a';x.beginPath();x.arc(S/2,S/2,ISLAND_R*k,0,7);x.fill();
+  x.strokeStyle='#d8bf8366';x.lineWidth=3;x.beginPath();x.moveTo(S/2,S/2-ISLAND_R*k);x.lineTo(S/2,S/2+ISLAND_R*k);x.moveTo(S/2-ISLAND_R*k,S/2);x.lineTo(S/2+ISLAND_R*k,S/2);x.stroke();
+  x.font='900 11px system-ui';x.textAlign='center';
+  for(const P of POIS){const px=S/2+P.x*k,py=S/2+P.z*k;x.fillStyle=P.color;x.beginPath();x.arc(px,py,5,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
+   x.fillStyle='#fff';x.strokeStyle='#101828';x.lineWidth=3;const label=P.name.replace('Kopalnia Soli','KOPALNIA SOLI');x.strokeText(label,px,py-9);x.fillText(label,px,py-9)}
   x.strokeStyle='#c084fc';x.lineWidth=4;x.beginPath();x.arc(S/2,S/2,stormR*k,0,7);x.stroke();
   x.fillStyle='#fde047';
   for(const l of loot)if(!l.taken&&l.kind==='chest')x.fillRect(S/2+l.pos.x*k-3,S/2+l.pos.z*k-3,6,6);
@@ -570,7 +634,7 @@ requestAnimationFrame(frame);
   // Balloon flies a diagonal route; player rides, then glides down steering.
   if(player.phase==='bus'){
     player.pos.x+=dt*9;player.pos.z+=dt*9;
-    if(player.pos.x>58){player.pos.x=-52;player.pos.z=-52}
+    if(player.pos.x>118){player.pos.x=-118;player.pos.z=-118}
     bus.position.copy(player.pos).add(V3(0,2,0));bus.rotation.y=Math.PI/4;
     player.mesh.position.copy(player.pos);player.mesh.rotation.y=yaw;
   }
@@ -688,10 +752,10 @@ requestAnimationFrame(frame);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight?70:58;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // Playtest demo: ?demo=br lands player with roof+wall+supply drop visible.
 if(new URLSearchParams(location.search).get('demo')==='br'){
-  player.phase='ground';player.pos.set(0,0,13);yaw=Math.PI;player.mats={wood:200,brick:200,metal:200};
-  placeBuild('cwel',V3(-4.5,0,-1),0,'roof','brick');placeBuild('cwel',V3(3.5,0,-1),0,'wall','wood');
+  player.phase='ground';player.pos.set(-104,0,-38);yaw=Math.PI;player.mats={wood:200,brick:200,metal:200};
+  placeBuild('cwel',V3(-108.5,0,-46),0,'roof','brick');placeBuild('cwel',V3(-100.5,0,-46),0,'wall','wood');
   const w=builds[1];w.hp=w.maxHp*.4;w.tiles[4]=false;w.tiles[7]=false;applyEdit(w);builds.forEach(b=>{b.buildT=b.buildDur;b.mesh.scale.y=1;b.hp=Math.max(b.hp,b.maxHp*.4)});builds[0].hp=builds[0].maxHp;
-  const sd=spawnSupplyDrop(0,-9);sd.pos.y=11;sd.mesh.position.copy(sd.pos);bus.visible=false;banner('BR demo: grid builds + cosmetics',3000);$('prompt').textContent='BUILD hold=turbo · PICK hold=harvest';updateHUD();
+  const sd=spawnSupplyDrop(-104,-52);sd.pos.y=11;sd.mesh.position.copy(sd.pos);bus.visible=false;banner('KOPALNIA SOLI',3000);$('prompt').textContent='BUILD hold=turbo · PICK hold=harvest';updateHUD();
 }
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy};
+window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy};

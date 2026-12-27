@@ -34,3 +34,9 @@ test('lobby item shop featured daily timer 3D skin preview',()=>{
 test('BR grid-snap support turbo cosmetics',()=>{
  for(const k of['GRID=5.2','snapGrid','buildKey','hasSupport','collapseUnsupported','unsupported build collapsed','turbo-build','turboPick','Cosmetics in-scene','trailLine','dedupe same cell'])assert.ok(js.includes(k),k);
 });
+test('BR huge island handmade POIs salt mine minimap names loot',()=>{
+ for(const k of['ISLAND_R=150','Kopalnia Soli','Łapkowe Miasto','Port Kontenerów','Zamek Kintsugi','Lodowa Grota','Świątynia Kości','nearestPOI','entered ','KOPALNIA SOLI','brine','tunnel mouth','headframe','salt cart','crystal(','sign(','POIS,nearestPOI'])assert.ok(js.includes(k),k);
+ assert.ok((js.match(/poi\('/g)||[]).length>=14,'>=14 POIs');
+ assert.ok(js.includes('for(const P of POIS)for(let i=0;i<P.chests;i++)'),'POI chests');
+ assert.ok(html.includes('width="360"'),'big minimap');
+});
