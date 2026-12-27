@@ -210,3 +210,12 @@ fish-smokehouse-racks, sail-loft-canvas, ice-house-cold-store,
 lifeboat-station-launch, alpine-cheese-dairy, 406 total, 240 new era,
 166 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm batch 27 2026-12-27 22:47: Snake +6 new mechanics (hc-011287 to
+hc-011292, blackwork, balancepans, windveer, canalpaddles, barkliquor,
+drydockpump), 11,292 total, 265 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 27: vinyl-pressing-plant,
+fox-sanctuary-dawn, chocolate-factory-night-shift, typewriter-repair-shop,
+oyster-beds-harvest, theatre-costume-store, 406 total, 246 new era,
+160 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
