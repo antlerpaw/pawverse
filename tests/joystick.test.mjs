@@ -19,7 +19,7 @@ test('lobby/rocket/hybrid axes + cache-bust versions', () => {
   const r = read('modes/rocket-3d.js');
   assert.ok(r.includes('throttle = -joy.y') && r.includes('steer = joy.x'));
   assert.ok(read('modes/rocket-paw.html').includes('rocket-3d.js?v=joy2'));
-  assert.ok(read('modes/battle-royale.html').includes('battle-royale-3d.js?v=hudtext1'));
+  assert.ok(read('modes/battle-royale.html').includes('battle-royale-3d.js?v=hudlayout2'));
   assert.ok(read('modes/hybrid.html').includes('hybrid-3d.js?v=joy2'));
   const h = read('modes/hybrid.html');
   assert.ok(h.includes('data-dir="0,-1"') && h.includes('data-dir="1,0"'));

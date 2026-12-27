@@ -64,7 +64,7 @@ test('BR POIs are Fortnite-size districts: streets, enterable buildings, interio
  assert.ok(js.includes('Math.abs(player.pos.y-l.pos.y)<3.2'),'loot pickup respects floor height');
 });
 test('BR terrain rivers lakes mountains swim zipline',()=>{
- for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'hudtext1'])assert.ok(js.includes(k)||html.includes(k),k);
+ for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'hudlayout2'])assert.ok(js.includes(k)||html.includes(k),k);
  assert.ok(html.includes('id="zip"'),'ZIP button');
  assert.ok((js.match(/name:'Zipline/g)||[]).length>=3,'3 ziplines');
  assert.ok(js.includes('h=terrainHeight(pos.x,pos.z)'),'ground height uses terrain');
@@ -103,4 +103,9 @@ test('BR HUD icons and numbers, no text wall',()=>{
  assert.ok(!html.includes('← Pawverse</a>'),'back link icon only');
  for(const x of ['👥${aliveCount()} ☠${eliminations}','❤${Math.ceil(player.hp)}','title="${w.rarityName} ${w.name}"','🧭 N'])assert.ok(js.includes(x),x);
  for(const x of ['alive ·','TAP JUMP TO DROP','cap 500 · piece 10','FULL MAP','MINIMAP','PICK: '])assert.ok(!js.includes(x),'gone: '+x);
+});
+test('BR HUD layout Fortnite mobile: big fire, quickbar/build swap, minimap top-right',()=>{
+ const html2=fs.readFileSync(new URL('../modes/battle-royale.html',import.meta.url),'utf8');
+ for(const k of['#buttons,#row{display:contents}','body:not(.building) #pieces','body.building #slots','body.building #mats','body.zero #build','#shoot{right:14px;bottom:calc(88px','#build{right:12px;bottom:calc(10px','#joy{left:14px;bottom:calc(12px','#map{width:92px;height:92px}'])assert.ok(html2.includes(k),k);
+ for(const k of['toggleBuildMode','building=false','placeCd','tryb budowania','buildmode'])assert.ok(js.includes(k),k);
 });

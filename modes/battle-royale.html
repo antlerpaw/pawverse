@@ -77,6 +77,78 @@ button svg{width:58%;height:58%;display:block;margin:auto;pointer-events:none;fi
 #slots button svg{width:30px;height:22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #buttons button{width:58px;height:58px}#shoot{width:72px;height:72px}@media(max-height:500px){#buttons button{width:52px;height:52px}#shoot{width:68px;height:68px}}
+
+/* Fortnite Mobile HUD layout: thumbs own the bottom corners, quickbar and
+   build pieces swap in the same spot, minimap + alive top-right. */
+#buttons,#row{display:contents}
+#buttons button,#row button,#sprint{position:fixed;z-index:7}
+#top>div{order:2;margin-left:auto;text-align:right}
+#map{order:3;width:112px;height:112px}
+#feed{top:132px}
+#joy{left:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:118px;height:118px}
+#knob{left:37px;top:37px}
+#sprint{left:150px;bottom:calc(28px + env(safe-area-inset-bottom));width:56px;height:56px}
+#crouch{left:216px;bottom:calc(28px + env(safe-area-inset-bottom));width:54px;height:54px}
+#bottom{left:18px;right:auto;bottom:calc(152px + env(safe-area-inset-bottom))}
+#bars{width:240px}
+#weapon{display:none}
+#slots{right:104px;bottom:calc(16px + env(safe-area-inset-bottom))}
+#slots button{width:76px;height:56px}
+#build{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:76px;height:76px}
+body.building #build{background:#f59e0b;color:#451a03;border-color:#fff}
+#shoot{right:20px;bottom:calc(108px + env(safe-area-inset-bottom));width:96px;height:96px}
+#jump{right:130px;bottom:calc(172px + env(safe-area-inset-bottom));width:64px;height:64px}
+#aim{right:136px;bottom:calc(98px + env(safe-area-inset-bottom));width:60px;height:60px}
+#reload{right:132px;bottom:calc(248px + env(safe-area-inset-bottom));width:50px;height:50px}
+#pieces{right:104px;bottom:calc(16px + env(safe-area-inset-bottom))}
+#pieces button{width:56px;height:56px}
+#swap{right:212px;bottom:calc(84px + env(safe-area-inset-bottom));width:48px;height:48px}
+#pick{right:268px;bottom:calc(84px + env(safe-area-inset-bottom));width:48px;height:48px}
+#mat{right:362px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px}
+#edit{right:362px;bottom:calc(84px + env(safe-area-inset-bottom));width:50px;height:50px}
+#repair{right:362px;bottom:calc(146px + env(safe-area-inset-bottom));width:50px;height:50px}
+#mode{right:362px;bottom:calc(208px + env(safe-area-inset-bottom));width:46px;height:46px}
+#emote{right:14px;top:calc(132px + env(safe-area-inset-top));width:46px;height:46px}
+#zip{right:68px;top:calc(132px + env(safe-area-inset-top));width:46px;height:46px}
+#help{top:calc(10px + env(safe-area-inset-top));bottom:auto}
+#prompt{top:calc(52px + env(safe-area-inset-top))}
+/* Combat quickbar <-> build pieces swap, like Fortnite build mode. */
+body:not(.building) #pieces,body:not(.building) #mat,body:not(.building) #mode,body:not(.building) #edit,body:not(.building) #repair{display:none}
+body.building #slots,body.building #swap,body.building #pick{display:none}
+body.building #mats{position:fixed;right:104px;bottom:calc(84px + env(safe-area-inset-bottom));margin:0;background:#101828c9;border:2px solid #ffffff55;border-radius:14px;padding:6px}
+body.zero #build,body.zero #pieces{display:none}
+@media(max-height:500px){
+#map{width:92px;height:92px}#feed{display:none}
+#joy{left:14px;bottom:calc(12px + env(safe-area-inset-bottom));width:104px;height:104px}
+#knob{left:32px;top:32px;width:40px;height:40px}
+#sprint{left:128px;bottom:calc(18px + env(safe-area-inset-bottom));width:50px;height:50px}
+#crouch{left:188px;bottom:calc(18px + env(safe-area-inset-bottom));width:50px;height:50px}
+#bottom{left:12px;bottom:calc(124px + env(safe-area-inset-bottom))}
+#bars{width:205px;padding:7px}
+#slots{right:92px;bottom:calc(10px + env(safe-area-inset-bottom))}
+#slots button{width:64px;height:48px}
+#build{right:12px;bottom:calc(10px + env(safe-area-inset-bottom));width:68px;height:68px}
+#shoot{right:14px;bottom:calc(88px + env(safe-area-inset-bottom));width:84px;height:84px}
+#jump{right:110px;bottom:calc(148px + env(safe-area-inset-bottom));width:58px;height:58px}
+#aim{right:114px;bottom:calc(80px + env(safe-area-inset-bottom));width:54px;height:54px}
+#reload{right:112px;bottom:calc(216px + env(safe-area-inset-bottom));width:46px;height:46px}
+#pieces{right:92px;bottom:calc(10px + env(safe-area-inset-bottom))}
+#pieces button{width:50px;height:50px}
+#swap{right:196px;bottom:calc(66px + env(safe-area-inset-bottom));width:44px;height:44px}
+#pick{right:248px;bottom:calc(66px + env(safe-area-inset-bottom));width:44px;height:44px}
+#mat{right:312px;bottom:calc(10px + env(safe-area-inset-bottom));width:50px;height:50px}
+#edit{right:312px;bottom:calc(68px + env(safe-area-inset-bottom));width:46px;height:46px}
+#repair{right:312px;bottom:calc(122px + env(safe-area-inset-bottom));width:46px;height:46px}
+#mode{right:312px;bottom:calc(176px + env(safe-area-inset-bottom));width:44px;height:44px}
+body.building #mats{right:92px;bottom:calc(68px + env(safe-area-inset-bottom))}
+#emote{right:12px;top:calc(108px + env(safe-area-inset-top));width:42px;height:42px}
+#zip{right:60px;top:calc(108px + env(safe-area-inset-top));width:42px;height:42px}
+#prompt{top:calc(46px + env(safe-area-inset-top))}
+}
+#prompt:empty{display:none}
+#paw-locker-badge{left:12px!important;bottom:auto!important;top:calc(106px + env(safe-area-inset-top))!important}
+#buttons #shoot{width:96px;height:96px}#buttons #jump{width:64px;height:64px}#buttons #aim{width:60px;height:60px}#buttons #reload{width:50px;height:50px}#buttons #build{width:76px;height:76px}#buttons #crouch{width:54px;height:54px}
+@media(max-height:500px){#buttons #shoot{width:84px;height:84px}#buttons #jump{width:58px;height:58px}#buttons #aim{width:54px;height:54px}#buttons #reload{width:46px;height:46px}#buttons #build{width:68px;height:68px}#buttons #crouch{width:50px;height:50px}}
 </style></head><body>
 <div id="game"></div>
 <div class="hud" id="top"><a class="pill" href="../" aria-label="Pawverse" title="Pawverse">←🐾</a><div><div class="pill" id="alive" aria-label="alive / eliminations">👥20 ☠0</div><div class="pill" id="storm" style="margin-top:6px" aria-label="storm">⬇</div></div><canvas id="map" width="360" height="360"></canvas></div>
@@ -92,7 +164,7 @@ button svg{width:58%;height:58%;display:block;margin:auto;pointer-events:none;fi
 <div class="hud" id="help">WASD · drag camera · click fire · B build · F piece · Q swap · H harvest · tap ◎ weak x2 · X material · E edit 3x3 free · G repair · R reload · V emote wheel 💃 · Z zipline · swim rivers/lakes · Shift sprint</div>
 <div class="hud" id="end"><div class="card"><h1 id="endTitle">VICTORY</h1><p id="endStats"></p><button onclick="location.reload()">PLAY AGAIN</button></div></div>
 <script src="../rig.js?v=1"></script><script src="../emotes.js?v=2"></script>
-<script type="module" src="battle-royale-3d.js?v=hudtext1"></script>
+<script type="module" src="battle-royale-3d.js?v=hudlayout2"></script>
 
 <button id="bugbtn" aria-haspopup="dialog" aria-label="Zgłoś błąd" title="Zgłoś błąd">🐛</button>
 <div id="bugdlg" role="dialog" aria-modal="true" aria-labelledby="bugtitle"><div class="card">
@@ -125,4 +197,5 @@ try{await navigator.clipboard.writeText('[BR] '+r.what+'\n\n'+r.body);document.g
 if(new URLSearchParams(location.search).has('bug'))openDlg();
 })();
 </script>
+<script>(function(){var q=new URLSearchParams(location.search);if(q.has('buildmode'))document.body.classList.add('building');if(q.get('build')==='zero'||q.get('mode')==='zero')document.body.classList.add('zero')})();</script>
 <script src="../locker.js" data-game="br"></script>
