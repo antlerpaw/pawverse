@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert';import fs from 'no
 const js=fs.readFileSync(new URL('../modes/battle-royale-3d.js',import.meta.url),'utf8');
 const html=fs.readFileSync(new URL('../modes/battle-royale.html',import.meta.url),'utf8');
 test('BR loop: balloon drop, glide, land',()=>{for(const k of["phase:'bus'","phase='fall'","phase='ground'",'Paw balloon','drop()'])assert.ok(js.includes(k),k)});
-test('BR weapons variety + rarity + reload',()=>{for(const k of['Paw Rifle','Purr SMG','Scatter Paw','Long Paw','Legendary','reload()','swapWeapon'])assert.ok(js.includes(k),k)});
+test('BR weapons variety + rarity + reload',()=>{for(const k of['Karabin M4 Łapa','SMG Mruczek','Pompa Łapa','Snajperka Długa Łapa','Pistolet Łapa','Łuk Kostny','Legendary','reload()','swapWeapon'])assert.ok(js.includes(k),k)});
 test('BR building wall ramp floor edit + ground height',()=>{for(const k of["'wall','ramp','floor'",'cycleBuild','editBuild','groundHeight','placeBuild'])assert.ok(js.includes(k),k)});
 test('BR harvest, minimap, killfeed, victory, end screen',()=>{for(const k of['harvestables','drawMap','VICTORY ROYALE PAW','showEnd','eliminated'])assert.ok(js.includes(k),k);
   for(const id of['id="map"','id="weapon"','id="pick"','id="end"','id="menu"','id="menusheet"'])assert.ok(html.includes(id),id)});
@@ -64,7 +64,7 @@ test('BR POIs are Fortnite-size districts: streets, enterable buildings, interio
  assert.ok(js.includes('Math.abs(player.pos.y-l.pos.y)<3.2'),'loot pickup respects floor height');
 });
 test('BR terrain rivers lakes mountains swim zipline',()=>{
- for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'lootpickup1'])assert.ok(js.includes(k)||html.includes(k),k);
+ for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'weapontypes1'])assert.ok(js.includes(k)||html.includes(k),k);
  assert.ok(html.includes('id="zip"'),'ZIP button');
  assert.ok((js.match(/name:'Zipline/g)||[]).length>=3,'3 ziplines');
  assert.ok(js.includes('h=terrainHeight(pos.x,pos.z)'),'ground height uses terrain');
@@ -101,7 +101,7 @@ test('BR HUD icons and numbers, no text wall',()=>{
  for(const x of ['👥20 ☠0','aria-label="Zgłoś błąd"','←🐾','#help{display:none}'])assert.ok(html.includes(x),x);
  assert.ok(html.includes('title="Zgłoś błąd">🐛</button>'),'bug button icon only');
  assert.ok(!html.includes('← Pawverse</a>'),'back link icon only');
- for(const x of ['👥${aliveCount()} ☠${eliminations}','❤${Math.ceil(player.hp)}','title="${w.rarityName} ${w.name}"','🧭 N'])assert.ok(js.includes(x),x);
+ for(const x of ['👥${aliveCount()} ☠${eliminations}','❤${Math.ceil(player.hp)}','weaponStats(w)','🧭 N'])assert.ok(js.includes(x),x);
  for(const x of ['alive ·','TAP JUMP TO DROP','cap 500 · piece 10','FULL MAP','MINIMAP','PICK: '])assert.ok(!js.includes(x),'gone: '+x);
 });
 test('BR HUD layout Fortnite mobile: big fire, quickbar/build swap, minimap top-right',()=>{
@@ -115,8 +115,8 @@ test('BR fewer buttons: menu sheet, contextual reload/zip, no sprint/swap/mat/mo
  for(const k of["classList.toggle('lowammo'","classList.toggle('nearzip'","me.onclick=()=>cycleMat()",'ml>.92'])assert.ok(js.includes(k),k);
 });
 test('BR quickbar pickaxe + 5 slots rarity ammo types chests interact',()=>{
- for(const k of['QUICKBAR_SLOTS=5','AMMO_TYPES','light','medium','heavy','shells','ammoType','Paw Pistol','Bone Bow','data-pick','kilof','linear-gradient(160deg','openChest','interact()','nearestLoot','spawnWeaponLoot','rarity beam','wymiana: ','stara na ziemię',"get('demo')==='weapons'",'przeładowanie'])assert.ok(js.includes(k),k);
- for(const id of['id="interact"','OTWÓRZ','quickbar: kilof i 5 slotów broni','lootpickup1'])assert.ok(html.includes(id),id);
+ for(const k of['QUICKBAR_SLOTS=5','AMMO_TYPES','light','medium','heavy','shells','ammoType','Pistolet Łapa','Łuk Kostny','data-pick','kilof','linear-gradient(160deg','openChest','interact()','nearestLoot','spawnWeaponLoot','rarity beam','wymiana: ','stara na ziemię',"get('demo')==='weapons'",'przeładowanie'])assert.ok(js.includes(k),k);
+ for(const id of['id="interact"','OTWÓRZ','quickbar: kilof i 5 slotów broni','weapontypes1'])assert.ok(html.includes(id),id);
  assert.ok(!js.includes('player.weapons.length<2'),'no 2-weapon cap');
  assert.ok(js.includes('chest/weapon-full/shield/med wait for the prompt'),'chest not walk-over');
 });
@@ -128,12 +128,18 @@ test('Fortnite HUD PC + mobile: compass, squad, clean PC',()=>{
 });
 
 test('BR simple Fortnite HUD: minimap HP mats quickbar center',()=>{
- for(const k of['id="compass"','compassStrip','#map{order:2','#bottom{left:10px','#mats{position:fixed;right:10px','#slots,#pieces{left:50%','#pick{display:none!important}','body:not(.building) #edit','lootpickup1'])assert.ok(html.includes(k),k);
+ for(const k of['id="compass"','compassStrip','#map{order:2','#bottom{left:10px','#mats{position:fixed;right:10px','#slots,#pieces{left:50%','#pick{display:none!important}','body:not(.building) #edit','weapontypes1'])assert.ok(html.includes(k),k);
 });
 
 test('BR loot pickup: prompt card, auto-collect ammo/mats, chest search spill, supply prompt',()=>{
  for(const k of['pickupTarget','tryPickup','collectItem','pickupCardData','renderPickupCard','pickupToast','AUTO_LOOT','fly to player','searching','tap-to-search','SKRZYNKA OTWARTA','TARCZA MAX','demo=loot','nearestSupply','openSupply','zamieni:'])assert.ok(js.includes(k),k);
- for(const id of['id="pickup"','id="pickupBtn"','id="pickupTitle"','id="pickups"','T / TAP PODNIEŚ','lootpickup1'])assert.ok(html.includes(id),id);
+ for(const id of['id="pickup"','id="pickupBtn"','id="pickupTitle"','id="pickups"','T / TAP PODNIEŚ','weapontypes1'])assert.ok(html.includes(id),id);
  const doc=fs.readFileSync(new URL('../docs/fortnite-reference/LOOT-PICKUP.md',import.meta.url),'utf8');
  for(const k of['auto-collect','interact prompt','search','swap','supply drop'])assert.ok(doc.includes(k),k);
+});
+test('BR weapon types distinct filled icons + stats',()=>{
+ const icons=[...js.matchAll(/iconSvg:'([^']+)'/g)].map(m=>m[1]);
+ assert.equal(icons.length,6);assert.equal(new Set(icons).size,6,'icons distinct');
+ for(const k of['kind:\'M4\'','kind:\'SMG\'','kind:\'POMPA\'','kind:\'SNAJPERKA\'','kind:\'PISTOLET\'','kind:\'ŁUK\'','weaponSvg','weaponStats','dmg','zasięg','weaponSvg(t.weapon,46)'])assert.ok(js.includes(k),k);
+ assert.ok(js.includes("ammoType:'shells'")&&js.includes("pellets:7"),'pompa shells pellets');
 });

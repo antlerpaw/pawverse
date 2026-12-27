@@ -278,7 +278,7 @@ body:not(.building) #edit,body:not(.building) #repair{display:none!important}
 <div class="hud" id="end"><div class="card"><h1 id="endTitle">VICTORY</h1><p id="endStats"></p><button onclick="location.reload()">PLAY AGAIN</button></div></div>
 <script>(function(){var strip=document.getElementById('compassStrip');if(!strip)return;var names={0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'};var h='';for(var d=-180;d<=540;d+=15){var n=((d%360)+360)%360;var x=(d+180)*2.2;h+=names[n]?'<span class="card" style="left:'+x+'px">'+names[n]+'</span>':(n%45===0?'<span style="left:'+x+'px">'+n+'</span>':'<span class="tick" style="left:'+x+'px"></span>')}strip.innerHTML=h;var c=document.getElementById('compass');strip.style.transform='translateX('+(c.clientWidth/2-180*2.2)+'px)'})();</script>
 <script src="../rig.js?v=1"></script><script src="../emotes.js?v=2"></script>
-<script type="module" src="battle-royale-3d.js?v=lootpickup1"></script>
+<script type="module" src="battle-royale-3d.js?v=weapontypes1"></script>
 
 
 <div id="menusheet"><a href="../">←🐾 Pawverse</a><button id="emote" aria-label="Emote wheel"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="9" r="5"/><path d="M24 15v12M10 20l14-3 12 7M24 27l-8 14M24 27l10 10"/></svg><span class="sr">emote</span></button><button id="bugbtn" aria-haspopup="dialog" aria-label="Zgłoś błąd" title="Zgłoś błąd">🐛</button></div>

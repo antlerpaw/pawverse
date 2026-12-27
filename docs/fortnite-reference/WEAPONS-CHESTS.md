@@ -30,3 +30,13 @@ Demo: `modes/battle-royale.html?demo=weapons`.
 Gaps: consumables do not occupy quickbar slots yet, no weapon mods /
 attachments, chest loot table is flat (no per-POI tiers), no drop-key
 for a chosen slot.
+
+## Weapon types (2026-12-27)
+Six classes with distinct filled silhouettes, not one line icon: Karabin
+M4 Łapa (medium, curved mag + carry handle), SMG Mruczek (light, compact,
+long mag, fastest rate), Pompa Łapa (shells, 7 pellets, thick barrel +
+orange pump), Snajperka Długa Łapa (heavy, scope + bipod, longest range),
+Pistolet Łapa (light, small L), Łuk Kostny (heavy, arc + arrow). Quickbar
+slot shows kind + ammo/reserve, title and loot card show dmg, rate, mag,
+reload, range and ammo type. Floor models differ in size per type.
+Demo: `modes/battle-royale.html?demo=weapons`.
