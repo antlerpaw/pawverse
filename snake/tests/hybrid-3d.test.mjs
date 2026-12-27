@@ -70,7 +70,7 @@ test('black engine replies with a legal move',()=>{
 test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
     [
-     'abacus','accordion','affinage','annealing','anttrail','aquaponics','archerywind','astrolabe',
+     'abacus','accordion','aeolianharp','affinage','annealing','anttrail','aquaponics','archerywind','astrolabe',
      'auction','audio','avalanche','backsplice','balancepans','ballast','barkliquor','beam',
      'bellfounding','bellmethod','besombind','blackwork','boltrope','bomb','bonsai','bookbinder',
      'boomerang','braille','breakout','breastwheel','brewery','bullet','butterchurn','cablestay',
@@ -87,20 +87,20 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
      'ikebana','impossible','irrigation','joker','kelpash','kilncones','kipperhang','kite','knitting',
      'ladderheights','lastpeg','leadcame','levee','lifostack','limekiln','lockstitch','loom','lunardistance',
      'madderdips','magnet','maltfloor','marbling','marionette','marketscale','mathkey','maze',
-     'millfurrow','mines','mistvents','morsekey','mycelium','netmend','oakumdrive','oilpress',
+     'millfurrow','mines','mistvents','morsekey','mycelium','netmend','oakumdrive','oilpress','onggi',
      'organstops','origami','orrery','oven','oysterrelay','packetttl','parchmentherse','pcrcycle','peatbank',
      'perspective','pewtermould','pianotune','pigmentstop','pinball','pintumbler','planetarium','pocket',
      'pollinate','pong','portalboss','possess','potatoridge','pottery','pouncecartoon','pressedflower',
-     'pressure','pushback','quench','quernstone','quillvoice','reedthatching','reefing','reheatwindow',
+     'pressure','pushback','quench','quernstone','quillvoice','raingarden','reedthatching','reefing','reheatwindow',
      'resurfacer','ropebridge','ropewalklay','roundabout','rushlight','saddlestitch','saggarstack','saltpan',
      'sawpit','seeddrill','seedstrat','seedvaultgerm','seismograph','semaphore','shadow','shearing',
-     'sheepdog','silkreeling','siphonhead','skateedges','slatesplit','slingshot','sluice','smoker',
+     'sheepdog','silkreeling','siphonhead','skateedges','slatesplit','slingshot','sluice','smoker','snowbridge',
      'snowmaking','sokoban','solderreflow','sonar','sorting','sourdoughfold','spawnrun','spotlight',
-     'staddlestones','stretch','sundialalign','switchyard','tacking','taiko','teaselnap','thatchspar','tidalbore',
-     'tidegauge','tightrope','timeloop','tinsolder','tomatostring','tower','trebuchet','triangulate',
+     'staddlestones','stretch','sundialalign','switchyard','tacking','taiko','teaselnap','thatchspar','theodolite','tidalbore',
+     'tidegauge','tidemill','tightrope','timeloop','tinsolder','tomatostring','tower','trebuchet','triangulate',
      'tuganchor','turbineyaw','turnstile','typewriter','vent','vine','waggle','warrenmound',
      'watergild','wheeltyre','willowsoak','windmill','windpump','windveer','woolcard','zdrag']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,292);
+  assert.equal(Object.keys(HYBRID_KINDS).length,298);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -344,6 +344,13 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011320-snake-kelp-ash-leach'),'kelpash');
   assert.equal(kindOf('hc-011321-snake-lead-came-glazing'),'leadcame');
   assert.equal(kindOf('hc-011322-snake-sundial-gnomon-align'),'sundialalign');
+  // swarm batch 33 2026-12-27: six more new families, no variants
+  assert.equal(kindOf('hc-011323-snake-aeolian-harp-wind-song'),'aeolianharp');
+  assert.equal(kindOf('hc-011324-snake-snow-bridge-probe-cross'),'snowbridge');
+  assert.equal(kindOf('hc-011325-snake-rain-garden-swale-storm'),'raingarden');
+  assert.equal(kindOf('hc-011326-snake-theodolite-traverse-close'),'theodolite');
+  assert.equal(kindOf('hc-011327-snake-onggi-crock-burial-seal'),'onggi');
+  assert.equal(kindOf('hc-011328-snake-tide-mill-pond-gate'),'tidemill');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{
