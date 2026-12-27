@@ -1,0 +1,175 @@
+// Pawverse skins3d shop catalog - Osaka piece, swarm #1098/#1104.
+// Pure PawLang catalog logic: no JS, no copied assets, no real money.
+// PawCoins are earned by playing only. Cosmetic only, no lootboxes,
+// no pay-to-win, no penalties.
+//
+// The wasm backend has no arrays or records yet, so the catalog is
+// index-based functions over ints, same style as the other Pawverse
+// PawLang cores. Names are original cute-slow Pawverse names.
+// Rarity: 0 common, 1 rare, 2 epic, 3 legendary, 4 pass.
+// Kind:   0 outfit, 1 pickaxe, 2 glider, 3 emote, 4 wrap, 5 trail.
+// Pass:  -1 shop only, 0 br, 1 music, 2 brick, 3 snake, 4 puppy,
+//         5 rocket (pass skins unlock at tier 10 of that pass).
+
+fn shop_skin_count() -> int { return 12; }
+
+fn shop_skin_price(i: int) -> int {
+    if (i == 0) { return 0; }    // Sata Cloud Nap, starter
+    if (i == 1) { return 200; }  // Mofumofu Sky
+    if (i == 2) { return 200; }  // Mint Meadow Paw
+    if (i == 3) { return 400; }  // Novelist Violet
+    if (i == 4) { return 400; }  // Deer Scout Picnic
+    if (i == 5) { return 800; }  // Golden Bone Parade
+    if (i == 6) { return 1200; } // Kintsugi Night Tea
+    if (i == 7) { return 150; }  // Bone Pickaxe, slow wood
+    if (i == 8) { return 350; }  // Antler Glider, soft landing
+    if (i == 9) { return 250; }  // Cloud Nap Emote
+    if (i == 10) { return 0; }   // Aurora Paw, BR pass tier 10
+    if (i == 11) { return 0; }   // Neon Beat, Music pass tier 10
+    return -1;
+}
+
+fn shop_skin_rarity(i: int) -> int {
+    if (i == 0) { return 0; }
+    if (i == 1 || i == 2 || i == 7 || i == 9) { return 1; }
+    if (i == 3 || i == 4 || i == 8) { return 2; }
+    if (i == 5 || i == 6) { return 3; }
+    if (i == 10 || i == 11) { return 4; }
+    return -1;
+}
+
+fn shop_skin_kind(i: int) -> int {
+    if (i == 7) { return 1; }
+    if (i == 8) { return 2; }
+    if (i == 9) { return 3; }
+    if (i >= 0 && i < 12) { return 0; }
+    return -1;
+}
+
+fn shop_skin_pass(i: int) -> int {
+    if (i == 10) { return 0; }
+    if (i == 11) { return 1; }
+    if (i >= 0 && i < 12) { return -1; }
+    return -2;
+}
+
+// Colors as 0xRRGGBB ints for the 3D preview model: dress, hair, accent.
+fn shop_skin_dress(i: int) -> int {
+    if (i == 0) { return 16026878; } // soft pink
+    if (i == 1) { return 3716600; }  // sky
+    if (i == 2) { return 3432073; }  // mint
+    if (i == 3) { return 8273100; }  // violet
+    if (i == 4) { return 9622940; }  // deer brown
+    if (i == 5) { return 16096795; } // gold
+    if (i == 6) { return 1579040; }  // kintsugi night
+    if (i == 7) { return 15198183; } // bone white
+    if (i == 8) { return 3716600; }  // antler sky
+    if (i == 9) { return 12632319; } // cloud lavender
+    if (i == 10) { return 940841; }  // aurora teal
+    if (i == 11) { return 1128276; } // neon night
+    return 0;
+}
+
+fn shop_skin_accent(i: int) -> int {
+    if (i == 0) { return 16777045; } // sata gold
+    if (i == 1) { return 16777215; }
+    if (i == 2) { return 11053215; }
+    if (i == 3) { return 12833748; }
+    if (i == 4) { return 16096795; }
+    if (i == 5) { return 16635110; }
+    if (i == 6) { return 16096795; }
+    if (i == 7) { return 9622940; }
+    if (i == 8) { return 16635110; }
+    if (i == 9) { return 16026878; }
+    if (i == 10) { return 4926785; }
+    if (i == 11) { return 15735380; }
+    return 0;
+}
+
+fn shop_skin_say_name(i: int) -> void {
+    if (i == 0) { say("Sata Cloud Nap"); }
+    if (i == 1) { say("Mofumofu Sky"); }
+    if (i == 2) { say("Mint Meadow Paw"); }
+    if (i == 3) { say("Novelist Violet"); }
+    if (i == 4) { say("Deer Scout Picnic"); }
+    if (i == 5) { say("Golden Bone Parade"); }
+    if (i == 6) { say("Kintsugi Night Tea"); }
+    if (i == 7) { say("Bone Pickaxe"); }
+    if (i == 8) { say("Antler Glider"); }
+    if (i == 9) { say("Cloud Nap Emote"); }
+    if (i == 10) { say("Aurora Paw"); }
+    if (i == 11) { say("Neon Beat"); }
+}
+
+// Owned set as a bitmask, bit i = skin i owned. Starter always owned.
+fn shop_owned(mask: int, i: int) -> int {
+    if (i == 0) { return 1; }
+    if (i < 0 || i >= 12) { return 0; }
+    let bit: int = 1;
+    let k: int = 0;
+    while (k < i) { bit = bit * 2; k = k + 1; }
+    if ((mask / bit) % 2 == 1) { return 1; }
+    return 0;
+}
+
+// Buy result codes, so the UI can say WHY a button is locked instead
+// of only greying it out (playtest blocker, mobile 540x1170):
+//   0 can buy, 1 already owned, 2 pass tier 10 only,
+//   3 not enough PawCoins, 4 no such skin.
+fn shop_buy_result(coins: int, mask: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 4; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 2; }
+    if (coins < shop_skin_price(i)) { return 3; }
+    return 0;
+}
+
+// How many PawCoins are missing, 0 when affordable or not buyable.
+fn shop_missing_coins(coins: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_skin_pass(i) >= 0) { return 0; }
+    let missing: int = shop_skin_price(i) - coins;
+    if (missing < 0) { return 0; }
+    return missing;
+}
+
+// Daily rotation: a real permutation of the 12 skins per day, so the
+// featured row never repeats a skin and never leaves an empty slot.
+// slot 0..11, day = days since epoch. Step 7 is coprime with 12.
+fn shop_daily_skin(day: int, slot: int) -> int {
+    let start: int = day % 12;
+    if (start < 0) { start = start + 12; }
+    let s: int = slot % 12;
+    if (s < 0) { s = s + 12; }
+    return (start + s * 7) % 12;
+}
+
+// Readability rules from the Osaka shop playtest:
+// - card grid columns by viewport width, never a half-empty last row
+//   on phones when the count is even: 2 columns under 560px.
+// - touch targets at least 44px tall, edge buttons included.
+// - rarity is a colored chip, not only small grey text.
+fn shop_card_cols(width_px: int) -> int {
+    if (width_px < 560) { return 2; }
+    if (width_px < 900) { return 3; }
+    return 4;
+}
+
+fn shop_touch_ok(height_px: int) -> int {
+    if (height_px >= 44) { return 1; }
+    return 0;
+}
+
+fn shop_rarity_color(rarity: int) -> int {
+    if (rarity == 0) { return 9868950; }  // common grey, on dark chip
+    if (rarity == 1) { return 3716600; }  // rare sky
+    if (rarity == 2) { return 11393254; } // epic violet
+    if (rarity == 3) { return 16096795; } // legendary gold
+    if (rarity == 4) { return 16026878; } // pass pink
+    return 16777215;
+}
+
+fn main() -> int {
+    say("Pawverse skins3d shop catalog, PawLang, Osaka");
+    return shop_skin_count();
+}
