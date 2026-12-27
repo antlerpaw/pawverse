@@ -14,8 +14,9 @@ export const HYBRID_KINDS={
   'hc-009691':'pinball','hc-009692':'tower',
   'hc-010533':'pong', 'hc-010534':'maze', 'hc-010535':'falling', 'hc-010536':'chess', 'hc-010537':'dice', 'hc-010538':'taiko', 'hc-010539':'breakout', 'hc-010540':'sokoban', 'hc-010541':'mines', 'hc-010542':'pinball', 'hc-010543':'tower', 'hc-010544':'chess', 'hc-011052':'pong', 'hc-011053':'maze', 'hc-011054':'falling', 'hc-011055':'chess', 'hc-011056':'dice', 'hc-011057':'taiko', 'hc-011058':'breakout', 'hc-011059':'sokoban', 'hc-011060':'mines', 'hc-011061':'pinball', 'hc-011062':'tower', 'hc-011063':'chess', 'hc-011064':'pong', 'hc-011065':'maze', 'hc-011066':'falling', 'hc-011067':'chess', 'hc-011068':'dice', 'hc-011070':'taiko', 'hc-011071':'breakout', 'hc-011072':'sokoban', 'hc-011073':'mines', 'hc-011074':'pinball', 'hc-011075':'tower', 'hc-011076':'pong', 'hc-011077':'maze', 'hc-011078':'falling', 'hc-011079':'chess', 'hc-011080':'dice', 'hc-011082':'taiko', 'hc-011083':'breakout', 'hc-011084':'sokoban', 'hc-011085':'mines', 'hc-011086':'pinball', 'hc-011087':'tower',
   'hc-011088':'timeloop', 'hc-011089':'pocket', 'hc-011090':'joker', 'hc-011091':'possess', 'hc-011092':'bomb', 'hc-011093':'stretch', 'hc-011094':'audio', 'hc-011095':'deck', 'hc-011096':'bullet', 'hc-011097':'portalboss', 'hc-011098':'perspective', 'hc-011099':'impossible', 'hc-011100':'mathkey',
+  'hc-011101':'slingshot', 'hc-011102':'sonar', 'hc-011103':'current', 'hc-011104':'escapement', 'hc-011105':'magnet', 'hc-011106':'vine', 'hc-011107':'floe', 'hc-011108':'pollinate', 'hc-011109':'beam', 'hc-011110':'switchyard', 'hc-011111':'vent', 'hc-011112':'shadow',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1273,10 +1274,265 @@ export function createHybrid3D(THREE,scene,arena=21){
         drawQuestion();award(st,events,3,'BRAMA OTWARTA - NOWE ZADANIE')}};
     return st}
 
+  // ----- hourly batch 2026-12-27: twelve more new mechanics -----
+  function buildSlingshot(){
+    const st=modernBase('slingshot','Orbital Slingshot','Lap the planet inside the ring, exit on the tangent');
+    const planet=add(sph(2.6,0x7e57c2,{emissive:0x4527a0,emissiveIntensity:.5}),0,3,0);
+    add(torus(3.4,.22,0xffd166,{emissive:0xff8f00,emissiveIntensity:.7}),0,3,0).rotation.x=Math.PI/2.4;
+    ringAt(0,0,5.4,0x69f0ae);ringAt(8.6,0,2,0xffd166);
+    add(box(.5,4.4,.5,0xffd166),8.6,2.2,-2);add(box(.5,4.4,.5,0xffd166),8.6,2.2,2);
+    let lap=0,lastA=null;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      planet.rotation.y=info.t*.6;
+      const d=Math.hypot(hw.x,hw.z),a=Math.atan2(hw.z,hw.x);
+      if(d>3.6&&d<7.2){if(lastA!==null){let da=a-lastA;
+        if(da>Math.PI)da-=Math.PI*2;if(da<-Math.PI)da+=Math.PI*2;
+        lap+=Math.abs(da)}lastA=a}else{lastA=null;if(d>=7.2)lap=Math.max(0,lap-info.dt*2)}
+      if(lap>Math.PI*2&&near(hw,8.6,0,2.2)&&st.cool<info.t){
+        st.cool=info.t+8;lap=0;award(st,events,3,'GRAVITY ASSIST BANKED')}};
+    return st}
+  function buildSonar(){
+    const st=modernBase('sonar','Echo Sonar Cavern','Ping the dish, visit pads in the order they answered');
+    add(cyl(.3,.5,3.4,0x546e7a),0,1.7,7);
+    const dish=add(sph(1.7,0xb0bec5,{emissive:0x4fc3f7,emissiveIntensity:.5}),0,4,7);
+    dish.scale.y=.45;ringAt(0,7,2.4,0x4fc3f7);
+    const pads=[[-7,-6,0xef5350],[0,-8,0xffd166],[7,-6,0x69f0ae]];
+    const crystals=pads.map(([x,z,c])=>{ringAt(x,z,2,c);
+      return add(cone(.9,3,c,{emissive:c,emissiveIntensity:.25}),x,1.5,z)});
+    let order=[],step=0,pingAt=-9,lastPad=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      dish.rotation.y=info.t*1.4;
+      if(near(hw,0,7,2.4)&&info.t-pingAt>4){pingAt=info.t;step=0;
+        const base=Math.floor(info.t)%3;order=[base,(base+1)%3,(base+2)%3];
+        events.push({type:'judge',label:'PING SENT - LISTEN'})}
+      crystals.forEach((c,i)=>{const show=order.length&&info.t-pingAt<3&&
+        order[Math.floor((info.t-pingAt))]===i;
+        c.material.emissiveIntensity=show?2:.25;c.scale.setScalar(show?1.25:1)});
+      let on=-1;pads.forEach(([x,z],i)=>{if(near(hw,x,z,2))on=i});
+      if(on>=0&&on!==lastPad&&order.length){
+        if(on===order[step]){step++;
+          if(step===3){order=[];award(st,events,3,'ECHO SEQUENCE COMPLETE')}}
+        else{order=[];st.score-=1;
+          events.push({type:'judge',label:'WRONG ECHO - PING AGAIN'})}}
+      lastPad=on};
+    return st}
+  function buildCurrent(){
+    const st=modernBase('current','Ferry Current Crossing','Dock to dock while the ferry bell window is open');
+    add(box(arena,.3,9,0x1565c0),0,.15,0);
+    const foam=[];
+    for(let lane=-1;lane<=1;lane++)for(let i=0;i<5;i++){
+      const m=add(torus(.8,.12,0xe1f5fe,{emissive:0x4fc3f7,emissiveIntensity:.6}),
+        -8+i*4,.5,lane*3);m.rotation.x=Math.PI/2;foam.push({m,lane})}
+    ringAt(0,8,2.4,0xffd166);ringAt(0,-8,2.4,0x69f0ae);
+    add(box(5,.6,2.4,0x8d6e63),0,.4,8);add(box(5,.6,2.4,0x8d6e63),0,.4,-8);
+    let side=1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      for(const f of foam){const dir=f.lane===0?-1:1,sp=f.lane===0?3.4:1.8;
+        f.m.position.x+=dir*sp*info.dt;
+        if(f.m.position.x>10)f.m.position.x=-10;
+        if(f.m.position.x<-10)f.m.position.x=10}
+      const open=(info.t%14)<8;
+      if(near(hw,0,8,2.4))side=1;
+      if(open&&side===1&&near(hw,0,-8,2.4)&&st.cool<info.t){
+        st.cool=info.t+6;side=-1;award(st,events,2,'FERRY CROSSING MADE')}};
+    return st}
+  function buildEscapement(){
+    const st=modernBase('escapement','Clockwork Escapement','Thread the gap ring at the top of the swing');
+    add(box(arena,3.4,.8,0x5d4037),0,1.7,0);
+    const gates=[[-5,1.7,0xffd166],[5,0.9,0x69f0ae]].map(([x,sp,c])=>{
+      const pivot=new THREE.Group();pivot.position.set(x,6.4,0);group.add(pivot);
+      add(cyl(.14,.14,5.4,0xb0bec5),0,-2.7,0,pivot);
+      add(sph(1.1,c,{emissive:c,emissiveIntensity:.7}),0,-5.4,0,pivot);
+      ringAt(x,0,2.1,c);return{x,sp,pivot,phase:0}});
+    let lastGate=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      gates.forEach((g,i)=>{g.phase=Math.sin(info.t*g.sp);
+        g.pivot.rotation.z=g.phase*.75;
+        if(Math.abs(g.phase)<.22&&near(hw,g.x,0,2.1)&&st.cool<info.t){
+          st.cool=info.t+5;
+          award(st,events,lastGate!==i&&lastGate>=0?3:2,
+            lastGate!==i&&lastGate>=0?'ESCAPEMENT COMBO':'CLEAN TICK THROUGH');
+          lastGate=i}})};
+    return st}
+  function buildMagnet(){
+    const st=modernBase('magnet','Magnet Polarity Switch','Flip polarity, herd iron orbs into the coil');
+    add(box(1,5.4,1,0xef5350),-1.4,2.7,-8);add(box(1,5.4,1,0x42a5f5),1.4,2.7,-8);
+    add(box(3.8,1,1,0xb0bec5),0,5.6,-8);
+    ringAt(0,7,2.6,0xffd166);ringAt(7,-2,2.2,0xba68c8);
+    const label=textSprite('FLIP','#ffffff',1.6);label.position.set(7,1.8,-2);group.add(label);
+    const orbs=[[-6,2],[0,-3],[6,3]].map(([x,z])=>({
+      m:add(sph(.85,0x78909c,{metalness:.8,roughness:.25}),x,.85,z),x,z}));
+    let attract=true,wasOn=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const on=near(hw,7,-2,2.2);
+      if(on&&!wasOn){attract=!attract;
+        events.push({type:'judge',label:attract?'POLARITY: ATTRACT':'POLARITY: REPEL'})}
+      wasOn=on;
+      for(const o of orbs){const dx=hw.x-o.x,dz=hw.z-o.z,d=Math.hypot(dx,dz);
+        if(d<6&&d>.4){const s=(attract?1:-1)*info.dt*2.6/d;
+          o.x+=dx*s;o.z+=dz*s}
+        o.x=Math.max(-9,Math.min(9,o.x));o.z=Math.max(-9,Math.min(9,o.z));
+        o.m.position.set(o.x,.85,o.z);
+        if(near({x:o.x,z:o.z},0,7,2.6)&&st.cool<info.t){
+          st.cool=info.t+6;o.x=-6;o.z=-4;
+          award(st,events,2,'ORB BANKED IN THE COIL')}}};
+    return st}
+  function buildVine(){
+    const st=modernBase('vine','Vine Swing Canopy','Grab the vine, build the arc, cross the chasm');
+    add(box(arena,.3,4.4,0x1b5e20),0,.15,0);
+    const anchors=[[-6,0xffd166],[0,0x69f0ae],[6,0xff80ab]].map(([x,c])=>{
+      add(box(.7,7,.7,0x5d4037),x-3,3.5,-6);add(box(.7,7,.7,0x5d4037),x+3,3.5,-6);
+      add(box(7,.7,.7,0x6d4c41),x,7,-6);
+      const vine=add(cyl(.09,.09,5.6,0x43a047),x,4.2,-6);
+      add(sph(.7,c,{emissive:c,emissiveIntensity:.7}),x,1.3,-6);
+      ringAt(x,-6,2,c);return{x,vine,charge:0}});
+    ringAt(0,6.5,2.6,0xffd166);
+    let charged=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      anchors.forEach(a=>{const on=near(hw,a.x,-6,2.2);
+        a.charge=on?Math.min(1,a.charge+info.dt*.8):Math.max(0,a.charge-info.dt*.3);
+        a.vine.rotation.z=Math.sin(info.t*2.2)*a.charge*.7;
+        if(a.charge>.9)charged=info.t});
+      if(info.t-charged<3&&near(hw,0,6.5,2.6)&&st.cool<info.t){
+        st.cool=info.t+7;charged=-9;award(st,events,3,'CANOPY SWING LANDED')}};
+    return st}
+  function buildFloe(){
+    const st=modernBase('floe','Ice Floe Drift','Ride a floe ring around to the far dock');
+    add(box(arena,.3,arena,0x0277bd),0,.15,0);
+    const floes=[[0,0,6.5,.22,0],[-2,1,4.2,-.3,2],[2,-1,8.2,.16,4]].map(
+      ([cx,cz,r,sp,ph])=>{const m=add(cyl(2.3,2.6,.7,0xe1f5fe),cx+r,.5,cz);
+        const ring=ringAt(cx+r,cz,1.9,0xffffff);return{cx,cz,r,sp,ph,m,ring,x:cx+r,z:cz}});
+    ringAt(0,-8.6,2.3,0xffd166);add(box(5.4,.7,2.2,0x8d6e63),0,.5,-8.6);
+    let riding=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);riding=false;
+      for(const f of floes){const a=info.t*f.sp+f.ph;
+        f.x=f.cx+Math.cos(a)*f.r;f.z=f.cz+Math.sin(a)*f.r;
+        f.m.position.set(f.x,.5+Math.sin(info.t*1.6+f.ph)*.08,f.z);
+        f.ring.position.set(f.x,.95,f.z);
+        if(near(hw,f.x,f.z,1.9))riding=true}
+      if(riding&&near(hw,0,-8.6,3.4)&&st.cool<info.t){
+        st.cool=info.t+8;award(st,events,3,'FLOE RIDE DOCKED')}};
+    return st}
+  function buildPollinate(){
+    const st=modernBase('pollinate','Beehive Pollination','Flower to flower with pollen, then home to the hive');
+    for(let i=0;i<4;i++)add(sph(1.7-i*.22,0xffca28,{emissive:0xff8f00,emissiveIntensity:.35}),0,4.6-i*1.05,-8);
+    ringAt(0,-8,2.4,0xffd166);
+    const flowers=[[-7,3,0xff80ab],[0,7,0xba68c8],[7,3,0xef5350]].map(([x,z,c])=>{
+      add(cyl(.16,.22,2.6,0x33691e),x,1.3,z);
+      for(let i=0;i<6;i++){const a=i*Math.PI/3;
+        add(sph(.62,c,{emissive:c,emissiveIntensity:.45}),
+          x+Math.cos(a)*1.05,2.9,z+Math.sin(a)*1.05)}
+      add(sph(.66,0xffd54f,{emissive:0xff8f00,emissiveIntensity:.8}),x,3,z);
+      ringAt(x,z,2.1,c);return{x,z}});
+    let loaded=-1,done=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      let on=-1;flowers.forEach((f,i)=>{if(near(hw,f.x,f.z,2.1))on=i});
+      if(on>=0&&on!==last){
+        if(loaded<0){loaded=on;
+          events.push({type:'judge',label:'POLLEN LOADED'})}
+        else if(on!==loaded){loaded=on;done++;
+          events.push({type:'judge',label:'FLOWER POLLINATED '+done})}}
+      last=on;
+      if(done>=2&&near(hw,0,-8,2.4)&&st.cool<info.t){
+        st.cool=info.t+6;done=0;loaded=-1;
+        award(st,events,3,'HONEY LOAD DELIVERED')}};
+    return st}
+  function buildBeam(){
+    const st=modernBase('beam','Lighthouse Beam Sweep','Reach a buoy while the beam shines on it');
+    add(cyl(1.7,2.3,7.5,0xf5f5f5),0,3.75,-8.6);
+    add(cyl(1.95,2.05,1.8,0xd84315),0,5.6,-8.6);
+    add(sph(1,0xfff9c4,{emissive:0xffd166,emissiveIntensity:1.6}),0,8.2,-8.6);
+    const beam=add(box(1.6,.5,15,0xfff9c4,{emissive:0xffd166,emissiveIntensity:1.1,transparent:true,opacity:.55}),0,7.6,-1);
+    const buoys=[[-7,2],[0,7],[7,2]].map(([x,z])=>{
+      add(cyl(.8,1.1,1.6,0xef5350),x,.8,z);
+      add(sph(.42,0xfff9c4,{emissive:0xffd166,emissiveIntensity:.8}),x,2,z);
+      ringAt(x,z,2,0x4fc3f7);return{x,z,a:Math.atan2(z+8.6,x)}});
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const ang=Math.sin(info.t*.55)*1.05;
+      beam.rotation.y=ang;
+      beam.position.set(Math.sin(ang)*7.5,7.6,-8.6+Math.cos(ang)*7.5);
+      for(const b of buoys){
+        const lit=Math.abs(Math.atan2(b.x,b.z+8.6)-ang)<.24;
+        if(lit&&near(hw,b.x,b.z,2)&&st.cool<info.t){
+          st.cool=info.t+7;award(st,events,2,'BUOY LIT AND CLAIMED')}}};
+    return st}
+  function buildSwitchyard(){
+    const st=modernBase('switchyard','Subway Switchyard','Set the switches before the train arrives');
+    add(box(arena,.3,3,0x37474f),0,.15,-4);add(box(arena,.3,3,0x37474f),0,.15,4);
+    const train=new THREE.Group();group.add(train);
+    add(box(4.6,2.2,2.2,0x42a5f5),0,1.5,0,train);
+    add(box(4.8,.6,2.4,0x1565c0),0,2.9,0,train);
+    for(let i=0;i<4;i++)add(box(.8,.9,.2,0xfff9c4),-1.6+i*1.05,1.8,1.15,train);
+    const levers=[[-6,-4],[6,4]].map(([x,z])=>{
+      add(box(1.2,1,1.2,0x546e7a),x,.5,z);
+      const arm=add(cyl(.12,.12,2.6,0xffd166),x,2,z);
+      add(sph(.42,0xef5350,{emissive:0xb71c1c,emissiveIntensity:.8}),x,3.3,z);
+      ringAt(x,z,2,0xffd166);return{x,z,arm,on:false,was:false}});
+    const signs=[[-7,7.5,0x69f0ae],[7,7.5,0xff80ab]].map(([x,z,c])=>{
+      add(box(4.4,2.4,.4,c,{emissive:c,emissiveIntensity:.35}),x,3.4,z);
+      ringAt(x,5.6,2.2,c);return{x,c}});
+    let target=0,arrived=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const cycle=Math.floor(info.t/12),ph=(info.t%12)/12;
+      train.position.set(-11+ph*22,0,ph<.5?-4:4);
+      signs.forEach((s,i)=>{s.c=i===target?0x69f0ae:0x37474f});
+      levers.forEach(l=>{const on=near(hw,l.x,l.z,2);
+        if(on&&!l.was){l.on=!l.on;l.arm.rotation.z=l.on?.7:-.7;
+          events.push({type:'judge',label:'SWITCH THROWN'})}l.was=on});
+      if(ph>.92&&arrived!==cycle){arrived=cycle;
+        const route=(levers[0].on?1:0)+(levers[1].on?1:0);
+        if(route%2===target)award(st,events,3,'TRAIN SERVED THE LIT PLATFORM');
+        else events.push({type:'judge',label:'WRONG PLATFORM - RESET'});
+        target=1-target}};
+    return st}
+  function buildVent(){
+    const st=modernBase('vent','Volcano Vent Glider','Vent rings in rising order, then the summit');
+    const coneM=add(cone(7.5,8.5,0x6d4c41),0,4.25,-3);
+    add(cyl(2,2.6,1.2,0xff7043,{emissive:0xd84315,emissiveIntensity:1}),0,8.6,-3);
+    ringAt(0,-3,2.6,0xff7043);
+    const vents=[[-7,5,0xffd166],[0,7.5,0xffab91],[7,5,0xef5350]].map(([x,z,c],i)=>{
+      add(cyl(1.1,1.5,1.6,0x4e342e),x,.8,z);
+      const smoke=add(sph(1,c,{transparent:true,opacity:.55,emissive:c,emissiveIntensity:.6}),x,3,z);
+      ringAt(x,z,2.1,c);return{x,z,smoke,i}});
+    let step=0,last=-1,highAt=-9;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      vents.forEach(v=>{const blow=Math.floor(info.t/3+v.i)%3===v.i;
+        v.smoke.position.y=blow?3+Math.sin(info.t*3+v.i)*.8:2;
+        v.smoke.scale.setScalar(blow?1.5:.7)});
+      let on=-1;vents.forEach((v,i)=>{if(near(hw,v.x,v.z,2.1))on=i});
+      if(on>=0&&on!==last){
+        if(on===step){step++;
+          events.push({type:'judge',label:'THERMAL '+step+' CAUGHT'});
+          if(step===3){highAt=info.t;step=0}}
+        else{step=0;events.push({type:'judge',label:'WRONG VENT - SEQUENCE RESET'})}}
+      last=on;
+      if(info.t-highAt<4&&near(hw,0,-3,3.2)&&st.cool<info.t){
+        st.cool=info.t+7;highAt=-9;award(st,events,3,'SUMMIT GLIDE LANDED')}};
+    return st}
+  function buildShadow(){
+    const st=modernBase('shadow','Shadow Puppet Theatre','Hold the sweet spot between lamp and screen');
+    add(box(15,7.5,.5,0xfff3e0),0,3.75,-8.8);
+    add(box(16,.7,.7,0x6d4c41),0,7.8,-8.8);
+    const ring=add(torus(2.2,.18,0xef5350,{emissive:0xb71c1c,emissiveIntensity:.9}),0,4.2,-8.4);
+    add(cyl(.3,.45,3.2,0x37474f),0,1.6,8.4);
+    const lamp=add(sph(.95,0xfff9c4,{emissive:0xffd166,emissiveIntensity:1.7}),0,3.8,8.4);
+    const spot=ringAt(0,1.5,2.6,0xffd166);
+    let held=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const sway=Math.sin(info.t*.5)*3.4;
+      lamp.position.x=sway;ring.position.x=-sway*.7;
+      spot.position.x=-sway*.35;
+      const inSpot=Math.hypot(hw.x+sway*.35,hw.z-1.5)<2.6;
+      held=inSpot?held+info.dt:Math.max(0,held-info.dt*2);
+      spot.scale.setScalar(1+Math.min(held,2)*.12);
+      if(held>2&&st.cool<info.t){st.cool=info.t+8;held=0;
+        award(st,events,3,'SHADOW FILLED THE RING')}};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow};
   return{
     group,
     get state(){return state},

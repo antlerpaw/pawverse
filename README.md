@@ -19,7 +19,7 @@ and collect bones. Shared XP/level/visited/bones in localStorage, PL/EN/SZ.
 District cards below the world stay as a no-walk shortcut.
 
 ## Modes
-- **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - all 11,100 / 100,000 handcrafted modes, daily, versus, osu, portals, bosses.
+- **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - all 11,112 / 100,000 handcrafted modes, daily, versus, osu, portals, bosses.
 - **Puppygirl vs Jelenie** (`puppy/`, [README](puppy/README.md) · [PL](puppy/README.pl.md) · [SZ](puppy/README.sz.md)) - all 406 modes, bones vs the herd.
 - **Hybrid** (`modes/hybrid.html`) - puppygirl snake: eat bones, grow, dodge deer.
 - **Battle Royale Paw** (`modes/battle-royale.html`) - 20 fighters, loot, shrinking zone, build walls (B), shoot (Space), last paw standing.

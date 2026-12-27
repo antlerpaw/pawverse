@@ -6,7 +6,7 @@ Sources at absorption:
 
 Proof: `tools/snake-manifest.json` + `tools/puppy-manifest.json` (SHA-256 per
 file), verified by `tests/pawverse.test.mjs`. Counts preserved: Snake
-11,100/100,000 handcrafted modes, Puppygirl 406 modes. Tests: Pawverse 3/3,
+11,112/100,000 handcrafted modes, Puppygirl 406 modes. Tests: Pawverse 3/3,
 Snake 112/112, Puppygirl 20/20, all inside this repo.
 
 Old standalone games are retired only after this proof: their Pages become
