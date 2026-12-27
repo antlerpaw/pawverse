@@ -1,14 +1,16 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pawverse PawLang - modes compiled to WebAssembly, rendered in 3D</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(160deg,#1a0b2e,#14532d);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px}
-h1{margin:0;font-size:clamp(24px,6vw,40px)}a{color:#fbcfe8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:radial-gradient(120% 90% at 50% 0%,#3b1470 0%,#1a0b2e 55%,#0c2b1a 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px}
+h1{margin:0;font-size:clamp(26px,6vw,42px);letter-spacing:.5px;background:linear-gradient(90deg,#f9a8d4,#fde68a,#6ee7b7);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(236,72,153,.45))}a{color:#fbcfe8}
 .sub{opacity:.92;text-align:center;max-width:640px}
 .modes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-button{border:0;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;background:#fff;color:#1e1b4b}
-button.on{background:#ec4899;color:#fff}
-#hud{background:rgba(0,0,0,.6);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px;min-height:34px;text-align:center}
-#stage{position:relative;width:min(96vw,760px);aspect-ratio:4/3.1;border:3px solid rgba(255,255,255,.35);border-radius:16px;overflow:hidden;background:#0b1026;touch-action:none}
+button{border:0;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.92);color:#1e1b4b;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .15s,background .15s}
+button:hover{transform:translateY(-1px)}
+button.on{background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;box-shadow:0 4px 16px rgba(236,72,153,.55)}
+#hud{background:rgba(20,8,40,.72);backdrop-filter:blur(6px);border:1px solid rgba(249,168,212,.45);border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;min-height:34px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#stage{position:relative;width:min(96vw,760px);aspect-ratio:4/3.1;border:3px solid rgba(249,168,212,.55);border-radius:20px;overflow:hidden;background:#0b1026;touch-action:none;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(168,85,247,.12)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 100% at 50% 42%,transparent 62%,rgba(10,4,30,.38) 100%)}
 #stage canvas.webgl{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #stage canvas.webgl:active{cursor:grabbing}
 #preview{position:absolute;right:8px;bottom:8px;width:128px;height:96px;image-rendering:pixelated;background:#000;border:2px solid rgba(255,255,255,.6);border-radius:8px;display:none}
@@ -16,7 +18,8 @@ button.on{background:#ec4899;color:#fff}
 #viewbar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12px;font-weight:700;text-align:center}
 #viewbar button{padding:6px 12px;font-size:13px}
 #pad{display:grid;grid-template-columns:repeat(3,62px);gap:6px;touch-action:none}
-#pad button{height:56px;border-radius:16px;background:rgba(249,168,212,.92);color:#2b1030;font-size:22px;padding:0}
+#pad button{height:56px;border-radius:18px;background:linear-gradient(160deg,#fbcfe8,#f472b6);color:#2b1030;font-size:22px;padding:0;box-shadow:0 5px 0 #9d2468,0 8px 16px rgba(0,0,0,.4)}
+#pad button:active{transform:translateY(3px);box-shadow:0 2px 0 #9d2468}
 #pad .act{background:#facc15;font-size:11px;line-height:1.15;padding:2px;overflow-wrap:anywhere}
 #log{font-family:monospace;opacity:.85;min-height:1.2em}
 @media (max-width:520px){body{gap:7px;padding:9px}.sub{font-size:13px}h1{font-size:24px}
@@ -75,8 +78,8 @@ const env={print_i32:v=>{logEl.textContent=v;},
 function sampleCell(gx,gy){return fb[(gy*CELL+10)*FB_W+(gx*CELL+10)];}
 
 // --- Three.js 3D voxel view of the framebuffer ---
-let renderer=null,scene=null,camera=null,voxels=null,ground=null,borderMat=null;
-let azimuth=0,polar=0.80,zoom=1; // radians / multiplier, mouse-orbitable
+let renderer=null,scene=null,camera=null,voxels=null,caps=null,ground=null,borderMat=null,clouds=[];
+let azimuth=0,polar=0.98,zoom=1; // radians / multiplier, mouse-orbitable
 const prevCell=new Int32Array(COLS*ROWS).fill(-1);
 let prevBg=-1,activeVoxels=0;
 const dummy=new THREE.Object3D(),tmpColor=new THREE.Color();
@@ -93,8 +96,55 @@ function init3D(){
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
  stage.prepend(renderer.domElement);
  scene=new THREE.Scene();
- scene.background=new THREE.Color(0x87b5e5);
- scene.fog=new THREE.Fog(0x87b5e5,60,130);
+ scene.background=new THREE.Color(0x8ec9ee);
+ scene.fog=new THREE.Fog(0xa8d4f0,70,150);
+ // Gradient sky dome (hand-authored shader, no textures).
+ const sky=new THREE.Mesh(new THREE.SphereGeometry(160,24,14),new THREE.ShaderMaterial({
+  side:THREE.BackSide,depthWrite:false,fog:false,
+  uniforms:{top:{value:new THREE.Color(0x4f8fe8)},mid:{value:new THREE.Color(0x9fd3f5)},bot:{value:new THREE.Color(0xffe3f1)}},
+  vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+  fragmentShader:"uniform vec3 top;uniform vec3 mid;uniform vec3 bot;varying vec3 vP;void main(){float h=normalize(vP).y;vec3 c=h>0.18?mix(mid,top,smoothstep(0.18,0.75,h)):mix(bot,mid,smoothstep(-0.25,0.18,h));gl_FragColor=vec4(c,1.0);}"}));
+ scene.add(sky);
+ // Sun disc + drifting low-poly clouds.
+ const sunDisc=new THREE.Mesh(new THREE.CircleGeometry(7,32),
+  new THREE.MeshBasicMaterial({color:0xfff3b0,fog:false}));
+ sunDisc.position.set(-52,42,-95);sunDisc.lookAt(0,4,0);scene.add(sunDisc);
+ const cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true});
+ for(let i=0;i<9;i++){const cl=new THREE.Group();
+  const n=3+(i%3);
+  for(let j=0;j<n;j++){const puff=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2-j*0.35,0),cloudMat);
+   puff.position.set(j*2.6-n*1.2,(j%2)*0.7,0);puff.scale.y=0.55;cl.add(puff);}
+  cl.position.set(-55+i*13,20+(i%4)*3.5,-58-(i%3)*14);
+  scene.add(cl);clouds.push(cl);}
+ // Rolling hills + pine trees + paw tower around the arena so the board
+ // sits in a little Pawverse valley, not on a void.
+ const hillMat=new THREE.MeshStandardMaterial({color:0x3f9e57,roughness:1,flatShading:true});
+ [[-34,-30,17],[30,-34,20],[0,-46,24],[-42,-6,13],[42,-8,14]].forEach(([x,z,r])=>{
+  const hill=new THREE.Mesh(new THREE.SphereGeometry(r,10,7),hillMat);
+  hill.position.set(x,-r*0.62,z);hill.castShadow=true;hill.receiveShadow=true;scene.add(hill);});
+ const trunkMat=new THREE.MeshStandardMaterial({color:0x7c4a21,roughness:0.9});
+ const pineMats=[0x1e7a46,0x27a35c,0x166534].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:0.9,flatShading:true}));
+ const blossomMat=new THREE.MeshStandardMaterial({color:0xf9a8d4,roughness:0.85,flatShading:true});
+ let seed=67;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+ for(let i=0;i<46;i++){
+  const side=i%4;let x,z;
+  if(side===0){x=-26+rnd()*52;z=-19-rnd()*9;}
+  else if(side===1){x=-24-rnd()*9;z=-16+rnd()*30;}
+  else if(side===2){x=24+rnd()*9;z=-16+rnd()*30;}
+  else{x=-26+rnd()*52;z=18+rnd()*7;}
+  const tree=new THREE.Group();const h=1.6+rnd()*1.7;
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.24,h*0.45,6),trunkMat);
+  trunk.position.y=h*0.22;trunk.castShadow=true;tree.add(trunk);
+  if(i%5===4){const blob=new THREE.Mesh(new THREE.IcosahedronGeometry(h*0.52,0),blossomMat);
+   blob.position.y=h*0.45+h*0.42;blob.castShadow=true;tree.add(blob);}
+  else for(let k=0;k<3;k++){const cone=new THREE.Mesh(
+   new THREE.ConeGeometry(h*(0.52-k*0.13),h*0.55,7),pineMats[i%3]);
+   cone.position.y=h*0.45+k*h*0.3;cone.castShadow=true;tree.add(cone);}
+  tree.position.set(x,0,z);tree.rotation.y=rnd()*6.28;scene.add(tree);}
+ // Meadow apron under everything.
+ const meadow=new THREE.Mesh(new THREE.CircleGeometry(85,40),
+  new THREE.MeshStandardMaterial({color:0x4caf50,roughness:1}));
+ meadow.rotation.x=-Math.PI/2;meadow.position.y=-0.24;meadow.receiveShadow=true;scene.add(meadow);
  camera=new THREE.PerspectiveCamera(50,4/3.1,0.1,300);
  scene.add(new THREE.HemisphereLight(0xffffff,0x2e7d32,0.95));
  const sun=new THREE.DirectionalLight(0xffffff,2.2);
@@ -118,16 +168,33 @@ function init3D(){
  }
  scene.add(ground);
  // Board rim so the playfield reads as a 3D arena, not a flat picture.
- borderMat=new THREE.MeshStandardMaterial({color:0x8b5a2b,roughness:0.8});
+ borderMat=new THREE.MeshStandardMaterial({color:0x9a5a2e,roughness:0.75});
  const rim=(w,d,x,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,0.7,d),borderMat);
-  m.position.set(x,0.35,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);};
+  m.position.set(x,0.35,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(w===0.6?0.78:w,0.16,d===0.6?0.78:d),
+   new THREE.MeshStandardMaterial({color:0xf472b6,roughness:0.5}));
+  cap.position.set(x,0.78,z);cap.castShadow=true;scene.add(cap);};
  rim(COLS+1.2,0.6,0,-ROWS/2-0.3);rim(COLS+1.2,0.6,0,ROWS/2+0.3);
  rim(0.6,ROWS+1.2,-COLS/2-0.3,0);rim(0.6,ROWS+1.2,COLS/2+0.3,0);
  // Voxels: one instanced cube per cell, shown only for non-background
  // cells, extruded to a color-derived height.
  voxels=new THREE.InstancedMesh(
   new THREE.BoxGeometry(0.92,1,0.92),
-  new THREE.MeshStandardMaterial({roughness:0.55}),COLS*ROWS);
+  new THREE.MeshStandardMaterial({roughness:0.42,metalness:0.05}),COLS*ROWS);
+ // Rounded candy caps on every voxel: squashed spheres in a lightened,
+ // saturation-lifted shade of the cell color.
+ caps=new THREE.InstancedMesh(
+  new THREE.SphereGeometry(0.5,14,10),
+  new THREE.MeshStandardMaterial({roughness:0.3,metalness:0.05}),COLS*ROWS);
+ caps.castShadow=true;
+ caps.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ for(let i=0;i<COLS*ROWS;i++){
+  dummy.position.set(0,-10,0);dummy.scale.set(0.001,0.001,0.001);
+  dummy.rotation.set(0,0,0);dummy.updateMatrix();
+  caps.setMatrixAt(i,dummy.matrix);
+  caps.setColorAt(i,tmpColor.setHex(0xffffff));
+ }
+ scene.add(caps);
  voxels.castShadow=true;voxels.receiveShadow=true;
  voxels.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
  for(let i=0;i<COLS*ROWS;i++){
@@ -162,7 +229,7 @@ function resize(){
 function placeCamera(){
  // Fit the 32-wide board in portrait too: pull back as aspect narrows.
  const aspect=camera.aspect;
- const fit=aspect>=1.25?1:aspect>=1?1.3:1.85;
+ const fit=aspect>=1.25?1:aspect>=1?1.22:1.52;
  const dist=34*fit*zoom;
  camera.position.set(
   Math.sin(azimuth)*Math.sin(polar)*dist,
@@ -180,23 +247,32 @@ function syncVoxels(){
   if(color===bgColor){
    dummy.position.set(gx-(COLS-1)/2,-10,gy-(ROWS-1)/2);
    dummy.scale.set(0.001,0.001,0.001);
+   dummy.rotation.set(0,0,0);dummy.updateMatrix();
+   voxels.setMatrixAt(i,dummy.matrix);caps.setMatrixAt(i,dummy.matrix);
   }else{
    const h=voxelHeight(color);
    dummy.position.set(gx-(COLS-1)/2,h/2,gy-(ROWS-1)/2);
    dummy.scale.set(1,h,1);
-   voxels.setColorAt(i,tmpColor.setHex(color));
+   tmpColor.setHex(color);tmpColor.offsetHSL(0,0.16,0.02);
+   voxels.setColorAt(i,tmpColor);
+   dummy.rotation.set(0,0,0);dummy.updateMatrix();
+   voxels.setMatrixAt(i,dummy.matrix);
+   dummy.position.y=h+0.02;dummy.scale.set(0.94,0.42,0.94);dummy.updateMatrix();
+   caps.setMatrixAt(i,dummy.matrix);
+   tmpColor.setHex(color);tmpColor.offsetHSL(0,0.1,0.17);
+   caps.setColorAt(i,tmpColor);
   }
-  dummy.rotation.set(0,0,0);dummy.updateMatrix();
-  voxels.setMatrixAt(i,dummy.matrix);
  }
- if(changed){voxels.instanceMatrix.needsUpdate=true;
-  if(voxels.instanceColor)voxels.instanceColor.needsUpdate=true;}
+ if(changed){voxels.instanceMatrix.needsUpdate=true;caps.instanceMatrix.needsUpdate=true;
+  if(voxels.instanceColor)voxels.instanceColor.needsUpdate=true;
+  if(caps.instanceColor)caps.instanceColor.needsUpdate=true;}
  if(bgColor!==prevBg){prevBg=bgColor;
   // Black clears (snake/puppygirl) become a deep green board, others keep
   // their own clear color, checker-shaded.
-  const base=bgColor===0?0x14532d:bgColor;
+  const lum=(0.2126*((bgColor>>16)&255)+0.7152*((bgColor>>8)&255)+0.0722*(bgColor&255))/255;
+  const base=lum<0.22?0x35a35a:bgColor; // dark clears become a sunny meadow board
   for(let gy=0;gy<ROWS;gy++)for(let gx=0;gx<COLS;gx++){
-   tmpColor.setHex(base).multiplyScalar((gx+gy)%2?0.82:1.12);
+   tmpColor.setHex(base);tmpColor.offsetHSL(0,0.05,(gx+gy)%2?-0.035:0.045);
    ground.setColorAt(gy*COLS+gx,tmpColor);
   }
   if(ground.instanceColor)ground.instanceColor.needsUpdate=true;
@@ -238,7 +314,9 @@ function hudText(){const e=current;if(!e)return"";
  return `ROCKET PAW ${e.get_me()}:${e.get_foe()} boost=${e.get_boost()} score=${e.score()} ${e.is_over()?"FULL TIME - RESTART":""}`;}
 function loop(){if(current&&current.frame){current.frame(tick,pendingKey);pendingKey=0;tick++;
   hud.textContent=hudText();
-  if(renderer){syncVoxels();placeCamera();renderer.render(scene,camera);}
+  if(renderer){syncVoxels();placeCamera();
+   for(const cl of clouds){cl.position.x+=0.008;if(cl.position.x>70)cl.position.x=-70;}
+   renderer.render(scene,camera);}
   if(preview.classList.contains("show"))drawPreview();}
  requestAnimationFrame(loop);}
 const start=new URLSearchParams(location.search).get("mode");
