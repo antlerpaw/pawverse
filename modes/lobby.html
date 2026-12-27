@@ -240,7 +240,7 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 <aside id="chat" aria-label="party chat"><div id="chatlog"><div><b>party</b> chat</div></div><form id="chatform"><input id="chatin" placeholder="Party chat..." maxlength="120" aria-label="Party chat"><button>›</button></form></aside>
 <section id="panel" hidden><div id="panelbody"></div></section>
 </div>
-<script src="accounts.js?v=1"></script><script src="social.js?v=2"></script><script>
+<script src="accounts.js?v=1"></script><script src="api-client.js?v=1"></script><script src="social.js?v=2"></script><script>
 const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins??300;S.owned=S.owned||['pink'];S.equipped=S.equipped||'pink';S.claimed=S.claimed||[];
 const save=()=>localStorage.setItem('pawverse',JSON.stringify(S));
 const SOC=PawSocial.ensure(S);

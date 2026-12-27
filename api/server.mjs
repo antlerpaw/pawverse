@@ -1,30 +1,295 @@
-// Pawverse API: konta, znajomi, party, creative, emotki, POI. Node stdlib, bez zaleznosci.
-// Uruchom: PAWVERSE_DB=/var/lib/pawverse/db.json PORT=8787 node api/server.mjs
-import http from 'node:http';import fs from 'node:fs';import crypto from 'node:crypto';
-const DB=process.env.PAWVERSE_DB||new URL('./db.json',import.meta.url).pathname;
-let db={users:{},sessions:{},creative:[]};try{db=JSON.parse(fs.readFileSync(DB,'utf8'))}catch{}
-const save=()=>fs.writeFileSync(DB,JSON.stringify(db));
-const hash=(p,s)=>crypto.pbkdf2Sync(p,s,120000,32,'sha256').toString('hex');
-const tok=()=>crypto.randomBytes(24).toString('hex');
-export const POI=['Kopalnia Soli','Paw Plaza','Jeleni Las','Kosciany Port','Rozowa Latarnia','Zamek Cwela','Farma Marchewek','Stacja Paw','Wulkan Puppy','Lodowa Zatoka','Pustynia Kota','Bagna Debila','Wieza Osaki','Biblioteka Pedala','Tory Rocket','Stadion Tanks','Jaskinia Krysztalow','Wyspa Emotek'].map((name,i)=>({id:'poi-'+i,name,x:Math.round(Math.cos(i)*60),z:Math.round(Math.sin(i)*60),loot:1+i%5}));
-export const EMOTES=['tail-wag','bone-wave','howl','aura','dj','spin','dodge','kiss'];
-function user(req){const t=(req.headers.authorization||'').replace('Bearer ','');const n=db.sessions[crypto.createHash('sha256').update(t).digest('hex')];return n?db.users[n]:null}
-export function handle(req,res){res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Access-Control-Allow-Headers','content-type,authorization');res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS');if(req.method==='OPTIONS'){res.end();return}
- const send=(c,o)=>{res.writeHead(c,{'content-type':'application/json'});res.end(JSON.stringify(o))};
- let b='';req.on('data',d=>b+=d);req.on('end',()=>{let j={};try{j=JSON.parse(b||'{}')}catch{}
-  const u=new URL(req.url,'http://x'),p=u.pathname;
-  if(p==='/health')return send(200,{ok:true,users:Object.keys(db.users).length,poi:POI.length});
-  if(p==='/api/poi')return send(200,{poi:POI});
-  if(p==='/api/emotes')return send(200,{emotes:EMOTES});
-  if(p==='/api/creative'&&req.method==='GET')return send(200,{islands:db.creative});
-  if(p==='/api/register'&&req.method==='POST'){const n=String(j.name||'').trim();if(!/^[a-zA-Z0-9_]{3,24}$/.test(n)||String(j.password||'').length<6)return send(400,{error:'name 3-24, password 6+'});if(db.users[n])return send(409,{error:'exists'});const s=crypto.randomBytes(16).toString('hex');db.users[n]={name:n,salt:s,hash:hash(j.password,s),friends:[],requests:[],party:null,save:{}};save();return send(201,{name:n})}
-  if(p==='/api/login'&&req.method==='POST'){const usr=db.users[j.name];if(!usr||usr.hash!==hash(String(j.password||''),usr.salt))return send(401,{error:'bad login'});const t=tok();db.sessions[crypto.createHash('sha256').update(t).digest('hex')]=usr.name;save();return send(200,{token:t,name:usr.name})}
-  const me=user(req);if(!me)return send(401,{error:'login'});
-  if(p==='/api/me')return send(200,{name:me.name,friends:me.friends,requests:me.requests,party:me.party,save:me.save});
-  if(p==='/api/friends/request'){const o=db.users[j.name];if(!o)return send(404,{error:'no user'});if(!o.requests.includes(me.name))o.requests.push(me.name);save();return send(200,{ok:true})}
-  if(p==='/api/friends/accept'){me.requests=me.requests.filter(x=>x!==j.name);const o=db.users[j.name];if(o){if(!me.friends.includes(j.name))me.friends.push(j.name);if(!o.friends.includes(me.name))o.friends.push(me.name)}save();return send(200,{friends:me.friends})}
-  if(p==='/api/party'){me.party={mode:j.mode||'br',size:[1,2,3,4].includes(j.size)?j.size:1,fill:!!j.fill,members:[me.name]};save();return send(200,{party:me.party})}
-  if(p==='/api/creative'&&req.method==='POST'){const isl={id:tok().slice(0,8),author:me.name,title:String(j.title||'Wyspa').slice(0,60),code:String(j.code||'').slice(0,20000)};db.creative.unshift(isl);save();return send(201,isl)}
-  if(p==='/api/save'){me.save=j.save||{};save();return send(200,{ok:true})}
-  send(404,{error:'not found'})})}
-if(import.meta.url===`file://${process.argv[1]}`)http.createServer(handle).listen(process.env.PORT||8787,()=>console.log('Pawverse API',process.env.PORT||8787));
+// Pawverse API - konta, friends, party, creative, multiplayer, POI, emotki.
+// Node stdlib only, zero dependencies. Deploy: any VPS, `node api/server.mjs`.
+// Env: PORT (8787), HOST (0.0.0.0), DATA_DIR / PAWVERSE_DB, CORS_ORIGIN (*)
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+export const POI = ['Kopalnia Soli', 'Paw Plaza', 'Jeleni Las', 'Kosciany Port', 'Rozowa Latarnia', 'Zamek Cwela', 'Farma Marchewek', 'Stacja Paw', 'Wulkan Puppy', 'Lodowa Zatoka', 'Pustynia Kota', 'Bagna Debila', 'Wieza Osaki', 'Biblioteka Pedala', 'Tory Rocket', 'Stadion Tanks', 'Jaskinia Krysztalow', 'Wyspa Emotek']
+  .map((name, i) => ({ id: 'poi-' + i, name, x: Math.round(Math.cos(i) * 60), z: Math.round(Math.sin(i) * 60), loot: 1 + i % 5 }));
+export const EMOTES = ['tail-wag', 'bone-wave', 'howl', 'aura', 'dj', 'spin', 'dodge', 'kiss'];
+
+export function createStore(file) {
+  let db = { users: {}, parties: {}, creative: {}, rooms: {} };
+  if (file && fs.existsSync(file)) { try { const raw = JSON.parse(fs.readFileSync(file, 'utf8')); db = { ...db, ...raw }; if (Array.isArray(db.creative)) db.creative = {}; } catch {} }
+  let timer = null;
+  const flush = () => { if (file) { fs.mkdirSync(path.dirname(file), { recursive: true }); const tmp = file + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(db)); fs.renameSync(tmp, file); } };
+  const save = () => { if (!file) return; clearTimeout(timer); timer = setTimeout(flush, 30); };
+  return { db, save, flush };
+}
+const NAME_RE = /^[a-z0-9][a-z0-9_-]{2,23}$/;
+const sha = s => crypto.createHash('sha256').update(String(s)).digest('hex');
+const pbkdf2 = (pw, salt, iter) => crypto.pbkdf2Sync(pw, Buffer.from(salt, 'hex'), iter, 32, 'sha256').toString('hex');
+const eq = (a, b) => !!a && !!b && a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+const id = (n = 6) => crypto.randomBytes(n).toString('hex');
+const now = () => new Date().toISOString();
+const pub = u => u && ({ name: u.name, display: u.profile?.display || u.name, icon: u.profile?.icon || '🐾', level: u.profile?.level || 1, created: u.created, presence: Date.now() - (u.seen || 0) < 90000 ? 'online' : 'away' });
+
+export function createServer(opts = {}) {
+  const dataFile = opts.dataFile || process.env.PAWVERSE_DB || path.join(process.env.DATA_DIR || path.join(ROOT, '..', 'api-data'), 'pawverse.json');
+  const store = opts.store || createStore(dataFile);
+  const db = store.db;
+  const cors = opts.cors || process.env.CORS_ORIGIN || '*';
+  const sse = new Map(), hits = new Map();
+  const rate = ip => { const t = Date.now(), a = (hits.get(ip) || []).filter(x => t - x < 60000); a.push(t); hits.set(ip, a); return a.length <= 300; };
+  function send(res, code, obj) {
+    res.writeHead(code, { 'content-type': 'application/json', 'access-control-allow-origin': cors, 'access-control-allow-headers': 'content-type,authorization', 'access-control-allow-methods': 'GET,POST,PATCH,PUT,DELETE,OPTIONS', 'cache-control': 'no-store' });
+    res.end(JSON.stringify(obj));
+  }
+  const err = (res, code, msg) => send(res, code, { error: msg });
+  function auth(req) {
+    const t = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    if (!t) return null;
+    const h = sha(t);
+    for (const u of Object.values(db.users)) if (u.sessionHash && eq(u.sessionHash, h) && u.sessionExp > Date.now()) return u;
+    return null;
+  }
+  function session(u) {
+    const token = crypto.randomBytes(32).toString('hex');
+    u.sessionHash = sha(token); u.sessionExp = Date.now() + 30 * 864e5; u.seen = Date.now(); store.save();
+    return { token, user: pub(u), name: u.name };
+  }
+  function emit(roomId, event, data) {
+    const set = sse.get(roomId); if (!set) return;
+    for (const res of set) try { res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`); } catch {}
+  }
+  const partyPub = p => ({ id: p.id, leader: p.leader, mode: p.mode, size: p.size, fill: p.fill, members: p.members, invites: p.invites, ready: p.ready, created: p.created });
+  const roomPub = r => ({ id: r.id, mode: r.mode, host: r.host, players: r.players, max: r.max, state: r.state, seq: r.seq, created: r.created });
+
+  async function route(req, res, url, body) {
+    let p = url.pathname.replace(/\/+$/, '') || '/';
+    const m = req.method;
+    // legacy aliases (first sketch)
+    const legacy = { '/api/register': '/api/v1/auth/register', '/api/login': '/api/v1/auth/login', '/api/me': '/api/v1/me', '/api/save': '/api/v1/me/save' };
+    if (legacy[p]) p = legacy[p];
+    if (p === '/api/party' && m === 'POST') p = '/api/v1/party';
+    if (p === '/api/creative') p = '/api/v1/creative';
+    if (p.startsWith('/api/friends/')) p = '/api/v1' + p.slice(4);
+    const seg = p.split('/').filter(Boolean);
+    if (p === '/health') return send(res, 200, { ok: true, service: 'pawverse-api', users: Object.keys(db.users).length, parties: Object.keys(db.parties).length, rooms: Object.keys(db.rooms).length, creative: Object.keys(db.creative).length, poi: POI.length });
+    if (p === '/api/poi') return send(res, 200, { poi: POI });
+    if (p === '/api/emotes') return send(res, 200, { emotes: EMOTES });
+    if (p === '/openapi.json') return send(res, 200, openapi());
+    if (p === '/docs' || p === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'access-control-allow-origin': cors }); return res.end(docsHtml()); }
+    if (seg[0] !== 'api' || seg[1] !== 'v1') return err(res, 404, 'not found');
+    const r = seg.slice(2), joined = r.join('/');
+
+    if (m === 'POST' && joined === 'auth/register') {
+      const name = String(body.name || '').trim().toLowerCase();
+      if (!NAME_RE.test(name)) return err(res, 400, 'username: 3-24 chars a-z0-9_-');
+      if (!body.password || String(body.password).length < 8) return err(res, 400, 'password: min 8 chars');
+      if (db.users[name]) return err(res, 409, 'username taken');
+      const salt = crypto.randomBytes(16).toString('hex'), iter = 120000;
+      db.users[name] = { name, salt, iter, hash: pbkdf2(String(body.password), salt, iter), created: now(), profile: { display: String(body.display || name).slice(0, 24), icon: '🐾', level: 1 }, friends: [], requestsIn: [], requestsOut: [], save: null, seen: Date.now() };
+      return send(res, 201, session(db.users[name]));
+    }
+    if (m === 'POST' && joined === 'auth/login') {
+      const u = db.users[String(body.name || '').trim().toLowerCase()];
+      if (!u || !eq(pbkdf2(String(body.password || ''), u.salt, u.iter), u.hash)) return err(res, 401, 'wrong username or password');
+      return send(res, 200, session(u));
+    }
+    if (m === 'GET' && r[0] === 'players' && r[1]) {
+      const u = db.users[decodeURIComponent(r[1]).toLowerCase()];
+      return u ? send(res, 200, pub(u)) : err(res, 404, 'no such account');
+    }
+    if (m === 'GET' && joined === 'creative') {
+      return send(res, 200, { islands: Object.values(db.creative).sort((a, b) => b.plays - a.plays).slice(0, 100).map(c => ({ code: c.code, title: c.title, author: c.author, plays: c.plays, likes: c.likes.length, created: c.created })) });
+    }
+    if (m === 'GET' && r[0] === 'creative' && r[1]) {
+      const c = db.creative[r[1]]; return c ? send(res, 200, { ...c, likes: c.likes.length }) : err(res, 404, 'no such island');
+    }
+    if (m === 'GET' && joined === 'rooms') return send(res, 200, { rooms: Object.values(db.rooms).map(roomPub) });
+
+    const me = auth(req);
+    if (!me) return err(res, 401, 'login required (Authorization: Bearer <token>)');
+    me.seen = Date.now();
+    me.friends = me.friends || []; me.requestsIn = me.requestsIn || []; me.requestsOut = me.requestsOut || [];
+
+    if (m === 'POST' && joined === 'auth/logout') { delete me.sessionHash; store.save(); return send(res, 200, { ok: true }); }
+    if (m === 'GET' && joined === 'me') return send(res, 200, { ...pub(me), friends: me.friends, requestsIn: me.requestsIn, requestsOut: me.requestsOut, requests: me.requestsIn, save: me.save });
+    if (m === 'PATCH' && joined === 'me/profile') {
+      me.profile = me.profile || { display: me.name, icon: '🐾', level: 1 };
+      if (body.display) me.profile.display = String(body.display).slice(0, 24);
+      if (body.icon) me.profile.icon = String(body.icon).slice(0, 4);
+      if (body.level) me.profile.level = Math.max(1, body.level | 0);
+      store.save(); return send(res, 200, pub(me));
+    }
+    if (m === 'GET' && joined === 'me/save') return send(res, 200, { save: me.save });
+    if ((m === 'PUT' || m === 'POST') && joined === 'me/save') { me.save = body.save ?? null; store.save(); return send(res, 200, { ok: true }); }
+    if (m === 'POST' && joined === 'presence') return send(res, 200, { ok: true, presence: 'online' });
+
+    if (m === 'GET' && joined === 'friends') return send(res, 200, { friends: me.friends.map(n => pub(db.users[n])).filter(Boolean), requestsIn: me.requestsIn, requestsOut: me.requestsOut });
+    if (m === 'POST' && r[0] === 'friends' && r[1]) {
+      const target = db.users[String(body.name || '').trim().toLowerCase()];
+      if (!target) return err(res, 404, 'no such account');
+      if (target.name === me.name) return err(res, 400, 'cannot friend yourself');
+      target.friends = target.friends || []; target.requestsIn = target.requestsIn || []; target.requestsOut = target.requestsOut || [];
+      const act = r[1];
+      if (act === 'request') {
+        if (me.friends.includes(target.name)) return err(res, 409, 'already friends');
+        if (me.requestsIn.includes(target.name)) {
+          me.requestsIn = me.requestsIn.filter(x => x !== target.name); target.requestsOut = target.requestsOut.filter(x => x !== me.name);
+          me.friends.push(target.name); target.friends.push(me.name);
+        } else if (!me.requestsOut.includes(target.name)) { me.requestsOut.push(target.name); target.requestsIn.push(me.name); }
+      } else if (act === 'accept') {
+        if (!me.requestsIn.includes(target.name)) return err(res, 404, 'no such request');
+        me.requestsIn = me.requestsIn.filter(x => x !== target.name); target.requestsOut = target.requestsOut.filter(x => x !== me.name);
+        if (!me.friends.includes(target.name)) me.friends.push(target.name);
+        if (!target.friends.includes(me.name)) target.friends.push(me.name);
+      } else if (act === 'decline') {
+        me.requestsIn = me.requestsIn.filter(x => x !== target.name); target.requestsOut = target.requestsOut.filter(x => x !== me.name);
+      } else if (act === 'remove') {
+        me.friends = me.friends.filter(x => x !== target.name); target.friends = target.friends.filter(x => x !== me.name);
+      } else return err(res, 404, 'unknown friends action');
+      store.save(); return send(res, 200, { friends: me.friends, requestsIn: me.requestsIn, requestsOut: me.requestsOut });
+    }
+
+    if (m === 'GET' && joined === 'party/mine') return send(res, 200, { parties: Object.values(db.parties).filter(x => x.members.includes(me.name) || x.invites.includes(me.name)).map(partyPub) });
+    if (m === 'POST' && joined === 'party') {
+      const party = { id: id(5), leader: me.name, mode: String(body.mode || 'br').slice(0, 32), size: [1, 2, 3, 4].includes(body.size) ? body.size : 4, fill: !!body.fill, members: [me.name], invites: [], ready: { [me.name]: false }, created: now() };
+      db.parties[party.id] = party; store.save(); return send(res, 201, { ...partyPub(party), party: partyPub(party) });
+    }
+    if (r[0] === 'party' && r[1]) {
+      const party = db.parties[r[1]]; if (!party) return err(res, 404, 'no such party');
+      if (m === 'GET' && r.length === 2) return send(res, 200, partyPub(party));
+      const act = r[2];
+      if (m === 'POST' && act === 'invite') {
+        if (!party.members.includes(me.name)) return err(res, 403, 'not in party');
+        const t = db.users[String(body.name || '').toLowerCase()]; if (!t) return err(res, 404, 'no such account');
+        if (!party.invites.includes(t.name) && !party.members.includes(t.name)) party.invites.push(t.name);
+      } else if (m === 'POST' && act === 'join') {
+        if (!party.invites.includes(me.name) && party.leader !== me.name) return err(res, 403, 'no invite');
+        if (party.members.length >= party.size) return err(res, 409, 'party full');
+        party.invites = party.invites.filter(x => x !== me.name);
+        if (!party.members.includes(me.name)) { party.members.push(me.name); party.ready[me.name] = false; }
+      } else if (m === 'POST' && act === 'leave') {
+        party.members = party.members.filter(x => x !== me.name); delete party.ready[me.name];
+        if (!party.members.length) delete db.parties[party.id]; else if (party.leader === me.name) party.leader = party.members[0];
+        store.save(); return send(res, 200, { ok: true });
+      } else if (m === 'POST' && act === 'ready') {
+        if (!party.members.includes(me.name)) return err(res, 403, 'not in party');
+        party.ready[me.name] = body.ready !== false;
+      } else if (m === 'POST' && act === 'kick') {
+        if (party.leader !== me.name) return err(res, 403, 'leader only');
+        party.members = party.members.filter(x => x !== body.name); delete party.ready[body.name];
+      } else if (m === 'PATCH' && r.length === 2) {
+        if (party.leader !== me.name) return err(res, 403, 'leader only');
+        if (body.mode) party.mode = String(body.mode).slice(0, 32);
+        if ([1, 2, 3, 4].includes(body.size)) party.size = body.size;
+        if (body.fill !== undefined) party.fill = !!body.fill;
+      } else return err(res, 404, 'unknown party action');
+      store.save(); return send(res, 200, partyPub(party));
+    }
+
+    if (m === 'POST' && joined === 'creative') {
+      const title = String(body.title || '').trim().slice(0, 60);
+      const data = body.data ?? body.code;
+      if (!title || data === undefined) return err(res, 400, 'title and data required');
+      if (JSON.stringify(data).length > 200000) return err(res, 413, 'island too big (200KB)');
+      const code = id(4) + '-' + id(2);
+      db.creative[code] = { code, id: code, title, author: me.name, data, plays: 0, likes: [], created: now() };
+      store.save(); return send(res, 201, { code, id: code, title, author: me.name });
+    }
+    if (m === 'POST' && r[0] === 'creative' && r[1] && (r[2] === 'play' || r[2] === 'like')) {
+      const c = db.creative[r[1]]; if (!c) return err(res, 404, 'no such island');
+      if (r[2] === 'play') c.plays++; else if (!c.likes.includes(me.name)) c.likes.push(me.name);
+      store.save(); return send(res, 200, { code: c.code, plays: c.plays, likes: c.likes.length });
+    }
+
+    if (m === 'POST' && joined === 'rooms') {
+      const room = { id: id(5), mode: String(body.mode || 'br').slice(0, 32), host: me.name, players: [me.name], max: Math.min(100, Math.max(2, body.max | 0 || 20)), state: body.state || {}, seq: 0, created: now() };
+      db.rooms[room.id] = room; store.save(); return send(res, 201, roomPub(room));
+    }
+    if (r[0] === 'rooms' && r[1]) {
+      const room = db.rooms[r[1]]; if (!room) return err(res, 404, 'no such room');
+      const act = r[2];
+      if (m === 'GET' && act === 'events') {
+        res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive', 'access-control-allow-origin': cors });
+        res.write(`event: state\ndata: ${JSON.stringify(roomPub(room))}\n\n`);
+        if (!sse.has(room.id)) sse.set(room.id, new Set());
+        sse.get(room.id).add(res);
+        const ping = setInterval(() => { try { res.write(': ping\n\n'); } catch {} }, 25000);
+        req.on('close', () => { clearInterval(ping); sse.get(room.id)?.delete(res); });
+        return;
+      }
+      if (m === 'GET' && !act) return send(res, 200, roomPub(room));
+      if (m === 'POST' && act === 'join') {
+        if (room.players.length >= room.max && !room.players.includes(me.name)) return err(res, 409, 'room full');
+        if (!room.players.includes(me.name)) room.players.push(me.name);
+      } else if (m === 'POST' && act === 'leave') {
+        room.players = room.players.filter(x => x !== me.name);
+        if (!room.players.length) { delete db.rooms[room.id]; store.save(); return send(res, 200, { ok: true }); }
+        if (room.host === me.name) room.host = room.players[0];
+      } else if (m === 'POST' && act === 'state') {
+        if (!room.players.includes(me.name)) return err(res, 403, 'not in room');
+        room.state = { ...room.state, [me.name]: body.state ?? null }; room.seq++;
+        store.save(); emit(room.id, 'state', roomPub(room));
+        return send(res, 200, { seq: room.seq });
+      } else return err(res, 404, 'unknown room action');
+      store.save(); emit(room.id, 'state', roomPub(room)); return send(res, 200, roomPub(room));
+    }
+    return err(res, 404, 'not found');
+  }
+
+  const server = http.createServer((req, res) => {
+    if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': cors, 'access-control-allow-headers': 'content-type,authorization', 'access-control-allow-methods': 'GET,POST,PATCH,PUT,DELETE,OPTIONS' }); return res.end(); }
+    if (!rate(req.socket.remoteAddress || '?')) return err(res, 429, 'rate limit');
+    const url = new URL(req.url, 'http://x');
+    let raw = '', big = false;
+    req.on('data', c => { raw += c; if (raw.length > 512000) { big = true; req.destroy(); } });
+    req.on('end', async () => {
+      if (big) return;
+      let body = {};
+      if (raw) { try { body = JSON.parse(raw); } catch { return err(res, 400, 'bad json'); } }
+      try { await route(req, res, url, body); } catch (e) { if (!res.headersSent) err(res, 500, String(e.message || e)); }
+    });
+  });
+  server.store = store;
+  return server;
+}
+let _handleServer = null;
+export const handle = (req, res) => { _handleServer = _handleServer || createServer(); _handleServer.emit('request', req, res); };
+
+function openapi() {
+  const paths = {};
+  const add = (p, method, summary, auth = true) => { paths[p] = paths[p] || {}; paths[p][method] = { summary, responses: { 200: { description: 'OK' } }, ...(auth ? { security: [{ bearer: [] }] } : {}) }; };
+  add('/health', 'get', 'Health + counts', false);
+  add('/api/poi', 'get', 'BR POI (Kopalnia Soli...)', false);
+  add('/api/emotes', 'get', 'Emotes', false);
+  add('/api/v1/auth/register', 'post', 'Register {name,password,display?} -> {token,user}', false);
+  add('/api/v1/auth/login', 'post', 'Login {name,password} -> {token,user}', false);
+  add('/api/v1/auth/logout', 'post', 'Logout');
+  add('/api/v1/me', 'get', 'My profile + friends + requests');
+  add('/api/v1/me/profile', 'patch', 'Patch {display,icon,level}');
+  add('/api/v1/me/save', 'get', 'Cloud save'); add('/api/v1/me/save', 'put', 'Cloud save {save}');
+  add('/api/v1/players/{name}', 'get', 'Public profile', false);
+  add('/api/v1/friends', 'get', 'Friends + requests');
+  for (const a of ['request', 'accept', 'decline', 'remove']) add('/api/v1/friends/' + a, 'post', 'Friend ' + a + ' {name}');
+  add('/api/v1/party', 'post', 'Create party {mode,size:1-4,fill}');
+  add('/api/v1/party/mine', 'get', 'My parties + invites');
+  add('/api/v1/party/{id}', 'get', 'Party'); add('/api/v1/party/{id}', 'patch', 'Leader: {mode,size,fill}');
+  for (const a of ['invite', 'join', 'leave', 'ready', 'kick']) add('/api/v1/party/{id}/' + a, 'post', 'Party ' + a);
+  add('/api/v1/creative', 'get', 'Discover islands', false); add('/api/v1/creative', 'post', 'Publish island {title,data}');
+  add('/api/v1/creative/{code}', 'get', 'Island', false);
+  add('/api/v1/creative/{code}/play', 'post', 'Count play'); add('/api/v1/creative/{code}/like', 'post', 'Like');
+  add('/api/v1/rooms', 'get', 'Rooms', false); add('/api/v1/rooms', 'post', 'Create room {mode,max}');
+  add('/api/v1/rooms/{id}', 'get', 'Room state');
+  for (const a of ['join', 'leave', 'state']) add('/api/v1/rooms/{id}/' + a, 'post', 'Room ' + a);
+  add('/api/v1/rooms/{id}/events', 'get', 'SSE state stream');
+  return { openapi: '3.0.3', info: { title: 'Pawverse API', version: '1.0.0', description: 'Konta, friends, party, creative, multiplayer. Bearer token z /auth/login.' }, servers: [{ url: '/' }], components: { securitySchemes: { bearer: { type: 'http', scheme: 'bearer' } } }, paths };
+}
+function docsHtml() {
+  return `<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pawverse API</title><style>body{font-family:system-ui;background:#10131f;color:#fff;margin:0;padding:24px}h1{font-style:italic}code{background:#ffffff22;padding:2px 6px;border-radius:6px}a{color:#ffd60a}.card{background:#ffffff14;border-radius:16px;padding:16px;margin:12px 0;line-height:1.6}</style>
+<h1>PAWVERSE API 🐾</h1><p>Konta, friends, party, creative, multiplayer. Jak Epic, tylko paw.</p>
+<div class="card"><b>Start:</b> <code>POST /api/v1/auth/register</code> {name,password} → token, potem <code>Authorization: Bearer …</code></div>
+<div class="card"><a href="/openapi.json">/openapi.json</a> · <a href="/health">/health</a> · <a href="/api/poi">/api/poi</a></div>
+<div class="card">Friends <code>/api/v1/friends/request</code> · Party <code>/api/v1/party</code> · Creative <code>/api/v1/creative</code> · Rooms+SSE <code>/api/v1/rooms/{id}/events</code></div></html>`;
+}
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const port = +(process.env.PORT || 8787), host = process.env.HOST || '0.0.0.0';
+  createServer().listen(port, host, () => console.log(`pawverse-api http://${host}:${port} docs=/docs openapi=/openapi.json`));
+}

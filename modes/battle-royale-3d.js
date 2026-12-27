@@ -213,8 +213,8 @@ function animateChar(g,t,speed,aiming=false){
 
 // Fortnite emotes: V / 💃 = wheel, model dances + music, move/fire/jump cancels.
 let emoteId=null,emoteStart=0,emoteYaw=0;
-function startEmote(id){emoteId=id;emoteStart=elapsed;emoteYaw=player.mesh.rotation.y;const em=window.PawEmotes?PawEmotes.byId(id):null;banner('💃 '+(em?em.name:id)+' 🎵',40000);}
-function stopEmote(){if(!emoteId)return;emoteId=null;banner('',1);if(window.PawEmotes)PawEmotes.stop();
+function startEmote(id){emoteId=id;emoteStart=elapsed;emoteYaw=player.mesh.rotation.y;const em=window.PawEmotes?PawEmotes.byId(id):null;const dl=$('dancelabel');if(dl){dl.hidden=false;dl.textContent='💃 '+(em?em.name:id)+' 🎵';}}
+function stopEmote(){if(!emoteId)return;emoteId=null;const dl=$('dancelabel');if(dl)dl.hidden=true;if(window.PawEmotes)PawEmotes.stop();
  player.mesh.scale.set(1,1,1);player.mesh.rotation.z=0;}
 function toggleEmoteWheel(){if(!window.PawEmotes||player.phase!=='ground')return;
  if(PawEmotes.wheelOpen()){PawEmotes.closeWheel();return;}

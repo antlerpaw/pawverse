@@ -1,0 +1,7 @@
+services:
+  pawverse-api:
+    build: { context: ../.., dockerfile: api/deploy/Dockerfile }
+    ports: ["8787:8787"]
+    volumes: ["pawverse-data:/data"]
+    restart: unless-stopped
+volumes: { pawverse-data: {} }

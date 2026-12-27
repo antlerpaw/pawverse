@@ -1,0 +1,11 @@
+[Unit]
+Description=Pawverse API
+After=network.target
+[Service]
+WorkingDirectory=/opt/pawverse
+ExecStart=/usr/bin/node api/server.mjs
+Environment=PORT=8787 HOST=127.0.0.1 DATA_DIR=/var/lib/pawverse CORS_ORIGIN=https://antlerpaw.github.io
+Restart=always
+User=pawverse
+[Install]
+WantedBy=multi-user.target
