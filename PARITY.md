@@ -165,3 +165,12 @@ aquarium-night-round, balloon-repair-loft, cheese-cave-tasting,
 locksmith-key-wall, icebreaking-tug-channel, 406 total, 210 new era,
 196 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm 2026-12-27 21:13: Snake +6 new mechanics (hc-011257 to
+hc-011262, parchmentherse, besombind, wheeltyre, netmend, rushlight,
+saddlestitch), 11,262 total, 235 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 22: bird-ringing-dawn,
+glacier-core-camp, noodle-alley-last-bowl, kawaii-sfx-studio-finale,
+fire-station-night-watch, botanical-glasshouse-round, 406 total, 216 new era,
+190 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
