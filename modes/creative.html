@@ -23,44 +23,52 @@ canvas{width:100%;aspect-ratio:3/2;background:linear-gradient(#38bdf8,#bae6fd 55
 <label>TEMPLATE</label><select id="template"><option value="coin-run">🪙 Coin Run</option><option value="deer-dash">🦌 Deer Dash</option><option value="bone-build">🦴 Bone Build</option></select>
 <div class="tools" id="tools"></div><div id="grid" aria-label="mode editor grid"></div>
 <label>PAWLANG SCRIPT · VERSE-LIKE</label><textarea id="script" spellcheck="false"></textarea>
-<p class="small">Events: when start / collect coin / collect bone / hit deer / timer N / win. Actions: message, score, goal, gravity, speed.</p>
-<div class="tools"><button class="act primary" id="play">▶ PLAYTEST</button><button class="act primary" id="publish">PUBLISH TO DISCOVER</button><button class="act" id="export">EXPORT CODE</button><button class="act" id="import">IMPORT CODE</button></div>
+<p class="small">Devices: 🚩 checkpoint 💖 heart 🪙 coin 🦌 deer. Events: start/jump/checkpoint/collect coin|bone|heart/hit deer/timer N/win. Actions: message, banner, score, goal, gravity, speed, spawn coin|bone|deer|heart, teleport start, music paw|rave|calm|off, time N.</p>
+<div class="tools"><button class="act" id="undo">↩ UNDO</button><button class="act" id="redo">↪ REDO</button><button class="act" data-snip="checkpoint">+ checkpoint</button><button class="act" data-snip="spawn">+ spawn</button><button class="act" data-snip="music">+ music</button></div><div class="tools"><button class="act primary" id="play">▶ PLAYTEST</button><button class="act primary" id="publish">PUBLISH TO DISCOVER</button><button class="act" id="export">EXPORT CODE</button><button class="act" id="import">IMPORT CODE</button></div>
 <p id="msg" role="status"></p><label>IMPORT / EXPORT CODE</label><textarea id="code" style="min-height:80px" placeholder="Paste a PawCreative code"></textarea></section>
 <aside><section class="card"><h2>PLAYTEST</h2><canvas id="game" width="720" height="480"></canvas><p class="small" id="hud">Score 0 · Coins 0 · WASD / arrows / touch</p><div class="pad"><button data-k="left">◀</button><button data-k="jump">▲</button><button data-k="right">▶</button></div></section>
 <section class="card" style="margin-top:16px"><h2>MY PUBLISHED MODES</h2><div class="mine" id="mine"></div></section></aside>
 </main>
 <script type="module">
-import{defaultMode,validateMode,compileScript,loadModes,publishMode,encodeMode,decodeMode,TEMPLATES}from'./creative-core.js';
-const $=id=>document.getElementById(id);let mode=defaultMode(),tool='#',playing=null;
-const icons={'.':'','#':'🧱',C:'🪙',B:'🦴',D:'🦌',S:'🐶',G:'🐾'};
+import{defaultMode,validateMode,compileScript,loadModes,publishMode,encodeMode,decodeMode,TEMPLATES,bumpStat,modeStats}from'./creative-core.js';
+const $=id=>document.getElementById(id);let mode=defaultMode(),tool='#',playing=null,hist=[],future=[];
+const icons={'.':'','#':'🧱',C:'🪙',B:'🦴',D:'🦌',S:'🐶',G:'🐾',T:'🚩',H:'💖'};const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('tools').innerHTML=Object.entries(icons).map(([k,v])=>`<button data-tool="${k}" class="${k===tool?'on':''}">${v||'⌫'} ${k}</button>`).join('');
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('on',x===b))});
 function sync(){$('title').value=mode.title;$('author').value=mode.author;$('template').value=mode.template;$('script').value=mode.script;drawGrid();drawMine()}
 function collect(){mode={...mode,title:$('title').value,author:$('author').value,template:$('template').value,script:$('script').value,icon:TEMPLATES[$('template').value].icon,color:TEMPLATES[$('template').value].color,desc:TEMPLATES[$('template').value].desc};return mode}
 function drawGrid(){$('grid').innerHTML=mode.grid.map((r,y)=>[...r].map((c,x)=>`<button class="cell" data-t="${c}" data-x="${x}" data-y="${y}" aria-label="tile ${x} ${y} ${c}">${icons[c]}</button>`).join('')).join('');
- document.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{const x=+b.dataset.x,y=+b.dataset.y;let g=mode.grid.map(r=>[...r]);
+ document.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{hist.push(JSON.stringify(mode.grid));future=[];const x=+b.dataset.x,y=+b.dataset.y;let g=mode.grid.map(r=>[...r]);
   if(tool==='S'||tool==='G')g=g.map(r=>r.map(c=>c===tool?'.':c));g[y][x]=tool;mode.grid=g.map(r=>r.join(''));drawGrid()})}
 $('template').onchange=()=>{const keep={title:$('title').value,author:$('author').value};mode={...defaultMode($('template').value),...keep};sync();start()};
-function drawMine(){const all=loadModes();$('mine').innerHTML=all.length?all.map(m=>`<button data-id="${m.id}" style="background:linear-gradient(120deg,${m.color},#0b1226)"><b>${m.icon} ${m.title}</b><br><span class="small">by ${m.author} · tap to edit/play</span></button>`).join(''):'<p class="small">Nothing published yet.</p>';
+function drawMine(){const all=loadModes();$('mine').innerHTML=all.length?all.map(m=>`<button data-id="${m.id}" style="background:linear-gradient(120deg,${m.color},#0b1226)"><b>${esc(m.icon)} ${esc(m.title)}</b><br><span class="small">by ${esc(m.author)} · ▶ ${modeStats(m).plays} · 🏆 ${modeStats(m).wins} · tap to edit/play</span></button>`).join(''):'<p class="small">Nothing published yet.</p>';
  document.querySelectorAll('#mine button').forEach(b=>b.onclick=()=>{mode=loadModes().find(m=>m.id===b.dataset.id);sync();start()})}
 function runEvent(name){if(!playing)return;for(const r of playing.rules.filter(r=>r.event===name))for(const a of r.actions){
  if(a.kind==='message')$('msg').textContent=a.arg.slice(1,-1);if(a.kind==='score')playing.score+=+a.arg;
  if(a.kind==='gravity')playing.gravity=+a.arg;if(a.kind==='speed')playing.speed=+a.arg;
- if(a.kind==='goal'){const[k,v]=a.arg.split(' ');playing.goal={k,v:+v}}}}
+ if(a.kind==='goal'){const[k,v]=a.arg.split(' ');playing.goal={k,v:+v}}
+ if(a.kind==='banner')$('msg').textContent='🚩 '+a.arg.slice(1,-1);
+ if(a.kind==='spawn'){const t={coin:'C',bone:'B',deer:'D',heart:'H'}[a.arg];const gx=Math.min(11,Math.floor(playing.x/60)+2),gy=Math.max(0,Math.floor(playing.y/60));let g=mode.grid.map(r=>[...r]);if(g[gy][gx]==='.')g[gy][gx]=t;mode.grid=g.map(r=>r.join(''));drawGrid()}
+ if(a.kind==='teleport'){playing.x=68;playing.y=364;playing.vy=0}
+ if(a.kind==='music')$('msg').textContent='🎵 '+a.arg;
+ if(a.kind==='time')playing.limit=+a.arg}}
 function start(){collect();const errs=validateMode(mode);if(errs.length){$('msg').textContent='Fix: '+errs.join('; ');return}
  let sx=1,sy=6;mode.grid.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='S'){sx=x;sy=y}}));
  playing={x:sx*60+8,y:sy*60+4,vx:0,vy:0,score:0,coins:0,bones:0,time:0,got:new Set(),rules:compileScript(mode.script).rules,gravity:.7,speed:3.6,goal:null,won:false,keys:{}};
- runEvent('start');requestAnimationFrame(tick)}
+ if(mode.id)bumpStat(mode.id,'plays');runEvent('start');requestAnimationFrame(tick)}
 function solid(x,y){const gx=Math.floor(x/60),gy=Math.floor(y/60);return gy>=8||mode.grid[gy]?.[gx]==='#'}
 function tick(){if(!playing)return;const p=playing;p.time+=1/60;if(Math.abs(p.time%1)<.02)runEvent('timer '+Math.floor(p.time));
  p.vx=(p.keys.right?p.speed:0)-(p.keys.left?p.speed:0);p.vy+=p.gravity;
- if(p.keys.jump&&solid(p.x+22,p.y+48)){p.vy=-11;p.keys.jump=false}
+ if(p.keys.jump&&solid(p.x+22,p.y+48)){p.vy=-11;p.keys.jump=false;runEvent('jump')}
  p.x=Math.max(0,Math.min(676,p.x+p.vx));p.y+=p.vy;if(solid(p.x+22,p.y+46)){p.y=Math.floor((p.y+46)/60)*60-46;p.vy=0}
  const gx=Math.floor((p.x+22)/60),gy=Math.floor((p.y+24)/60),c=mode.grid[gy]?.[gx],key=gx+','+gy;
  if((c==='C'||c==='B')&&!p.got.has(key)){p.got.add(key);if(c==='C'){p.coins++;runEvent('collect coin')}else{p.bones++;runEvent('collect bone')}}
+ if(c==='T'&&!p.got.has('t'+key)){p.got.add('t'+key);runEvent('checkpoint')}
+ if(c==='H'&&!p.got.has(key)){p.got.add(key);p.score+=30;runEvent('collect heart')}
  if(c==='D'&&!p.got.has('d'+key)){p.got.add('d'+key);runEvent('hit deer')}
- if(c==='G'&&!p.won&&(!p.goal||(p.goal.k==='coins'?p.coins>=p.goal.v:p.score>=p.goal.v))){p.won=true;p.score+=100;runEvent('win');$('msg').textContent='🏆 WIN! Score '+p.score}
+ if(c==='G'&&!p.won&&(!p.goal||(p.goal.k==='coins'?p.coins>=p.goal.v:p.score>=p.goal.v))){p.won=true;p.score+=100;if(mode.id)bumpStat(mode.id,'wins');runEvent('win');$('msg').textContent='🏆 WIN! Score '+p.score}
  draw();$('hud').textContent=`Score ${p.score} · Coins ${p.coins} · Bones ${p.bones} · ${Math.floor(p.time)}s${p.goal?' · Goal '+p.goal.k+' '+p.goal.v:''}`;
+ if(p.limit&&p.time>p.limit&&!p.won){p.won=true;runEvent('lose');$('msg').textContent='⏰ TIME UP'}
  if(!p.won)requestAnimationFrame(tick)}
 function draw(){const ctx=$('game').getContext('2d');ctx.clearRect(0,0,720,480);
  mode.grid.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#'){ctx.fillStyle='#65a30d';ctx.fillRect(x*60,y*60,60,60);ctx.fillStyle='#92400e';ctx.fillRect(x*60,y*60+38,60,22)}
@@ -70,6 +78,9 @@ const keymap={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'ju
 addEventListener('keydown',e=>{if(playing&&keymap[e.key]){playing.keys[keymap[e.key]]=true;e.preventDefault()}});
 addEventListener('keyup',e=>{if(playing&&keymap[e.key])playing.keys[keymap[e.key]]=false});
 document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=()=>playing&&(playing.keys[b.dataset.k]=true);b.onpointerup=b.onpointerleave=()=>playing&&(playing.keys[b.dataset.k]=false)});
+$('undo').onclick=()=>{if(hist.length){future.push(JSON.stringify(mode.grid));mode.grid=JSON.parse(hist.pop());drawGrid()}};
+$('redo').onclick=()=>{if(future.length){hist.push(JSON.stringify(mode.grid));mode.grid=JSON.parse(future.pop());drawGrid()}};
+document.querySelectorAll('[data-snip]').forEach(b=>b.onclick=()=>{const sn={checkpoint:'\nwhen checkpoint:\n  banner "Checkpoint!"\n  score +5',spawn:'\nwhen collect coin:\n  spawn bone',music:'\nwhen start:\n  music rave'}[b.dataset.snip];$('script').value+=sn});
 $('play').onclick=start;
 $('publish').onclick=()=>{try{mode=publishMode(collect());$('msg').textContent='✅ Published! Find it in Discover > BY CREATORS.';drawMine()}catch(e){$('msg').textContent='Fix: '+e.message}};
 $('export').onclick=()=>{$('code').value=encodeMode(collect());$('msg').textContent='Code ready to share.'};

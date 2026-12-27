@@ -7,3 +7,8 @@ test('publish local + discover storage + code roundtrip',()=>{const s=store();co
 test('editor + lobby integration',()=>{const html=fs.readFileSync(new URL('../modes/creative.html',import.meta.url),'utf8');const lobby=fs.readFileSync(new URL('../modes/lobby.html',import.meta.url),'utf8');
  for(const x of['CREATE A MODE','PLAYTEST','PUBLISH TO DISCOVER','PAWLANG SCRIPT'])assert.ok(html.includes(x),x);
  for(const x of['data-tab="create"','BY CREATORS','creatorShelf','creative.html?play='])assert.ok(lobby.includes(x),x)});
+test('devices + Verse actions',async()=>{const{compileScript:cs,DEVICES,bumpStat,modeStats}=await import('../modes/creative-core.js');
+ assert.ok(DEVICES.T&&DEVICES.H);
+ assert.deepEqual(cs('when checkpoint:\n banner "Hi"\n spawn coin\n teleport start\n music rave\n time 90').errors,[]);
+ assert.ok(cs('when start:\n spawn dragon').errors.length);
+ const s=store();bumpStat('x','plays',s);assert.equal(modeStats({id:'x'},s).plays,1)});
