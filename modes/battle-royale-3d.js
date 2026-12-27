@@ -153,6 +153,12 @@ const weapon=()=>player.weapons[player.wi];
 const _lo=window.PawLocker?PawLocker.colors():{};const _load=window.PawLocker?PawLocker.loadout():{};
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,_hex(_lo.trail,0xec4899),1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
 player.mesh.position.copy(player.pos);
+// Cosmetics in-scene: wrap recolors blaster, pickaxe on back, trail ribbon.
+try{const _gun=player.mesh.userData.parts.gun;_gun.children.forEach(m=>{if(m.material)m.material=mat(_hex(_lo.wrap,0xec4899))});
+const _pick=new THREE.Group();_pick.position.set(-.55,2.1,-.45);_pick.rotation.z=.7;player.mesh.add(_pick);
+cyl(_pick,0,0,0,.05,.05,1.5,_hex(_lo.banner,0xf59e0b),8);box(_pick,0,.8,0,1.1,.16,.16,_hex(_lo.trail,0x38bdf8));
+ball(_pick,0,.8,0,.22,_hex(_lo.accent,0xec4899));}catch(e){}
+const trailPts=[];const trailLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:_hex(_lo.trail,0xec4899)}));scene.add(trailLine);
 const botNames=['debil','pedał','osaka','jelen','łapa','chmura','kintsugi','aura','paw','szyszka','mgła','błysk','sarna','rogacz','śnieżka','piorun','kotka','lisica','wydra'];
 const bots=[];
 for(let i=0;i<19;i++){
@@ -208,9 +214,21 @@ const MAT_CAP=500,BUILD_COST=10;
 function cycleMat(){const k=Object.keys(MATS);player.mat=k[(k.indexOf(player.mat)+1)%3];banner('material '+player.mat+' '+player.mats[player.mat],700);updateHUD()}
 const BUILD_MODES=['wall','ramp','floor','roof'];
 function cycleBuild(){buildMode=BUILD_MODES[(BUILD_MODES.indexOf(buildMode)+1)%BUILD_MODES.length];$('mode').textContent=buildMode.toUpperCase();banner('build: '+buildMode,600)}
+const GRID=5.2,LEVEL=3.42;
+const snapGrid=v=>Math.round(v/GRID)*GRID;
+function buildKey(x,y,z,mode){return [Math.round(x/GRID),Math.round(y/LEVEL),Math.round(z/GRID),mode].join(':')}
+function hasSupport(x,y,z){if(y<LEVEL*.5)return true; // ground support
+ return builds.some(b=>Math.abs(b.y-(y-LEVEL))<1.2&&Math.hypot(b.x-x,b.z-z)<GRID*1.45)||builds.some(b=>Math.abs(b.y-y)<1.2&&Math.hypot(b.x-x,b.z-z)<GRID*1.05)}
+function collapseUnsupported(){let fell=0,again=true;while(again){again=false;
+ for(let i=builds.length-1;i>=0;i--){const b=builds[i];if(!hasSupport(b.x,b.y,b.z)){scene.remove(b.mesh);builds.splice(i,1);fell++;again=true}}}
+ if(fell)banner('unsupported build collapsed x'+fell,900);return fell}
 function placeBuild(owner,pos,yawv,mode,matName='wood'){const M=MATS[matName];
   const f=V3(Math.sin(yawv),0,Math.cos(yawv));
-  const p=pos.clone().addScaledVector(f,3.4);p.y=pos.y;
+  const raw=pos.clone().addScaledVector(f,3.4);
+  const p=V3(snapGrid(raw.x),Math.round(pos.y/LEVEL)*LEVEL,snapGrid(raw.z)); // grid-snap builds
+  const key=buildKey(p.x,p.y,p.z,mode);
+  if(builds.some(b=>b.key===key))return null; // dedupe same cell
+  if(!hasSupport(p.x,p.y,p.z))return null; // support rule
   const mesh=new THREE.Group();mesh.position.set(p.x,p.y,p.z);mesh.rotation.y=-yawv;scene.add(mesh);
   const tiles=Array(9).fill(true),tileMeshes=[];
   if(mode==='wall'||mode==='floor'){
@@ -230,13 +248,15 @@ function placeBuild(owner,pos,yawv,mode,matName='wood'){const M=MATS[matName];
     box(mesh,0,.12,0,5.35,.24,5.35,M.color);
   }else{const ramp=box(mesh,0,1.55,0,5.2,.35,6.4,M.color);ramp.rotation.x=.48;tileMeshes.push(ramp);
     for(let i=-2;i<=2;i++)box(mesh,i*.95,1.77,0,.16,.14,6.2,0x7a4a2b);}
-  const b={mesh,x:p.x,z:p.z,y:p.y,r:mode==='wall'?2.2:.4,hp:M.hp*.25,maxHp:M.hp,buildT:0,buildDur:M.build,mat:matName,edited:false,tiles,tileMeshes,mode,yaw:yawv,owner};mesh.scale.y=.25;
+  const b={mesh,key,x:p.x,z:p.z,y:p.y,r:mode==='wall'?2.2:.4,hp:M.hp*.25,maxHp:M.hp,buildT:0,buildDur:M.build,mat:matName,edited:false,tiles,tileMeshes,mode,yaw:yawv,owner};mesh.scale.y=.25;
   builds.push(b);return b;
 }
 function buildWall(){
   if(!player.alive||player.phase!=='ground')return;
   if(player.mats[player.mat]<BUILD_COST)return banner('need '+player.mat+' - harvest!',900);
-  player.mats[player.mat]-=BUILD_COST;placeBuild('cwel',player.pos,yaw,buildMode,player.mat);beep(180,.07,'square');updateHUD();
+  const placed=placeBuild('cwel',player.pos,yaw,buildMode,player.mat);
+  if(!placed)return banner('blocked / unsupported / duplicate cell',700);
+  player.mats[player.mat]-=BUILD_COST;beep(180,.07,'square');updateHUD();return placed;
 }
 function nearestOwnBuild(maxD=8,damagedOnly=false){
   let best=null,bd=maxD;
@@ -350,8 +370,8 @@ joyEl.addEventListener('pointerup',endJoy);joyEl.addEventListener('pointercancel
 function hold(id,on,off){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();on()});el.addEventListener('pointerup',()=>off&&off());el.addEventListener('pointerleave',()=>off&&off())}
 hold('shoot',()=>firing=true,()=>firing=false);
 hold('aim',()=>aiming=true,()=>aiming=false);
-hold('build',()=>buildWall());
-hold('mode',()=>cycleBuild());hold('mat',()=>cycleMat());hold('edit',()=>editBuild());hold('repair',()=>repairBuild());const _ed=$('editDone');if(_ed)_ed.onclick=closeEdit;const _er=$('editReset');if(_er)_er.onclick=resetEdit;const weakEl=$('weak');if(weakEl)weakEl.addEventListener('pointerdown',e=>{e.preventDefault();harvest(true)});hold('swap',()=>swapWeapon());hold('pick',()=>harvest());
+let turboBuild=null;hold('build',()=>{buildWall();turboBuild=setInterval(buildWall,180)},()=>clearInterval(turboBuild)); // turbo-build hold
+hold('mode',()=>cycleBuild());hold('mat',()=>cycleMat());hold('edit',()=>editBuild());hold('repair',()=>repairBuild());const _ed=$('editDone');if(_ed)_ed.onclick=closeEdit;const _er=$('editReset');if(_er)_er.onclick=resetEdit;const weakEl=$('weak');if(weakEl)weakEl.addEventListener('pointerdown',e=>{e.preventDefault();harvest(true)});hold('swap',()=>swapWeapon());let turboPick=null;hold('pick',()=>{harvest();turboPick=setInterval(()=>harvest(),320)},()=>clearInterval(turboPick));
 hold('jump',()=>jump());
 
 let vy=0,grounded=true;
@@ -435,7 +455,7 @@ function shoot(){
       const to=V3(b.x-origin.x,0,b.z-origin.z).normalize();
       if(d<w.range&&dir.angleTo(to)<.16&&(!best||d<origin.distanceTo(best.pos))){hitBuild=b;break}}
     if(hitBuild){end=V3(hitBuild.x,origin.y,hitBuild.z);hitBuild.hp-=w.dmg;
-      if(hitBuild.hp<=0){scene.remove(hitBuild.mesh);builds.splice(builds.indexOf(hitBuild),1);banner('build broken!',600)}}
+      if(hitBuild.hp<=0){scene.remove(hitBuild.mesh);builds.splice(builds.indexOf(hitBuild),1);banner('build broken!',600);collapseUnsupported()}}
     else if(best){
       end=best.pos.clone().add(V3(rand(-.25,.25),rand(1.5,2.35),rand(-.25,.25)));
       const dist=origin.distanceTo(best.pos);
@@ -565,6 +585,7 @@ requestAnimationFrame(frame);
     else player.pos.y+=(gh-player.pos.y)*Math.min(1,dt*14); // walk up ramps/floors
   }
   player.mesh.position.copy(player.pos);glider.visible=player.phase==='fall';
+  if(player.phase==='ground'&&ml>.05){trailPts.push(player.pos.clone().add(V3(0,.4,0)));if(trailPts.length>42)trailPts.shift();trailLine.geometry.setFromPoints(trailPts)}
   animateChar(player.mesh,elapsed,ml*speed,aiming||firing);
   if(firing)shoot();
 
@@ -644,7 +665,7 @@ if(new URLSearchParams(location.search).get('demo')==='br'){
   player.phase='ground';player.pos.set(0,0,13);yaw=Math.PI;player.mats={wood:200,brick:200,metal:200};
   placeBuild('cwel',V3(-4.5,0,-1),0,'roof','brick');placeBuild('cwel',V3(3.5,0,-1),0,'wall','wood');
   const w=builds[1];w.hp=w.maxHp*.4;w.tiles[4]=false;w.tiles[7]=false;applyEdit(w);builds.forEach(b=>{b.buildT=b.buildDur;b.mesh.scale.y=1;b.hp=Math.max(b.hp,b.maxHp*.4)});builds[0].hp=builds[0].maxHp;
-  const sd=spawnSupplyDrop(0,-9);sd.pos.y=11;sd.mesh.position.copy(sd.pos);
+  const sd=spawnSupplyDrop(0,-9);sd.pos.y=11;sd.mesh.position.copy(sd.pos);bus.visible=false;banner('BR demo: grid builds + cosmetics',3000);$('prompt').textContent='BUILD hold=turbo · PICK hold=harvest';updateHUD();
 }
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy};
+window.__br3d={player,bots,loot,builds,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy};

@@ -30,3 +30,7 @@ test('lobby item shop featured daily timer 3D skin preview',()=>{
  const shop=fs.readFileSync(new URL('../shop.js',import.meta.url),'utf8');
  for(const k of['FEATURED','DAILY','preserve-3d'])assert.ok(shop.includes(k),k);
 });
+
+test('BR grid-snap support turbo cosmetics',()=>{
+ for(const k of['GRID=5.2','snapGrid','buildKey','hasSupport','collapseUnsupported','unsupported build collapsed','turbo-build','turboPick','Cosmetics in-scene','trailLine','dedupe same cell'])assert.ok(js.includes(k),k);
+});
