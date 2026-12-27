@@ -75,7 +75,7 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 </svg>
 <header><div class="logo">PAW<b>VERSE</b></div>
 <nav id="tabs">
-<button data-tab="play" class="on">PLAY</button><button data-tab="shop">SHOP</button><button data-tab="locker">LOCKER</button><button data-tab="pass">PASSES</button><button data-tab="quests">QUESTS</button><button data-tab="compete">COMPETE</button><button data-tab="career">CAREER</button>
+<button data-tab="play" class="on">PLAY</button><button data-tab="discover">DISCOVER</button><button data-tab="shop">SHOP</button><button data-tab="locker">LOCKER</button><button data-tab="pass">PASSES</button><button data-tab="quests">QUESTS</button><button data-tab="compete">COMPETE</button><button data-tab="career">CAREER</button>
 </nav><div class="sp"></div><span class="coins" id="coins"></span><div class="avatar" title="cwel">🐶</div></header>
 
 <aside id="news"><div class="art">🐾</div><div><b>SEASON PAW</b><p>Snake 11,214 modes. New lobby, shop and pass live.</p></div></aside>
@@ -87,7 +87,7 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 <div id="level"><div id="lvlring"><span id="lvl">1</span></div><div><b id="lvltext"></b><div class="bar"><i id="xpfill"></i></div><span class="small" id="xptext"></span></div></div>
 
 <nav id="homebar" aria-label="modes">
-<a class="on" href="battle-royale.html" title="Battle Royale Paw">🏝️</a><a href="../snake/" title="Snake 3D">🐍</a><a href="../puppy/" title="Puppygirl">🦌</a><a href="rocket-paw.html" title="Rocket Paw">🚗</a><a href="hybrid.html" title="Hybrid">🧬</a><a href="../pawlang/" title="PawLang">⌨️</a>
+<a class="on" href="battle-royale.html" title="Battle Royale Paw">🏝️</a><a href="../snake/" title="Snake 3D">🐍</a><a href="../puppy/" title="Puppygirl">🐶</a><a href="rocket-paw.html" title="Rocket Paw">🚗</a><a href="hybrid.html" title="Hybrid">🧬</a><a href="../pawlang/" title="PawLang">⌨️</a>
 </nav>
 
 <section id="mode"><div class="panel">
@@ -101,15 +101,15 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 <script>
 const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins??300;S.owned=S.owned||['pink'];S.equipped=S.equipped||'pink';S.claimed=S.claimed||[];
 const save=()=>localStorage.setItem('pawverse',JSON.stringify(S));
-const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0],['mint','Mint Puppy','🐕','#34d399',200],['gold','Gold Deer','🦌','#f59e0b',500],['void','Void Osaka','🐱','#7c3aed',800],['bone','Bone Pickaxe','🦴','#e7e5e4',150],['antler','Antler Glider','🪽','#38bdf8',350],['kintsugi','Kintsugi Wrap','🏺','#d97706',400],['aura','Aura Emote','✨','#a855f7',250]];
+const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0],['mint','Mint Puppy','🐕','#34d399',200],['gold','Gold Deer','🦌','#f59e0b',500],['void','Void Osaka','☁️','#7c3aed',800],['bone','Bone Pickaxe','🦴','#e7e5e4',150],['antler','Antler Glider','🪽','#38bdf8',350],['kintsugi','Kintsugi Wrap','🏺','#d97706',400],['aura','Aura Emote','✨','#a855f7',250]];
 const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7+a[0].length*13)%9)-((day*7+b[0].length*13)%9)).slice(0,6);
 const MODES=[['BATTLE ROYALE PAW','Build - Solo - Fill','battle-royale.html'],['ZERO BUILD PAW','No building - overshield','battle-royale.html?zero=1'],['SNAKE 3D','11,214 handcrafted modes','../snake/'],['PUPPYGIRL VS JELENIE','406 modes','../puppy/'],['ROCKET PAW','Car soccer 3D','rocket-paw.html'],['HYBRID PAW','Snake x puppygirl 3D','hybrid.html']];
 let modeIx=0;
 function char(kind,main){
  const skin=(ITEMS.find(i=>i[0]===S.equipped)||ITEMS[0])[3];
- const body=main?skin:{deer:'#b45309',novel:'#334155',cat:'#a78bfa'}[kind];
+ const body=main?skin:{deer:'#b45309',novel:'#334155',cloud:'#a78bfa',puppy:'#ec4899'}[kind];
  const ears=kind==='deer'?'<path d="M52 44 Q30 8 18 16 M148 44 Q170 8 182 16" stroke="#92400e" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="52" cy="48" r="15" fill="#d97706"/><circle cx="148" cy="48" r="15" fill="#d97706"/>'
-  :kind==='cat'?'<path d="M58 58 L48 18 L88 42 M142 58 L152 18 L112 42Z" fill="'+body+'"/>'
+  :kind==='cloud'?'<g fill="#eaf6ff"><circle cx="62" cy="42" r="24"/><circle cx="100" cy="28" r="30"/><circle cx="138" cy="42" r="24"/><rect x="52" y="38" width="96" height="30" rx="15"/></g>'
   :'<ellipse cx="50" cy="66" rx="20" ry="42" fill="'+body+'"/><ellipse cx="150" cy="66" rx="20" ry="42" fill="'+body+'"/>';
  return `<svg viewBox="0 0 200 260" role="img" aria-label="${kind}"><path d="M138 205 Q190 190 182 140" stroke="${body}" stroke-width="17" fill="none" stroke-linecap="round"/>
  <rect x="70" y="196" width="22" height="52" rx="10" fill="#1e3a8a"/><rect x="108" y="196" width="22" height="52" rx="10" fill="#1e3a8a"/>
@@ -119,12 +119,12 @@ function char(kind,main){
  <ellipse cx="100" cy="94" rx="13" ry="9" fill="#f472b6"/><path d="M84 110 Q100 122 116 110" stroke="#9f1239" stroke-width="5" fill="none" stroke-linecap="round"/>
  <circle cx="66" cy="96" r="10" fill="#fda4af"/><circle cx="134" cy="96" r="10" fill="#fda4af"/>
  ${kind==='novel'?'<rect x="128" y="150" width="42" height="54" rx="5" fill="#fde047"/>':''}
- ${main?'<path d="M52 34 Q100 2 148 34 L140 52 Q100 30 60 52Z" fill="#fde047"/>':''}</svg>`;
+ ${main?'<path d="M66 122 Q100 138 134 122" stroke="#ff2e88" stroke-width="10" fill="none"/><g fill="#ffd97d"><circle cx="88" cy="134" r="6"/><circle cx="88" cy="144" r="6"/><circle cx="112" cy="134" r="6"/><circle cx="112" cy="144" r="6"/><rect x="88" y="134" width="24" height="10" rx="5"/></g><path d="M52 34 Q100 2 148 34 L140 52 Q100 30 60 52Z" fill="#fde047"/>':''}</svg>`;
 }
 function party(){
- const rows=[['debil','deer','Not Ready',''],['cwel','puppy','Ready','main'],['pedał','novel','Not Ready',''],['osaka','cat','In Lobby','']];
+ const rows=[['debil','deer','Not Ready',''],['cwel','puppy','Ready','main'],['pedał','novel','Not Ready',''],['osaka','cloud','In Lobby','']];
  document.getElementById('party').innerHTML=rows.map(r=>`<div class="slot ${r[3]}"><div class="name">${r[0]}</div><div class="status">${r[2]}</div>${char(r[1],r[3]==='main')}<div class="pad"></div></div>`).join('');
- document.getElementById('friends').innerHTML=['🦌','📖','🐱','🐧','+'].map(e=>`<div class="avatar">${e}<i></i></div>`).join('');
+ document.getElementById('friends').innerHTML=['🦌','📖','☁️','🐧','+'].map(e=>`<div class="avatar">${e}<i></i></div>`).join('');
 }
 function render(){const xp=S.xp||0,lv=1+Math.floor(xp/200);
  lvl.textContent=lv;lvltext.textContent='LVL '+lv;coins.textContent='🪙 '+S.coins;
@@ -132,6 +132,7 @@ function render(){const xp=S.xp||0,lv=1+Math.floor(xp/200);
  xptext.textContent=(200-xp%200)+' XP to LVL '+(lv+1);party();save()}
 function cards(list,btn){return '<div class="grid">'+list.map(i=>`<div class="card"><div class="art" style="background:${i[3]}">${i[2]}</div><h3>${i[1]}</h3>${btn(i)}</div>`).join('')+'</div>'}
 const PANELS={
+ discover:()=>'<h2>DISCOVER PAWVERSE</h2><p class="small">One mega-metaverse to explore. Plaza is home, portals lead to districts, agents live here.</p><div class="grid">'+[['🐾 Plaza / World','../','Walk, talk, follow agents'],['🐍 Snake District','../snake/','11,214 modes'],['🐶 Puppygirl District','../puppy/','406 modes, bones'],['🏝️ Battle Royale','battle-royale.html','Drop, harvest, build'],['🚀 Rocket Paw','rocket-paw.html','Car soccer 3D'],['🌀 Hybrid','hybrid.html','Snake x puppygirl'],['🛏️ Bedwars','https://antlerpaw.github.io/bedwars/','District portal'],['☁️ Skyblock','https://antlerpaw.github.io/skyblock/','District portal'],['⛏️ PawCraft','https://antlerpaw.github.io/pawcraft/','District portal'],['🎵 Paw Rhythm','https://antlerpaw.github.io/paw-rhythm/','Music district']].map(d=>`<a class="card" href="${d[1]}" style="text-decoration:none;color:inherit"><h3>${d[0]}</h3><p>${d[2]}</p><b>ENTER ›</b></a>`).join('')+'</div>',
  shop:()=>`<h2>ITEM SHOP <span class="small">rotates daily - day ${day}</span></h2><p class="small" style="max-width:1100px;margin:auto">Cosmetic only. Paw Coins earned in game, no real money, no lootboxes.</p>`+cards(shop,i=>`<p>🪙 ${i[4]}</p><button ${S.owned.includes(i[0])||S.coins<i[4]?'disabled':''} onclick="buy('${i[0]}')">${S.owned.includes(i[0])?'OWNED':'BUY'}</button>`),
  locker:()=>'<h2>LOCKER</h2>'+cards(ITEMS.filter(i=>S.owned.includes(i[0])),i=>`<button onclick="equip('${i[0]}')">${S.equipped===i[0]?'EQUIPPED':'EQUIP'}</button>`),
  pass:()=>`<h2>PASSES</h2><p class="small">Six mode passes, free + premium with earned Paw Coins. No real money.</p><div class="tiers" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[['br','🏆 Battle Royale'],['music','🎵 Music'],['brick','🧱 Brick'],['snake','🐍 Snake'],['puppy','🐶 Puppygirl'],['rocket','🚀 Rocket']].map(([id,n])=>`<a class="tier" href="../?shop=pass&pass=${id}"><b>${n}</b><div>10 tiers</div>OPEN</a>`).join('')}</div>`,
