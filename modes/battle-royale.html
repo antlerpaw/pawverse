@@ -219,6 +219,38 @@ body.building #aim,body.building #buttons #reload{display:none!important}
 #mats span.pulse{animation:matpulse .35s}@keyframes matpulse{40%{transform:scale(1.28);border-color:#fde047}}
 .flymat{position:fixed;z-index:8;font-size:24px;pointer-events:none;text-shadow:0 2px 6px #000}
 @media(max-height:500px){#target{top:62%;width:min(300px,60vw)}.dmgnum{font-size:24px}.dmgnum.crit{font-size:36px}}
+
+/* Simple Fortnite HUD: minimap+HP top-left, mats top-right, joystick
+   bottom-left, quickbar bottom-center, FIRE right, rest contextual. */
+#top{justify-content:flex-start}
+#menu{position:static;width:38px;height:38px;font-size:17px;flex:none;pointer-events:auto}
+#map{order:2;width:96px;height:96px;border-radius:10px}
+#top>div{order:4;margin-left:auto}
+#alive,#storm{font-size:13px;padding:5px 10px}
+#bottom{left:10px;right:auto;top:calc(112px + env(safe-area-inset-top));bottom:auto}
+#bars{width:196px;background:none;border:0;padding:0}
+.bar{height:11px;border:1px solid #ffffff88}
+#stats{font-size:12px;text-shadow:0 2px 6px #000c}
+#squad{top:calc(176px + env(safe-area-inset-top))}
+#mats{position:fixed;right:10px;top:calc(78px + env(safe-area-inset-top));margin:0;pointer-events:auto;background:#101828b8;border:2px solid #ffffff55;border-radius:14px;padding:5px}
+body.building #mats{right:10px;bottom:auto}
+#feed{left:10px;right:auto;top:auto;bottom:calc(150px + env(safe-area-inset-bottom));text-align:left;font-size:10px;opacity:.8}
+#feed div:nth-child(n+3){display:none}
+#banner{top:12%;font-size:clamp(18px,4vw,30px)}
+#prompt{top:auto;bottom:calc(78px + env(safe-area-inset-bottom));font-size:12px;padding:6px 12px}
+#slots,#pieces{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom))}
+#pick{display:none!important}
+body:not(.building) #edit,body:not(.building) #repair{display:none!important}
+#edit{right:104px;bottom:calc(96px + env(safe-area-inset-bottom))}
+#repair{right:104px;bottom:calc(154px + env(safe-area-inset-bottom))}
+#interact{bottom:calc(84px + env(safe-area-inset-bottom))}
+@media(pointer:fine) and (min-width:900px){#bottom{top:auto;bottom:18px}#bars{width:280px;background:none}#slots,#pieces{left:auto;right:18px;transform:none}#mats,body.building #mats{top:auto;bottom:92px;right:18px}#top>div{position:static;margin-left:auto}#feed{top:auto}}
+@media(max-height:500px){
+#map{width:80px;height:80px}#bottom{top:calc(96px + env(safe-area-inset-top))}#bars{width:170px}
+#feed{display:none}#mats{top:calc(70px + env(safe-area-inset-top))}#squad{display:none}
+#slots button{width:52px;height:46px}#pieces button{width:48px;height:48px}
+#prompt{bottom:calc(66px + env(safe-area-inset-bottom))}
+}
 </style></head><body>
 <div id="game"></div>
 <div class="hud" id="top"><button id="menu" aria-label="Menu" aria-haspopup="true">☰</button><div><div class="pill" id="alive" aria-label="alive / eliminations">👥20 ☠0</div><div class="pill" id="storm" style="margin-top:6px" aria-label="storm">⬇</div></div><canvas id="map" width="360" height="360"></canvas></div>
@@ -234,7 +266,7 @@ body.building #aim,body.building #buttons #reload{display:none!important}
 <div class="hud" id="end"><div class="card"><h1 id="endTitle">VICTORY</h1><p id="endStats"></p><button onclick="location.reload()">PLAY AGAIN</button></div></div>
 <script>(function(){var strip=document.getElementById('compassStrip');if(!strip)return;var names={0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'};var h='';for(var d=-180;d<=540;d+=15){var n=((d%360)+360)%360;var x=(d+180)*2.2;h+=names[n]?'<span class="card" style="left:'+x+'px">'+names[n]+'</span>':(n%45===0?'<span style="left:'+x+'px">'+n+'</span>':'<span class="tick" style="left:'+x+'px"></span>')}strip.innerHTML=h;var c=document.getElementById('compass');strip.style.transform='translateX('+(c.clientWidth/2-180*2.2)+'px)'})();</script>
 <script src="../rig.js?v=1"></script><script src="../emotes.js?v=2"></script>
-<script type="module" src="battle-royale-3d.js?v=destroy2"></script>
+<script type="module" src="battle-royale-3d.js?v=simplehud2"></script>
 
 
 <div id="menusheet"><a href="../">←🐾 Pawverse</a><button id="emote" aria-label="Emote wheel"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="9" r="5"/><path d="M24 15v12M10 20l14-3 12 7M24 27l-8 14M24 27l10 10"/></svg><span class="sr">emote</span></button><button id="bugbtn" aria-haspopup="dialog" aria-label="Zgłoś błąd" title="Zgłoś błąd">🐛</button></div>
@@ -270,5 +302,5 @@ if(new URLSearchParams(location.search).has('bug'))openDlg();
 if(new URLSearchParams(location.search).has('menu'))document.getElementById('menusheet').classList.add('open');
 })();
 </script>
-<script>(function(){var q=new URLSearchParams(location.search);if(q.has('buildmode'))document.body.classList.add('building');if(q.get('build')==='zero'||q.get('mode')==='zero')document.body.classList.add('zero')})();</script>
+<script>(function(){var q=new URLSearchParams(location.search);if(q.has('touch'))document.body.classList.add('touch');if(q.has('buildmode'))document.body.classList.add('building');if(q.get('build')==='zero'||q.get('mode')==='zero')document.body.classList.add('zero')})();</script>
 <script src="../locker.js" data-game="br"></script>
