@@ -156,3 +156,12 @@ ice-ferry-crossing, tannery-pit-rounds, winter-trades-finale,
 night-post-sorting-hall, puppet-backstage-strings, 406 total, 204 new era,
 202 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm 2026-12-27 20:44: Snake +6 new mechanics (hc-011251 to
+hc-011256, hurdleweave, saltpan, dovecote, sawpit, kipperhang,
+warrenmound), 11,256 total, 229 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 21: summit-weather-log,
+aquarium-night-round, balloon-repair-loft, cheese-cave-tasting,
+locksmith-key-wall, icebreaking-tug-channel, 406 total, 210 new era,
+196 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
