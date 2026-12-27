@@ -69,15 +69,15 @@ test('black engine replies with a legal move',()=>{
 
 test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
-    ['abacus','accordion','audio','ballast','beam','bomb','breakout','bullet','calving','canallock',
-     'chess','comet','constellation','crevasse','curlingsweep','current','deck','dice','digbrush','domeslit',
-     'dyemix','elevator','escapement','falling','fallow','ferryhaul','fireflyjar','floe','geargap','graft','icecore','impossible','irrigation',
+    ['abacus','accordion','auction','audio','ballast','beam','bomb','bookbinder','breakout','bullet','calving','canallock','centrifuge',
+     'chess','choir','comet','constellation','crevasse','curlingsweep','current','deck','dice','digbrush','domeslit',
+     'dyemix','elevator','escapement','falling','fallow','ferryhaul','firebreak','fireflyjar','floe','geargap','glassblow','graft','icecore','impossible','irrigation',
      'joker','kilncones','kite','ladderheights','loom','magnet','marionette','marketscale',
      'mathkey','maze','mines','mistvents','origami','orrery','oven','perspective','pinball','pintumbler',
      'pocket','pollinate','pong','portalboss','possess','pottery','pressure','quench','seeddrill','seismograph','semaphore','shadow',
      'slingshot','sluice','smoker','sokoban','sonar','sorting','sourdoughfold','spotlight','stretch',
      'switchyard','taiko','timeloop','tower','trebuchet','triangulate','tuganchor','turnstile','typewriter','vent','vine','windmill']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,130);
+  assert.equal(Object.keys(HYBRID_KINDS).length,136);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -132,6 +132,13 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011158-snake-ice-core-drilling'),'icecore');
   assert.equal(kindOf('hc-011159-snake-seismograph-trace-match'),'seismograph');
   assert.equal(kindOf('hc-011160-snake-turnstile-fare-gate'),'turnstile');
+  // night swarm 2026-12-27 09:39: six more new families, no variants
+  assert.equal(kindOf('hc-011161-snake-glassblower-breath-bubble'),'glassblow');
+  assert.equal(kindOf('hc-011162-snake-honey-centrifuge-spin'),'centrifuge');
+  assert.equal(kindOf('hc-011163-snake-bookbinder-stitch-signature'),'bookbinder');
+  assert.equal(kindOf('hc-011164-snake-choir-chord-stack'),'choir');
+  assert.equal(kindOf('hc-011165-snake-auction-bidding-war'),'auction');
+  assert.equal(kindOf('hc-011166-snake-wildfire-firebreak-backburn'),'firebreak');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{

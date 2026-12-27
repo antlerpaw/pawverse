@@ -21,8 +21,9 @@ export const HYBRID_KINDS={
   'hc-011143':'ferryhaul', 'hc-011144':'curlingsweep', 'hc-011145':'orrery', 'hc-011146':'sourdoughfold', 'hc-011147':'accordion', 'hc-011148':'tuganchor',
   'hc-011149':'triangulate', 'hc-011150':'pintumbler', 'hc-011151':'typewriter', 'hc-011152':'elevator', 'hc-011153':'digbrush', 'hc-011154':'origami',
   'hc-011155':'pottery', 'hc-011156':'graft', 'hc-011157':'quench', 'hc-011158':'icecore', 'hc-011159':'seismograph', 'hc-011160':'turnstile',
+  'hc-011161':'glassblow', 'hc-011162':'centrifuge', 'hc-011163':'bookbinder', 'hc-011164':'choir', 'hc-011165':'auction', 'hc-011166':'firebreak',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -2811,10 +2812,203 @@ export function createHybrid3D(THREE,scene,arena=21){
       lastP=ps};
     return st}
 
+  // ----- night swarm 2026-12-27 09:39: six more new mechanics -----
+  function buildGlassblow(){
+    const st=modernBase('glassblow','Glassblower Breath Bubble','Hold to inflate, release in the band');
+    add(cyl(1.4,1.8,2.2,0x37474f),-6,1.1,-4);
+    add(sph(1.1,0xff7043,{emissive:0xd84315,emissiveIntensity:1.3}),-6,2.9,-4);
+    const pipe=add(cyl(0.14,0.14,7,0x90a4ae),-1.5,3.4,-4);pipe.rotation.z=Math.PI/2;
+    const bubble=add(sph(1,0xb3e5fc,{transparent:true,opacity:0.55,emissive:0x4fc3f7,emissiveIntensity:0.9}),3.4,3.4,-4);
+    const band=add(torus(1.9,0.12,0x69f0ae,{emissive:0x2e7d32,emissiveIntensity:1.2}),3.4,3.4,-4);
+    ringAt(0,4.5,2.2,0xffd166);
+    const s=textSprite('BLOW','#ffffff',1.7);s.position.set(0,2.2,4.5);group.add(s);
+    const bands=[[1.5,2.1],[1.9,2.5],[1.3,1.8]];
+    let size=0.5,done=0,wasOn=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const target=bands[done%bands.length];
+      band.scale.setScalar((target[0]+target[1])/2/1.9);
+      const on=near(hw,0,4.5,2.2);
+      if(on){size+=info.dt*0.75;
+        if(size>2.9){size=0.5;wasOn=false;
+          events.push({type:'judge',label:'POP - BUBBLE BURST, FRESH GATHER'})}}
+      else if(wasOn){
+        if(size>=target[0]&&size<=target[1]){done++;size=0.5;
+          events.push({type:'judge',label:'RELEASED IN THE BAND - VESSEL SETS '+done+'/2'});
+          if(done>=2&&st.cool<info.t){st.cool=info.t+8;done=0;
+            award(st,events,3,'TWO VESSELS BLOWN TRUE')}}
+        else{events.push({type:'judge',label:size<target[0]?'TOO SMALL - IT SLUMPS BACK':'TOO BIG - WALLS TOO THIN, START OVER'});size=0.5}}
+      wasOn=on;
+      bubble.scale.setScalar(size);
+      bubble.material.emissiveIntensity=size>=target[0]&&size<=target[1]?2:0.9};
+    return st}
+  function buildCentrifuge(){
+    const st=modernBase('centrifuge','Honey Centrifuge Spin','Alternate LEFT and RIGHT, brake in the band');
+    const drum=add(cyl(2.6,2.6,3.4,0xffd166,{emissive:0xff8f00,emissiveIntensity:0.5}),0,2.2,-4);
+    for(let i=0;i<4;i++){const f=add(box(0.3,2.8,1.6,0xfff8e1),0,2.2,-4,group);
+      f.position.x=Math.cos(i*Math.PI/2)*2.1;f.position.z=-4+Math.sin(i*Math.PI/2)*2.1;f.rotation.y=-i*Math.PI/2}
+    const needle=add(box(0.22,2.4,0.22,0xef5350,{emissive:0xb71c1c,emissiveIntensity:1.2}),5.8,2.4,-4);
+    add(box(0.5,0.9,0.5,0x69f0ae,{emissive:0x2e7d32,emissiveIntensity:1}),5.8,3.4,-4);
+    const pads=[[-5.5,'LEFT',0x4fc3f7],[5.5,'RIGHT',0xf48fb1]].map(([x,name,color],i)=>{
+      ringAt(x,4.5,2,color);
+      const t=textSprite(name,'#ffffff',1.6);t.position.set(x,2.1,4.5);group.add(t);
+      return{x,name}});
+    ringAt(0,1.2,1.9,0xef5350);
+    const b=textSprite('BRAKE','#ffffff',1.6);b.position.set(0,2,1.2);group.add(b);
+    let rpm=0,lastSide=-1,done=0,last=-1,lastBrake=false,angle=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      rpm=Math.max(0,rpm-info.dt*0.35);
+      angle+=rpm*info.dt*2.4;drum.rotation.y=angle;
+      needle.position.y=0.8+rpm*0.42;
+      needle.material.emissiveIntensity=rpm>=4&&rpm<=6?2.2:1;
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,4.5,2))on=i});
+      if(on>=0&&on!==last){
+        if(on===lastSide){rpm=Math.max(0,rpm-1.6);
+          events.push({type:'judge',label:'SAME SIDE - DRUM BRAKES ITSELF'})}
+        else{rpm+=1.15;lastSide=on;
+          events.push({type:'judge',label:pads[on].name+' - SPEED '+rpm.toFixed(1)+(rpm>=4&&rpm<=6?' IN THE BAND, BRAKE':'')});
+          if(rpm>7.4){rpm=0;lastSide=-1;
+            events.push({type:'judge',label:'RED LINE - FRAMES SHAKE LOOSE, RELOAD'})}}}
+      last=on;
+      const br=near(hw,0,1.2,1.9);
+      if(br&&!lastBrake){
+        if(rpm>=4&&rpm<=6){done++;rpm=0;lastSide=-1;
+          events.push({type:'judge',label:'BRAKED IN THE BAND - HONEY DRAINS '+done+'/2'});
+          if(done>=2&&st.cool<info.t){st.cool=info.t+8;done=0;
+            award(st,events,3,'TWO LOADS SPUN DRY - JARS FULL')}}
+        else if(rpm>0){events.push({type:'judge',label:'BRAKED SLOW - HONEY STAYS IN THE COMB'});rpm=0;lastSide=-1}
+        else events.push({type:'judge',label:'DRUM IS STILL - ALTERNATE LEFT AND RIGHT'})}
+      lastBrake=br};
+    return st}
+  function buildBookbinder(){
+    const st=modernBase('bookbinder','Bookbinder Stitch Signature','Sew across, then back the other way');
+    add(box(14,0.7,8,0xfff8e1,{emissive:0x8a6d00,emissiveIntensity:0.35}),0,0.6,-1);
+    add(box(14.6,0.4,8.6,0x6d4c41),0,0.25,-1);
+    const holes=[];
+    for(let r=0;r<2;r++)for(let c=0;c<4;c++){
+      const x=-5.4+c*3.6,z=-3.2+r*4.6,i=r*4+c;
+      const ring=ringAt(x,z,1.55,0xffd166);
+      add(cyl(0.42,0.42,1.1,0x37474f),x,1,z);
+      const t=textSprite(r===0?'IN':'OUT','#ffffff',1.25);t.position.set(x,2.3,z);group.add(t);
+      holes.push({i,x,z,ring})}
+    const path=[0,1,2,3,7,6,5,4];
+    let step=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      holes.forEach(h=>h.ring.material.emissiveIntensity=h.i===path[step]?2.4:0.5);
+      let on=-1;holes.forEach(h=>{if(near(hw,h.x,h.z,1.55))on=h.i});
+      if(on>=0&&on!==last){
+        if(on===path[step]){step++;
+          events.push({type:'judge',label:'STITCH '+step+'/8'+(step===4?' - ROW END, REVERSE DIRECTION':'')});
+          if(step>=8&&st.cool<info.t){st.cool=info.t+8;step=0;
+            award(st,events,3,'SIGNATURE BOUND - BOOK CLOSES FLAT')}}
+        else{step=0;
+          events.push({type:'judge',label:'WRONG HOLE - THREAD TANGLES, UNPICKED'})}}
+      last=on};
+    return st}
+  function buildChoir(){
+    const st=modernBase('choir','Choir Chord Stack','Root, third, fifth - any order, no trap');
+    const notes=[[-6.6,'ROOT',0x69f0ae],[-2.2,'THIRD',0xffd166],[2.2,'FIFTH',0x4fc3f7],[6.6,'TRAP',0xef5350]].map(([x,name,color],i)=>{
+      add(cyl(0.55,0.8,2.6+i*0.5,color,{emissive:color,emissiveIntensity:0.55}),x,1.6+i*0.25,-4.5);
+      ringAt(x,4.5,1.8,color);
+      const t=textSprite(name,'#ffffff',1.45);t.position.set(x,2.1,4.5);group.add(t);
+      return{x,name}});
+    ringAt(0,0.6,2,0xffffff);
+    const r=textSprite('RESOLVE','#ffffff',1.6);r.position.set(0,2.1,0.6);group.add(r);
+    let held=new Set(),done=0,last=-1,lastR=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      let on=-1;notes.forEach((n,i)=>{if(near(hw,n.x,4.5,1.8))on=i});
+      if(on>=0&&on!==last){
+        if(on===3){held.clear();
+          events.push({type:'judge',label:'DISSONANT TRAP - CHOIR SCATTERS'})}
+        else if(held.has(on))events.push({type:'judge',label:notes[on].name+' ALREADY SOUNDING'});
+        else{held.add(on);
+          events.push({type:'judge',label:notes[on].name+' JOINS - '+held.size+'/3 VOICES'+(held.size===3?', RESOLVE IT':'')})}}
+      last=on;
+      const rs=near(hw,0,0.6,2);
+      if(rs&&!lastR){
+        if(held.size===3){done++;held.clear();
+          events.push({type:'judge',label:'CHORD RESOLVES CLEAN '+done+'/2'});
+          if(done>=2&&st.cool<info.t){st.cool=info.t+8;done=0;
+            award(st,events,3,'CHOIR LANDS BOTH CHORDS')}}
+        else events.push({type:'judge',label:'NOT A CHORD YET - '+held.size+'/3 VOICES HELD'})}
+      lastR=rs};
+    return st}
+  function buildAuction(){
+    const st=modernBase('auction','Auction Bidding War','Outbid the deer under 20, drop the hammer');
+    add(box(5,1,3,0x6d4c41),0,0.8,-4.5);
+    const lot=add(sph(1.3,0xffd166,{emissive:0xff8f00,emissiveIntensity:1}),0,2.6,-4.5);
+    const deer=new THREE.Group();group.add(deer);
+    add(box(2.2,1.6,1.3,0x9a6a3b),0,1.6,0,deer);
+    add(sph(0.65,0x9a6a3b),-1.4,2.6,0,deer);
+    add(cone(0.12,1.4,0x6b4423),-1.7,3.7,0.35,deer);
+    add(cone(0.12,1.4,0x6b4423),-1.7,3.7,-0.35,deer);
+    deer.position.set(7,0,-4.5);
+    const bids=[[-6.6,'+1',1],[-2.2,'+3',3],[2.2,'+5',5]].map(([x,name,amt])=>{
+      ringAt(x,4.5,1.8,0xffd166);
+      const t=textSprite(name,'#ffffff',1.7);t.position.set(x,2.1,4.5);group.add(t);
+      return{x,name,amt}});
+    ringAt(6.6,4.5,1.8,0xef5350);
+    const h=textSprite('HAMMER','#ffffff',1.5);h.position.set(6.6,2.1,4.5);group.add(h);
+    const ceilings=[13,17,10,15];
+    let lotNo=0,bid=0,leading=false,won=0,last=-1,lastH=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      lot.rotation.y=info.t*1.4;
+      deer.rotation.z=leading?0.16:Math.sin(info.t*3)*0.05;
+      let on=-1;bids.forEach((b,i)=>{if(near(hw,b.x,4.5,1.8))on=i});
+      if(on>=0&&on!==last){
+        bid+=bids[on].amt;
+        if(bid>20){bid=0;leading=false;lotNo++;
+          events.push({type:'judge',label:'OVER YOUR PURSE OF 20 - THROWN OUT, NEXT LOT'})}
+        else if(bid<ceilings[lotNo%ceilings.length]){bid+=1;leading=false;
+          events.push({type:'judge',label:'DEER OUTBIDS YOU - BID NOW '+bid})}
+        else{leading=true;
+          events.push({type:'judge',label:'DEER FALLS SILENT - YOU LEAD AT '+bid+', HAMMER IT'})}}
+      last=on;
+      const hm=near(hw,6.6,4.5,1.8);
+      if(hm&&!lastH){
+        if(leading){won++;bid=0;leading=false;lotNo++;
+          events.push({type:'judge',label:'SOLD TO THE SNAKE '+won+'/2 - NEXT LOT'});
+          if(won>=2&&st.cool<info.t){st.cool=info.t+8;won=0;
+            award(st,events,3,'TWO LOTS WON UNDER BUDGET')}}
+        else if(bid>0){bid=0;lotNo++;
+          events.push({type:'judge',label:'HAMMERED WHILE THE DEER LED - LOT LOST'})}
+        else events.push({type:'judge',label:'NO BIDS YET - RAISE A PADDLE FIRST'})}
+      lastH=hm};
+    return st}
+  function buildFirebreak(){
+    const st=modernBase('firebreak','Wildfire Firebreak Backburn','Light the windward line before the front');
+    add(box(18,0.3,18,0x33691e),0,0.15,0);
+    const village=add(box(6,2.4,2.6,0xffe0b2,{emissive:0x8d6e63,emissiveIntensity:0.5}),-4,1.5,8);
+    add(cone(2.6,1.8,0xb71c1c),-4,3.6,8);
+    const lines=[-3,1.5,6].map((z,i)=>{
+      const strip=add(box(17,0.45,1.1,0x8d6e63),0,0.4,z);
+      ringAt(7,z,1.9,0xffd166);
+      const t=textSprite('LINE '+(i+1),'#ffffff',1.4);t.position.set(7,2,z);group.add(t);
+      return{z,strip}});
+    const front=add(box(17,2.2,1.4,0xff7043,{emissive:0xd84315,emissiveIntensity:1.6}),0,1.4,-8.5);
+    const winds=[1,2,0,1];
+    let round=0,done=0,z=-8.5,lit=-1,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const target=winds[round%winds.length];
+      lines.forEach((l,i)=>{l.strip.material.emissive=new THREE.Color(i===target?0x2e7d32:0x000000);
+        l.strip.material.emissiveIntensity=i===target?1.4:0});
+      z+=info.dt*0.85;front.position.z=z;
+      front.material.emissiveIntensity=1.3+Math.sin(info.t*9)*0.5;
+      let on=-1;lines.forEach((l,i)=>{if(near(hw,7,l.z,1.9))on=i});
+      if(on>=0&&on!==last){
+        if(on===target&&z<lines[target].z){lit=on;done++;round++;z=-8.5;
+          events.push({type:'judge',label:'BACKBURN LIT - FRONT STARVES AT LINE '+(on+1)+' '+done+'/2'});
+          if(done>=2&&st.cool<info.t){st.cool=info.t+8;done=0;
+            award(st,events,3,'VILLAGE SAVED - TWO FRONTS HELD')}}
+        else events.push({type:'judge',label:'WRONG LINE - WIND SAYS LINE '+(target+1)+', FRONT KEEPS CRAWLING'})}
+      last=on;
+      if(z>=lines[target].z){round++;z=-8.5;
+        events.push({type:'judge',label:'FRONT CROSSED THE WINDWARD LINE - WIND SHIFTS'})}};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak};
   return{
     group,
     get state(){return state},
