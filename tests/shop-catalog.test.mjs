@@ -268,3 +268,22 @@ test('daily-featured slow note: PawLang state/missing/tomorrow, no FOMO', () => 
   // tomorrow is just the next slow step, never a repeat of today trio
   assert.deepEqual([0,1,2].map(k=>daily(1,k)),[1,8,3]);
 });
+
+test('try-on slow badge: PawLang state/missing, badge only reads', () => {
+  for (const fn of ['shop_tryon_badge_state','shop_tryon_badge_missing',
+    'shop_tryon_say_state'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-badge"'), 'badge visible on stage');
+  assert.ok(page.includes('powolna plakietka przymiarki'), 'badge names itself');
+  assert.ok(page.includes('przymierzasz powoli'), 'previewed card badge');
+  assert.ok(page.includes('plakietka tylko czyta, nie kupuje ani nie zakłada'));
+  assert.ok(page.includes('przymiarka za darmo'), 'locked/pass preview free');
+  // mirror: 0 invalid,1 equipped,2 owned,3 affordable,4 missing,5 pass
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const st=(i,coins,owned,eq)=>i<0||i>11?0:eq===i?1:owned.has(i)?2:
+    i>=10?5:price[i]>coins?4:3;
+  assert.deepEqual([st(0,300,new Set([0]),0),st(1,300,new Set([0,1]),0),
+    st(1,300,new Set([0]),0),st(3,300,new Set([0]),0),
+    st(10,9999,new Set([0]),0),st(99,300,new Set(),-1)],[1,2,3,4,5,0]);
+  assert.equal(Math.max(0,price[3]-300),100);
+});

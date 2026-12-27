@@ -536,6 +536,34 @@ fn shop_daily_say_state(state: int) -> void {
     if (state == 4) { say("pass tier 10"); }
 }
 
+// Try-on slow badge (Osaka): the badge on the big stage and on the
+// previewed card says honestly where this thing stands for you,
+// so looking never feels like owning and never rushes a buy.
+// equipped is the skin index equipped in this slot, or -1.
+// State: 0 no such skin, 1 equipped now, 2 yours in locker,
+//        3 affordable, no hurry, 4 missing PawCoins, 5 pass tier 10.
+// Badge only reads: never buys, equips, stamps or moves coins.
+fn shop_tryon_badge_state(i: int, coins: int, mask: int, equipped: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (equipped == i) { return 1; }
+    if (shop_owned(mask, i) == 1) { return 2; }
+    if (shop_skin_pass(i) >= 0) { return 5; }
+    if (shop_missing_coins(coins, i) > 0) { return 4; }
+    return 3;
+}
+
+fn shop_tryon_badge_missing(i: int, coins: int) -> int {
+    return shop_missing_coins(coins, i);
+}
+
+fn shop_tryon_say_state(state: int) -> void {
+    if (state == 1) { say("equipped now"); }
+    if (state == 2) { say("yours in locker"); }
+    if (state == 3) { say("affordable, look slowly"); }
+    if (state == 4) { say("missing PawCoins, preview is free"); }
+    if (state == 5) { say("pass tier 10, preview is free"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
