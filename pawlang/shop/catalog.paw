@@ -1164,6 +1164,78 @@ fn shop_wish_say_summary(state: int) -> void {
     if (state == 3) { say("only pass dreams stamped, summary only reads"); }
 }
 
+// Daily summary slow confirm (Osaka): one calm line gathering
+// today's 3 highlighted things: how many already yours, how many
+// affordable now, how many are pass things, cheapest missing.
+// Summary only reads: rotation highlights, never hides, never
+// changes price, nothing expires tomorrow, catalog stays whole.
+// State: 0 all three yours, 1 some affordable now, no rush,
+//        2 none affordable yet, play slowly (pass counted apart).
+// Uses shop_daily_skin / shop_owned / shop_skin_pass / shop_skin_price.
+fn shop_daily_summary_owned_count(day: int, mask: int) -> int {
+    let n: int = 0;
+    let k: int = 0;
+    while (k < 3) {
+        if (shop_owned(mask, shop_daily_skin(day, k)) == 1) { n = n + 1; }
+        k = k + 1;
+    }
+    return n;
+}
+
+fn shop_daily_summary_pass_count(day: int) -> int {
+    let n: int = 0;
+    let k: int = 0;
+    while (k < 3) {
+        if (shop_skin_pass(shop_daily_skin(day, k)) >= 0) { n = n + 1; }
+        k = k + 1;
+    }
+    return n;
+}
+
+fn shop_daily_summary_ready_count(day: int, coins: int, mask: int) -> int {
+    let n: int = 0;
+    let k: int = 0;
+    while (k < 3) {
+        let i: int = shop_daily_skin(day, k);
+        if (shop_owned(mask, i) == 0 && shop_skin_pass(i) < 0 && coins >= shop_skin_price(i)) { n = n + 1; }
+        k = k + 1;
+    }
+    return n;
+}
+
+// Cheapest missing among today's non-pass, not-owned things; 0 if none.
+fn shop_daily_summary_next_missing(day: int, coins: int, mask: int) -> int {
+    let best: int = 0;
+    let k: int = 0;
+    while (k < 3) {
+        let i: int = shop_daily_skin(day, k);
+        if (shop_owned(mask, i) == 0 && shop_skin_pass(i) < 0 && shop_skin_price(i) > coins) {
+            let m: int = shop_skin_price(i) - coins;
+            if (best == 0 || m < best) { best = m; }
+        }
+        k = k + 1;
+    }
+    return best;
+}
+
+fn shop_daily_summary_state(day: int, coins: int, mask: int) -> int {
+    if (shop_daily_summary_owned_count(day, mask) == 3) { return 0; }
+    if (shop_daily_summary_ready_count(day, coins, mask) > 0) { return 1; }
+    return 2;
+}
+
+// Reading the daily summary itself costs nothing.
+fn shop_daily_summary_cost(day: int) -> int {
+    if (day < 0) { return 0; }
+    return 0;
+}
+
+fn shop_daily_say_summary(state: int) -> void {
+    if (state == 0) { say("all of today yours, summary only reads"); }
+    if (state == 1) { say("some of today affordable, no rush, summary only reads"); }
+    if (state == 2) { say("today waiting, play slowly, nothing expires, summary only reads"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

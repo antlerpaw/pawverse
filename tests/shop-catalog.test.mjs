@@ -619,3 +619,41 @@ test('wish summary slow confirm: PawLang pass/state, only reads', () => {
   assert.equal(ready(300,new Set([1,10])),1,
     'summary moves no coins by itself');
 });
+
+test('daily summary slow confirm: PawLang owned/pass/ready/next/state, only reads', () => {
+  for (const fn of ['shop_daily_summary_owned_count',
+    'shop_daily_summary_pass_count','shop_daily_summary_ready_count',
+    'shop_daily_summary_next_missing','shop_daily_summary_state',
+    'shop_daily_summary_cost','shop_daily_say_summary'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="daily-summary"'), 'summary by the daily rotation');
+  assert.ok(page.includes('id="stage-daily-summary"'), 'summary on stage');
+  assert.ok(page.includes('powolne podsumowanie dnia'));
+  assert.ok(page.includes('podsumowanie dnia tylko czyta'));
+  assert.ok(page.includes('rotacja tylko podświetla'), 'rotation highlights');
+  assert.ok(page.includes('nic jutro nie znika'), 'nothing expires tomorrow');
+  // mirror: 0 all three yours,1 some ready,2 none ready yet;
+  // pass counted apart, never as missing coins
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const daily=(day,k)=>(((day%12)+12)%12+k*7)%12;
+  const trio=day=>[0,1,2].map(k=>daily(day,k));
+  const mine=(day,own)=>trio(day).filter(i=>own.has(i)).length;
+  const passN=day=>trio(day).filter(i=>i>=10).length;
+  const ready=(day,coins,own)=>trio(day)
+    .filter(i=>!own.has(i)&&i<10&&coins>=price[i]).length;
+  const next=(day,coins,own)=>{const m=trio(day)
+    .filter(i=>!own.has(i)&&i<10&&price[i]>coins).map(i=>price[i]-coins);
+    return m.length?Math.min(...m):0;};
+  const st=(day,coins,own)=>mine(day,own)===3?0:ready(day,coins,own)>0?1:2;
+  // day 0 trio: 0,7,2 (starter, pickaxe 150, mint 200)
+  assert.deepEqual(trio(0),[0,7,2]);
+  assert.deepEqual([mine(0,new Set([0])),passN(0),ready(0,300,new Set([0])),
+    next(0,300,new Set([0])),st(0,300,new Set([0]))],[1,0,2,0,1]);
+  assert.equal(st(0,0,new Set([0])),2,'none ready, play slowly');
+  assert.equal(st(0,0,new Set([0,7,2])),0,'all of today yours');
+  // day 3 trio: 3,10,5 (violet 400, pass, parade 800)
+  assert.deepEqual([passN(3),next(3,300,new Set([0])),st(3,300,new Set([0]))],
+    [1,100,2],'pass apart, cheapest missing only');
+  assert.equal(ready(0,300,new Set([0])),2,
+    'summary moves no coins by itself');
+});
