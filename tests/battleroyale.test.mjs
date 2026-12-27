@@ -77,3 +77,9 @@ test('BR Solne Zrodla suburb district salt pools',()=>{
  for(const k of['Solne Źródła','salt spring','poi-solne','SOLNE ŹRÓDŁA'])assert.ok(js.includes(k),k);
  assert.ok((js.match(/poi\('/g)||[]).length>=19,'>=19 POIs');
 });
+
+test('BR mechanics: storm phases offset dps, rarity, zero build, DBNO reboot, vehicles',()=>{
+ for(const k of['STORM_PHASES','stormNextC','stormDps','next circle offset','Mythic','Uncommon','ZERO_BUILD','overshield','PARTY','teammate','downTeammate','reviveBot','rebootCard','rebootVans','REBOOT CARD','spawnVehicles','toggleVehicle','fuel','BR MECHANICS','DBNO'])assert.ok(js.includes(k),k);
+ const doc=fs.readFileSync(new URL('../docs/FORTNITE-BR-MECHANICS.md',import.meta.url),'utf8');
+ for(const k of['Storm','Zero Build','DBNO','reboot','Mythic','Vehicles','supply'])assert.ok(doc.includes(k),k);
+});

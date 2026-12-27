@@ -517,11 +517,12 @@ const WEAPONS={
  smg:{name:'Purr SMG',dmg:11,rate:.07,mag:36,reload:1.1,spread:.11,pellets:1,range:55,color:0x38bdf8},
  scatter:{name:'Scatter Paw',dmg:9,rate:.85,mag:6,reload:2,spread:.16,pellets:7,range:34,color:0xf97316},
  sniper:{name:'Long Paw',dmg:78,rate:1.5,mag:5,reload:2.2,spread:.004,pellets:1,range:150,color:0xa855f7}};
-const RARITY=[['Common',0x9ca3af,1],['Rare',0x38bdf8,1.15],['Epic',0xa855f7,1.3],['Legendary',0xf59e0b,1.5]];
+const RARITY=[['Common',0x9ca3af,1],['Uncommon',0x4ade80,1.08],['Rare',0x38bdf8,1.18],['Epic',0xa855f7,1.32],['Legendary',0xf59e0b,1.5],['Mythic',0xef4444,1.75]]; // Fortnite rarity ladder
 function makeWeapon(type,rarity=0){const w=WEAPONS[type];return{type,...w,rarity,rarityName:RARITY[rarity][0],color:RARITY[rarity][1],dmg:Math.round(w.dmg*RARITY[rarity][2]),ammo:w.mag,reserve:type==='sniper'?15:120}}
 const _save=JSON.parse(localStorage.getItem('pawverse')||'{}');
 const _hex=(c,d)=>{const n=parseInt(String(c||'').replace('#',''),16);return Number.isFinite(n)?n:d};
-const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0x7c2d12)),pos:V3(-165,58,-165),velY:0,hp:100,shield:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
+const _q=new URLSearchParams(location.search);const PARTY=Math.min(4,Math.max(1,parseInt(_q.get('party'))||({solo:1,duo:2,duos:2,trio:3,trios:3,squad:4,squads:4}[_q.get('party')]||1)));const ZERO_BUILD=_q.get('build')==='zero'||_q.get('mode')==='zero';
+const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0x7c2d12)),pos:V3(-165,58,-165),velY:0,hp:100,shield:0,overshield:ZERO_BUILD?50:0,lastHurt:-99,downed:false,bleed:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
 const weapon=()=>player.weapons[player.wi];
 const _lo=window.PawLocker?PawLocker.colors():{};const _load=window.PawLocker?PawLocker.loadout():{};
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,_hex(_lo.trail,0xec4899),1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
@@ -539,7 +540,7 @@ for(let i=0;i<19;i++){
   const pos=V3(Math.cos(a)*r,rand(28,44),Math.sin(a)*r);
   const mesh=character('deer',[0x2563eb,0x16a34a,0x9333ea,0xea580c,0x0891b2][i%5],0x451a03);
   mesh.position.copy(pos);
-  bots.push({name:botNames[i],mesh,pos,hp:100,shield:rand(0,50),alive:true,cd:rand(4,7),phase:rand(0,9),target:V3(rand(-35,35),0,rand(-35,35)),speed:rand(3.6,5.4),landed:false,heal:0,buildCd:0});
+  bots.push({name:botNames[i],mesh,pos,hp:100,shield:rand(0,50),alive:true,teammate:i<PARTY-1,downed:false,bleed:0,reviveT:0,rebootCard:false,cd:rand(4,7),phase:rand(0,9),target:V3(rand(-35,35),0,rand(-35,35)),speed:rand(3.6,5.4),landed:false,heal:0,buildCd:0});
 }
 
 // Loot: chests and floor items.
@@ -556,7 +557,7 @@ for(let i=0;i<190;i++){
   const a=rand(0,Math.PI*2),r=rand(10,Math.max(20,coastR(a)-12)),x=Math.cos(a)*r,z=Math.sin(a)*r;
   const kind=['ammo','shield','med','wood','weapon','weapon'][i%6];
   if(kind==='weapon'){
-    const type=['smg','scatter','sniper','rifle'][i%4],rarity=Math.min(3,Math.floor(Math.random()*Math.random()*4));
+    const type=['smg','scatter','sniper','rifle'][i%4],rarity=Math.random()<.02?5:Math.min(4,Math.floor(Math.random()*Math.random()*5));
     const g=new THREE.Group();g.position.set(x,.55,z);scene.add(g);
     box(g,0,0,0,.28,.34,1.5,RARITY[rarity][1]);box(g,0,.3,-.2,.2,.3,.7,0x273449);
     ball(g,0,.85,0,.2,RARITY[rarity][1]);
@@ -569,6 +570,11 @@ for(let i=0;i<190;i++){
 
 // Storm wall.
 let stormR=ISLAND_R,stormTarget=ISLAND_R,stormTimer=45;
+// Fortnite storm: phases shrink to an offset next circle, dps grows per phase.
+const STORM_PHASES=[{wait:45,shrink:35,dps:1},{wait:30,shrink:30,dps:2},{wait:25,shrink:25,dps:5},{wait:20,shrink:20,dps:8},{wait:18,shrink:18,dps:10},{wait:15,shrink:15,dps:15},{wait:12,shrink:12,dps:20},{wait:10,shrink:10,dps:25}];
+let stormPhase=0,stormShrinking=false;const stormC={x:0,z:0},stormNextC={x:0,z:0};
+const stormDps=()=>STORM_PHASES[Math.min(stormPhase,STORM_PHASES.length-1)].dps;
+const inStorm=(x,z)=>Math.hypot(x-stormC.x,z-stormC.z)>stormR;
 const storm=new THREE.Mesh(new THREE.CylinderGeometry(1,1,55,72,1,true),
   new THREE.MeshBasicMaterial({color:0xa855f7,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));
 storm.position.y=27;scene.add(storm);
@@ -625,7 +631,7 @@ function placeBuild(owner,pos,yawv,mode,matName='wood'){const M=MATS[matName];
   const b={mesh,key,x:p.x,z:p.z,y:p.y,r:mode==='wall'?2.2:.4,hp:M.hp*.25,maxHp:M.hp,buildT:0,buildDur:M.build,mat:matName,edited:false,tiles,tileMeshes,mode,yaw:yawv,owner};mesh.scale.y=.25;
   builds.push(b);return b;
 }
-function buildWall(){
+function buildWall(){if(ZERO_BUILD)return banner('ZERO BUILD - no building, overshield!',1100);
   if(!player.alive||player.phase!=='ground')return;
   if(player.mats[player.mat]<BUILD_COST)return banner('need '+player.mat+' - harvest!',900);
   const placed=placeBuild('cwel',player.pos,yaw,buildMode,player.mat);
@@ -781,7 +787,7 @@ function drop(){if(player.phase!=='bus')return;player.phase='fall';vy=-2;banner(
 function setWeapon(i){if(player.weapons[i]){player.wi=i;player.reloading=0;updateHUD();banner(weapon().rarityName+' '+weapon().name,700)}}
 function swapWeapon(){if(player.weapons.length>1)setWeapon(1-player.wi)}
 function reload(){const w=weapon();if(player.reloading>0||w.ammo>=w.mag||w.reserve<=0)return;player.reloading=w.reload;banner('reloading...',w.reload*1000)}
-addEventListener('keydown',e=>{if(e.key==='Shift')keys.shift=true});addEventListener('keyup',e=>{if(e.key==='Shift')keys.shift=false});
+addEventListener('keydown',e=>{if(e.key==='Shift')keys.shift=true;if(e.key.toLowerCase()==='e')toggleVehicle()});addEventListener('keyup',e=>{if(e.key==='Shift')keys.shift=false});
 
 function banner(text,ms=1600){$('banner').textContent=text;clearTimeout(banner.t);banner.t=setTimeout(()=>$('banner').textContent='',ms)}
 function feed(text){
@@ -792,11 +798,11 @@ function feed(text){
 function aliveCount(){return bots.filter(b=>b.alive).length+(player.alive?1:0)}
 function updateHUD(){
   $('alive').textContent=`${aliveCount()} alive · ${eliminations} elim`;
-  $('storm').textContent=player.phase==='bus'?'TAP JUMP TO DROP':`storm ${Math.round(stormR)}m · ${Math.max(0,Math.ceil(stormTimer))}s`;
+  $('storm').textContent=player.phase==='bus'?'TAP JUMP TO DROP':`storm ph${stormPhase+1} ${Math.round(stormR)}m · ${stormShrinking?'SHRINKING':Math.max(0,Math.ceil(stormTimer))+'s'} · ${stormDps()}dps`;
   const w=weapon();$('weapon').innerHTML=`<span style="color:#${w.color.toString(16).padStart(6,'0')}">${w.rarityName} ${w.name}</span><small>${player.reloading>0?'reloading':w.ammo+' / '+w.reserve} · ${buildMode} ${player.mat} -10${_load.wrap?' · '+_load.wrap.name:''}${_load.pickaxe?' · ⛏ '+_load.pickaxe.name:''}</small>`;
   document.querySelector('#hp i').style.width=clamp(player.hp,0,100)+'%';
   document.querySelector('#shield i').style.width=clamp(player.shield,0,100)+'%';
-  if(typeof renderSlots==='function')renderSlots();$('stats').textContent=`HP ${Math.ceil(player.hp)} · shield ${Math.ceil(player.shield)}`;const me=$('mats');if(me)me.innerHTML=`<span class="${player.mat==='wood'?'on':''}">🪵 ${player.mats.wood}</span><span class="${player.mat==='brick'?'on':''}">🧱 ${player.mats.brick}</span><span class="${player.mat==='metal'?'on':''}">🔩 ${player.mats.metal}</span><small>cap 500 · piece 10 · edit 3x3 free · repair by damage</small>`;
+  if(typeof renderSlots==='function')renderSlots();$('stats').textContent=`HP ${Math.ceil(player.hp)} · shield ${Math.ceil(player.shield)}${ZERO_BUILD?' · overshield '+Math.ceil(player.overshield):''}${player.downed?' · DOWNED '+Math.ceil(player.bleed)+'s':''}`;const me=$('mats');if(me)me.innerHTML=`<span class="${player.mat==='wood'?'on':''}">🪵 ${player.mats.wood}</span><span class="${player.mat==='brick'?'on':''}">🧱 ${player.mats.brick}</span><span class="${player.mat==='metal'?'on':''}">🔩 ${player.mats.metal}</span><small>cap 500 · piece 10 · edit 3x3 free · repair by damage</small>`;
 }
 let eliminations=0,over=false;
 function showEnd(win,place){$('endTitle').textContent=win?'VICTORY ROYALE PAW!':'#'+place+' ELIMINATED';
@@ -804,14 +810,37 @@ function showEnd(win,place){$('endTitle').textContent=win?'VICTORY ROYALE PAW!':
   setTimeout(()=>$('end').style.display='grid',win?600:1200);beep(win?880:220,.4)}
 function xp(n){try{const s=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');s.xp=(s.xp||0)+n;localStorage.setItem('pawverse',JSON.stringify(s))}catch(e){}}
 function damagePlayer(n,from){
-  if(!player.alive||over)return;
+  if(!player.alive||over||player.downed)return;
+  player.lastHurt=elapsed;
+  const ov=Math.min(player.overshield,n);player.overshield-=ov;n-=ov;
   const absorbed=Math.min(player.shield,n);player.shield-=absorbed;player.hp-=n-absorbed;
-  banner(player.shield>0?'shield hit':'hit!',450);
-  if(player.hp<=0){player.hp=0;player.alive=false;over=true;feed(`${from} eliminated cwel`);showEnd(false,aliveCount()+1)}
+  banner(ov>0?'overshield hit':player.shield>0?'shield hit':'hit!',450);
+  if(player.hp<=0){player.hp=0;
+    if(bots.some(b=>b.teammate&&b.alive&&!b.downed)){ // DBNO: crawl, bleed out, teammate revives
+      player.downed=true;player.bleed=45;player.mesh.rotation.z=.9;banner('DOWNED! teammate reviving...',2500);feed('cwel is downed');
+    }else{player.alive=false;over=true;feed(`${from} eliminated cwel`);showEnd(false,aliveCount()+1)}}
   updateHUD();
 }
+// Teammate DBNO / revive / reboot card + reboot van (Fortnite squad loop).
+function downTeammate(b,by){if(b.downed||!b.alive)return;b.downed=true;b.bleed=45;b.hp=0;b.mesh.rotation.z=.9;feed(`${b.name} is downed`);banner(b.name+' DOWNED - revive!',1800)}
+function reviveBot(b){b.downed=false;b.hp=30;b.shield=0;b.mesh.rotation.z=0;b.reviveT=0;feed(b.name+' revived');banner(b.name+' revived +30 HP',1400);xp(10)}
+const rebootVans=[];
+function spawnRebootVans(){for(const P of POIS.slice(0,6)){const g=new THREE.Group();const x=P.x+P.r*.8,z=P.z;g.position.set(x,terrainHeight(x,z),z);scene.add(g);
+ box(g,0,1.6,0,5.4,2.6,2.6,0x2563eb);box(g,0,3.4,0,4.6,1,2.2,0x93c5fd);ball(g,0,4.6,0,.7,0x38bdf8);
+ for(const sx of[-1.8,1.8])for(const sz of[-1.25,1.25]){const w=cyl(g,sx,.55,sz,.55,.55,.3,0x111827,12);w.rotation.x=Math.PI/2}
+ rebootVans.push({mesh:g,pos:V3(x,0,z),name:P.name})}}
+// Drivable paw-cars (Fortnite vehicles): enter, drive fast, fuel, exit.
+const vehicles=[];let driving=null;
+function spawnVehicles(){const spots=POIS.slice(1,7);spots.forEach((P,i)=>{const g=new THREE.Group();const x=P.x+8,z=P.z+6;g.position.set(x,terrainHeight(x,z),z);scene.add(g);
+ const c=[0xec4899,0x38bdf8,0xf59e0b,0x4ade80,0xa855f7,0xef4444][i%6];
+ box(g,0,.8,0,2.1,.9,4.2,c);box(g,0,1.55,-.2,1.8,.8,2.1,0x1e293b);ball(g,0,1.1,2.15,.32,0xffe66d);
+ for(const sx of[-.95,.95])for(const sz of[-1.45,1.45]){const w=cyl(g,sx,.45,sz,.45,.45,.32,0x111827,14);w.rotation.z=Math.PI/2}
+ vehicles.push({mesh:g,pos:V3(x,0,z),yaw:rand(0,6.28),fuel:100,speed:0})})}
+function toggleVehicle(){if(driving){driving.speed=0;player.pos.x+=2.6;driving=null;banner('exited vehicle',800);return}
+ const v=vehicles.find(v=>Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<5);
+ if(v){if(v.fuel<=0)return banner('no fuel!',900);driving=v;banner('DRIVING - joystick/WASD, E exit',1600);beep(180,.15,'sawtooth')}}
 function eliminate(bot,by='cwel'){
-  if(!bot.alive)return;bot.alive=false;bot.mesh.rotation.z=Math.PI/2;bot.mesh.position.y=.45;
+  if(!bot.alive)return;if(bot.teammate&&!bot.downed)return downTeammate(bot,by);bot.alive=false;bot.mesh.rotation.z=Math.PI/2;bot.mesh.position.y=.45;
   feed(`${by} eliminated ${bot.name}`);
   if(by==='cwel'){eliminations++;xp(15);banner(`eliminated ${bot.name}!`,1100)}
   if(!bots.some(b=>b.alive)&&player.alive&&player.phase==='ground'){over=true;xp(100);showEnd(true,1);if(window.PawEmotes&&PawEmotes.play('victory-howl',{force:true}).ok)startEmote('victory-howl')}
@@ -837,7 +866,7 @@ function shoot(){
     const spread=w.spread*(aiming?.45:1);
     const dir=V3(Math.sin(yaw+rand(-spread,spread))*Math.cos(pitch-.18),Math.sin(.18-pitch)+rand(-spread,spread)*.6,Math.cos(yaw+rand(-spread,spread))*Math.cos(pitch-.18)).normalize();
     let best=null,bestScore=1e9;
-    for(const b of bots){if(!b.alive||!b.landed)continue;
+    for(const b of bots){if(!b.alive||!b.landed||b.teammate)continue;
       const to=b.pos.clone().add(V3(0,1.9,0)).sub(origin),d=to.length();if(d>w.range)continue;
       const angle=dir.angleTo(to.normalize()),score=angle*100+d*.012;
       if(angle<(aiming?.2:.3)&&score<bestScore){best=b;bestScore=score}
@@ -900,6 +929,14 @@ function spawnSupplyDrop(x,z){
   const d={mesh:g,beam,pos:V3(px,42,pz),landed:false,opened:false};
   supplyDrops.push(d);feed('supply drop incoming!');banner('SUPPLY DROP!',1400);beep(740,.18);return d;
 }
+function updateVehicles(dt){for(const v of vehicles){v.mesh.position.set(v.pos.x,terrainHeight(v.pos.x,v.pos.z),v.pos.z);v.mesh.rotation.y=v.yaw}
+ if(!driving)return;const v=driving;
+ const fwd=((keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y),turn=((keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0)-joy.x);
+ v.speed+=((fwd*24)-v.speed)*Math.min(1,dt*1.6);v.yaw+=turn*dt*1.5*Math.sign(v.speed||1)*Math.min(1,Math.abs(v.speed)/8);
+ v.fuel=Math.max(0,v.fuel-Math.abs(v.speed)*dt*.12);if(v.fuel<=0){banner('out of fuel!',1000);toggleVehicle();return}
+ v.pos.x+=Math.sin(v.yaw)*v.speed*dt;v.pos.z+=Math.cos(v.yaw)*v.speed*dt;collide(v.pos,1.6);
+ player.pos.set(v.pos.x,terrainHeight(v.pos.x,v.pos.z)+1.1,v.pos.z);player.mesh.rotation.y=v.yaw;yaw=v.yaw;
+ if(Math.abs(v.speed)>14)for(const b of bots)if(b.alive&&!b.teammate&&Math.hypot(b.pos.x-v.pos.x,b.pos.z-v.pos.z)<2.6){b.hp-=40;banner('vehicle hit '+b.name,700);if(b.hp<=0)eliminate(b)}}
 function updateSupplyDrops(dt){
   supplyTimer-=dt;
   if(supplyTimer<=0&&player.phase==='ground'&&!over){spawnSupplyDrop();supplyTimer=75}
@@ -929,7 +966,7 @@ function frame(now){
   const h=harvestables.find(x=>x.hp>0&&Math.hypot(x.x-player.pos.x,x.z-player.pos.z)<4.2);const sd=supplyDrops.find(d=>!d.opened&&d.landed&&Math.hypot(d.pos.x-player.pos.x,d.pos.z-player.pos.z)<7);
   const near=nearestPOI(player.pos);const poiName=near.dist<near.poi.r?near.poi.name:'';
   if(poiName&&poiName!==currentPOI){currentPOI=poiName;banner(poiName.toUpperCase(),1800);feed('entered '+poiName)}else if(!poiName)currentPOI='';
-  $('prompt').textContent=zipRide?'ZIPLINE - JUMP = zeskok':swimming?'🏊 PŁYWASZ - JUMP = wyskok z wody':nearZipline(player.pos)?'ZIPLINE - Z / przycisk ZIP':sd?'SUPPLY DROP - walk to open':l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('PICK harvest '+h.mat+' · tap ◎ weak x2'):'';
+  $('prompt').textContent=driving?'DRIVING '+Math.round(Math.abs(driving.speed))+' · fuel '+Math.round(driving.fuel)+' · E exit':vehicles.some(v=>Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<5)?'E / tap: drive paw-car':bots.some(b=>b.teammate&&b.downed)?'revive teammate: stand close':bots.some(b=>b.rebootCard)?'REBOOT CARD held: blue van at POI':zipRide?'ZIPLINE - JUMP = zeskok':swimming?'🏊 PŁYWASZ - JUMP = wyskok z wody':nearZipline(player.pos)?'ZIPLINE - Z / przycisk ZIP':sd?'SUPPLY DROP - walk to open':l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('PICK harvest '+h.mat+' · tap ◎ weak x2'):'';
 }
 // Detailed map like Fortnite: zoomed minimap around player, full map with
 // grid coordinates, roads between POIs, building footprints, biome tints,
@@ -991,10 +1028,10 @@ function drawMap(){
   x.strokeStyle='#ffffffaa';x.lineWidth=2.5;x.setLineDash([9,8]);x.beginPath();
   x.moveTo(X(-215),Y(-215));x.lineTo(X(215),Y(215));x.stroke();x.setLineDash([]);
   // storm: purple shade outside current circle + white next circle
-  x.beginPath();x.rect(0,0,S,S);x.arc(X(0),Y(0),stormR*k,0,7,true);
+  x.beginPath();x.rect(0,0,S,S);x.arc(X(stormC.x),Y(stormC.z),stormR*k,0,7,true);
   x.fillStyle='#7c3aed66';x.fill('evenodd');
-  x.strokeStyle='#c084fc';x.lineWidth=4;x.beginPath();x.arc(X(0),Y(0),stormR*k,0,7);x.stroke();
-  if(stormTarget<stormR-1){x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(X(0),Y(0),stormTarget*k,0,7);x.stroke()}
+  x.strokeStyle='#c084fc';x.lineWidth=4;x.beginPath();x.arc(X(stormC.x),Y(stormC.z),stormR*k,0,7);x.stroke();
+  if(stormTarget<stormR-1){x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(X(stormNextC.x),Y(stormNextC.z),stormTarget*k,0,7);x.stroke()}
   // chests + supply drops
   for(const l of loot)if(!l.taken&&l.kind==='chest'){x.fillStyle='#f59e0b';x.strokeStyle='#78350f';x.lineWidth=1.2;
     const px=X(l.pos.x),py=Y(l.pos.z);x.fillRect(px-4,py-3,8,6);x.strokeRect(px-4,py-3,8,6)}
@@ -1045,10 +1082,30 @@ requestAnimationFrame(frame);
   }
   // Storm phases.
   stormTimer-=dt;
-  if(stormTimer<=0&&stormTarget>18){stormTarget=Math.max(18,stormTarget*.62);stormTimer=24;banner('STORM SHRINKING',1700);feed('storm is shrinking')}
+  if(stormTimer<=0&&stormTarget>18){const ph=STORM_PHASES[Math.min(stormPhase,STORM_PHASES.length-1)];
+    if(!stormShrinking){stormShrinking=true;stormTarget=Math.max(18,stormR*.62);
+      const a=rand(0,Math.PI*2),off=rand(0,(stormR-stormTarget)*.8); // next circle offset inside current
+      stormNextC.x=stormC.x+Math.cos(a)*off;stormNextC.z=stormC.z+Math.sin(a)*off;
+      stormTimer=ph.shrink;banner('STORM SHRINKING ph'+(stormPhase+1)+' · '+ph.dps+'dps',1700);feed('storm is shrinking')}
+    else{stormShrinking=false;stormPhase++;stormTimer=STORM_PHASES[Math.min(stormPhase,STORM_PHASES.length-1)].wait;banner('storm phase '+(stormPhase+1),1200)}}
   stormR+=(stormTarget-stormR)*Math.min(1,dt*.12);
-  storm.scale.set(stormR,1,stormR);
-  if(player.alive&&player.phase==='ground'&&Math.hypot(player.pos.x,player.pos.z)>stormR)damagePlayer(dt*7,'storm');
+  stormC.x+=(stormNextC.x-stormC.x)*Math.min(1,dt*.12);stormC.z+=(stormNextC.z-stormC.z)*Math.min(1,dt*.12);
+  storm.scale.set(stormR,1,stormR);storm.position.x=stormC.x;storm.position.z=stormC.z;
+  if(player.alive&&player.phase==='ground'&&inStorm(player.pos.x,player.pos.z))damagePlayer(dt*stormDps(),'storm');
+  // Zero Build overshield regen after 5s without damage.
+  if(ZERO_BUILD&&player.alive&&elapsed-player.lastHurt>5)player.overshield=clamp(player.overshield+dt*10,0,50);
+  // DBNO bleedout + teammate revive run.
+  if(player.downed){player.bleed-=dt;const t=bots.find(b=>b.teammate&&b.alive&&!b.downed);
+    if(t){t.target.copy(player.pos);if(Math.hypot(t.pos.x-player.pos.x,t.pos.z-player.pos.z)<3.4){t.reviveT+=dt;banner('reviving... '+Math.ceil(4-t.reviveT),300);
+      if(t.reviveT>=4){player.downed=false;player.hp=30;player.mesh.rotation.z=0;t.reviveT=0;banner('REVIVED +30 HP',1600);feed(t.name+' revived cwel')}}}
+    if(player.bleed<=0){player.downed=false;player.alive=false;over=true;showEnd(false,aliveCount()+1)}}
+  for(const b of bots){if(!b.teammate||!b.alive)continue;
+    if(b.downed){b.bleed-=dt;
+      if(Math.hypot(player.pos.x-b.pos.x,player.pos.z-b.pos.z)<3.4&&player.alive&&!player.downed){b.reviveT+=dt;banner('reviving '+b.name+'... '+Math.ceil(4-b.reviveT),300);if(b.reviveT>=4)reviveBot(b)}
+      if(b.bleed<=0&&b.downed){b.downed=false;b.alive=false;b.rebootCard=true;b.mesh.visible=false;feed(b.name+' reboot card dropped');banner('REBOOT CARD: '+b.name+' - take to a blue van',2400)}}
+    else if(b.rebootCard){const van=rebootVans.find(v=>Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<6);
+      if(van){b.rebootCard=false;b.alive=true;b.hp=50;b.shield=50;b.mesh.visible=true;b.mesh.rotation.z=0;b.pos.set(van.pos.x,26,van.pos.z);b.landed=false;feed(b.name+' rebooted at '+van.name);banner(b.name+' REBOOTED!',1800);xp(20)}}}
+  updateVehicles(dt);
 
   // Player movement relative to camera. Joystick up (joy.y<0) moves forward.
   let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;
@@ -1056,7 +1113,7 @@ requestAnimationFrame(frame);
   const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
   const sprint=(keys.shift||sprintLock||ml>.92)&&!crouching&&!aiming;
   swimming=player.alive&&player.phase==='ground'&&grounded&&!zipRide&&inWater(player.pos.x,player.pos.z)&&terrainHeight(player.pos.x,player.pos.z)<-.35;
-  const speed=!player.alive||player.phase==='bus'||zipRide?0:player.phase==='fall'?16:swimming?(sprint?6.9:4.7):(crouching?2.8:aiming?4.2:sprint?9.5:6.4);
+  const speed=driving?0:player.downed?1.6:!player.alive||player.phase==='bus'||zipRide?0:player.phase==='fall'?16:swimming?(sprint?6.9:4.7):(crouching?2.8:aiming?4.2:sprint?9.5:6.4);
   const forward=V3(Math.sin(yaw),0,Math.cos(yaw)),right=V3(-forward.z,0,forward.x) /* screen right, was inverted */;
   const move=forward.multiplyScalar(mz).add(right.multiplyScalar(mx));
   if(player.alive&&ml>.05){
@@ -1109,8 +1166,8 @@ requestAnimationFrame(frame);
       if(b.pos.y<=bgh){b.pos.y=bgh;b.landed=true}continue}
     if(b.hp<35&&dpSafe(b)>26){b.heal+=dt;if(b.heal>2){b.hp=clamp(b.hp+25,0,100);b.heal=0}}
     const toPlayer=player.pos.clone().sub(b.pos);toPlayer.y=0;const dp=toPlayer.length();
-    const outside=Math.hypot(b.pos.x,b.pos.z)>stormR*.92;
-    let dest=outside?V3(rand(-8,8),0,rand(-8,8)):(dp<34?player.pos:b.target);
+    const outside=inStorm(b.pos.x,b.pos.z);
+    let dest=b.downed?b.pos:b.teammate?(dp>7?player.pos:b.pos):outside?V3(stormNextC.x+rand(-8,8),0,stormNextC.z+rand(-8,8)):(dp<34?player.pos:b.target);
     if(!outside&&dp>=34&&b.pos.distanceTo(b.target)<3)b.target.set(rand(-stormR*.7,stormR*.7),0,rand(-stormR*.7,stormR*.7));
     const dir=dest.clone().sub(b.pos);dir.y=0;
     if(dir.length()>1){
@@ -1123,9 +1180,9 @@ requestAnimationFrame(frame);
       b.mesh.rotation.y=Math.atan2(dir.x,dir.z);
     }
     b.pos.y=terrainHeight(b.pos.x,b.pos.z);b.mesh.position.copy(b.pos);animateChar(b.mesh,elapsed+b.phase,b.speed,dp<38);
-    if(Math.hypot(b.pos.x,b.pos.z)>stormR){b.hp-=dt*7;if(b.hp<=0)eliminate(b,'storm')}
+    if(inStorm(b.pos.x,b.pos.z)&&!b.downed){b.hp-=dt*stormDps();if(b.hp<=0)eliminate(b,'storm')}
     b.cd-=dt;
-    if(player.alive&&dp<38&&b.cd<=0){
+    if(!b.teammate&&!b.downed&&player.alive&&dp<38&&b.cd<=0){
       b.cd=rand(1.15,2.1);
       const blocked=builds.some(w=>w.mode==='wall'&&Math.hypot(w.x-player.pos.x,w.z-player.pos.z)<3.4);
       const hit=!blocked&&player.phase==='ground'&&Math.random()<clamp((dp<16?.5:.3)-(sprint?.14:0)-(aiming?0:.05),.08,.6);
@@ -1134,7 +1191,7 @@ requestAnimationFrame(frame);
     }
     // Bot-vs-bot only when actually close: tracers, damage, no fake far elims.
     if(Math.random()<dt*.5){
-      const foe=bots.find(x=>x.alive&&x.landed&&x!==b&&Math.hypot(x.pos.x-b.pos.x,x.pos.z-b.pos.z)<26);
+      const foe=bots.find(x=>x.alive&&x.landed&&x!==b&&x.teammate!==b.teammate&&!x.downed&&Math.hypot(x.pos.x-b.pos.x,x.pos.z-b.pos.z)<26);
       if(foe&&Math.random()<.55){tracer(b.pos.clone().add(V3(0,2,0)),foe.pos.clone().add(V3(0,1.9,0)),0xffd166);
         const ab=Math.min(foe.shield,14);foe.shield-=ab;foe.hp-=14-ab;
         if(foe.hp<=0)eliminate(foe,b.name)}
@@ -1147,7 +1204,7 @@ requestAnimationFrame(frame);
     if(player.alive&&Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z)<2.4&&Math.abs(player.pos.y-l.pos.y)<3.2){
       l.taken=true;l.mesh.visible=false;
       if(l.kind==='chest'){weapon().reserve+=60;player.mats.wood=Math.min(500,player.mats.wood+30);player.mats.brick=Math.min(500,player.mats.brick+20);player.mats.metal=Math.min(500,player.mats.metal+10);player.shield=clamp(player.shield+35,0,100);
-        const types=['smg','scatter','sniper','rifle'];giveWeapon(makeWeapon(types[Math.floor(Math.random()*4)],1+Math.floor(Math.random()*3)));
+        const types=['smg','scatter','sniper','rifle'];giveWeapon(makeWeapon(types[Math.floor(Math.random()*4)],1+Math.floor(Math.random()*4)));
         banner('chest: weapon + mats + shield',1500)}
       if(l.kind==='ammo'){weapon().reserve+=40;banner('+40 ammo',700)}
       if(l.kind==='weapon'){giveWeapon(l.weapon);banner(l.weapon.rarityName+' '+l.weapon.name+'!',1200)}
@@ -1214,5 +1271,12 @@ if(_terrainDemo==='zipline'){
   if(zipRide){zipRide.t=.22;camera.position.set(ZIPLINES[0].a[0]-8,26,ZIPLINES[0].a[2]-8)}yaw=Math.atan2(ZIPLINES[0].b[0]-ZIPLINES[0].a[0],ZIPLINES[0].b[2]-ZIPLINES[0].a[2]);
   banner('ZIPLINE KORONE',3000);updateHUD();
 }
+spawnRebootVans();spawnVehicles();
+if(new URLSearchParams(location.search).get('demo')==='mech'){
+ player.phase='ground';bus.visible=false;player.pos.set(-30,0,10);yaw=Math.PI;
+ const t=bots[0];t.teammate=true;t.landed=true;t.pos.set(-33,0,8);downTeammate(t,'demo');
+ const v=vehicles[0];v.pos.set(-24,0,5);v.yaw=Math.PI;
+ stormPhase=2;stormTarget=120;stormNextC.x=30;stormNextC.z=-20;stormShrinking=true;stormTimer=20;
+ banner('BR MECHANICS: DBNO + vehicle + storm ph3',4000);updateHUD();}
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide}};
+window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide},PARTY,ZERO_BUILD,RARITY,STORM_PHASES,stormDps,stormC,stormNextC,get stormPhase(){return stormPhase},inStorm,vehicles,rebootVans,toggleVehicle,get driving(){return driving},downTeammate,reviveBot,damagePlayer};
