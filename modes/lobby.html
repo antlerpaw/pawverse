@@ -342,10 +342,10 @@ function char(kind,main){
 const EMOTES=[['pawwave','🐾','Paw Wave'],['spin','🌀','Spin'],['bounce','🦘','Bounce'],['wiggle','〰️','Wiggle'],['bow','🙇','Bow'],['aura','✨','Aura']];
 const wheel=document.getElementById('emotewheel');
 wheel.innerHTML=EMOTES.map((e,i)=>{const a=i/EMOTES.length*Math.PI*2-Math.PI/2,x=50+36*Math.cos(a),y=50+36*Math.sin(a);return `<button role="menuitem" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%)" onclick="playEmote('${e[0]}')">${e[1]}<br>${e[2]}</button>`}).join('')+'<button style="left:50%;top:50%;transform:translate(-50%,-50%)" onclick="playEmote(null)">✕<br>STOP</button>';
-window.toggleEmotes=()=>{wheel.hidden=!wheel.hidden};
+window.toggleEmotes=()=>{if(window.PawEmotes&&window.__togglePawWheel){window.__togglePawWheel();return;}wheel.hidden=!wheel.hidden};
 window.playEmote=id=>{wheel.hidden=true;S.emote=id;save();
  document.querySelectorAll('.slot[data-id]').forEach((el,i)=>{el.className=el.className.replace(/\bdance-\w+/g,'').trim();
-  if(id){setTimeout(()=>{el.classList.add('dance-'+id);const fx=document.createElement('div');fx.className='emotefx';fx.textContent=EMOTES.find(e=>e[0]===id)[1];el.appendChild(fx);setTimeout(()=>fx.remove(),1500)},i*140)}});
+  if(id){setTimeout(()=>{el.classList.add('dance-'+id);const fx=document.createElement('div');fx.className='emotefx';fx.textContent=(EMOTES.find(e=>e[0]===id)||['','💃'])[1];el.appendChild(fx);setTimeout(()=>fx.remove(),1500)},i*140)}});
  if(id)setTimeout(()=>{if(S.emote===id)playEmote(null)},8000)};
 const _em=new URLSearchParams(location.search).get('emote');if(_em)setTimeout(()=>playEmote(_em),600);
 addEventListener('keydown',e=>{if((e.key==='b'||e.key==='B')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))toggleEmotes()});
@@ -543,9 +543,48 @@ function frame(t){
  if(!wrap)return;
  const w=wrap.clientWidth||320,h=wrap.clientHeight||340;
  if(renderer.domElement.width!==w*renderer.getPixelRatio()){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- g.rotation.y=Math.sin(t*.0007)*.85;g.position.y=Math.abs(Math.sin(t*.003))*.09;
- armL.rotation.x=Math.sin(t*.004)*.35;armR.rotation.x=-Math.sin(t*.004)*.35;tail.rotation.x=Math.sin(t*.006)*.4;
+ const _d=window.__pawDance;
+ if(_d&&_d.id&&window.PawEmotes){const p=PawEmotes.pose(_d.id,performance.now()/1000-_d.start);
+  g.rotation.y=p.spin?Math.sin(p.spin)*.9:Math.sin(t*.0007)*.4;g.position.y=p.bob*.55;g.rotation.z=p.lean;
+  g.scale.set(1,p.squash,1);
+  armL.rotation.x=p.armL.x;armL.rotation.z=p.armL.z;armR.rotation.x=p.armR.x;armR.rotation.z=p.armR.z;
+  tail.rotation.z=-.8+p.tail*.5;}
+ else{g.rotation.y=Math.sin(t*.0007)*.85;g.position.y=Math.abs(Math.sin(t*.003))*.09;g.rotation.z=0;g.scale.set(1,1,1);
+  armL.rotation.x=Math.sin(t*.004)*.35;armR.rotation.x=-Math.sin(t*.004)*.35;tail.rotation.x=Math.sin(t*.006)*.4;}
  renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
-</script><script src="../locker.js" data-game="lobby"></script></body></html>
+</script><script src="../emotes.js?v=1"></script><script>
+// Fortnite emotes in lobby: wheel (B / EMOTE), podium models dance,
+// party joins in synced, shop 3D preview model dances via __pawDance.
+window.__pawDance={id:null,start:0};
+function startDance(id){window.__pawDance={id:id,start:performance.now()/1000};
+ var cssMap={'tail-wag':'wiggle','bone-wave':'pawwave','victory-howl':'bow','aura':'aura','dj-paw':'bounce','puppy-spin':'spin','deer-dodge':'bounce','kiss-kiss':'pawwave'};
+ if(window.playEmote&&cssMap[id])playEmote(cssMap[id]);
+ var log=document.getElementById('chatlog');
+ if(log){var d=document.createElement('div');d.innerHTML='<b>cwel</b> 💃 '+id;log.appendChild(d);
+  setTimeout(function(){var j=document.createElement('div');j.innerHTML='<b>polikula</b> 💃 dołączamy!';log.appendChild(j);},700);}}
+function stopDance(){window.__pawDance={id:null,start:0};if(window.playEmote)playEmote(null);if(window.PawEmotes)PawEmotes.stop();
+ document.querySelectorAll('#party .slot svg').forEach(function(el){el.style.transform='';el.style.animation='';});}
+window.pawverseDance=function(id){if(window.PawEmotes&&PawEmotes.play(id).ok)startDance(id);};
+function toggleWheel(){if(!window.PawEmotes)return;
+ if(PawEmotes.wheelOpen()){PawEmotes.closeWheel();return;}
+ PawEmotes.wheel(function(id){startDance(id);});}
+window.__togglePawWheel=toggleWheel;
+addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;
+ if(e.key.toLowerCase()==='b')toggleWheel();});
+(function danceLoop(){requestAnimationFrame(danceLoop);
+ var D=window.__pawDance;if(!D.id||!window.PawEmotes)return;
+ var t=performance.now()/1000-D.start;
+ if(t>40){stopDance();return;}
+ document.querySelectorAll('#party .slot:not(.empty) svg').forEach(function(el,i){
+  var main=el.parentElement.classList.contains('main');
+  var join=main?0:i*.45;
+  el.style.animation='none';
+  el.style.transform=t>join?PawEmotes.css(D.id,t-join,main?1:.8):'';});
+})();
+var _emq=new URLSearchParams(location.search).get('emote');
+if(_emq)setTimeout(function(){window.pawverseDance(_emq);},500);
+if(new URLSearchParams(location.search).get('wheel')==='1')setTimeout(toggleWheel,500);
+</script>
+<script src="../locker.js" data-game="lobby"></script></body></html>

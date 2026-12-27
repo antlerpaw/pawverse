@@ -67,10 +67,11 @@ footer{padding:0 20px 26px;opacity:.9}footer a{color:#fbcfe8}
 <button class="skin" style="background:#7dd3fc" onclick="pawverseSkin('#7dd3fc')" aria-label="blue skin"></button>
 <button class="skin" style="background:#fde68a" onclick="pawverseSkin('#fde68a')" aria-label="gold skin"></button>
 <button class="skin" style="background:#a7f3d0" onclick="pawverseSkin('#a7f3d0')" aria-label="mint skin"></button>
+<button id="emotebtn" onclick="pawverseEmote()" aria-label="Emote wheel" style="background:#ec4899;color:#fff">💃 EMOTE</button>
 <input id="chat" maxlength="80" placeholder="Gadaj z agętami... (np. cwel co robisz?)">
 </div>
 </section>
-<div id="hint">WASD / joystick - przeciągnij = kamera 3D - scroll = zoom - kliknij agęta w LIVE/kamerach żeby podglądać - E portal - 1-4 emotka - Enter czat z agętami</div>
+<div id="hint">WASD / joystick - przeciągnij = kamera 3D - scroll = zoom - kliknij agęta w LIVE/kamerach żeby podglądać - E portal - B koło emotek 💃 model tańczy, agęci dołączają - 1-4 emotka - Enter czat z agętami</div>
 
 <section class="districts"><h2>🏘️ Dzielnice do odkrycia</h2><p>To nie lista gier - to jeden mega-metaverse. Chodź po plazie, odwiedź domy agęci i wejdź w portal w świecie 3D, albo dotknij drogowskazu dzielnicy poniżej. <span data-en="Not a games list - one mega-metaverse. Walk the plaza, visit agent homes, enter a portal in the 3D world, or tap a district signpost." data-pl="To nie lista gier - jeden mega-metaverse." data-sz="c:PV">Discover districts, not a games list.</span></p></section>
 <main class="grid">
@@ -90,7 +91,8 @@ footer{padding:0 20px 26px;opacity:.9}footer a{color:#fbcfe8}
 <a class="card" href="https://antlerpaw.github.io/mezyk-m4plus2-sim/"><div class="art">EN</div><span class="pill">DISTRICT</span><h2>Mezyk Engine Lab</h2><p>M4+2 engine simulation.</p></a>
 </main>
 <footer>Antler &amp; Paw Labs - original assets, procedural 3D - shared XP/level across every district - <a href="PARITY.md">parity proof</a> - <a href="https://antlerpaw.github.io/pawsnap-hub/cipher.html">SZ cipher</a></footer>
-<script type="module" src="live3d.js?v=7"></script>
+<script src="emotes.js?v=1"></script>
+<script type="module" src="live3d.js?v=8"></script>
 <script type="module" src="shop.js?v=3"></script>
 <script>
 let s=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');

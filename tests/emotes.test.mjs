@@ -3,3 +3,57 @@ const h=fs.readFileSync(new URL('../modes/lobby.html',import.meta.url),'utf8');
 test('emote wheel dances party models',()=>{
  for(const k of ['emotewheel','EMOTES','playEmote','toggleEmotes','dance-pawwave','dance-spin','dance-bounce','dance-wiggle','dance-bow','dance-aura','EMOTE [B]'])assert.ok(h.includes(k),k);
 });
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const store={};
+globalThis.localStorage={getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v};
+eval(read('emotes.js'));
+const E=globalThis.PawEmotes;
+test('emote catalog: 8 dances, distinct patterns/bpm/music',()=>{
+ assert.equal(E.EMOTES.length,8);
+ assert.equal(new Set(E.EMOTES.map(e=>e.pattern)).size,8);
+ for(const e of E.EMOTES){assert.ok(e.bpm>=80&&e.bpm<=140,e.id);assert.equal(e.notes.length,8,e.id);assert.ok(e.icon&&e.rarity);}
+});
+test('pose actually dances: joints move over time, patterns differ',()=>{
+ for(const e of E.EMOTES){
+  const ps=[0,.17,.34,.51,.68,.85,1.02].map(t=>E.pose(e.id,t));
+  const a=ps[0],b=ps[3];
+  const rng=f=>Math.max(...ps.map(f))-Math.min(...ps.map(f));
+  const moved=rng(p=>p.armL.x)+rng(p=>p.armR.z)+rng(p=>p.bob)+rng(p=>p.legL)+rng(p=>p.head.x);
+  assert.ok(moved>0.25,e.id+' moved '+moved);
+  for(const p of[a,b])for(const v of[p.bob,p.lean,p.squash,p.armL.x,p.armR.z,p.legL,p.head.x,p.tail])assert.ok(Number.isFinite(v),e.id);
+ }
+ // spin emotes rotate, wag does not
+ assert.ok(E.pose('puppy-spin',1).spin>5);assert.equal(E.pose('tail-wag',1).spin,0);
+ // howl throws head back, dj bobs head down
+ assert.ok(Math.min(...[0,.2,.4,.6,.8,1].map(t=>E.pose('victory-howl',t).head.x))<-0.4);
+ assert.ok(Math.max(...[0,.2,.4,.6].map(t=>E.pose('dj-paw',t).head.x))>0.25);
+});
+test('apply3D writes joint rotations + css transform for lobby',()=>{
+ const parts={armL:{rotation:{}},armR:{rotation:{}},legL:{rotation:{}},legR:{rotation:{}},head:{rotation:{}},tail:{rotation:{}}};
+ const p=E.apply3D(parts,E.pose('tail-wag',0.3));
+ assert.equal(parts.armL.rotation.x,p.armL.x);assert.equal(parts.tail.rotation.z,p.tail);
+ assert.match(E.css('dj-paw',0.3),/translateY\(-?[\d.]+px\) rotate\(-?[\d.]+deg\) scale\(1,[\d.]+\)/);
+});
+test('ownership: free emotes open, pass/shop emotes locked until earned',()=>{
+ store.pawverse=JSON.stringify({owned:['pink'],cosmetics:[]});
+ let u=Object.fromEntries(E.unlocked().map(e=>[e.id,e.owned]));
+ assert.equal(u['tail-wag'],true);assert.equal(u['bone-wave'],true);
+ assert.equal(u['victory-howl'],false);assert.equal(u['aura'],false);
+ assert.equal(E.play('victory-howl',{music:false}).ok,false);
+ store.pawverse=JSON.stringify({owned:['pink','aura'],cosmetics:['br:Victory Howl Emote','music:DJ Paw Emote']});
+ u=Object.fromEntries(E.unlocked().map(e=>[e.id,e.owned]));
+ assert.equal(u['victory-howl'],true);assert.equal(u['aura'],true);assert.equal(u['dj-paw'],true);
+ assert.equal(u['kiss-kiss'],false);
+ assert.equal(E.play('dj-paw',{music:false}).ok,true);
+ assert.equal(E.active().id,'dj-paw');E.stop();assert.equal(E.active(),null);
+});
+test('wheel + dance wired in lobby, metaverse and BR',()=>{
+ for(const p of['index.html','modes/lobby.html','modes/battle-royale.html'])
+  assert.ok(read(p).includes('emotes.js'),p);
+ const live=read('live3d.js');
+ assert.ok(live.includes('PawEmotes.wheel')&&live.includes('PawEmotes.apply3D')&&live.includes('joinEmote'));
+ const br=read('modes/battle-royale-3d.js');
+ assert.ok(br.includes('PawEmotes.wheel')&&br.includes('PawEmotes.apply3D')&&br.includes('stopEmote'));
+ const lobby=read('modes/lobby.html');
+ assert.ok(lobby.includes('PawEmotes.wheel')&&lobby.includes('PawEmotes.css')&&lobby.includes('id="emotebtn"'));
+ assert.ok(read('locker.js').includes('PawEmotes.wheel'));});

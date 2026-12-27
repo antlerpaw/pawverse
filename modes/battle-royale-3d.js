@@ -139,6 +139,15 @@ function animateChar(g,t,speed,aiming=false){
   g.position.y+=Math.abs(Math.sin(t*10))*.035*clamp(speed/7,0,1);
 }
 
+// Fortnite emotes: V / 💃 = wheel, model dances + music, move/fire/jump cancels.
+let emoteId=null,emoteStart=0,emoteYaw=0;
+function startEmote(id){emoteId=id;emoteStart=elapsed;emoteYaw=player.mesh.rotation.y;banner('💃 '+id,1400);}
+function stopEmote(){if(!emoteId)return;emoteId=null;if(window.PawEmotes)PawEmotes.stop();
+ player.mesh.scale.set(1,1,1);player.mesh.rotation.z=0;}
+function toggleEmoteWheel(){if(!window.PawEmotes||player.phase!=='ground')return;
+ if(PawEmotes.wheelOpen()){PawEmotes.closeWheel();return;}
+ PawEmotes.wheel(id=>startEmote(id));}
+window.pawverseDance=id=>{if(window.PawEmotes&&PawEmotes.play(id).ok)startEmote(id)};
 const WEAPONS={
  rifle:{name:'Paw Rifle',dmg:22,rate:.16,mag:30,reload:1.4,spread:.05,pellets:1,range:90,color:0xec4899},
  smg:{name:'Purr SMG',dmg:11,rate:.07,mag:36,reload:1.1,spread:.11,pellets:1,range:55,color:0x38bdf8},
@@ -344,7 +353,7 @@ const keys={};let yaw=Math.PI,pitch=.16,aiming=false,firing=false;
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;const k=e.key.toLowerCase();
   if(e.code==='Space'){if(player.phase==='bus')drop();else firing=true;e.preventDefault()}
   if(k==='b')buildWall();if(k==='f')cycleBuild();if(k==='e')editBuild();if(k==='g')repairBuild();if(k==='h')harvest();if(k==='x')cycleMat();
-  if(k==='q')swapWeapon();if(k==='r')reload();if(k==='1')setWeapon(0);if(k==='2')setWeapon(1)});
+  if(k==='v')toggleEmoteWheel();if(k==='q')swapWeapon();if(k==='r')reload();if(k==='1')setWeapon(0);if(k==='2')setWeapon(1)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.code==='Space')firing=false});
 let drag=null;
 renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};if(e.pointerType==='mouse'&&e.button===0)firing=true});
@@ -371,11 +380,11 @@ function hold(id,on,off){const el=$(id);el.addEventListener('pointerdown',e=>{e.
 hold('shoot',()=>firing=true,()=>firing=false);
 hold('aim',()=>aiming=true,()=>aiming=false);
 let turboBuild=null;hold('build',()=>{buildWall();turboBuild=setInterval(buildWall,180)},()=>clearInterval(turboBuild)); // turbo-build hold
-hold('mode',()=>cycleBuild());hold('mat',()=>cycleMat());hold('edit',()=>editBuild());hold('repair',()=>repairBuild());const _ed=$('editDone');if(_ed)_ed.onclick=closeEdit;const _er=$('editReset');if(_er)_er.onclick=resetEdit;const weakEl=$('weak');if(weakEl)weakEl.addEventListener('pointerdown',e=>{e.preventDefault();harvest(true)});hold('swap',()=>swapWeapon());let turboPick=null;hold('pick',()=>{harvest();turboPick=setInterval(()=>harvest(),320)},()=>clearInterval(turboPick));
+hold('mode',()=>cycleBuild());hold('mat',()=>cycleMat());hold('edit',()=>editBuild());hold('repair',()=>repairBuild());const _ed=$('editDone');if(_ed)_ed.onclick=closeEdit;const _er=$('editReset');if(_er)_er.onclick=resetEdit;const weakEl=$('weak');if(weakEl)weakEl.addEventListener('pointerdown',e=>{e.preventDefault();harvest(true)});hold('swap',()=>swapWeapon());const _eb=$('emote');if(_eb)_eb.addEventListener('pointerdown',e=>{e.preventDefault();toggleEmoteWheel()});let turboPick=null;hold('pick',()=>{harvest();turboPick=setInterval(()=>harvest(),320)},()=>clearInterval(turboPick));
 hold('jump',()=>jump());
 
 let vy=0,grounded=true;
-function jump(){
+function jump(){stopEmote();
   if(player.phase==='bus')return drop();
   if(player.alive&&grounded){vy=8.8;grounded=false;
     // Mantle assist: jumping beside a build/house edge pops you up onto it.
@@ -420,7 +429,7 @@ function eliminate(bot,by='cwel'){
   if(!bot.alive)return;bot.alive=false;bot.mesh.rotation.z=Math.PI/2;bot.mesh.position.y=.45;
   feed(`${by} eliminated ${bot.name}`);
   if(by==='cwel'){eliminations++;xp(15);banner(`eliminated ${bot.name}!`,1100)}
-  if(!bots.some(b=>b.alive)&&player.alive&&player.phase==='ground'){over=true;xp(100);showEnd(true,1)}
+  if(!bots.some(b=>b.alive)&&player.alive&&player.phase==='ground'){over=true;xp(100);showEnd(true,1);if(window.PawEmotes&&PawEmotes.play('victory-howl',{force:true}).ok)startEmote('victory-howl')}
   updateHUD();
 }
 
@@ -526,6 +535,7 @@ function updateSupplyDrops(dt){
   }
 }
 let last=performance.now(),elapsed=0;
+const _emq=new URLSearchParams(location.search).get('emote');if(_emq)setTimeout(()=>{player.phase='ground';player.pos.set(0,0,10);yaw=0;camera.position.set(0,5.8,19);window.pawverseDance(_emq)},800);
 banner((_load.glider?_load.glider.name.toUpperCase():'PAW BALLOON')+'! tap JUMP to drop',3000);feed('20 fighters on the balloon');$('prompt').textContent='JUMP = drop · steer while gliding';updateHUD();
 function frame(now){
   function updatePrompt(){
@@ -586,7 +596,14 @@ requestAnimationFrame(frame);
   }
   player.mesh.position.copy(player.pos);glider.visible=player.phase==='fall';
   if(player.phase==='ground'&&ml>.05){trailPts.push(player.pos.clone().add(V3(0,.4,0)));if(trailPts.length>42)trailPts.shift();trailLine.geometry.setFromPoints(trailPts)}
-  animateChar(player.mesh,elapsed,ml*speed,aiming||firing);
+  if(ml>.05||firing||aiming)stopEmote();
+  if(emoteId&&window.PawEmotes&&player.phase==='ground'&&player.alive){
+    const p=PawEmotes.apply3D(player.mesh.userData.parts,PawEmotes.pose(emoteId,elapsed-emoteStart));
+    player.mesh.position.y=player.pos.y+p.bob;player.mesh.scale.set(1,p.squash,1);
+    player.mesh.rotation.z=p.lean;
+    if(p.spin)player.mesh.rotation.y=emoteYaw+p.spin;
+    if(elapsed-emoteStart>40)stopEmote();
+  }else animateChar(player.mesh,elapsed,ml*speed,aiming||firing);
   if(firing)shoot();
 
   // Bots seek zone/loot, strafe in fights, shoot with readable tracers.
@@ -649,10 +666,10 @@ requestAnimationFrame(frame);
   for(let i=fx.length-1;i>=0;i--){fx[i].life-=dt;if(fx[i].life<=0){scene.remove(fx[i].mesh);fx.splice(i,1)}}
 
   // Third-person camera, closer while aiming.
-  const dist=player.phase==='bus'?27:player.phase==='fall'?16:aiming?6:9,height=player.phase==='bus'?9:player.phase==='fall'?6:aiming?2.8:3.6;
+  const dist=player.phase==='bus'?27:player.phase==='fall'?16:emoteId?13:aiming?6:9,height=player.phase==='bus'?9:player.phase==='fall'?6:aiming?2.8:3.6;
   const camTarget=player.pos.clone().add(V3(0,2.2,0));
   const camPos=camTarget.clone().add(V3(-Math.sin(yaw)*Math.cos(pitch)*dist,height+Math.sin(pitch)*dist,-Math.cos(yaw)*Math.cos(pitch)*dist));
-  camera.position.lerp(camPos,.18);camera.lookAt(camTarget.clone().add(V3(Math.sin(yaw)*8,0,Math.cos(yaw)*8)));
+  camera.position.lerp(camPos,.18);camera.lookAt(emoteId?camTarget:camTarget.clone().add(V3(Math.sin(yaw)*8,0,Math.cos(yaw)*8)));
   sun.position.set(player.pos.x+45,70,player.pos.z+25);sun.target.position.copy(player.pos);sun.target.updateMatrixWorld();
   if(Math.floor(elapsed*4)!==Math.floor((elapsed-dt)*4)){updateHUD();drawMap();updatePrompt()}
   for(const b of builds)if(b.buildT<b.buildDur){b.buildT+=dt;const f=clamp(b.buildT/b.buildDur,0,1);b.hp=Math.max(b.hp,b.maxHp*(.25+.75*f));b.mesh.scale.y=.25+.75*f}

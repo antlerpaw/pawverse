@@ -50,8 +50,9 @@ function renderBadge(){if(!badgeEl)return;var s=load(),lo=loadout(),c=colors();
   ' <button id="paw-emote" style="background:'+c.accent+';color:#fff;border:0;border-radius:999px;padding:2px 10px;font-weight:800;cursor:pointer">EMOTE</button>';
  var b=badgeEl.querySelector('#paw-emote');
  if(b)b.onclick=function(){var e=lo.emote?lo.emote.name:'Tail Wag Emote';
-  badgeEl.setAttribute('data-emote',e);var old=b.textContent;b.textContent='💃 '+e;
-  setTimeout(renderBadge,1600);};
+  badgeEl.setAttribute('data-emote',e);
+  if(window.PawEmotes){PawEmotes.wheel(function(id){if(window.pawverseDance)pawverseDance(id);});return;}
+  b.textContent='💃 '+e;setTimeout(renderBadge,1600);};
 }
 function badge(game){if(typeof document==='undefined')return;gameName=game||gameName;
  if(document.getElementById('paw-locker-badge')){badgeEl=document.getElementById('paw-locker-badge');renderBadge();return;}

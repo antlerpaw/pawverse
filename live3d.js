@@ -314,6 +314,22 @@ async function init() {
   document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>follow(b.dataset.cam));
 
   function say(a,text,dur=4.2){ a.parts.bubble.userData.set(text); a.sayT=dur; }
+  // Fortnite emotes: wheel (B / EMOTE btn), model dances, nearby agents
+  // join in synced (same emote, same phase), moving cancels.
+  function joinEmote(id){
+    agents.forEach(a=>{ if(Math.hypot(a.x-player.x,a.z-player.z)<20){
+      a.emote=id; a.emoteStart=t; say(a,'💃 '+a.def.who+'!PV',3);
+      feedLog(a.def.name,'💃 tańczy z tobą: '+id,'#f9a8d4'); } });
+  }
+  function toggleEmoteWheel(){
+    if(!window.PawEmotes) return;
+    if(PawEmotes.wheelOpen()){ PawEmotes.closeWheel(); return; }
+    PawEmotes.wheel(id=>{ player.emote=id; player.emoteStart=t; player.emoteYaw=player.g.rotation.y;
+      say(player,'💃 '+id,3); joinEmote(id); addXP(5); });
+  }
+  window.pawverseEmote=toggleEmoteWheel;
+  window.pawverseDance=id=>{ if(window.PawEmotes&&PawEmotes.play(id).ok){
+    player.emote=id; player.emoteStart=t; player.emoteYaw=player.g.rotation.y; joinEmote(id); } };
   function setActivityLabel(a){
     const act=ACTIVITIES[a.act]||ACTIVITIES.chat;
     a.parts.label.userData.set(a.def.name, `${act.icon} ${act[lang]||act.pl}`);
@@ -350,6 +366,7 @@ async function init() {
     if((e.key.toLowerCase()==='e')&&near) enter(near);
     const emotes={1:'♥',2:'★',3:'♪',4:'!'};
     if(emotes[e.key]){ say(player,emotes[e.key],2); agents.forEach(a=>{ if(Math.hypot(a.x-player.x,a.z-player.z)<14) say(a,emotes[e.key]+' '+a.def.who+'!PV',2.6); }); }
+    if(e.key.toLowerCase()==='b') toggleEmoteWheel();
   });
   addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
   function sendChat(){
@@ -391,7 +408,18 @@ async function init() {
   addEventListener('resize',resize); resize();
 
   function animateChar(a,t,dt,moving){
-    const p=a.parts, sw=moving?Math.sin(t*9+a.phase)*.75:Math.sin(t*2+a.phase)*.08;
+    const p=a.parts;
+    if(a.emote&&window.PawEmotes&&!moving){
+      const pose=PawEmotes.apply3D(p,PawEmotes.pose(a.emote,t-(a.emoteStart||0)));
+      a.g.position.set(a.x,pose.bob,a.z);
+      a.g.scale.set(1,pose.squash,1);
+      if(pose.spin) a.g.rotation.y=(a.emoteYaw??a.g.rotation.y)+pose.spin;
+      a.g.rotation.z=pose.lean;
+      if(a.sayT>0){ a.sayT-=dt; if(a.sayT<=0) p.bubble.userData.set(''); }
+      return;
+    }
+    a.g.scale.set(1,1,1); a.g.rotation.z=0;
+    const sw=moving?Math.sin(t*9+a.phase)*.75:Math.sin(t*2+a.phase)*.08;
     p.armL.rotation.x=sw; p.armR.rotation.x=-sw;
     p.legL.rotation.x=-sw*.8; p.legR.rotation.x=sw*.8;
     a.g.position.set(a.x,moving?Math.abs(Math.sin(t*9+a.phase))*.22:Math.sin(t*2.2+a.phase)*.05,a.z);
@@ -426,6 +454,9 @@ async function init() {
     let mz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
     if(joyVec){ mx=joyVec.x; mz=-joyVec.y; }
     const moving=!!(mx||mz);
+    if(moving&&player.emote){ player.emote=null; if(window.PawEmotes)PawEmotes.stop();
+      agents.forEach(a=>a.emote=null); }
+    if(player.emote&&t-player.emoteStart>40){ player.emote=null; if(window.PawEmotes)PawEmotes.stop(); agents.forEach(a=>a.emote=null); }
     if(moving){ const d=Math.hypot(mx,mz)||1, sp=(keys.shift?11:7.5)*dt;
       const sin=Math.sin(yaw),cos=Math.cos(yaw);
       player.x+=(mx*cos-mz*sin)/d*sp; player.z+=(-mx*sin-mz*cos)/d*sp;
@@ -497,5 +528,7 @@ async function init() {
     renderer.render(scene,camera);
   }
   requestAnimationFrame(frame);
+  const _em=new URLSearchParams(location.search).get('emote');
+  if(_em) setTimeout(()=>window.pawverseDance(_em),600);
   feedLog('cwel','woof! żyjemy tu w 3D, kliknij agęta w feedzie albo kamerach','#f472b6');
 }
