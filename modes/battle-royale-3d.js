@@ -67,7 +67,7 @@ const MOUNTAINS=[
  {x:-128,z:-122,r:34,h:26,name:'Góra Korone'},
  {x:128,z:-112,r:32,h:24,name:'Szczyt Jelenia'},
  {x:-126,z:124,r:34,h:22,name:'Góra Puppy'},
- {x:132,z:132,r:28,h:20,name:'Wzgórze Osaki'}];
+ {x:132,z:132,r:28,h:20,name:'Wzgórze Osaki, zdrajczyni DAO, która ustawiła profilowe AI'}];
 const LAKES=[
  {x:62,z:-104,r:19,name:'Jezioro Mgły'},
  {x:-70,z:-6,r:16,name:'Jezioro Łapek'},
