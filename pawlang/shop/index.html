@@ -59,7 +59,8 @@ nie zakłada i nie zdejmuje monet. Założyć da się tylko to, co masz w szafce
 <section class="filters" aria-label="Filtry sklepu"><h2>🧭 Filtruj powoli</h2>
 <div class="row" id="filters"></div>
 <div class="row" id="sorts" style="margin-top:8px" aria-label="Sortowanie"></div>
-<p class="note" style="padding:8px 0 0" id="filter-count" role="status" aria-live="polite"></p></section>
+<p class="note" style="padding:8px 0 0" id="filter-count" role="status" aria-live="polite"></p>
+<p class="note" style="padding:0" id="wish-count" role="status" aria-live="polite"></p></section>
 <main class="grid" id="grid"></main>
 <script>
 // Thin static renderer only: names/prices mirror catalog.paw 1:1 and are
@@ -82,14 +83,14 @@ const SKINS=[
 const DAY=Math.floor(Date.now()/86400000);
 const dailySkin=slot=>(((DAY%12)+12)%12+slot*7)%12;
 const FEATURED=new Set([0,1,2].map(dailySkin));
-let coins=300;const owned=new Set([0]);const equipped={outfit:0};let preview=0;let filter='all';let sortMode=0;
+let coins=300;const owned=new Set([0]);const wish=new Set();const equipped={outfit:0};let preview=0;let filter='all';let sortMode=0;
 const SORTS=[[0,'☁️ katalog'],[1,'🐾 najtaniej'],[2,'✨ najdrożej'],[3,'🌙 najrzadsze']];
 const RARITY={common:0,rare:1,epic:2,legendary:3,pass:4};
 // Mirror of PawLang shop_sort_key: pass price 0 sorts last, ties catalog.
 const sortKey=i=>{const s=SKINS[i],pass=s[1]==='pass';return sortMode===1?(pass?100000+s[2]:s[2]):sortMode===2?(pass?100000:-s[2]):sortMode===3?(-RARITY[s[1]]*100000+s[2]):i;};
-const FILTERS=[['all','🌈 wszystko'],['kind0','👗 stroje'],['kind1','⛏️ kilof'],['kind2','🪂 glider'],['kind3','💤 emote'],['can','🐾 stać mnie / moje'],['today','☀️ dziś w rotacji']];
+const FILTERS=[['all','🌈 wszystko'],['kind0','👗 stroje'],['kind1','⛏️ kilof'],['kind2','🪂 glider'],['kind3','💤 emote'],['can','🐾 stać mnie / moje'],['today','☀️ dziś w rotacji'],['wish','♥ pieczątki']];
 const KIND_OF=i=>i===7?1:i===8?2:i===9?3:0;
-const matchFilter=i=>filter==='all'?true:filter==='today'?FEATURED.has(i):filter==='can'?(owned.has(i)||(SKINS[i][1]!=='pass'&&coins>=SKINS[i][2])):KIND_OF(i)===+filter.slice(4);
+const matchFilter=i=>filter==='all'?true:filter==='today'?FEATURED.has(i):filter==='wish'?wish.has(i):filter==='can'?(owned.has(i)||(SKINS[i][1]!=='pass'&&coins>=SKINS[i][2])):KIND_OF(i)===+filter.slice(4);
 const SLOT_OF=i=>i===7?"pickaxe":i===8?"glider":i===9?"emote":"outfit";
 function render(){
  document.getElementById('coins').textContent='🐾 '+coins+' PawCoins';
@@ -99,6 +100,9 @@ function render(){
  document.getElementById('filters').innerHTML=FILTERS.map(f=>`<button data-f="${f[0]}" aria-pressed="${filter===f[0]}">${f[1]}</button>`).join('');
  document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render();});
  document.getElementById('filter-count').textContent='pokazuję '+shown.length+' z 12 rzeczy · filtr tylko chowa karty, sort tylko ustawia kolejność, ceny i szafka bez zmian (PawLang shop_filter_match / shop_sort_key)';
+ const wishTotal=[...wish].filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass').reduce((a,i)=>a+SKINS[i][2],0);
+ const wishReady=[...wish].filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass'&&coins>=SKINS[i][2]).length;
+ document.getElementById('wish-count').textContent=wish.size?('♥ pieczątki życzeń: '+wish.size+' · gotowe do kupna teraz: '+wishReady+' · brakuje razem '+Math.max(0,wishTotal-coins)+' PawCoins (pass bez ceny, pieczątka tylko marzy, nie kupuje; PawLang shop_wish_missing_total)'):'♡ pieczątka życzeń: dotknij ♡ na karcie, żeby zapamiętać marzenie, za darmo i bez kupna';
  document.getElementById('grid').innerHTML=shown.length?shown.map(i=>{const s=SKINS[i];
   const pass=s[1]==='pass',isOwned=owned.has(i),missing=Math.max(0,s[2]-coins);
   const slot=SLOT_OF(i),isEq=equipped[slot]===i;
@@ -109,9 +113,11 @@ function render(){
   <h2>${s[0]}</h2><span class="chip ${s[1]}">${s[1]}</span>
   <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div>
   <button class="try" data-p="${i}" aria-pressed="${preview===i}">👀 Przymierz</button>
+  <button class="try" data-w="${i}" aria-pressed="${wish.has(i)}">${wish.has(i)?'♥ na liście życzeń':'♡ pieczątka życzeń'}</button>
   <button data-i="${i}" ${dis?'disabled':''}>${label}</button>
-  <details><summary>szczegóły</summary><p>${s[6]}. Kolory podglądu 3D: dress ${s[3]}, accent ${s[5]}. Tylko kosmetyka.</p></details></article>`}).join(''):'<div class="empty">☁️ tu teraz pusto... spróbuj „wszystko”, chmura zaraz wróci</div>';
+  <details><summary>szczegóły</summary><p>${s[6]}. Kolory podglądu 3D: dress ${s[3]}, accent ${s[5]}. Tylko kosmetyka.</p></details></article>`}).join(''):(filter==='wish'?'<div class="empty">♡ brak pieczątek... dotknij ♡ pieczątka życzeń na karcie, powoli</div>':'<div class="empty">☁️ tu teraz pusto... spróbuj „wszystko”, chmura zaraz wróci</div>');
  document.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>act(+b.dataset.i));
+ document.querySelectorAll('button[data-w]').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;wish.has(i)?wish.delete(i):wish.add(i);document.getElementById('msg').textContent=wish.has(i)?'♥ pieczątka: '+SKINS[i][0]+' na liście życzeń, monety bez zmian':'♡ zdjęta pieczątka: '+SKINS[i][0];render();});
  document.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{preview=+b.dataset.p;render();});
  renderStage();
  renderSlots();
@@ -128,7 +134,7 @@ function renderStage(){
 function act(i){ preview=i;
  const s=SKINS[i],msg=document.getElementById('msg');
  if(owned.has(i)){equipped[SLOT_OF(i)]=i;msg.textContent='założone: '+s[0]+' ✓ (slot '+SLOT_OF(i)+')';}
- else if(coins>=s[2]){coins-=s[2];owned.add(i);equipped[SLOT_OF(i)]=i;
+ else if(coins>=s[2]){coins-=s[2];owned.add(i);wish.delete(i);equipped[SLOT_OF(i)]=i;
   msg.textContent='kupione i założone: '+s[0]+' za '+s[2]+' 🐾, zostało '+coins+' PawCoins';}
  else{msg.textContent='🔒 brakuje '+(s[2]-coins)+' PawCoins na '+s[0];}
  render();

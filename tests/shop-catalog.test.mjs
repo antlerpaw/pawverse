@@ -146,3 +146,20 @@ test('shop sorting: PawLang key/before, pass not fake-cheapest, chips visible', 
   assert.deepEqual(order.slice(0,3),[0,7,1]);
   assert.deepEqual(order.slice(-2),[10,11]);
 });
+
+test('wishlist stamp: PawLang toggle/count/missing, stamp free, pass dreams', () => {
+  for (const fn of ['shop_wish_bit','shop_wish_has','shop_wish_toggle',
+    'shop_wish_count','shop_wish_missing_total','shop_wish_ready_count'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('pieczątka życzeń'), 'stamp button visible, not only in paw');
+  assert.ok(page.includes('id="wish-count"'), 'stamp summary announced');
+  assert.ok(page.includes('♥ pieczątki'), 'stamp filter chip');
+  assert.ok(page.includes('pieczątka tylko marzy, nie kupuje'), 'stamp never buys');
+  assert.ok(page.includes('wish.delete(i)'), 'buying clears the stamp');
+  // mirror: stamp Mofumofu 200 + Kintsugi 1200 + pass Aurora, 300 coins
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const wish=new Set([1,6,10]);
+  const total=[...wish].filter(i=>i<10).reduce((a,i)=>a+price[i],0);
+  assert.equal(Math.max(0,total-300),1100);
+  assert.equal([...wish].filter(i=>i<10&&300>=price[i]).length,1);
+});
