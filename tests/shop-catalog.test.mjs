@@ -1,0 +1,68 @@
+// Osaka skins3d shop catalog tests. Text-level invariants only: the
+// PawLang logic itself is compiled by pawc-wasm in the pawlang repo
+// pipeline; here we pin the catalog data, the preview mirror, and the
+// readability rules from the mobile playtest so they cannot drift.
+import test from 'node:test';
+import assert from 'node:assert';
+import fs from 'node:fs';
+
+const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const paw = read('pawlang/shop/catalog.paw');
+const page = read('pawlang/shop/index.html');
+
+const NAMES = [
+  'Sata Cloud Nap', 'Mofumofu Sky', 'Mint Meadow Paw', 'Novelist Violet',
+  'Deer Scout Picnic', 'Golden Bone Parade', 'Kintsugi Night Tea',
+  'Bone Pickaxe', 'Antler Glider', 'Cloud Nap Emote', 'Aurora Paw',
+  'Neon Beat',
+];
+const PRICES = [0, 200, 200, 400, 400, 800, 1200, 150, 350, 250, 0, 0];
+
+test('catalog: 12 original skins, names and prices pinned', () => {
+  assert.ok(paw.includes('fn shop_skin_count() -> int { return 12; }'));
+  for (const n of NAMES) {
+    assert.ok(paw.includes(`say("${n}")`), 'paw name ' + n);
+    assert.ok(page.includes(n), 'preview name ' + n);
+  }
+  const found = [...paw.matchAll(/if \(i == (\d+)\) \{ return (\d+); \}\s*\/\/ ([^\n]+)/g)]
+    .slice(0, 12).map(m => +m[2]);
+  assert.deepEqual(found, PRICES);
+});
+
+test('catalog: buy result explains lock reason, missing coins counted', () => {
+  for (const fn of ['shop_buy_result', 'shop_missing_coins', 'shop_owned',
+                    'shop_daily_skin', 'shop_card_cols', 'shop_touch_ok',
+                    'shop_rarity_color'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('brakuje '), 'preview says how many coins missing');
+  assert.ok(page.includes('odblokuj: '), 'preview says pass unlock path');
+});
+
+test('catalog: daily rotation is a permutation, no empty slot', () => {
+  // Mirror of shop_daily_skin: (day%12 + slot*7) % 12.
+  for (const day of [0, 1, 17, 20876]) {
+    const seen = new Set();
+    for (let slot = 0; slot < 12; slot++)
+      seen.add(((day % 12) + slot * 7) % 12);
+    assert.equal(seen.size, 12, 'day ' + day);
+  }
+});
+
+test('preview readability: 2 cols phone, 44px targets, rarity chips, details', () => {
+  assert.ok(page.includes('@media(max-width:559px){.grid{grid-template-columns:repeat(2,1fr)'));
+  assert.ok(page.includes('button{min-height:44px'));
+  assert.ok(page.includes('summary{min-height:44px'));
+  for (const chip of ['.rare{', '.epic{', '.legendary{', '.pass{'])
+    assert.ok(page.includes(chip), chip);
+  assert.ok(page.includes('<details>'), 'card opens details without JS logic');
+  assert.ok(page.includes('rotateY(-24deg)'), '3d-ish preview tilts');
+  assert.ok(!/overflow-x|white-space:nowrap/.test(page), 'no right-edge clipping tricks');
+});
+
+test('cosmetic only: earned coins, no real money, no copied assets', () => {
+  const all = paw + page;
+  assert.ok(!/stripe|paypal|checkout|USD|PLN|v-?bucks/i.test(all));
+  assert.ok(!/fortnite/i.test(all), 'no copied branding in the piece');
+  assert.ok(all.includes('no lootboxes') || all.includes('Bez lootboxów'));
+  assert.ok(all.includes('earned') || all.includes('zdobywa się graniem'));
+});
