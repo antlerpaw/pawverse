@@ -183,3 +183,12 @@ clock-tower-mechanism, ski-lift-top-station, bakery-dawn-shift,
 radio-telescope-array, salt-mine-gallery, 406 total, 222 new era,
 184 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm 2026-12-27 21:39: Snake +6 new mechanics (hc-011269 to
+hc-011274, tinsolder, lastpeg, watergild, boltrope, horncomb,
+willowsoak), 11,274 total, 247 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 24: opera-stage-rigging,
+weather-balloon-launch, cable-car-engine-house, herbarium-archive,
+canal-lock-dawn-watch, forge-quench-bucket, 406 total, 228 new era,
+178 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
