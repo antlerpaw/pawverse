@@ -16,7 +16,26 @@ button{border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:poin
 #cams button.on{background:#ec4899;color:#fff;opacity:1}
 #joy{position:absolute;left:16px;bottom:64px;width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);touch-action:none;display:none}
 #joy-knob{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85)}
-@media(max-width:640px){#feed{font-size:11px;max-height:38%;width:54vw;top:46px}#cams{max-width:40%;top:46px}#hud{font-size:11px;max-width:52%}}
+#feed-toggle{display:none;position:absolute;right:8px;top:8px;z-index:6;padding:6px 11px;font-size:12px;background:rgba(10,6,24,.82);color:#f9a8d4;border:2px solid rgba(249,168,212,.55)}
+@media(max-width:640px){
+ header{padding:8px 10px;gap:6px;flex-wrap:nowrap}h1{font-size:22px}.sub{display:none}
+ header button{padding:6px 10px;font-size:13px}.pill{padding:3px 8px;font-size:11px}
+ #stage{margin:0 8px;height:min(74dvh,640px);border-radius:18px}
+ #hud{left:8px;top:8px;font-size:11px;padding:5px 9px;max-width:calc(100% - 104px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #feed-toggle{display:block}
+ #feed{display:none;right:8px;top:44px;width:min(260px,78vw);max-height:42%;font-size:11px;z-index:5;overflow-y:auto}
+ #feed.open{display:flex}
+ #cams{left:8px;right:8px;top:40px;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ #cams::-webkit-scrollbar{display:none}
+ #cams button{flex:0 0 auto;padding:5px 9px;font-size:12px}
+ #joy{left:12px;bottom:56px;width:84px;height:84px}
+ #joy-knob{left:24px;top:24px;width:36px;height:36px}
+ #bar{gap:5px;padding:6px}.skin{width:20px;height:20px;flex:0 0 auto}
+ #chat{padding:8px 12px;font-size:14px}
+ #portal-panel{bottom:52px;width:calc(100% - 24px);padding:9px 12px}
+ #hint{display:none}
+ .grid{padding:12px;gap:10px}
+}
 @media(pointer:coarse){#joy{display:block}}
 #hud{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;max-width:calc(100% - 150px)}
 #portal-panel{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);background:rgba(10,6,24,.92);border:2px solid #f9a8d4;border-radius:18px;padding:12px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
@@ -37,6 +56,7 @@ footer{padding:0 20px 26px;opacity:.9}footer a{color:#fbcfe8}
 <div id="cams">
 <button data-cam="player" class="on">🐾 ja</button><button data-cam="cwel">cwel</button><button data-cam="debil">debil</button><button data-cam="pedal">pedał</button><button data-cam="osaka">osaka</button><button data-cam="free">🌍 świat</button>
 </div>
+<button id="feed-toggle" aria-expanded="false" aria-controls="feed">● LIVE</button>
 <div id="feed"><b>● LIVE agęci</b></div>
 <div id="joy"><div id="joy-knob"></div></div>
 <div id="hud">XP 0</div>
@@ -70,4 +90,6 @@ footer{padding:0 20px 26px;opacity:.9}footer a{color:#fbcfe8}
 <script>
 let s=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');
 document.getElementById('xp').textContent='XP '+(s.xp||0)+' · LV '+(1+Math.floor((s.xp||0)/200));
+const ft=document.getElementById('feed-toggle'),fd=document.getElementById('feed');
+ft.onclick=()=>{const open=fd.classList.toggle('open');ft.setAttribute('aria-expanded',open);ft.textContent=open?'● LIVE ✕':'● LIVE';};
 </script></body></html>

@@ -20,3 +20,15 @@ test('agents answer chat and wedding/restaurant exist',()=>{
   const h=read('index.html');
   for(const k of ['live3d.js','id="feed"','data-cam="cwel"','data-cam="osaka"','id="joy"'])assert.ok(h.includes(k),k);
 });
+test('phone UI does not occlude the world',()=>{
+  const h=read('index.html');
+  for(const k of ['id="feed-toggle"','#feed{display:none','#feed.open{display:flex}','flex-wrap:nowrap;overflow-x:auto','white-space:nowrap;overflow:hidden','#hint{display:none}','74dvh'])assert.ok(h.includes(k),k);
+  const src=read('live3d.js');
+  assert.ok(src.includes('innerWidth<640?44:36'));
+  assert.ok(src.includes('camera.aspect<0.75?62:52'));
+});
+test('joystick and WASD are not inverted',()=>{
+  const src=read('live3d.js');
+  assert.ok(src.includes('let mz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)'));
+  assert.ok(src.includes('mz=-joyVec.y'));
+});

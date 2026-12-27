@@ -299,7 +299,7 @@ async function init() {
       `<button class="feed-item" data-follow="${f.who}"><span style="color:${f.color}">●</span> <b>${f.who}</b> ${f.text}</button>`).join('');
     feed.querySelectorAll('[data-follow]').forEach(b=>b.onclick=()=>follow(b.dataset.follow));
   }
-  let followId='player', yaw=.6, pitch=.5, dist=36;
+  let followId='player', yaw=.6, pitch=.5, dist=innerWidth<640?44:36;
   camera.position.set(20,22,44);
   function follow(id){ followId=id;
     document.querySelectorAll('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===id));
@@ -381,7 +381,7 @@ async function init() {
   window.pawverseLang(lang);
 
   function resize(){ const w=stage.clientWidth,h=stage.clientHeight||560;
-    renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+    renderer.setSize(w,h); camera.aspect=w/h; camera.fov=camera.aspect<0.75?62:52; camera.updateProjectionMatrix(); }
   addEventListener('resize',resize); resize();
 
   function animateChar(a,t,dt,moving){
@@ -417,8 +417,8 @@ async function init() {
     const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt;
     // player movement relative to camera yaw
     let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
-    let mz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
-    if(joyVec){ mx=joyVec.x; mz=joyVec.y; }
+    let mz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
+    if(joyVec){ mx=joyVec.x; mz=-joyVec.y; }
     const moving=!!(mx||mz);
     if(moving){ const d=Math.hypot(mx,mz)||1, sp=(keys.shift?11:7.5)*dt;
       const sin=Math.sin(yaw),cos=Math.cos(yaw);
