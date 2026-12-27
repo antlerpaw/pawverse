@@ -1,6 +1,6 @@
 # Pawverse
 
-**English** · [SZ](README.sz.md) - Snake 3D Metaverse: one walkable world, every game is a district. Antler & Paw Labs.
+**English** · [Polski](README.pl.md) · [SZ](README.sz.md) - Snake 3D Metaverse: one walkable world, every game is a district. Antler & Paw Labs.
 
 Play: https://antlerpaw.github.io/pawverse/
 
