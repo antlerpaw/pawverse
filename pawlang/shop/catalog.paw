@@ -1314,6 +1314,18 @@ fn shop_all_summary_next_stamp_at(mask: int) -> int {
     return 3;
 }
 
+// How many more owned things until the next stamp; 0 when the
+// card is full. Distance only whispers, never rushes or expires.
+fn shop_all_summary_stamp_missing(mask: int) -> int {
+    if (shop_all_summary_next_stamp_at(mask) == 0) { return 0; }
+    return shop_all_summary_next_stamp_at(mask) - shop_all_summary_owned_count(mask);
+}
+
+fn shop_all_say_stamp_missing(missing: int) -> void {
+    if (missing == 0) { say("stamp card full, only celebrates"); }
+    if (missing > 0) { say("next stamp waits slowly, nothing expires"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

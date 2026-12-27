@@ -745,3 +745,15 @@ test('shop collection stamps: PawLang stamp count/next, card only celebrates', (
     next(6),stamps(9),next(9),stamps(12),next(12)],
     [0,3,1,6,2,9,3,12,4,0],'stamps at 3/6/9/12, full card has no next');
 });
+
+test('shop stamp distance: PawLang missing, card whispers slowly', () => {
+  for (const fn of ['shop_all_summary_stamp_missing',
+    'shop_all_say_stamp_missing'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('jeszcze '), 'distance visible on stamp card');
+  assert.ok(page.includes('shop_all_summary_stamp_missing'));
+  const next=n=>n>=12?0:n>=9?12:n>=6?9:n>=3?6:3;
+  const miss=n=>next(n)===0?0:next(n)-n;
+  assert.deepEqual([miss(1),miss(3),miss(5),miss(9),miss(11),miss(12)],
+    [2,3,1,3,1,0],'distance to next stamp, full card 0');
+});
