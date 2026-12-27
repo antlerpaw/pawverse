@@ -309,3 +309,24 @@ test('price slow breakdown: PawLang state/after/missing, only reads', () => {
     after(10,300,new Set([0])),after(0,300,new Set([0]))],[100,300,300,300]);
   assert.equal(Math.max(0,price[3]-300),100);
 });
+
+test('coin-earn slow hint: PawLang state/missing/steps, only reads', () => {
+  for (const fn of ['shop_coin_earn_state','shop_coin_earn_missing',
+    'shop_coin_earn_steps','shop_coin_earn_say_state'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-earn"'), 'hint visible on stage');
+  assert.ok(page.includes('powolna podpowiedź monet'), 'hint names itself');
+  assert.ok(page.includes('monetki tylko z grania'), 'earned only');
+  assert.ok(page.includes('bez timera'), 'no grind pressure');
+  assert.ok(page.includes('podpowiedź tylko czyta, nie kupuje'));
+  // mirror: 0 invalid,1 owned,2 pass,3 affordable,4 miss<=50,5 more
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const st=(i,coins,owned)=>i<0||i>11?0:owned.has(i)?1:i>=10?2:
+    price[i]<=coins?3:price[i]-coins<=50?4:5;
+  const steps=(i,coins)=>i>=10?0:Math.ceil(Math.max(0,price[i]-coins)/50);
+  assert.deepEqual([st(0,300,new Set([0])),st(10,300,new Set([0])),
+    st(1,300,new Set([0])),st(7,100,new Set([0])),
+    st(3,300,new Set([0])),st(99,300,new Set())],[1,2,3,4,5,0]);
+  assert.deepEqual([steps(7,100),steps(3,300),steps(6,300),
+    steps(1,300),steps(10,0)],[1,2,18,0,0]);
+});

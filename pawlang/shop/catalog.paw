@@ -594,6 +594,42 @@ fn shop_price_say_state(state: int) -> void {
     if (state == 4) { say("missing PawCoins, nothing taken"); }
 }
 
+// Coin-earn slow hint (Osaka): when PawCoins are missing, the card
+// and stage say how far it is in small 50-coin steps and that coins
+// come only from playing (XP, bones, free pass tiers). No timer,
+// no real money, no grind pressure: preview stays free meanwhile.
+// State: 0 no such skin, 1 yours, 2 pass, no coins at all,
+//        3 affordable already, 4 missing one small step (<=50),
+//        5 missing more, take as many slow afternoons as you like.
+// Hint only reads: never buys, equips, stamps or moves coins.
+fn shop_coin_earn_state(i: int, coins: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 2; }
+    if (shop_missing_coins(coins, i) == 0) { return 3; }
+    if (shop_missing_coins(coins, i) <= 50) { return 4; }
+    return 5;
+}
+
+fn shop_coin_earn_missing(i: int, coins: int) -> int {
+    return shop_missing_coins(coins, i);
+}
+
+// Small steps of 50 PawCoins, rounded up; 0 when nothing missing.
+fn shop_coin_earn_steps(i: int, coins: int) -> int {
+    let missing: int = shop_missing_coins(coins, i);
+    if (missing == 0) { return 0; }
+    return (missing + 49) / 50;
+}
+
+fn shop_coin_earn_say_state(state: int) -> void {
+    if (state == 1) { say("yours already"); }
+    if (state == 2) { say("pass tier 10, no PawCoins"); }
+    if (state == 3) { say("affordable, no hurry"); }
+    if (state == 4) { say("one small step of playing"); }
+    if (state == 5) { say("play slowly, coins only from playing"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
