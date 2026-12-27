@@ -78,7 +78,7 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 <button data-tab="play" class="on">PLAY</button><button data-tab="shop">SHOP</button><button data-tab="locker">LOCKER</button><button data-tab="pass">PASSES</button><button data-tab="quests">QUESTS</button><button data-tab="compete">COMPETE</button><button data-tab="career">CAREER</button>
 </nav><div class="sp"></div><span class="coins" id="coins"></span><div class="avatar" title="cwel">🐶</div></header>
 
-<aside id="news"><div class="art">🐾</div><div><b>SEASON PAW</b><p>Snake 11,208 modes. New lobby, shop and pass live.</p></div></aside>
+<aside id="news"><div class="art">🐾</div><div><b>SEASON PAW</b><p>Snake 11,214 modes. New lobby, shop and pass live.</p></div></aside>
 
 <main id="party" aria-label="party podium"></main>
 
@@ -103,7 +103,7 @@ const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins
 const save=()=>localStorage.setItem('pawverse',JSON.stringify(S));
 const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0],['mint','Mint Puppy','🐕','#34d399',200],['gold','Gold Deer','🦌','#f59e0b',500],['void','Void Osaka','🐱','#7c3aed',800],['bone','Bone Pickaxe','🦴','#e7e5e4',150],['antler','Antler Glider','🪽','#38bdf8',350],['kintsugi','Kintsugi Wrap','🏺','#d97706',400],['aura','Aura Emote','✨','#a855f7',250]];
 const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7+a[0].length*13)%9)-((day*7+b[0].length*13)%9)).slice(0,6);
-const MODES=[['BATTLE ROYALE PAW','Build - Solo - Fill','battle-royale.html'],['ZERO BUILD PAW','No building - overshield','battle-royale.html?zero=1'],['SNAKE 3D','11,208 handcrafted modes','../snake/'],['PUPPYGIRL VS JELENIE','406 modes','../puppy/'],['ROCKET PAW','Car soccer 3D','rocket-paw.html'],['HYBRID PAW','Snake x puppygirl 3D','hybrid.html']];
+const MODES=[['BATTLE ROYALE PAW','Build - Solo - Fill','battle-royale.html'],['ZERO BUILD PAW','No building - overshield','battle-royale.html?zero=1'],['SNAKE 3D','11,214 handcrafted modes','../snake/'],['PUPPYGIRL VS JELENIE','406 modes','../puppy/'],['ROCKET PAW','Car soccer 3D','rocket-paw.html'],['HYBRID PAW','Snake x puppygirl 3D','hybrid.html']];
 let modeIx=0;
 function char(kind,main){
  const skin=(ITEMS.find(i=>i[0]===S.equipped)||ITEMS[0])[3];
@@ -137,7 +137,7 @@ const PANELS={
  pass:()=>{const lv=1+Math.floor((S.xp||0)/200);return `<h2>BATTLE PASS</h2><p class="small" style="max-width:1100px;margin:auto">100 tiers, free track + premium with earned Paw Coins. No real money.</p><div class="tiers">`+Array.from({length:100},(_,n)=>n+1).map(t=>{const reward=t%5===0,got=S.claimed.includes(t),can=reward&&t<=lv&&!got;return `<div class="tier ${got?'got':t>lv?'lock':''}"><b>${t}</b><div>${reward?'🎁':'·'}</div>${can?`<button onclick="claim(${t})">CLAIM</button>`:got?'✓':reward?'free':'XP'}</div>`}).join('')+'</div>'},
  quests:()=>'<h2>QUESTS</h2><div class="grid">'+[['Harvest 100 mats','+50 XP'],['Weak point x10','+50 XP'],['Top 5 in BR','+100 XP'],['Build 20 pieces','+50 XP']].map(q=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join('')+'</div>',
  compete:()=>'<h2>COMPETE</h2><div class="grid"><div class="card"><h3>Ranked Paw</h3><p class="small">Local rank from XP and BR placement.</p></div><div class="card"><h3>Snake Cup</h3><p class="small">Handcrafted mode of the day.</p></div></div>',
- career:()=>`<h2>CAREER</h2><div class="grid"><div class="card"><h3>cwel</h3><p>${S.xp||0} XP - LVL ${1+Math.floor((S.xp||0)/200)}</p><p class="small">Snake 11,208 - Puppygirl 406</p></div></div>`
+ career:()=>`<h2>CAREER</h2><div class="grid"><div class="card"><h3>cwel</h3><p>${S.xp||0} XP - LVL ${1+Math.floor((S.xp||0)/200)}</p><p class="small">Snake 11,214 - Puppygirl 406</p></div></div>`
 };
 window.equip=id=>{S.equipped=id;const i=ITEMS.find(x=>x[0]===id);if(i)S.skin=i[3];render();show('locker')};
 window.buy=id=>{const i=ITEMS.find(x=>x[0]===id);if(S.coins>=i[4]&&!S.owned.includes(id)){S.coins-=i[4];S.owned.push(id)}render();show('shop')};
