@@ -95,3 +95,4 @@ test('BR breakable world: wood brick metal from buildings furniture props',()=>{
  const idx=fs.readFileSync(new URL('../docs/fortnite-reference/README.md',import.meta.url),'utf8');
  for(const k of['Check before you build','fortnite.fandom.com','HARVESTING.md','FORTNITE-POI-CHAPTERS.md'])assert.ok(idx.includes(k),k);
 });
+test('gamepad HUD icon buttons no emoji text labels',()=>{const html2=fs.readFileSync(new URL('../modes/battle-royale.html',import.meta.url),'utf8');for(const id of['aim','shoot','build','jump','crouch','reload','sprint'])assert.match(html2,new RegExp('id="'+id+'"><svg'));assert.ok(!html2.includes('<small>FIRE</small>'));assert.ok(!html2.includes('🧱<small>BUILD</small>'))});
