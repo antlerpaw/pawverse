@@ -1,0 +1,68 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pawverse Skins3D Shop - katalog Osaki</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(160deg,#1a0b2e,#14532d);color:#fff;min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:14px}
+h1{margin:0;font-size:clamp(24px,6vw,42px);overflow-wrap:anywhere}
+.coins{background:#f59e0b;color:#451a03;border-radius:999px;padding:8px 14px;font-weight:900;min-height:44px;display:inline-flex;align-items:center}
+.note{padding:0 14px 10px;opacity:.92;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px 14px 24px;max-width:1100px;margin:auto}
+@media(max-width:899px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:559px){.grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}}
+.card{background:rgba(10,6,24,.72);border:2px solid rgba(255,255,255,.28);border-radius:20px;padding:12px;text-align:center;min-width:0}
+.card h2{font-size:17px;margin:8px 0 4px;overflow-wrap:anywhere}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:900;color:#14101f}
+.rare{background:#38bdf8}.epic{background:#c084fc}.legendary{background:#f59e0b}.common{background:#d1d5db}.pass{background:#f472b6}
+.price{font-weight:900;margin:8px 0 2px}.why{font-size:13px;opacity:.95;min-height:2.4em}
+button{min-height:44px;width:100%;border:0;border-radius:999px;padding:10px 12px;font-weight:900;background:#ec4899;color:#fff;cursor:pointer}
+button:disabled{background:#4b4458;color:#e7e2f2;cursor:default}
+details{margin-top:8px;text-align:left;font-size:14px}
+summary{min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:800}
+/* Handmade CSS 3D-ish preview: layered shapes, tilts on hover/focus.
+   Original asset, no copied art. Real model hooks into dress/accent
+   colors from catalog.paw when cwel wires the 3D scene. */
+.preview{height:118px;display:grid;place-items:center;perspective:420px}
+.model{position:relative;width:74px;height:104px;transform-style:preserve-3d;transition:transform .35s}
+.card:hover .model,.card:focus-within .model{transform:rotateY(-24deg) rotateX(4deg)}
+.head{position:absolute;left:12px;top:8px;width:50px;height:50px;border-radius:50%;background:#ffd9b3;box-shadow:inset -10px -6px 0 rgba(0,0,0,.14)}
+.ear{position:absolute;top:0;width:18px;height:34px;border-radius:60% 60% 40% 40%;background:var(--hair,#7c2d12)}
+.ear.l{left:8px;transform:rotate(-14deg)}.ear.r{right:8px;transform:rotate(14deg)}
+.dress{position:absolute;left:7px;bottom:0;width:60px;height:52px;background:var(--dress,#f472b6);clip-path:polygon(50% 0,100% 100%,0 100%);box-shadow:inset -12px 0 0 rgba(0,0,0,.16)}
+.gem{position:absolute;left:29px;top:58px;width:16px;height:16px;border-radius:50%;background:var(--accent,#fde68a);border:2px solid #fff}
+.face{position:absolute;left:0;top:24px;width:100%;text-align:center;font-size:15px;color:#181020;font-weight:900}
+</style></head><body>
+<header><h1>🛒 Skins3D Shop</h1><span class="coins">🐾 300 PawCoins</span></header>
+<p class="note">Katalog Osaki do pawverse (swarm #1098): dane i reguły w
+<a href="catalog.paw" style="color:#fbcfe8">catalog.paw</a> (PawLang), własne nazwy i assety,
+tylko kosmetyka. PawCoins zdobywa się graniem, nigdy nie kupuje. Bez lootboxów,
+bez pay-to-win, bez prawdziwych pieniędzy. Najedź albo dotknij karty, żeby obrócić podgląd;
+„szczegóły” otwiera opis bez JS.</p>
+<main class="grid" id="grid"></main>
+<script>
+// Thin static renderer only: names/prices mirror catalog.paw 1:1 and are
+// checked by tests/shop-catalog.test.mjs. Logic (buy result, missing
+// coins, daily rotation, readability) lives in PawLang.
+const SKINS=[
+["Sata Cloud Nap","common",0,"#f472b6","#7c2d12","#fde68a","starter, już twój"],
+["Mofumofu Sky","rare",200,"#38bdf8","#e0f2fe","#ffffff","chmura pani popołudnie"],
+["Mint Meadow Paw","rare",200,"#34d399","#064e3b","#a7f3d0","łąka po deszczu"],
+["Novelist Violet","epic",400,"#7e22ce","#1e1b4b","#c084fc","książka pod schodami"],
+["Deer Scout Picnic","epic",400,"#92400e","#451a03","#f59e0b","piknik jeleni"],
+["Golden Bone Parade","legendary",800,"#f59e0b","#78350f","#fde68a","parada kości"],
+["Kintsugi Night Tea","legendary",1200,"#181020","#f59e0b","#f59e0b","nocna herbata, złote pęknięcia"],
+["Bone Pickaxe","rare",150,"#e7e5e4","#92400e","#92400e","kilof, powolne drewno"],
+["Antler Glider","epic",350,"#38bdf8","#92400e","#fde68a","miękkie lądowanie"],
+["Cloud Nap Emote","rare",250,"#c0c8ff","#ffffff","#f472b6","drzemka w chmurze"],
+["Aurora Paw","pass",0,"#0e7c86","#a855f7","#4ade80","BR Pass tier 10"],
+["Neon Beat","pass",0,"#111827","#22d3ee","#f0abfc","Music Pass tier 10"]];
+const COINS=300;
+document.getElementById('grid').innerHTML=SKINS.map((s,i)=>{
+ const owned=i===0,pass=s[1]==='pass',missing=Math.max(0,s[2]-COINS);
+ const why=owned?'już twój':pass?'odblokuj: '+s[6]:missing?'brakuje '+missing+' PawCoins':'stać cię, zdobyte graniem';
+ const label=owned?'Założony ✓':pass?s[6]:missing?'Kup - '+s[2]+' 🐾':'Kup - '+s[2]+' 🐾';
+ return `<article class="card"><div class="preview" aria-hidden="true"><div class="model" style="--dress:${s[3]};--hair:${s[4]};--accent:${s[5]}"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
+ <h2>${s[0]}</h2><span class="chip ${s[1]}">${s[1]}</span>
+ <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div>
+ <button ${owned||pass||missing?'disabled':''}>${label}</button>
+ <details><summary>szczegóły</summary><p>${s[6]}. Kolory podglądu 3D: dress ${s[3]}, accent ${s[5]}. Tylko kosmetyka.</p></details></article>`}).join('');
+</script></body></html>
