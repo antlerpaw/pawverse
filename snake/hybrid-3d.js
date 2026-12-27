@@ -18,8 +18,9 @@ export const HYBRID_KINDS={
   'hc-011113':'sluice', 'hc-011114':'constellation', 'hc-011115':'oven', 'hc-011116':'crevasse', 'hc-011117':'sorting', 'hc-011118':'pressure', 'hc-011119':'kite', 'hc-011120':'smoker', 'hc-011121':'canallock', 'hc-011122':'spotlight', 'hc-011123':'irrigation', 'hc-011124':'comet',
   'hc-011125':'windmill', 'hc-011126':'mistvents', 'hc-011127':'domeslit', 'hc-011128':'kilncones', 'hc-011129':'marketscale', 'hc-011130':'seeddrill', 'hc-011131':'fireflyjar', 'hc-011132':'calving', 'hc-011133':'marionette', 'hc-011134':'ladderheights', 'hc-011135':'geargap', 'hc-011136':'ballast',
   'hc-011137':'abacus', 'hc-011138':'semaphore', 'hc-011139':'fallow', 'hc-011140':'trebuchet', 'hc-011141':'dyemix', 'hc-011142':'loom',
+  'hc-011143':'ferryhaul', 'hc-011144':'curlingsweep', 'hc-011145':'orrery', 'hc-011146':'sourdoughfold', 'hc-011147':'accordion', 'hc-011148':'tuganchor',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -2233,10 +2234,208 @@ export function createHybrid3D(THREE,scene,arena=21){
       lastRing=ring};
     return st}
 
+  // ----- night swarm 2026-12-27 later: six more new mechanics -----
+  function buildFerryhaul(){
+    const st=modernBase('ferryhaul','Ferry Cable Haul','Haul gently, dock slow or bounce off the bank');
+    add(box(19,0.35,7,0x1565c0,{emissive:0x0d47a1,emissiveIntensity:0.5}),0,0.2,-3);
+    add(box(2.6,1.4,8,0x8d6e63),-8.6,0.7,-3);add(box(2.6,1.4,8,0x8d6e63),8.6,0.7,-3);
+    add(cyl(0.09,0.09,17,0xcfd8dc),0,3.1,-3).rotation.z=Math.PI/2;
+    const ferry=new THREE.Group();group.add(ferry);
+    add(box(3.6,0.6,3,0xb08968),0,0.7,0,ferry);
+    add(box(2.2,1.5,2,0xef5350),0,1.7,0,ferry);
+    add(cone(1.9,1,0x6d4c41),0,3,0,ferry);
+    const pads=[[-7,5.5,-1],[7,5.5,1]].map(([x,z,dir])=>{
+      add(cyl(0.5,0.5,2.4,0x546e7a),x,1.2,z);ringAt(x,z,2.1,0xffd166);return{x,z,dir}});
+    ringAt(-7.4,-3,2.2,0x69f0ae);ringAt(7.4,-3,2.2,0x69f0ae);
+    let p=-0.9,v=0,target=1,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      v+=Math.sin(info.t*0.7)*0.12*info.dt;
+      v*=Math.max(0,1-0.55*info.dt);p+=v*info.dt;
+      ferry.position.set(p*7.4,Math.sin(info.t*2.2)*0.12,-3+Math.sin(info.t*0.9)*0.7);
+      ferry.rotation.z=clamp(-v*0.25,-0.4,0.4);
+      let on=-1;pads.forEach((pd,i)=>{if(near(hw,pd.x,pd.z,2.1))on=i});
+      if(on>=0&&on!==last){v+=pads[on].dir*0.5;
+        events.push({type:'judge',label:'HAUL '+(pads[on].dir>0?'RIGHT':'LEFT')+' - SPEED '+Math.abs(v).toFixed(2)})}
+      last=on;
+      if(p>=0.98||p<=-0.98){const side=p>0?1:-1;
+        if(side===target&&Math.abs(v)<0.42&&st.cool<info.t){st.cool=info.t+8;
+          target=-target;v=0;p=side*0.94;
+          award(st,events,3,'DOCKED GENTLE - HAUL HER BACK')}
+        else if(Math.abs(v)>=0.42){v=-v*0.55;p=side*0.96;
+          events.push({type:'judge',label:'TOO FAST - FERRY BOUNCED OFF THE BANK'})}
+        else{v=0;p=side*0.96}}};
+    return st}
+  function buildCurlingsweep(){
+    const st=modernBase('curlingsweep','Curling Sweep Line','Sweep alternating sides, brake, stop in the house');
+    add(box(7,0.3,19,0xe1f5fe,{emissive:0x81d4fa,emissiveIntensity:0.35}),0,0.15,-0.5);
+    ringAt(0,-6.5,3.2,0x42a5f5);ringAt(0,-6.5,1.9,0xffffff);ringAt(0,-6.5,0.9,0xef5350);
+    const stone=new THREE.Group();group.add(stone);
+    add(cyl(1,1,0.7,0x90a4ae),0,0.55,0,stone);
+    add(cyl(0.18,0.18,0.9,0xef5350),0,1.3,0,stone);
+    const pads=[[-5.5,0,'sweep'],[5.5,0,'sweep'],[0,7.5,'brake']].map(([x,z,kind])=>{
+      ringAt(x,z,2,kind==='brake'?0xef5350:0xffd166);return{x,z,kind}});
+    ringAt(0,4.2,2.1,0x69f0ae);
+    let sliding=false,sx=0,sz=4.2,vz=0,vx=0,friction=1.05,lastSweep=-1,last=-1,throws=0,armed=true;
+    const reset=()=>{sliding=false;sx=0;sz=4.2;vx=0;vz=0;friction=1.05;lastSweep=-1};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      stone.position.set(sx,0,sz);
+      let on=-1;pads.forEach((pd,i)=>{if(near(hw,pd.x,pd.z,2))on=i});
+      const inLaunch=near(hw,0,4.2,2.1);
+      if(!inLaunch)armed=true;
+      if(!sliding&&inLaunch&&armed){sliding=true;armed=false;throws++;
+        vz=-[4.6,5.4,4.9,5.7][throws%4];vx=0;friction=1.05;lastSweep=-1;
+        events.push({type:'judge',label:'STONE AWAY - SWEEP OR BRAKE'})}
+      if(sliding&&on>=0&&on!==last){
+        if(pads[on].kind==='sweep'){
+          if(on===lastSweep)events.push({type:'judge',label:'SAME SIDE - ALTERNATE THE SWEEP'});
+          else{lastSweep=on;friction=Math.max(0.42,friction*0.8);
+            events.push({type:'judge',label:'SWEPT - ICE POLISHED, STONE RUNS LONG'})}}
+        else{friction=Math.min(2.4,friction*1.55);
+          events.push({type:'judge',label:'BRAKE - ICE ROUGHENED, STONE DIES'})}}
+      last=on;
+      if(sliding){vx+=0.14*info.dt;sx+=vx*info.dt;sz+=vz*info.dt;
+        vz+=friction*info.dt;
+        if(vz>=0||sz<-9.6){const d=Math.hypot(sx,sz+6.5);
+          if(d<1.6&&st.cool<info.t){st.cool=info.t+8;award(st,events,3,'STONE IN THE BUTTON')}
+          else if(d<3.2&&st.cool<info.t){st.cool=info.t+8;award(st,events,2,'STONE IN THE HOUSE')}
+          else events.push({type:'judge',label:sz<-9.6?'THROUGH THE HOUSE - TOO MUCH ICE':'SHORT OF THE HOUSE'});
+          reset()}}};
+    return st}
+  function buildOrrery(){
+    const st=modernBase('orrery','Orrery Conjunction','Nudge each planet, align all three, confirm');
+    add(cyl(0.35,0.6,5.4,0x8d6e63),0,2.7,-2);
+    add(sph(1.3,0xffd166,{emissive:0xff8f00,emissiveIntensity:1}),0,5.6,-2);
+    const ghost=add(box(0.35,0.35,13.6,0xba68c8,{emissive:0x7b1fa2,emissiveIntensity:1.1}),0,5.6,-2);
+    const planets=[[2.6,0x4fc3f7,0.55],[4.6,0xef5350,-0.34],[6.6,0x69f0ae,0.21]].map(([r,color,speed],i)=>{
+      const ring=add(torus(r,0.06,0xb0bec5),0,5.6,-2);ring.rotation.x=Math.PI/2;
+      const ball=add(sph(0.62-i*0.08,color,{emissive:color,emissiveIntensity:0.7}),r,5.6,-2);
+      const x=[-6.5,0,6.5][i];ringAt(x,5.5,2,color);
+      return{r,speed,ball,x,angle:i*2.1}});
+    ringAt(0,8.2,2.1,0x69f0ae);
+    let target=0,last=-1,lastRing=false,round=0;
+    const diff=a=>{let d=(a-target)%(Math.PI*2);
+      if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return Math.abs(d)};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      ghost.rotation.y=target;
+      planets.forEach(pl=>{pl.angle+=pl.speed*info.dt;
+        pl.ball.position.set(Math.sin(pl.angle)*pl.r,5.6,-2-Math.cos(pl.angle)*pl.r);
+        pl.ball.material.emissiveIntensity=diff(pl.angle)<0.35?1.8:0.6});
+      let on=-1;planets.forEach((pl,i)=>{if(near(hw,pl.x,5.5,2))on=i});
+      if(on>=0&&on!==last){planets[on].angle+=Math.PI/6;
+        events.push({type:'judge',label:'PLANET '+(on+1)+' NUDGED ONE NOTCH'})}
+      last=on;
+      const ring=near(hw,0,8.2,2.1);
+      if(ring&&!lastRing){
+        if(planets.every(pl=>diff(pl.angle)<0.35)&&st.cool<info.t){
+          st.cool=info.t+8;round++;target=[0,1.7,3.4,5.1][round%4];
+          award(st,events,3,'CONJUNCTION - THREE WORLDS, ONE LINE')}
+        else events.push({type:'judge',label:'NOT ALIGNED - THE GEARS KEEP TURNING'})}
+      lastRing=ring};
+    return st}
+  function buildSourdoughfold(){
+    const st=modernBase('sourdoughfold','Sourdough Proof Fold','Fold in the ripe window, early or late ruins it');
+    add(cyl(3.1,2.4,1.6,0xb08968),0,0.8,-4);
+    const dough=add(sph(2.2,0xffe0b2,{emissive:0x8a6d00,emissiveIntensity:0.3}),0,2.2,-4);
+    add(box(5.4,0.5,1.2,0x6d4c41),0,0.4,2.6);
+    const ripe=add(box(1.6,0.7,1.3,0x69f0ae,{emissive:0x2e7d32,emissiveIntensity:0.9}),0,0.55,2.6);
+    const needle=add(box(0.28,1.1,1.4,0xef5350,{emissive:0xb71c1c,emissiveIntensity:0.8}),-2.6,0.7,2.6);
+    ringAt(0,6,2.5,0xffd166);
+    let proof=0,folds=0,lastFold=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      proof+=info.dt/(15-folds*2.5);
+      const s=0.75+proof*0.55+folds*0.12;
+      dough.scale.set(s,s*0.82,s);
+      dough.position.y=1.7+proof*0.8;
+      needle.position.x=-2.6+clamp(proof,0,1)*5.2;
+      ripe.material.emissiveIntensity=proof>=0.55&&proof<=0.85?1.8:0.5;
+      if(proof>1){proof=0;folds=0;
+        events.push({type:'judge',label:'OVERPROOFED - THE DOUGH COLLAPSED'})}
+      const fold=near(hw,0,6,2.5);
+      if(fold&&!lastFold){
+        if(proof>=0.55&&proof<=0.85){folds++;proof=0;
+          events.push({type:'judge',label:'RIPE FOLD '+folds+'/3'});
+          if(folds>=3&&st.cool<info.t){st.cool=info.t+8;folds=0;
+            award(st,events,3,'LOAF BAKED - CRUST SINGS')}}
+        else if(proof<0.55){proof=0;
+          events.push({type:'judge',label:'TOO EARLY - AIR KNOCKED OUT, PROOF RESTARTS'})}
+        else{proof=0;folds=0;
+          events.push({type:'judge',label:'TOO LATE - SLACK AND SOUR, START OVER'})}}
+      lastFold=fold};
+    return st}
+  function buildAccordion(){
+    const st=modernBase('accordion','Accordion Bellows Chord','Pump air, then play the chord in order');
+    const bellows=add(box(4.6,3,2.6,0xef5350,{emissive:0xb71c1c,emissiveIntensity:0.35}),0,3,-5);
+    add(box(1.4,3.6,3,0x6d4c41),-3.4,3,-5);add(box(1.4,3.6,3,0x6d4c41),3.4,3,-5);
+    const airBar=add(box(5,0.55,0.8,0x4fc3f7,{emissive:0x0277bd,emissiveIntensity:0.9}),0,5.6,-5);
+    const pumps=[[-7,1],[7,1]].map(([x,z])=>{ringAt(x,z,2,0xffd166);return{x,z}});
+    const keys=[[-4.4,0xef5350,'DO'],[0,0xffd166,'MI'],[4.4,0x69f0ae,'SOL']].map(([x,color,name])=>{
+      add(box(2,1.1,2,color,{emissive:color,emissiveIntensity:0.5}),x,0.55,6);
+      ringAt(x,6,1.9,color);
+      const s=textSprite(name,'#ffffff',1.5);s.position.set(x,2,6);group.add(s);
+      return{x,z:6,name,color}});
+    let air=0.5,chord=[0,1,2],step=0,round=0,lastPump=-1,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      air=clamp(air-info.dt*0.045,0,1);
+      bellows.scale.x=0.55+air*0.9;
+      airBar.scale.x=Math.max(0.05,air);
+      airBar.material.emissiveIntensity=air>0.25?1.1:0.25;
+      let on=-1;pumps.forEach((pd,i)=>{if(near(hw,pd.x,pd.z,2))on=i});
+      if(on>=0&&on!==lastPump){
+        air=clamp(air+0.3,0,1);
+        events.push({type:'judge',label:'BELLOWS PUMPED - AIR '+Math.round(air*100)+'%'})}
+      if(on>=0)lastPump=on;
+      let key=-1;keys.forEach((k,i)=>{if(near(hw,k.x,k.z,1.9))key=i});
+      if(key>=0&&key!==last){
+        if(air<=0.25)events.push({type:'judge',label:'NO AIR - THE KEY WHEEZES SILENT'});
+        else if(key===chord[step]){air-=0.18;step++;
+          events.push({type:'judge',label:keys[key].name+' SOUNDS - NOTE '+step+'/3'});
+          if(step>=3&&st.cool<info.t){st.cool=info.t+8;step=0;round++;
+            chord=[[0,1,2],[2,1,0],[1,2,1],[0,2,1]][round%4];
+            award(st,events,3,'CHORD TRUE - NEXT '+chord.map(i=>keys[i].name).join(' '))}}
+        else{step=0;air-=0.1;
+          events.push({type:'judge',label:'WRONG KEY - CHORD RESTARTS'})}}
+      last=key};
+    return st}
+  function buildTuganchor(){
+    const st=modernBase('tuganchor','Tug Anchor Brace','Brace only during the deer lunge');
+    add(box(19,0.3,3.4,0x8d6e63),0,0.15,-3);
+    const deer=new THREE.Group();group.add(deer);
+    add(box(2.6,1.8,1.5,0x9a6a3b),0,1.8,0,deer);
+    add(sph(0.75,0x9a6a3b),-1.7,2.9,0,deer);
+    add(cone(0.14,1.6,0x6b4423),-2,4.1,0.4,deer);
+    add(cone(0.14,1.6,0x6b4423),-2,4.1,-0.4,deer);
+    add(cyl(0.22,0.22,1.9,0x795548),-0.9,0.95,0.5,deer);
+    add(cyl(0.22,0.22,1.9,0x795548),0.9,0.95,-0.5,deer);
+    deer.position.set(7.6,0,-3);
+    const rope=add(box(15,0.22,0.22,0xffe0b2),0,1.6,-3);
+    const marker=add(sph(0.85,0xef5350,{emissive:0xb71c1c,emissiveIntensity:0.9}),0,1.6,-3);
+    ringAt(-6,4.5,2.7,0x69f0ae);
+    add(cyl(0.4,0.7,2.6,0x546e7a),-6,1.3,4.5);
+    let pos=0,lastPhase='';
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const cycle=info.t%4.6;
+      const phase=cycle<2.4?'calm':cycle<3.2?'telegraph':'surge';
+      deer.rotation.z=phase==='telegraph'?0.22:phase==='surge'?-0.3:Math.sin(info.t*2)*0.05;
+      deer.position.x=7.6+(phase==='surge'?Math.sin(info.t*14)*0.25:0);
+      const braced=near(hw,-6,4.5,2.7);
+      if(phase!==lastPhase){
+        if(phase==='telegraph')events.push({type:'judge',label:'DEER PAWS THE GROUND - GET TO THE ANCHOR'});
+        if(phase==='surge')events.push({type:'judge',label:braced?'LUNGE - YOU HOLD THE ANCHOR':'LUNGE - NOBODY BRACING'});
+        lastPhase=phase}
+      if(phase==='surge')pos+=info.dt*(braced?0.34:-0.3);
+      marker.position.x=pos*6.4;
+      rope.scale.x=1-Math.abs(pos)*0.12;
+      marker.material.emissiveIntensity=phase==='surge'?1.8:0.8;
+      if(pos>=1&&st.cool<info.t){st.cool=info.t+8;pos=0;
+        award(st,events,3,'ROPE PULLED HOME - DEER SITS DOWN')}
+      else if(pos<=-1){pos=0;
+        events.push({type:'judge',label:'DRAGGED ACROSS - ROPE RESETS'})}};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor};
   return{
     group,
     get state(){return state},
