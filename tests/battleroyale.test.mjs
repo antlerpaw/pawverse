@@ -35,7 +35,7 @@ test('BR grid-snap support turbo cosmetics',()=>{
  for(const k of['GRID=5.2','snapGrid','buildKey','hasSupport','collapseUnsupported','unsupported build collapsed','turbo-build','turboPick','Cosmetics in-scene','trailLine','dedupe same cell'])assert.ok(js.includes(k),k);
 });
 test('BR huge island handmade POIs salt mine minimap names loot',()=>{
- for(const k of['ISLAND_R=150','Kopalnia Soli','Łapkowe Miasto','Port Kontenerów','Zamek Kintsugi','Lodowa Grota','Świątynia Kości','nearestPOI','entered ','KOPALNIA SOLI','brine','tunnel mouth','headframe','salt cart','crystal(','sign(','POIS,nearestPOI'])assert.ok(js.includes(k),k);
+ for(const k of['ISLAND_R=210','Kopalnia Soli','Łapkowe Miasto','Port Kontenerów','Zamek Kintsugi','Lodowa Grota','Świątynia Kości','nearestPOI','entered ','KOPALNIA SOLI','brine','tunnel mouth','headframe','salt cart','crystal(','sign(','POIS,nearestPOI'])assert.ok(js.includes(k),k);
  assert.ok((js.match(/poi\('/g)||[]).length>=14,'>=14 POIs');
  assert.ok(js.includes('for(const P of POIS)for(let i=0;i<P.chests;i++)'),'POI chests');
  assert.ok(html.includes('width="360"'),'big minimap');
@@ -57,3 +57,9 @@ test('BR large POI variants + chapters research doc',()=>{
 });
 
 test('bug report button and GitHub issue form visible in BR',()=>{for(const x of ['id="bugbtn"','Zgłoś błąd','id="bugdlg"','github.com/antlerpaw/pawverse/issues/new','labels=bug','Kopiuj raport','bugwhat','bugsteps'])assert.ok(html.includes(x),x)});
+
+test('BR POIs are Fortnite-size districts: streets, enterable buildings, interiors, loot',()=>{
+ for(const k of['function bigBuilding','function district','function districtStreet','interiorLootSpots','platforms.push','door faces POI centre','stairs up the east wall','upper slab, stairwell open','roof: pitched slabs','CITY_POIS','content x1.6','radius x1.75','chests:chests+5','interiors + roofs first','do not snap up through floors','districtBuildings'])assert.ok(js.includes(k),k);
+ assert.ok(js.includes('bigBuilding(bx,bz,ry,wall,roof'),'district buildings placed per POI');
+ assert.ok(js.includes('Math.abs(player.pos.y-l.pos.y)<3.2'),'loot pickup respects floor height');
+});

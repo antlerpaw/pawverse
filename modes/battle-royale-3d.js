@@ -14,14 +14,14 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 $('game').append(renderer.domElement);
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x79c7e3);scene.fog=new THREE.Fog(0x9fd8ef,95,340);
-const camera=new THREE.PerspectiveCamera(innerWidth<innerHeight?70:58,innerWidth/innerHeight,.1,700);camera.position.set(0,8,31);
+scene.background=new THREE.Color(0x79c7e3);scene.fog=new THREE.Fog(0x9fd8ef,140,520);
+const camera=new THREE.PerspectiveCamera(innerWidth<innerHeight?70:58,innerWidth/innerHeight,.1,900);camera.position.set(0,8,31);
 scene.add(new THREE.HemisphereLight(0xd8f4ff,0x3f7a3a,2.2));
 const sun=new THREE.DirectionalLight(0xfff2cc,3);sun.position.set(45,70,25);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-120;sun.shadow.camera.right=120;sun.shadow.camera.top=120;sun.shadow.camera.bottom=-120;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-160;sun.shadow.camera.right=160;sun.shadow.camera.top=160;sun.shadow.camera.bottom=-160;
 scene.add(sun);
 
-const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const _mats=new Map();const mat=(c,r=.85)=>{const k=c+'/'+r;if(!_mats.has(k))_mats.set(k,new THREE.MeshStandardMaterial({color:c,roughness:r}));return _mats.get(k)};
 function box(parent,x,y,z,sx,sy,sz,c,ry=0){
   const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(c));
   m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;parent.add(m);return m;
@@ -37,10 +37,10 @@ function cyl(parent,x,y,z,r1,r2,h,c,seg=14){
 
 // Island with readable hills, paths, houses, trees, rocks and loot spots.
 const island=new THREE.Group();scene.add(island);
-const ISLAND_R=150;
+const ISLAND_R=210; // Fortnite-scale island: POIs are districts, not props
 // Irregular handmade coastline: bays, peninsulas, a paw-shaped lobe - not a circle.
 // Radii every 15 degrees, cosine-interpolated; POI directions get peninsulas.
-const COAST=[168,160,150,168,172,176,150,124,138,162,148,120,136,166,178,146,152,140,160,172,138,116,144,164];
+const COAST=[232,221,207,232,237,243,207,171,190,224,204,166,188,229,246,201,210,193,221,237,190,160,199,226];
 function coastR(a){const t=((a%(Math.PI*2))+Math.PI*2)%(Math.PI*2)/(Math.PI*2)*COAST.length,i=Math.floor(t)%COAST.length,f=t-Math.floor(t),u=(1-Math.cos(f*Math.PI))/2;return COAST[i]*(1-u)+COAST[(i+1)%COAST.length]*u}
 const onLand=(x,z,m=0)=>Math.hypot(x,z)<coastR(Math.atan2(z,x))-m;
 const COAST_PTS=Array.from({length:96},(_,i)=>{const a=i/96*Math.PI*2,r=coastR(a);return[Math.cos(a)*r,Math.sin(a)*r]});
@@ -49,10 +49,10 @@ function coastMesh(scale,c,y){const sh=new THREE.Shape();COAST_PTS.forEach(([x,z
 const ground=coastMesh(1,0x58a94c,0);
 const beach=coastMesh(1.09,0xe8d49a,-.05);
 // Biomes: snow north, salt-pink NW, dark forest west, autumn east, desert SE, meadow center.
-const BIOMES=[['Śnieg',0,-108,50,30,0xe8f4ff],['Sól',-96,-72,52,40,0xfbcfe8],['Ciemny Las',-104,26,38,50,0x2f6b3a],['Jesień',88,-40,44,38,0xd97706],['Pustynia',80,88,50,40,0xe8c87a],['Łąka',-6,30,86,64,0x6fbf57],['Bagno',-64,96,48,36,0x4a7a5a]];
+const BIOMES=[['Śnieg',0,-146,68,40,0xe8f4ff],['Sól',-130,-97,70,54,0xfbcfe8],['Ciemny Las',-140,35,51,68,0x2f6b3a],['Jesień',119,-54,59,51,0xd97706],['Pustynia',108,119,68,54,0xe8c87a],['Łąka',-8,40,116,86,0x6fbf57],['Bagno',-86,130,65,49,0x4a7a5a]];
 for(const[name,bx,bz,rx,rz,c]of BIOMES){const b=new THREE.Mesh(new THREE.CircleGeometry(1,28),mat(c,1));b.rotation.x=-Math.PI/2;b.position.set(bx,.015,bz);b.scale.set(rx,rz,1);b.receiveShadow=true;island.add(b)}
 // Rivers: lake to coast, meandering ribbons with sandy banks and plank bridges.
-const RIVERS=[[[62,-104],[48,-78],[58,-48],[40,-18],[52,14],[74,38],[104,52],[138,64]],[[ -8,-128],[-2,-96],[-16,-64],[-6,-34],[6,-8],[2,26],[-14,58],[-30,92],[-38,128]],[[-104,-78],[-82,-52],[-92,-20],[-74,10],[-88,42],[-96,74],[-112,102]]];
+const RIVERS=[[[84,-140],[65,-105],[78,-65],[54,-24],[70,19],[100,51],[140,70],[186,86]],[[ -8,-128],[-3,-130],[-22,-86],[-8,-46],[8,-11],[3,35],[-19,78],[-40,124],[-51,173]],[[-140,-105],[-111,-70],[-124,-27],[-100,14],[-119,57],[-130,100],[-151,138]]];
 for(const river of RIVERS)for(let i=0;i<river.length-1;i++){const[x1,z1]=river[i],[x2,z2]=river[i+1],mx=(x1+x2)/2,mz=(z1+z2)/2,len=Math.hypot(x2-x1,z2-z1)+3,ry=-Math.atan2(z2-z1,x2-x1);
   box(island,mx,.03,mz,len,.06,7.5,0xe8d49a,ry);const w=box(island,mx,.06,mz,len,.06,5.2,0x2ea8dd,ry);w.material.roughness=.15;
   if(i%3===1)for(let j=-2;j<=2;j++)box(island,mx+Math.sin(ry)*j*1.4,.32,mz+Math.cos(ry)*j*1.4,1.2,.22,8.6,0x8a5a2b,ry)}
@@ -63,26 +63,26 @@ for(let i=0;i<44;i++){
   const a=i/44*Math.PI*2,r=rand(30,Math.max(40,coastR(a)-18)),h=ball(island,Math.cos(a)*r,-rand(2,4),Math.sin(a)*r,rand(7,15),i%2?0x65b957:0x4d9c48,1,.28,1);
   h.receiveShadow=true;
 }
-for(let i=0;i<17;i++)box(island,0,.025,-144+i*18,5,.05,15,0xcbb27a);
-for(let i=0;i<17;i++)box(island,-144+i*18,.03,0,15,.05,5,0xd8bf83);
-for(let i=0;i<13;i++){const t=-132+i*22;box(island,t,.02,t*.72,16,.05,4,0xd8bf83,.62);box(island,t,.02,-t*.72,16,.05,4,0xcbb27a,-.62)}
+for(let i=0;i<24;i++)box(island,0,.025,-207+i*18,6,.05,16,0xcbb27a);
+for(let i=0;i<24;i++)box(island,-207+i*18,.03,0,16,.05,6,0xd8bf83);
+for(let i=0;i<18;i++){const t=-187+i*22;box(island,t,.02,t*.72,18,.05,5,0xd8bf83,.62);box(island,t,.02,-t*.72,18,.05,5,0xcbb27a,-.62)}
 
 const colliders=[]; // {x,z,r}
 const harvestables=[];
 function house(x,z,ry,wall,roof){
   const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
-  box(g,0,2.2,0,9,4.4,7,wall);
-  const r=box(g,0,5.25,0,10.2,.55,8.2,roof);r.rotation.z=.0;
-  box(g,-2.4,4.95,0,5.6,.35,8.4,roof).rotation.z=.42;
-  box(g,2.4,4.95,0,5.6,.35,8.4,roof).rotation.z=-.42;
-  box(g,0,1.55,3.56,1.7,3.1,.18,0x5b341d);
-  box(g,-2.8,2.7,3.57,1.6,1.5,.16,0xbfefff);box(g,2.8,2.7,3.57,1.6,1.5,.16,0xbfefff);
-  box(g,3.2,6,0,.8,2,.8,0x9a6a55);
-  colliders.push({x,z,r:5.4});return g;
+  box(g,0,3,0,12.5,6,9.5,wall);
+  const r=box(g,0,7.1,0,14,.6,11,roof);r.rotation.z=.0;
+  box(g,-3.3,6.7,0,7.6,.4,11.2,roof).rotation.z=.42;
+  box(g,3.3,6.7,0,7.6,.4,11.2,roof).rotation.z=-.42;
+  box(g,0,2.1,4.81,2.2,4.2,.18,0x5b341d);
+  box(g,-3.8,3.7,4.82,2.1,2,.16,0xbfefff);box(g,3.8,3.7,4.82,2.1,2,.16,0xbfefff);box(g,-3.8,1.6,4.82,2.1,1.6,.16,0xbfefff);box(g,3.8,1.6,4.82,2.1,1.6,.16,0xbfefff);
+  box(g,4.4,8.1,0,1,2.6,1,0x9a6a55);
+  colliders.push({x,z,r:7.2});return g;
 }
 house(-28,-24,.3,0xf6d7a8,0xb84a62);house(27,-30,-.25,0xbfe3ff,0x6d4ac8);house(-34,25,-.4,0xffc7d6,0x8b3d5c);house(34,26,.35,0xd9f2c2,0x2f7d5b);house(0,-52,0,0xfff0b8,0xd97706);house(-54,-2,1.2,0xe7d4ff,0x7c3aed);house(55,2,-1.1,0xcffafe,0x0e7490);
 
-const POI_SPOTS=[[-104,-78,30],[-30,-28,26],[0,48,20],[112,52,26],[-96,74,26],[-118,8,26],[62,-104,28],[88,-52,26],[-58,-112,24],[118,-18,24],[-38,112,26],[34,34,24],[104,108,24],[-8,-128,24],[52,118,24],[0,-6,22],[-66,42,24],[-52,-44,24]];
+const POI_SPOTS=[[-140,-105,53],[-41,-38,46],[0,65,35],[151,70,46],[-130,100,46],[-159,11,46],[84,-140,49],[119,-70,46],[-78,-151,42],[159,-24,42],[-51,151,46],[46,46,42],[140,146,42],[-11,-173,42],[70,159,42],[0,-8,39],[-89,57,42],[-70,-59,42]];
 const nearPOISpot=(x,z,m=0)=>POI_SPOTS.some(([px,pz,r])=>Math.hypot(x-px,z-pz)<r*.82+m);
 function tree(x,z,s=1){
   const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);island.add(g);
@@ -90,12 +90,12 @@ function tree(x,z,s=1){
   ball(g,0,4.7,0,2.2,0x2f8f46);ball(g,-1.3,3.9,.3,1.5,0x3da653);ball(g,1.25,4,-.25,1.55,0x27803f);
   colliders.push({x,z,r:.75*s});harvestables.push({x,z,hp:450,maxHp:450,mesh:g,kind:'tree',mat:'wood',yield:7});return g;
 }
-for(let i=0;i<190;i++){
-  const a=rand(0,Math.PI*2),r=rand(13,142),x=Math.cos(a)*r,z=Math.sin(a)*r;
+for(let i=0;i<280;i++){
+  const a=rand(0,Math.PI*2),r=rand(16,200),x=Math.cos(a)*r,z=Math.sin(a)*r;
   if(!onLand(x,z,6)||Math.abs(x)<6||Math.abs(z)<6||nearPOISpot(x,z))continue;tree(x,z,rand(.75,1.45));
 }
-for(let i=0;i<70;i++){
-  const a=rand(0,Math.PI*2),r=rand(15,142),x=Math.cos(a)*r,z=Math.sin(a)*r;
+for(let i=0;i<100;i++){
+  const a=rand(0,Math.PI*2),r=rand(18,200),x=Math.cos(a)*r,z=Math.sin(a)*r;
   if(!onLand(x,z,5)||nearPOISpot(x,z,-4))continue;
   const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(.7,1.8),0),mat(0x8b939e,1));
   rock.position.set(x,.55,z);rock.rotation.set(rand(0,3),rand(0,3),rand(0,3));rock.castShadow=rock.receiveShadow=true;island.add(rock);
@@ -112,9 +112,9 @@ function container(x,z,ry,c){const g=new THREE.Group();g.position.set(x,0,z);g.r
  colliders.push({x,z,r:3});harvestables.push({x,z,hp:600,maxHp:600,mesh:g,kind:'container',mat:'metal',yield:5});}
 container(-58,34,.5,0x0ea5e9);container(58,38,-.4,0xf97316);container(38,-58,.1,0x22c55e);container(112,54,.2,0xec4899);container(104,62,-.15,0xfacc15);container(120,44,.45,0x38bdf8);
 // Paw tower landmark.
-const tower=new THREE.Group();tower.position.set(0,0,48);island.add(tower);
+const tower=new THREE.Group();tower.position.set(0,0,65);tower.scale.setScalar(1.55);island.add(tower);
 cyl(tower,0,7,0,3.2,4.2,14,0x8b5cf6,8);cyl(tower,0,15,0,4.8,3.4,2.4,0xec4899,8);
-ball(tower,0,18,0,2.2,0xffd166);colliders.push({x:0,z:48,r:4.5});
+ball(tower,0,18,0,2.2,0xffd166);colliders.push({x:0,z:65,r:7});
 
 
 // ---- Handmade POIs: huge island, named places like a real BR map ----
@@ -125,10 +125,122 @@ function sign(x,z,name,color='#ec4899'){
   g.fillStyle='#101828dd';g.beginPath();g.roundRect(6,18,500,92,26);g.fill();
   g.strokeStyle=color;g.lineWidth=8;g.stroke();g.fillStyle='#fff';g.font='900 44px system-ui';
   g.textAlign='center';g.textBaseline='middle';g.fillText(name.toUpperCase(),256,66);
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
-  sp.position.set(x,11,z);sp.scale.set(17,4.25,1);scene.add(sp);return sp;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:true}));
+  sp.position.set(x,17,z);sp.scale.set(20,5,1);scene.add(sp);return sp;
 }
-function poi(name,x,z,r,chests,color,build){const P={name,x,z,r,chests,color};POIS.push(P);build(x,z);sign(x,z,name,color);return P}
+
+// ---- POI districts: Fortnite POIs are towns, not single props ----
+// Streets, big enterable buildings with interiors, stairs and roof loot.
+const platforms=[]; // {x,z,w,d,y,ry} walkable slabs/stairs
+const interiorLootSpots=[]; // [x,z,y] chests inside buildings
+let districtBuildings=0;const districtBuildingList=[];
+function districtStreet(x,z,len,wid,ry,asphalt=true){
+  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
+  box(g,0,.07,0,len,.14,wid,asphalt?0x3f4756:0xcbb27a);
+  box(g,0,.1,-wid/2-.7,len,.18,1.4,0x9aa3ad);box(g,0,.1,wid/2+.7,len,.18,1.4,0x9aa3ad);
+  if(asphalt)for(let d=-len/2+4;d<len/2-3;d+=7)box(g,d,.16,0,3.4,.05,.45,0xfde047);
+  return g;
+}
+const _l2w=(x,z,ry,lx,lz)=>[x+lx*Math.cos(ry)+lz*Math.sin(ry),z-lx*Math.sin(ry)+lz*Math.cos(ry)];
+function wallRun(g,x,z,ry,lx,lz,len,h,wall,alongX=true,gapAt=null,gapW=3.4){
+  // wall segment in building-local coords, with optional door gap + colliders
+  const segs=gapAt===null?[[0,len]]:[[-len/2,(gapAt-gapW/2)+len/2],[gapAt+gapW/2,len/2-(gapAt+gapW/2)]];
+  for(const [a,b] of segs){
+    if(b<=.2)continue;const mid=a+b/2;
+    if(alongX)box(g,lx+mid,h/2,lz,b,h,.55,wall);else box(g,lx,h/2,lz+mid,.55,h,b,wall);
+    for(let d=a+.8;d<a+b;d+=2.1){
+      const [wx,wz]=alongX?_l2w(x,z,ry,lx+d,lz):_l2w(x,z,ry,lx,lz+d);
+      colliders.push({x:wx,z:wz,r:.85});
+    }
+  }
+  if(gapAt!==null){ // lintel over door
+    if(alongX)box(g,lx+gapAt,h-.55,lz,gapW,1.1,.55,wall);else box(g,lx,h-.55,lz+gapAt,.55,1.1,gapW,wall);
+  }
+}
+function bigBuilding(x,z,ry,wall,roof,floors=2,w=18,d=14){
+  districtBuildings++;districtBuildingList.push({x,z,ry,floors,w,d});
+  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
+  const fh=4.3,H=fh*floors;
+  box(g,0,.16,0,w+.8,.32,d+.8,0x8a7a63); // slab
+  // ground floor walls, door gap facing +z (street / POI centre)
+  wallRun(g,x,z,ry,0,d/2,w,fh,wall,true,0,3.6);
+  wallRun(g,x,z,ry,0,-d/2,w,fh,wall,true,-w/4,3.2);
+  wallRun(g,x,z,ry,-w/2,0,d,fh,wall,false,null);
+  wallRun(g,x,z,ry,w/2,0,d,fh,wall,false,d/5,3.2);
+  // windows both floors
+  for(let f=0;f<floors;f++)for(const wx of[-w/3,0,w/3]){
+    if(f===0&&wx===0)continue;
+    box(g,wx,f*fh+2.7,d/2+.3,2.3,1.9,.14,0xbfefff);box(g,wx,f*fh+2.7,-d/2-.3,2.3,1.9,.14,0xbfefff);
+  }
+  // interior: counter, tables, shelves, crates, sofa, bed upstairs
+  box(g,-w/4,.75,-d/4,5.5,1.5,1.6,0x8a5a2b);box(g,-w/4,1.65,-d/4,5.9,.3,1.9,0xf59e0b);
+  for(const [tx,tz] of [[w/4,-2],[w/4,2.6],[-2,3]]){box(g,tx,.85,tz,2.6,.22,2.6,0xb07a45);cyl(g,tx,.42,tz,.22,.22,.85,0x5b341d,8)}
+  for(let i=0;i<3;i++){box(g,-w/2+1,1.1+i*1.15,-d/4+i*2.6,.9,2.2,2.2,[0xec4899,0x38bdf8,0x22c55e][i])}
+  box(g,w/3,.7,d/3,4.6,1.4,2,0x7c3aed);box(g,w/3,1.55,d/3-.7,4.6,1.1,.7,0x6d28d9);
+  box(g,2,.65,-d/3,1.8,1.3,1.8,0xb45309);box(g,4,.65,-d/3,1.8,1.3,1.8,0x92400e);
+  // stairs up the east wall to a partial upper floor, then roof
+  const steps=8;
+  for(let i=0;i<steps;i++){
+    const sy=(i+1)*fh/steps,sz=d/2-2-i*(d-4)/steps;
+    box(g,w/2-1.7,sy/2,sz,3,sy,1.7,0xa9744f);
+    const [px,pz]=_l2w(x,z,ry,w/2-1.7,sz);
+    platforms.push({x:px,z:pz,w:3.2,d:2,y:sy,ry});
+  }
+  for(let f=1;f<floors;f++){
+    const fy=f*fh;
+    box(g,-1.8,fy-.18,0,w-3.6,.36,d,0xd8bf83); // upper slab, stairwell open at east
+    const [px,pz]=_l2w(x,z,ry,-1.8,0);
+    platforms.push({x:px,z:pz,w:w-3.6,d,y:fy,ry});
+    // upper walls as bands (ground colliders already guard the perimeter)
+    box(g,0,fy+fh/2,d/2,w,fh,.4,wall);box(g,0,fy+fh/2,-d/2,w,fh,.4,wall);
+    box(g,-w/2,fy+fh/2,0,.4,fh,d,wall);box(g,w/2,fy+fh/2,0,.4,fh,d,wall);
+    box(g,-w/4,fy+.55,-d/4,4.4,1.1,2.4,0xfbcfe8);box(g,-w/4,fy+1.05,-d/4-1,4.4,.5,.5,0xec4899); // bed
+    box(g,w/5,fy+.8,d/4,3,.25,2,0xb07a45); // desk
+    const [lx2,lz2]=_l2w(x,z,ry,0,0);interiorLootSpots.push([lx2,lz2,fy]);
+  }
+  // roof: pitched slabs + walkable ridge platform with loot
+  const r1=box(g,-w/4,H+1.5,0,w/1.7,.45,d+1.6,roof);r1.rotation.z=.38;
+  const r2=box(g,w/4,H+1.5,0,w/1.7,.45,d+1.6,roof);r2.rotation.z=-.38;
+  box(g,0,H+.25,0,w,.5,d,0x6b5a44);
+  platforms.push({x,z,w:w*.8,d:d*.8,y:H+.5,ry});
+  interiorLootSpots.push([x,z,H+.5]);
+  const [ix,iz]=_l2w(x,z,ry,-w/5,1);interiorLootSpots.push([ix,iz,0]);
+  lamp(..._l2w(x,z,ry,-w/2-2,d/2+2),0xffd166);lamp(..._l2w(x,z,ry,w/2+2,d/2+2),0xffd166);
+  return g;
+}
+const CITY_POIS=new Set(['Łapkowe Miasto','Port Kontenerów','Rynek Paw','Paw Plaza','Elektrownia Aura','Stacja Balonowa','Stadion Tanks','Zamek Kintsugi','Farma Kości','Różowa Wieża']);
+const PALETTES=[[0xfde68a,0xb45309],[0xfbcfe8,0x9d174d],[0xbfdbfe,0x1d4ed8],[0xbbf7d0,0x166534],[0xe7d4ff,0x7c3aed],[0xfef3c7,0x92400e]];
+function district(P){
+  const city=CITY_POIS.has(P.name),idx=POIS.length;
+  districtStreet(P.x,P.z,P.r*2.15,city?8:5.5,idx*.7,city);
+  districtStreet(P.x,P.z,P.r*2.15,city?8:5.5,idx*.7+Math.PI/2,city);
+  const n=city?3:2;
+  for(let i=0;i<n;i++){
+    const a=idx*1.13+i*(Math.PI*2/n)+.55,dist=P.r*.8;
+    const bx=P.x+Math.cos(a)*dist,bz=P.z+Math.sin(a)*dist;
+    if(!onLand(bx,bz,12))continue;
+    const ry=Math.atan2(P.x-bx,P.z-bz); // door faces POI centre / street
+    const [wall,roof]=PALETTES[(idx+i)%PALETTES.length];
+    bigBuilding(bx,bz,ry,wall,roof,city?2+(i===0?1:0):2,city?19:16,city?15:13);
+    P.buildings++;
+  }
+  if(city)metalProp(P.x+P.r*.45,P.z+P.r*.3,idx);
+}
+
+function poi(name,x,z,r,chests,color,build){
+  // Scale the whole handmade POI up: centre spread x1.35, content x1.6,
+  // radius x1.75, more chests. Fortnite POIs are districts you loot through.
+  const cx=x*1.35,cz=z*1.35,S=1.6;
+  const P={name,x:cx,z:cz,r:r*1.75,chests:chests+5,color,buildings:0};
+  POIS.push(P);
+  const g=new THREE.Group();g.position.set(cx,0,cz);g.scale.setScalar(S);island.add(g);
+  const oldAdd=island.add.bind(island),c0=colliders.length,h0=harvestables.length;
+  island.add=obj=>{if(obj!==g){obj.position.x-=x;obj.position.z-=z;g.add(obj)}return island};
+  try{build(x,z)}finally{island.add=oldAdd}
+  for(let i=c0;i<colliders.length;i++){const c=colliders[i];c.x=cx+(c.x-x)*S;c.z=cz+(c.z-z)*S;c.r*=S}
+  for(let i=h0;i<harvestables.length;i++){const h=harvestables[i];h.x=cx+(h.x-x)*S;h.z=cz+(h.z-z)*S}
+  district(P);sign(cx,cz,name,color);return P;
+}
 function crystal(x,z,s=1,c=0xffffff){const g=new THREE.Group();g.position.set(x,0,z);island.add(g);
   for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(rand(.7,1.5)*s,0),mat(i%2?0xfbcfe8:c,.35));
    m.position.set(rand(-1.4,1.4)*s,rand(.8,1.9)*s,rand(-1.4,1.4)*s);m.scale.y=2.1;m.rotation.set(rand(-.3,.3),rand(0,3),rand(-.3,.3));m.castShadow=true;g.add(m)}
@@ -291,7 +403,7 @@ const RARITY=[['Common',0x9ca3af,1],['Rare',0x38bdf8,1.15],['Epic',0xa855f7,1.3]
 function makeWeapon(type,rarity=0){const w=WEAPONS[type];return{type,...w,rarity,rarityName:RARITY[rarity][0],color:RARITY[rarity][1],dmg:Math.round(w.dmg*RARITY[rarity][2]),ammo:w.mag,reserve:type==='sniper'?15:120}}
 const _save=JSON.parse(localStorage.getItem('pawverse')||'{}');
 const _hex=(c,d)=>{const n=parseInt(String(c||'').replace('#',''),16);return Number.isFinite(n)?n:d};
-const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0x7c2d12)),pos:V3(-118,52,-118),velY:0,hp:100,shield:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
+const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0x7c2d12)),pos:V3(-165,58,-165),velY:0,hp:100,shield:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
 const weapon=()=>player.weapons[player.wi];
 const _lo=window.PawLocker?PawLocker.colors():{};const _load=window.PawLocker?PawLocker.loadout():{};
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,_hex(_lo.trail,0xec4899),1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
@@ -314,15 +426,16 @@ for(let i=0;i<19;i++){
 
 // Loot: chests and floor items.
 const loot=[];
-function chest(x,z){
-  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rand(0,3);scene.add(g);
+function chest(x,z,y=0){
+  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rand(0,3);scene.add(g);
   box(g,0,.55,0,1.7,1.1,1.15,0x8a5a2b);box(g,0,1.18,0,1.85,.32,1.3,0xb45309);
   box(g,0,.78,.61,.38,.48,.12,0xffd166);ball(g,0,1.65,0,.22,0xffe66d);
-  loot.push({mesh:g,pos:V3(x,0,z),kind:'chest',taken:false});
+  loot.push({mesh:g,pos:V3(x,y,z),kind:'chest',taken:false});
 }
-for(const P of POIS)for(let i=0;i<P.chests;i++){const a=i/P.chests*Math.PI*2+.5;chest(P.x+Math.cos(a)*P.r*.55,P.z+Math.sin(a)*P.r*.55)}chest(0,0);chest(-12,58);chest(14,-58);
-for(let i=0;i<110;i++){
-  const a=rand(0,Math.PI*2),r=rand(8,Math.max(20,coastR(a)-12)),x=Math.cos(a)*r,z=Math.sin(a)*r;
+for(const [lx,lz,ly] of interiorLootSpots)chest(lx,lz,ly); // interiors + roofs first
+for(const P of POIS)for(let i=0;i<P.chests;i++){const a=i/P.chests*Math.PI*2+.5;chest(P.x+Math.cos(a)*P.r*.62,P.z+Math.sin(a)*P.r*.62)}chest(0,0);chest(-16,78);chest(18,-78);
+for(let i=0;i<190;i++){
+  const a=rand(0,Math.PI*2),r=rand(10,Math.max(20,coastR(a)-12)),x=Math.cos(a)*r,z=Math.sin(a)*r;
   const kind=['ammo','shield','med','wood','weapon','weapon'][i%6];
   if(kind==='weapon'){
     const type=['smg','scatter','sniper','rifle'][i%4],rarity=Math.min(3,Math.floor(Math.random()*Math.random()*4));
@@ -438,6 +551,12 @@ function repairBuild(){ // Fortnite: repair costs mats by damage share
 }
 function groundHeight(pos){
   let h=0;
+  for(const pf of platforms){
+    if(pf.y>player.pos.y+1.6)continue; // do not snap up through floors
+    const dx=pos.x-pf.x,dz=pos.z-pf.z,c=Math.cos(pf.ry),sn=Math.sin(pf.ry);
+    const lx=c*dx-sn*dz,lz=sn*dx+c*dz;
+    if(Math.abs(lx)<pf.w/2&&Math.abs(lz)<pf.d/2)h=Math.max(h,pf.y);
+  }
   for(const b of builds){
     const dx=pos.x-b.x,dz=pos.z-b.z;
     if(b.mode==='floor'&&Math.abs(dx)<2.8&&Math.abs(dz)<2.8)h=Math.max(h,b.y+.36);
@@ -693,7 +812,7 @@ function frame(now){
   $('prompt').textContent=sd?'SUPPLY DROP - walk to open':l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('PICK harvest '+h.mat+' · tap ◎ weak x2'):'';
 }
 function drawMap(){
-  const c=$('map'),x=c.getContext('2d'),S=c.width,k=S/330;
+  const c=$('map'),x=c.getContext('2d'),S=c.width,k=S/462;
   x.clearRect(0,0,S,S);x.fillStyle='#1597c9';x.fillRect(0,0,S,S);
   const coastPath=sc=>{x.beginPath();COAST_PTS.forEach(([px,pz],i)=>i?x.lineTo(S/2+px*sc*k,S/2+pz*sc*k):x.moveTo(S/2+px*sc*k,S/2+pz*sc*k));x.closePath()};
   x.fillStyle='#e8d49a';coastPath(1.09);x.fill();x.fillStyle='#2f7d3a';coastPath(1);x.fill();
@@ -701,7 +820,7 @@ function drawMap(){
   x.strokeStyle='#2ea8dd';x.lineWidth=3;for(const river of RIVERS){x.beginPath();river.forEach(([px,pz],i)=>i?x.lineTo(S/2+px*k,S/2+pz*k):x.moveTo(S/2+px*k,S/2+pz*k));x.stroke()}
   x.strokeStyle='#d8bf8366';x.lineWidth=3;x.beginPath();x.moveTo(S/2,S/2-ISLAND_R*k);x.lineTo(S/2,S/2+ISLAND_R*k);x.moveTo(S/2-ISLAND_R*k,S/2);x.lineTo(S/2+ISLAND_R*k,S/2);x.stroke();
   x.font='900 11px system-ui';x.textAlign='center';
-  for(const P of POIS){const px=S/2+P.x*k,py=S/2+P.z*k;x.fillStyle=P.color;x.beginPath();x.arc(px,py,5,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
+  for(const P of POIS){const px=S/2+P.x*k,py=S/2+P.z*k;x.fillStyle=P.color;x.beginPath();x.arc(px,py,Math.max(5,P.r*k),0,7);x.globalAlpha=.35;x.fill();x.globalAlpha=1;x.beginPath();x.arc(px,py,5,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
    x.fillStyle='#fff';x.strokeStyle='#101828';x.lineWidth=3;const label=P.name.replace('Kopalnia Soli','KOPALNIA SOLI');x.strokeText(label,px,py-9);x.fillText(label,px,py-9)}
   x.strokeStyle='#c084fc';x.lineWidth=4;x.beginPath();x.arc(S/2,S/2,stormR*k,0,7);x.stroke();
   x.fillStyle='#fde047';
@@ -721,7 +840,7 @@ requestAnimationFrame(frame);
   // Balloon flies a diagonal route; player rides, then glides down steering.
   if(player.phase==='bus'){
     player.pos.x+=dt*9;player.pos.z+=dt*9;
-    if(player.pos.x>118){player.pos.x=-118;player.pos.z=-118}
+    if(player.pos.x>168){player.pos.x=-168;player.pos.z=-168}
     bus.position.copy(player.pos).add(V3(0,2,0));bus.rotation.y=Math.PI/4;
     player.mesh.position.copy(player.pos);if(!emoteId)player.mesh.scale.set(1,crouching?.68:1,1);player.mesh.rotation.y=yaw;
   }
@@ -809,7 +928,7 @@ requestAnimationFrame(frame);
   // Loot pickup + spin.
   for(const l of loot){
     if(l.taken)continue;l.mesh.rotation.y+=dt*1.4;
-    if(player.alive&&Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z)<2.1){
+    if(player.alive&&Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z)<2.4&&Math.abs(player.pos.y-l.pos.y)<3.2){
       l.taken=true;l.mesh.visible=false;
       if(l.kind==='chest'){weapon().reserve+=60;player.mats.wood=Math.min(500,player.mats.wood+30);player.mats.brick=Math.min(500,player.mats.brick+20);player.mats.metal=Math.min(500,player.mats.metal+10);player.shield=clamp(player.shield+35,0,100);
         const types=['smg','scatter','sniper','rifle'];giveWeapon(makeWeapon(types[Math.floor(Math.random()*4)],1+Math.floor(Math.random()*3)));
@@ -826,7 +945,7 @@ requestAnimationFrame(frame);
   for(let i=fx.length-1;i>=0;i--){fx[i].life-=dt;if(fx[i].life<=0){scene.remove(fx[i].mesh);fx.splice(i,1)}}
 
   // Third-person camera, closer while aiming.
-  const dist=player.phase==='bus'?27:player.phase==='fall'?16:emoteId?7.5:aiming?6:9,height=player.phase==='bus'?9:player.phase==='fall'?6:emoteId?2.4:aiming?2.8:3.6;
+  const dist=window.__demoCamDist||(player.phase==='bus'?27:player.phase==='fall'?16:emoteId?7.5:aiming?6:9),height=window.__demoCamH||(player.phase==='bus'?9:player.phase==='fall'?6:emoteId?2.4:aiming?2.8:3.6);
   const camTarget=player.pos.clone().add(V3(0,2.2,0));
   // Emote camera swings to the FRONT (like Fortnite) so the skin's face
   // and dance are visible, gently orbiting; normal play stays behind.
@@ -842,10 +961,25 @@ requestAnimationFrame(frame);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight?70:58;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // Playtest demo: ?demo=br lands player with roof+wall+supply drop visible.
 if(new URLSearchParams(location.search).get('demo')==='br'){
-  player.phase='ground';player.pos.set(-104,0,-38);yaw=Math.PI;player.mats={wood:200,brick:200,metal:200};
-  placeBuild('cwel',V3(-108.5,0,-46),0,'roof','brick');placeBuild('cwel',V3(-100.5,0,-46),0,'wall','wood');
+  player.phase='ground';player.pos.set(-140,0,-46);yaw=Math.PI;player.mats={wood:200,brick:200,metal:200};
+  placeBuild('cwel',V3(-145,0,-58),0,'roof','brick');placeBuild('cwel',V3(-136,0,-58),0,'wall','wood');
   const w=builds[1];w.hp=w.maxHp*.4;w.tiles[4]=false;w.tiles[7]=false;applyEdit(w);builds.forEach(b=>{b.buildT=b.buildDur;b.mesh.scale.y=1;b.hp=Math.max(b.hp,b.maxHp*.4)});builds[0].hp=builds[0].maxHp;
-  const sd=spawnSupplyDrop(-104,-52);sd.pos.y=11;sd.mesh.position.copy(sd.pos);bus.visible=false;banner('KOPALNIA SOLI',3000);$('prompt').textContent='BUILD hold=turbo · PICK hold=harvest';updateHUD();
+  const sd=spawnSupplyDrop(-140,-70);sd.pos.y=11;sd.mesh.position.copy(sd.pos);bus.visible=false;banner('KOPALNIA SOLI',3000);$('prompt').textContent='BUILD hold=turbo · PICK hold=harvest';updateHUD();
+}
+// Playtest demos: ?demo=poi&name=Miasto lands at a POI, ?demo=interior inside a building.
+const _demo=new URLSearchParams(location.search).get('demo');
+if(_demo==='poi'||_demo==='interior'){
+  bus.visible=false;player.phase='ground';player.mats={wood:200,brick:200,metal:200};
+  if(_demo==='interior'){
+    const b=districtBuildingList[3]||districtBuildingList[0];
+    const [dx,dz]=_l2w(b.x,b.z,b.ry,-2,-b.d/2+3);
+    player.pos.set(dx,0,dz);yaw=b.ry;window.__demoCamDist=2.4;window.__demoCamH=1.1;banner('WNĘTRZE BUDYNKU',3000);
+  }else{
+    const q=(new URLSearchParams(location.search).get('name')||'Miasto').toLowerCase();
+    const P=POIS.find(p=>p.name.toLowerCase().includes(q))||POIS[1];
+    player.pos.set(P.x,0,P.z+P.r*.95);yaw=Math.PI;banner(P.name.toUpperCase(),3000);
+  }
+  updateHUD();
 }
 // Playtest demo: ?demo=poi-<slug> lands at a large POI (lapkowe/rynek/port/jezioro).
 {const d=new URLSearchParams(location.search).get('demo')||'';
@@ -854,4 +988,4 @@ if(new URLSearchParams(location.search).get('demo')==='br'){
  if(spots[d]){const [sx,sz,syaw,label]=spots[d];player.phase='ground';player.pos.set(sx,0,sz);yaw=syaw;
   bus.visible=false;banner(label,4000);updateHUD();}}
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape};
+window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape};
