@@ -29,7 +29,7 @@ their schedules - no live backend yet.
 - **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - all 11,208 / 100,000 handcrafted modes, daily, versus, osu, portals, bosses.
 - **Puppygirl vs Jelenie** (`puppy/`, [README](puppy/README.md) · [PL](puppy/README.pl.md) · [SZ](puppy/README.sz.md)) - all 406 modes, bones vs the herd.
 - **Hybrid 3D** (`modes/hybrid.html`) - 3D puppygirl snake: eat bones, grow, dodge deer, waits for first input.
-- **Battle Royale Paw** (`modes/battle-royale.html`) - 20 fighters, loot, shrinking zone, build walls (B), shoot (Space), last paw standing.
+- **Battle Royale Paw** (`modes/battle-royale.html`) - 20 fighters, paw-balloon drop + glider, rarity weapons (rifle/SMG/scatter/sniper, reload, swap), harvest trees/rocks, build wall/ramp/floor + edit, minimap, storm phases, smarter bots that build/heal, last paw standing.
 - **Rocket Paw 3D** (`modes/rocket-paw.html`) - 3D car soccer vs deer AI, boost pads, jump and flip, first to 5 or best score in 2:00.
 
 Every Pawverse game is 3D: Snake 3D, Puppygirl, Hybrid 3D, Battle Royale Paw 3D, Rocket Paw 3D, and the PawLang modes rendered as a 3D voxel arena with logic in PawLang WebAssembly.

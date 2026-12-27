@@ -33,7 +33,7 @@ na podstawie ich grafików - backendu na żywo jeszcze nie ma.
 - **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - wszystkie 11 208 / 100 000 ręcznie robionych trybów, tryb dnia, versus, osu, portale, bossowie.
 - **Puppygirl vs Jelenie** (`puppy/`, [README](puppy/README.md) · [PL](puppy/README.pl.md) · [SZ](puppy/README.sz.md)) - wszystkie 406 trybów, kości kontra stado.
 - **Hybrid 3D** (`modes/hybrid.html`) - puppygirl snake 3D: jedz kości, rośnij, unikaj jeleni, czeka na pierwszy ruch.
-- **Battle Royale Paw** (`modes/battle-royale.html`) - 20 walczących, loot, kurcząca się strefa, buduj ściany (B), strzelaj (Spacja), ostatnia łapa na nogach wygrywa.
+- **Battle Royale Paw** (`modes/battle-royale.html`) - 20 walczących, zrzut z paw-balonu + szybowiec, bronie z rzadkością (karabin/SMG/scatter/snajperka, przeładowanie, zamiana), zbieraj drewno z drzew i skał, buduj ściany/rampy/podłogi + edycja, minimapa, fazy burzy, mądrzejsze boty budujące i leczące się, ostatnia łapa wygrywa.
 - **Rocket Paw 3D** (`modes/rocket-paw.html`) - samochodowa piłka 3D przeciw AI jeleni, pady boostu, skok i flip, pierwszy do pięciu albo najlepszy wynik w 2:00.
 
 Każda gra Pawverse jest 3D: Snake 3D, Puppygirl, Hybrid 3D, Battle Royale Paw 3D,
