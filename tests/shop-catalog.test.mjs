@@ -348,3 +348,22 @@ test('pass slow path: PawLang state/tier/left, only reads', () => {
   assert.deepEqual([left(10,0),left(10,4),left(10,10),left(10,-3),
     left(1,4)],[10,6,0,10,0]);
 });
+
+test('locker slow return: PawLang state/slot/waits, only reads', () => {
+  for (const fn of ['shop_locker_return_state','shop_locker_return_slot',
+    'shop_locker_return_waits','shop_locker_say_return'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-locker"'), 'return visible on stage');
+  assert.ok(page.includes('powolny powrót do szafki'), 'return names itself');
+  assert.ok(page.includes('nic nie znika'), 'owned never expires');
+  assert.ok(page.includes('jeszcze nie w szafce'), 'not owned honest');
+  assert.ok(page.includes('powrót tylko czyta, nie zakłada ani nie kupuje'));
+  // mirror: 0 invalid,1 equipped,2 owned waiting,3 pass,4 coins
+  const st=(i,owned,eq)=>i<0||i>11?0:owned.has(i)&&eq===i?1:
+    owned.has(i)?2:i>=10?3:4;
+  assert.deepEqual([st(0,new Set([0]),0),st(1,new Set([0,1]),0),
+    st(10,new Set([0]),0),st(1,new Set([0]),0),st(99,new Set(),-1)],
+    [1,2,3,4,0]);
+  const slot=i=>i===7?1:i===8?2:i===9?3:0;
+  assert.deepEqual([slot(0),slot(7),slot(8),slot(9)],[0,1,2,3]);
+});

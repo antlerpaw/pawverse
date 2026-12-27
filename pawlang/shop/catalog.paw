@@ -661,6 +661,39 @@ fn shop_pass_say_state(state: int) -> void {
     if (state == 3) { say("coins path, not a pass skin"); }
 }
 
+// Locker slow return (Osaka): what you own waits in the locker below,
+// nothing expires, no timer, come back and equip whenever. What you
+// do not own yet is honestly not in the locker; after buying or the
+// pass tier it lands there. Return note only reads: never buys,
+// equips, stamps or moves coins.
+// State: 0 no such skin, 1 equipped now, 2 yours in the locker,
+//        3 pass, not in locker yet, 4 coins, not in locker yet.
+fn shop_locker_return_state(i: int, mask: int, chosen: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1 && chosen == i) { return 1; }
+    if (shop_owned(mask, i) == 1) { return 2; }
+    if (shop_skin_pass(i) >= 0) { return 3; }
+    return 4;
+}
+
+// Slot the item returns to in the locker; -1 off catalog.
+fn shop_locker_return_slot(i: int) -> int {
+    return shop_locker_slot_of(i);
+}
+
+// 1 when the locker already holds it (equipped or waiting), else 0.
+fn shop_locker_return_waits(i: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return shop_owned(mask, i);
+}
+
+fn shop_locker_say_return(state: int) -> void {
+    if (state == 1) { say("equipped now, locker keeps it"); }
+    if (state == 2) { say("yours in the locker, equip whenever"); }
+    if (state == 3) { say("not in locker yet, pass tier 10 first"); }
+    if (state == 4) { say("not in locker yet, lands there after buying"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
