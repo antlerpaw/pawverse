@@ -182,6 +182,11 @@ function character(kind,dress,hair){
     const e1=box(g,-.38,3.62,0,.28,.72,.16,hair);e1.rotation.z=.25;
     const e2=box(g,.38,3.62,0,.28,.72,.16,hair);e2.rotation.z=-.25;
     ball(g,-.48,3.45,.18,.2,0xec4899);ball(g,.48,3.45,.18,.2,0xec4899);
+    // Face on +z so front/emote camera reads as a face, not back of head.
+    ball(g,-.2,2.98,.5,.075,0x1f2937);ball(g,.2,2.98,.5,.075,0x1f2937);
+    ball(g,0,2.8,.55,.11,0x1f2937,1.25,.8,.7);
+    ball(g,-.36,2.76,.44,.11,0xf9a8d4);ball(g,.36,2.76,.44,.11,0xf9a8d4);
+    ball(g,-.16,2.42,.36,.13,0xfde047);ball(g,.16,2.42,.36,.13,0xfde047); // bow
     const tail=cyl(g,0,1.45,-.62,.09,.16,1.15,hair,8);tail.rotation.x=1.05;parts.tail=tail;
     cyl(g,0,2.48,.05,.38,.38,.16,0xec4899,16).rotation.x=Math.PI/2;
   }else{
@@ -208,8 +213,8 @@ function animateChar(g,t,speed,aiming=false){
 
 // Fortnite emotes: V / 💃 = wheel, model dances + music, move/fire/jump cancels.
 let emoteId=null,emoteStart=0,emoteYaw=0;
-function startEmote(id){emoteId=id;emoteStart=elapsed;emoteYaw=player.mesh.rotation.y;banner('💃 '+id,1400);}
-function stopEmote(){if(!emoteId)return;emoteId=null;if(window.PawEmotes)PawEmotes.stop();
+function startEmote(id){emoteId=id;emoteStart=elapsed;emoteYaw=player.mesh.rotation.y;const em=window.PawEmotes?PawEmotes.byId(id):null;banner('💃 '+(em?em.name:id)+' 🎵',40000);}
+function stopEmote(){if(!emoteId)return;emoteId=null;banner('',1);if(window.PawEmotes)PawEmotes.stop();
  player.mesh.scale.set(1,1,1);player.mesh.rotation.z=0;}
 function toggleEmoteWheel(){if(!window.PawEmotes||player.phase!=='ground')return;
  if(PawEmotes.wheelOpen()){PawEmotes.closeWheel();return;}
@@ -751,9 +756,12 @@ requestAnimationFrame(frame);
   for(let i=fx.length-1;i>=0;i--){fx[i].life-=dt;if(fx[i].life<=0){scene.remove(fx[i].mesh);fx.splice(i,1)}}
 
   // Third-person camera, closer while aiming.
-  const dist=player.phase==='bus'?27:player.phase==='fall'?16:emoteId?13:aiming?6:9,height=player.phase==='bus'?9:player.phase==='fall'?6:aiming?2.8:3.6;
+  const dist=player.phase==='bus'?27:player.phase==='fall'?16:emoteId?7.5:aiming?6:9,height=player.phase==='bus'?9:player.phase==='fall'?6:emoteId?2.4:aiming?2.8:3.6;
   const camTarget=player.pos.clone().add(V3(0,2.2,0));
-  const camPos=camTarget.clone().add(V3(-Math.sin(yaw)*Math.cos(pitch)*dist,height+Math.sin(pitch)*dist,-Math.cos(yaw)*Math.cos(pitch)*dist));
+  // Emote camera swings to the FRONT (like Fortnite) so the skin's face
+  // and dance are visible, gently orbiting; normal play stays behind.
+  const camYaw=emoteId?emoteYaw+Math.PI+Math.sin((elapsed-emoteStart)*.7)*.55:yaw;
+  const camPos=camTarget.clone().add(V3(-Math.sin(camYaw)*Math.cos(pitch)*dist,height+Math.sin(pitch)*dist,-Math.cos(camYaw)*Math.cos(pitch)*dist));
   camera.position.lerp(camPos,.18);camera.lookAt(emoteId?camTarget:camTarget.clone().add(V3(Math.sin(yaw)*8,0,Math.cos(yaw)*8)));
   sun.position.set(player.pos.x+45,70,player.pos.z+25);sun.target.position.copy(player.pos);sun.target.updateMatrixWorld();
   if(Math.floor(elapsed*4)!==Math.floor((elapsed-dt)*4)){updateHUD();drawMap();updatePrompt()}

@@ -32,7 +32,7 @@ test('apply3D writes joint rotations + css transform for lobby',()=>{
  const parts={armL:{rotation:{}},armR:{rotation:{}},legL:{rotation:{}},legR:{rotation:{}},head:{rotation:{}},tail:{rotation:{}}};
  const p=E.apply3D(parts,E.pose('tail-wag',0.3));
  assert.equal(parts.armL.rotation.x,p.armL.x);assert.equal(parts.tail.rotation.z,p.tail);
- assert.match(E.css('dj-paw',0.3),/translateY\(-?[\d.]+px\) rotate\(-?[\d.]+deg\) scale\(1,[\d.]+\)/);
+ assert.match(E.css('dj-paw',0.3),/translate\(-?[\d.]+px,-?[\d.]+px\) rotate\(-?[\d.]+deg\) scale\(1\.14,[\d.]+\)/);
 });
 test('ownership: free emotes open, pass/shop emotes locked until earned',()=>{
  store.pawverse=JSON.stringify({owned:['pink'],cosmetics:[]});
@@ -54,6 +54,8 @@ test('wheel + dance wired in lobby, metaverse and BR',()=>{
  assert.ok(live.includes('PawEmotes.wheel')&&live.includes('PawEmotes.apply3D')&&live.includes('joinEmote'));
  const br=read('modes/battle-royale-3d.js');
  assert.ok(br.includes('PawEmotes.wheel')&&br.includes('PawEmotes.apply3D')&&br.includes('stopEmote'));
+ assert.ok(br.includes('emoteYaw+Math.PI'),'BR emote camera must swing to the front');
  const lobby=read('modes/lobby.html');
  assert.ok(lobby.includes('PawEmotes.wheel')&&lobby.includes('PawEmotes.css')&&lobby.includes('id="emotebtn"'));
+ assert.ok(lobby.includes('id="dancelabel"'),'lobby shows dancing emote name');
  assert.ok(read('locker.js').includes('PawEmotes.wheel'));});

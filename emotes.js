@@ -89,8 +89,8 @@ function apply3D(parts,p){
 // CSS transform for 2D/SVG podium models (lobby)
 function css(id,t,scale){
  var p=pose(id,t), k=scale||1;
- var rot=(p.lean*40+p.head.z*14+(id==='puppy-spin'||id==='aura'?Math.sin(p.spin)*16:0));
- return 'translateY('+(-p.bob*46*k)+'px) rotate('+rot.toFixed(1)+'deg) scale(1,'+p.squash.toFixed(3)+')';
+ var rot=(p.lean*55+p.head.z*20+(id==='puppy-spin'||id==='aura'?Math.sin(p.spin)*30:0));
+ return 'translate('+(p.lean*36*k).toFixed(1)+'px,'+(-p.bob*72*k).toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale(1.14,'+(p.squash*1.14).toFixed(3)+')';
 }
 // ---- music: original synth loop per emote ----
 var AC=null,musicTimer=null,musicId=null;

@@ -40,6 +40,8 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 @keyframes bow{0%,100%{transform:rotate(0)}45%{transform:rotate(13deg) translateY(9px)}}
 @keyframes aura{from{transform:scale(1)}to{transform:scale(1.07) translateY(-11px)}}
 .emotefx{position:absolute;inset:auto 0 58% 0;text-align:center;font-size:30px;pointer-events:none;animation:fxup 1.4s ease-out forwards}
+#dancelabel{position:absolute;left:50%;top:24%;transform:translateX(-50%) rotate(-3deg);z-index:8;background:#ec4899;color:#fff;border:3px solid #fff;border-radius:99px;padding:10px 22px;font-size:clamp(20px,5vw,34px);font-weight:1000;box-shadow:0 14px 34px #0008;pointer-events:none;white-space:nowrap}
+#dancelabel[hidden]{display:none}.dancenotes{position:absolute;inset:auto 0 62% 0;text-align:center;font-size:34px;letter-spacing:18px;pointer-events:none;animation:fxup 1.1s ease-out forwards}
 @keyframes fxup{to{transform:translateY(-64px);opacity:0}}
 @media(max-width:760px){#emotebtn{bottom:auto;top:178px;left:12px;padding:9px 13px}#emotewheel{bottom:auto;top:228px;left:12px;width:205px;height:205px}}
 
@@ -219,7 +221,7 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 
 <aside id="news"><div class="art">🐾</div><div><b>SEASON PAW</b><p>Snake 11,220 modes. New lobby, shop and pass live.</p></div></aside>
 
-<main id="party" aria-label="party podium"></main><button id="emotebtn" onclick="toggleEmotes()" aria-haspopup="true">💃 EMOTE [B]</button><div id="emotewheel" hidden role="menu" aria-label="Emote wheel"></div>
+<main id="party" aria-label="party podium"></main><div id="dancelabel" hidden></div><button id="emotebtn" onclick="toggleEmotes()" aria-haspopup="true">💃 EMOTE [B]</button><div id="emotewheel" hidden role="menu" aria-label="Emote wheel"></div>
 
 <aside id="friends" aria-label="friends"></aside>
 
@@ -559,12 +561,15 @@ requestAnimationFrame(frame);
 // party joins in synced, shop 3D preview model dances via __pawDance.
 window.__pawDance={id:null,start:0};
 function startDance(id){window.__pawDance={id:id,start:performance.now()/1000};
+ var dl=document.getElementById('dancelabel'),em=window.PawEmotes?PawEmotes.byId(id):null;
+ if(dl){dl.hidden=false;dl.textContent='💃 '+(em?em.name:id)+' 🎵';}
+ document.querySelectorAll('#party .slot:not(.empty)').forEach(function(el){var n=document.createElement('div');n.className='dancenotes';n.textContent='🎵✨🎶';el.appendChild(n);setTimeout(function(){n.remove()},1200)});
  var cssMap={'tail-wag':'wiggle','bone-wave':'pawwave','victory-howl':'bow','aura':'aura','dj-paw':'bounce','puppy-spin':'spin','deer-dodge':'bounce','kiss-kiss':'pawwave'};
  if(window.playEmote&&cssMap[id])playEmote(cssMap[id]);
  var log=document.getElementById('chatlog');
  if(log){var d=document.createElement('div');d.innerHTML='<b>cwel</b> 💃 '+id;log.appendChild(d);
   setTimeout(function(){var j=document.createElement('div');j.innerHTML='<b>polikula</b> 💃 dołączamy!';log.appendChild(j);},700);}}
-function stopDance(){window.__pawDance={id:null,start:0};if(window.playEmote)playEmote(null);if(window.PawEmotes)PawEmotes.stop();
+function stopDance(){window.__pawDance={id:null,start:0};var dl=document.getElementById('dancelabel');if(dl)dl.hidden=true;if(window.playEmote)playEmote(null);if(window.PawEmotes)PawEmotes.stop();
  document.querySelectorAll('#party .slot svg').forEach(function(el){el.style.transform='';el.style.animation='';});}
 window.pawverseDance=function(id){if(window.PawEmotes&&PawEmotes.play(id).ok)startDance(id);};
 function toggleWheel(){if(!window.PawEmotes)return;
