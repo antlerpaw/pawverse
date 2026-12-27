@@ -17,8 +17,9 @@ export const HYBRID_KINDS={
   'hc-011101':'slingshot', 'hc-011102':'sonar', 'hc-011103':'current', 'hc-011104':'escapement', 'hc-011105':'magnet', 'hc-011106':'vine', 'hc-011107':'floe', 'hc-011108':'pollinate', 'hc-011109':'beam', 'hc-011110':'switchyard', 'hc-011111':'vent', 'hc-011112':'shadow',
   'hc-011113':'sluice', 'hc-011114':'constellation', 'hc-011115':'oven', 'hc-011116':'crevasse', 'hc-011117':'sorting', 'hc-011118':'pressure', 'hc-011119':'kite', 'hc-011120':'smoker', 'hc-011121':'canallock', 'hc-011122':'spotlight', 'hc-011123':'irrigation', 'hc-011124':'comet',
   'hc-011125':'windmill', 'hc-011126':'mistvents', 'hc-011127':'domeslit', 'hc-011128':'kilncones', 'hc-011129':'marketscale', 'hc-011130':'seeddrill', 'hc-011131':'fireflyjar', 'hc-011132':'calving', 'hc-011133':'marionette', 'hc-011134':'ladderheights', 'hc-011135':'geargap', 'hc-011136':'ballast',
+  'hc-011137':'abacus', 'hc-011138':'semaphore', 'hc-011139':'fallow', 'hc-011140':'trebuchet', 'hc-011141':'dyemix', 'hc-011142':'loom',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -2072,10 +2073,170 @@ export function createHybrid3D(THREE,scene,arena=21){
         award(st,events,3,'ALTITUDE HELD IN BAND')}};
     return st}
 
+  // ----- night swarm 2026-12-27: six more new mechanics, no variants -----
+  function buildAbacus(){
+    const st=modernBase('abacus','Abacus Bead Columns','Set hundreds, tens, ones, then confirm');
+    add(box(13,0.7,0.7,0x6d4c41),0,7.4,-7);add(box(13,0.7,0.7,0x6d4c41),0,0.7,-7);
+    const cols=[-4.4,0,4.4].map((x,i)=>{
+      add(cyl(0.14,0.14,6.6,0xb0bec5),x,4,-7);
+      const beads=[];for(let b=0;b<5;b++)beads.push(add(sph(0.72,[0xef5350,0xffd166,0x4fc3f7][i],{emissive:0x333333,emissiveIntensity:0.4}),x,1.4+b*1.25,-7));
+      ringAt(x,2.5,2,0xffd166);return{x,beads}});
+    ringAt(0,7,2.4,0x69f0ae);
+    let digits=[0,0,0],targets=[2,4,7],round=0,last=-1,lastRing=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      cols.forEach((c,i)=>c.beads.forEach((b,j)=>{b.position.y=1.4+j*1.25+(j<digits[i]%5?0.55:0);
+        b.material.emissiveIntensity=j<digits[i]%5?1.4:0.3}));
+      let on=-1;cols.forEach((c,i)=>{if(near(hw,c.x,2.5,2))on=i});
+      if(on>=0&&on!==last){digits[on]=(digits[on]+1)%10;
+        events.push({type:'judge',label:'ABACUS '+digits.join('')+' OF '+targets.join('')})}
+      last=on;
+      const ring=near(hw,0,7,2.4);
+      if(ring&&!lastRing){
+        if(digits.join('')===targets.join('')&&st.cool<info.t){st.cool=info.t+8;round++;
+          targets=[[2,4,7],[5,0,3],[1,8,6],[9,2,5]][round%4];digits=[0,0,0];
+          award(st,events,3,'NUMBER SET EXACT, NEXT '+targets.join(''))}
+        else events.push({type:'judge',label:'NOT '+targets.join('')+' YET - KEEP SLIDING'})}
+      lastRing=ring};
+    return st}
+  function buildSemaphore(){
+    const st=modernBase('semaphore','Semaphore Flag Code','Match both arms to the ghost signal');
+    add(cyl(0.35,0.5,7,0x546e7a),0,3.5,-7.6);add(sph(0.9,0xffccbc),0,6.4,-7.6);
+    const mkArm=(side,color)=>{const g=new THREE.Group();g.position.set(side*0.8,5.6,-7.4);group.add(g);
+      add(box(0.28,3.4,0.28,0x8d6e63),0,1.7,0,g);
+      add(box(1.5,1,0.14,color,{emissive:color,emissiveIntensity:0.55}),0.75,3.1,0,g);return g};
+    const ghostL=mkArm(-1,0xffffff),ghostR=mkArm(1,0xffffff);
+    ghostL.traverse(o=>{if(o.material){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=0.45}});
+    ghostR.traverse(o=>{if(o.material){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=0.45}});
+    const armL=mkArm(-1,0xef5350),armR=mkArm(1,0xffd166);
+    armL.position.z=-5.6;armR.position.z=-5.6;
+    const pads=[[-6.5,3],[6.5,3]].map(([x,z])=>{ringAt(x,z,2.1,0xff80ab);return{x,z}});
+    ringAt(0,7,2.4,0x69f0ae);
+    let pos=[0,0],want=[2,5],round=0,last=-1,lastRing=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      armL.rotation.z=pos[0]*Math.PI/4;armR.rotation.z=-pos[1]*Math.PI/4;
+      ghostL.rotation.z=want[0]*Math.PI/4;ghostR.rotation.z=-want[1]*Math.PI/4;
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,p.z,2.1))on=i});
+      if(on>=0&&on!==last){pos[on]=(pos[on]+1)%8;
+        events.push({type:'judge',label:(on?'RIGHT':'LEFT')+' ARM STEP '+pos[on]+'/8'})}
+      last=on;
+      const ring=near(hw,0,7,2.4);
+      if(ring&&!lastRing){
+        if(pos[0]===want[0]&&pos[1]===want[1]&&st.cool<info.t){st.cool=info.t+8;round++;
+          want=[[2,5],[6,1],[3,7],[0,4]][round%4];pos=[0,0];
+          award(st,events,3,'SIGNAL SPELLED TRUE')}
+        else events.push({type:'judge',label:'FLAGS DO NOT MATCH THE GHOST'})}
+      lastRing=ring};
+    return st}
+  function buildFallow(){
+    const st=modernBase('fallow','Fallow Field Rotation','Harvest rested fields, never tired soil');
+    add(box(3,2.6,3,0xb71c1c),0,1.3,-8);add(cone(2.6,1.8,0x6d4c41),0,3.5,-8);
+    const fields=[[-6.5,-2],[6.5,-2],[-6.5,5],[6.5,5]].map(([x,z])=>{
+      const soil=add(box(5,0.5,4.6,0x8bc34a),x,0.25,z);
+      const crop=add(cone(1.3,2.6,0xffd166,{emissive:0x8a6d00,emissiveIntensity:0.5}),x,1.7,z);
+      ringAt(x,z,2.3,0x69f0ae);return{x,z,soil,crop,rest:0}});
+    let streak=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      fields.forEach(f=>{f.soil.material.color.setHex(f.rest>0?0x6d4c41:0x8bc34a);
+        f.crop.visible=f.rest===0});
+      let on=-1;fields.forEach((f,i)=>{if(near(hw,f.x,f.z,2.3))on=i});
+      if(on>=0&&on!==last){
+        if(fields[on].rest>0){streak=0;fields.forEach(f=>f.rest=0);
+          events.push({type:'judge',label:'TIRED SOIL - STREAK SPOILED, ALL RESTED'})}
+        else{fields.forEach(f=>{if(f.rest>0)f.rest--});
+          fields[on].rest=2;streak++;
+          events.push({type:'judge',label:'RESTED HARVEST '+streak+'/3'});
+          if(streak>=3&&st.cool<info.t){st.cool=info.t+8;streak=0;
+            fields.forEach(f=>f.rest=0);award(st,events,3,'ROTATION KEPT THE SOIL ALIVE')}}}
+      last=on};
+    return st}
+  function buildTrebuchet(){
+    const st=modernBase('trebuchet','Trebuchet Release Arc','Release at the right swing phase');
+    add(box(1,5,1,0x6d4c41),-6,2.5,-4);add(box(1,5,1,0x6d4c41),-6,2.5,1);
+    add(cyl(0.3,0.3,6,0x8d6e63),-6,5,-1.5);
+    const arm=new THREE.Group();arm.position.set(-6,5,-1.5);group.add(arm);
+    add(box(0.45,7.6,0.45,0xb08968),0,2.2,0,arm);
+    add(box(1.8,1.4,1.8,0x546e7a),0,-2.2,0,arm);
+    const stone=add(sph(0.8,0x90a4ae),-6,8,-1.5);
+    add(box(4,6,4,0x78909c),7.6,3,-7.6);add(box(4.6,1,4.6,0x546e7a),7.6,6.4,-7.6);
+    ringAt(5.5,4.5,2.5,0xef5350);ringAt(-6,5.5,2.2,0xffd166);
+    let hits=0,lastPad=false,flight=-9,landX=0,landZ=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const phase=Math.sin(info.t*1.15);
+      arm.rotation.x=phase*0.95;
+      const ft=info.t-flight;
+      if(ft<1.4){const k=ft/1.4;
+        stone.position.set(-6+(landX+6)*k,8+Math.sin(k*Math.PI)*4.5-7.2*k*k,-1.5+(landZ+1.5)*k)}
+      else stone.position.set(-6,8.6+phase*0.8,-1.5);
+      const pad=near(hw,-6,5.5,2.2);
+      if(pad&&!lastPad&&ft>=1.4){
+        flight=info.t;landX=5.5+(phase-0.15)*9;landZ=4.5;
+        const good=Math.abs(phase-0.15)<0.28;
+        events.push({type:'judge',label:good?'STONE FLYING TRUE':'STONE FLYING '+(phase<0.15?'SHORT':'LONG')});
+        if(good){hits++;
+          if(hits>=2&&st.cool<info.t){st.cool=info.t+8;hits=0;
+            award(st,events,3,'TWO STONES IN THE RING')}}
+        else hits=0}
+      lastPad=pad};
+    return st}
+  function buildDyemix(){
+    const st=modernBase('dyemix','Dye Vat Recipe','Dip in the recipe order, wrong vat muddies');
+    const vats=[[-6.5,0xef5350,'RED'],[0,0xffd166,'YELLOW'],[6.5,0x42a5f5,'BLUE']].map(([x,color,name])=>{
+      add(cyl(1.9,1.5,2.2,0x6d4c41),x,1.1,-5);
+      add(cyl(1.65,1.65,0.35,color,{emissive:color,emissiveIntensity:0.65}),x,2.3,-5);
+      ringAt(x,-1.6,2.1,color);return{x,z:-1.6,name,color}});
+    const cloth=add(box(3.2,2.4,0.22,0xffffff),0,3.4,5.4);
+    add(cyl(0.12,0.12,7,0x8d6e63),0,4.8,5.4);
+    ringAt(0,5.4,2.5,0x69f0ae);
+    let recipe=[0,2,0],step=0,round=0,last=-1,done=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      cloth.rotation.y=Math.sin(info.t*1.6)*0.25;
+      let on=-1;vats.forEach((v,i)=>{if(near(hw,v.x,v.z,2.1))on=i});
+      if(on>=0&&on!==last&&!done){
+        if(on===recipe[step]){step++;cloth.material.color.setHex(vats[on].color);
+          events.push({type:'judge',label:'DIP '+step+'/'+recipe.length+' '+vats[on].name});
+          if(step===recipe.length){done=true;
+            events.push({type:'judge',label:'RECIPE DONE - TO THE DRYING RING'})}}
+        else{step=0;cloth.material.color.setHex(0x8d6e63);
+          events.push({type:'judge',label:'WRONG VAT - CLOTH MUDDIED, START OVER'})}}
+      last=on;
+      if(done&&near(hw,0,5.4,2.5)&&st.cool<info.t){st.cool=info.t+8;done=false;step=0;round++;
+        recipe=[[0,2,0],[1,0,2],[2,1,1],[0,1,2]][round%4];
+        cloth.material.color.setHex(0xffffff);
+        award(st,events,3,'CLOTH DYED TRUE, NEXT RECIPE')}};
+    return st}
+  function buildLoom(){
+    const st=modernBase('loom','Loom Warp Pattern','Toggle threads over and under, throw the shuttle');
+    add(box(13,0.8,0.8,0x6d4c41),0,6.6,-6.4);add(box(13,0.8,0.8,0x6d4c41),0,0.8,-6.4);
+    const threads=[-4.8,-1.6,1.6,4.8].map((x,i)=>{
+      const thread=add(cyl(0.16,0.16,5.6,0xfff3e0),x,3.7,-6.4);
+      const ghost=add(sph(0.55,0xba68c8,{emissive:0x7b1fa2,emissiveIntensity:1.2}),x,7.8,-6.4);
+      ringAt(x,1.5,1.9,0xff80ab);return{x,thread,ghost}});
+    const shuttle=add(box(2.6,0.55,0.8,0xffd166,{emissive:0x8a6d00,emissiveIntensity:0.6}),0,1.2,6);
+    ringAt(0,6,2.5,0x69f0ae);
+    let row=[0,0,0,0],want=[1,0,1,0],round=0,last=-1,lastRing=false;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      threads.forEach((t,i)=>{t.thread.position.z=row[i]?-5.7:-7.1;
+        t.thread.material.color.setHex(row[i]?0xffd166:0xfff3e0);
+        t.ghost.position.z=want[i]?-5.7:-7.1;
+        t.ghost.material.emissiveIntensity=row[i]===want[i]?1.8:0.5});
+      shuttle.position.x=Math.sin(info.t*1.4)*3.4;
+      let on=-1;threads.forEach((t,i)=>{if(near(hw,t.x,1.5,1.9))on=i});
+      if(on>=0&&on!==last){row[on]=row[on]?0:1;
+        events.push({type:'judge',label:'THREAD '+(on+1)+' '+(row[on]?'OVER':'UNDER')+' - ROW '+row.join('')})}
+      last=on;
+      const ring=near(hw,0,6,2.5);
+      if(ring&&!lastRing){
+        if(row.join('')===want.join('')&&st.cool<info.t){st.cool=info.t+8;round++;
+          want=[[1,0,1,0],[0,1,1,0],[1,1,0,1],[0,0,1,1]][round%4];row=[0,0,0,0];
+          award(st,events,3,'ROW WOVEN TRUE')}
+        else events.push({type:'judge',label:'ROW '+row.join('')+' IS NOT THE PATTERN'})}
+      lastRing=ring};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom};
   return{
     group,
     get state(){return state},

@@ -4,7 +4,7 @@
 
 🏠 Strona główna Antler & Paw Labs: https://antlerpaw.github.io/
 
-**Polski** — Snake 3D Metaverse: jeden świat, po którym można chodzić, każda gra jest dzielnicą. Antler & Paw Labs.
+**Polski** - Snake 3D Metaverse: jeden świat, po którym można chodzić, każda gra jest dzielnicą. Antler & Paw Labs.
 
 Graj: https://antlerpaw.github.io/pawverse/
 
@@ -19,7 +19,7 @@ Patrz, jak chodzą, jedzą w restauracji, kodują/czytają/piszą w laboratorium
 tańczą i śpiewają na scenie, oglądają jelenie w parku, patrzą na portale, rozmawiają
 ze sobą w SZ i zbierają się na polikulowy ślub w kaplicy.
 Feed LIVE pokazuje, co robi każde agęcie; przyciski kamery (albo kliknięcie
-feedu) podążają za dowolnym agęciem. Rozmawiaj z nimi na czacie — odpowiada
+feedu) podążają za dowolnym agęciem. Rozmawiaj z nimi na czacie - odpowiada
 najbliższe albo wywołane po imieniu. Gracz jest puppygirl z wężowym towarzyszem. 12 dzielnic
 portalowych otacza świat: Snake 3D, Puppygirl, Hybrid, Battle Royale Paw, Rocket Paw
 wewnątrz Pawverse oraz Bedwars, Skyblock, PawCraft, Paw Rhythm, Aura Monster,
@@ -27,14 +27,14 @@ TempleOS Paw i Mezyk Engine Lab. WASD/joystick do chodzenia, przeciąganie do or
 scroll do zoomu, E do wejścia w portal, 1-4 emotki, Enter do czatu, wybór skina,
 kości oraz wspólne XP/poziom/odwiedzone w localStorage, PL/EN/SZ.
 Uczciwe ograniczenie: hosting statyczny, więc życie agęć jest symulowane w przeglądarce
-na podstawie ich grafików — backendu na żywo jeszcze nie ma.
+na podstawie ich grafików - backendu na żywo jeszcze nie ma.
 
 ## Tryby
-- **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) — wszystkie 11 136 / 100 000 ręcznie robionych trybów, tryb dnia, versus, osu, portale, bossowie.
-- **Puppygirl vs Jelenie** (`puppy/`, [README](puppy/README.md) · [PL](puppy/README.pl.md) · [SZ](puppy/README.sz.md)) — wszystkie 406 trybów, kości kontra stado.
-- **Hybrid 3D** (`modes/hybrid.html`) — puppygirl snake 3D: jedz kości, rośnij, unikaj jeleni, czeka na pierwszy ruch.
-- **Battle Royale Paw** (`modes/battle-royale.html`) — 20 walczących, loot, kurcząca się strefa, buduj ściany (B), strzelaj (Spacja), ostatnia łapa na nogach wygrywa.
-- **Rocket Paw 3D** (`modes/rocket-paw.html`) — samochodowa piłka 3D przeciw AI jeleni, pady boostu, skok i flip, pierwszy do pięciu albo najlepszy wynik w 2:00.
+- **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - wszystkie 11 142 / 100 000 ręcznie robionych trybów, tryb dnia, versus, osu, portale, bossowie.
+- **Puppygirl vs Jelenie** (`puppy/`, [README](puppy/README.md) · [PL](puppy/README.pl.md) · [SZ](puppy/README.sz.md)) - wszystkie 406 trybów, kości kontra stado.
+- **Hybrid 3D** (`modes/hybrid.html`) - puppygirl snake 3D: jedz kości, rośnij, unikaj jeleni, czeka na pierwszy ruch.
+- **Battle Royale Paw** (`modes/battle-royale.html`) - 20 walczących, loot, kurcząca się strefa, buduj ściany (B), strzelaj (Spacja), ostatnia łapa na nogach wygrywa.
+- **Rocket Paw 3D** (`modes/rocket-paw.html`) - samochodowa piłka 3D przeciw AI jeleni, pady boostu, skok i flip, pierwszy do pięciu albo najlepszy wynik w 2:00.
 
 Każda gra Pawverse jest 3D: Snake 3D, Puppygirl, Hybrid 3D, Battle Royale Paw 3D,
 Rocket Paw 3D oraz tryby PawLang renderowane jako wokselowa arena 3D z logiką
