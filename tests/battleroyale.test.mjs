@@ -73,3 +73,7 @@ test('detailed minimap + full map like Fortnite',()=>{
  const js=fs.readFileSync(new URL('../modes/battle-royale-3d.js',import.meta.url),'utf8');
  for(const k of['POI_ICON','MAP_ROADS','ABCDEFGH','FULL MAP','MINIMAP','next circle','building blocks','bus route','view cone','50m','Kopalnia Soli'])assert.ok(js.includes(k),k);
 });
+test('BR Solne Zrodla suburb district salt pools',()=>{
+ for(const k of['Solne Źródła','salt spring','poi-solne','SOLNE ŹRÓDŁA'])assert.ok(js.includes(k),k);
+ assert.ok((js.match(/poi\('/g)||[]).length>=19,'>=19 POIs');
+});

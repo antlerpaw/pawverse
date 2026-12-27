@@ -133,7 +133,7 @@ function house(x,z,ry,wall,roof){
 }
 house(-28,-24,.3,0xf6d7a8,0xb84a62);house(27,-30,-.25,0xbfe3ff,0x6d4ac8);house(-34,25,-.4,0xffc7d6,0x8b3d5c);house(34,26,.35,0xd9f2c2,0x2f7d5b);house(0,-52,0,0xfff0b8,0xd97706);house(-54,-2,1.2,0xe7d4ff,0x7c3aed);house(55,2,-1.1,0xcffafe,0x0e7490);
 
-const POI_SPOTS=[[-140,-105,53],[-41,-38,46],[0,65,35],[151,70,46],[-130,100,46],[-159,11,46],[84,-140,49],[119,-70,46],[-78,-151,42],[159,-24,42],[-51,151,46],[46,46,42],[140,146,42],[-11,-173,42],[70,159,42],[0,-8,39],[-89,57,42],[-70,-59,42]];
+const POI_SPOTS=[[-140,-105,53],[-41,-38,46],[0,65,35],[151,70,46],[-130,100,46],[-159,11,46],[84,-140,49],[119,-70,46],[-78,-151,42],[159,-24,42],[-51,151,46],[46,46,42],[140,146,42],[-11,-173,42],[70,159,42],[0,-8,39],[-89,57,42],[-70,-59,42],[97,89,52]];
 const nearPOISpot=(x,z,m=0)=>POI_SPOTS.some(([px,pz,r])=>Math.hypot(x-px,z-pz)<r*.82+m);
 function tree(x,z,s=1){
   const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);island.add(g);
@@ -259,7 +259,7 @@ function bigBuilding(x,z,ry,wall,roof,floors=2,w=18,d=14){
   lamp(..._l2w(x,z,ry,-w/2-2,d/2+2),0xffd166);lamp(..._l2w(x,z,ry,w/2+2,d/2+2),0xffd166);
   return g;
 }
-const CITY_POIS=new Set(['Łapkowe Miasto','Port Kontenerów','Rynek Paw','Paw Plaza','Elektrownia Aura','Stacja Balonowa','Stadion Tanks','Zamek Kintsugi','Farma Kości','Różowa Wieża']);
+const CITY_POIS=new Set(['Łapkowe Miasto','Port Kontenerów','Rynek Paw','Paw Plaza','Elektrownia Aura','Stacja Balonowa','Stadion Tanks','Zamek Kintsugi','Solne Źródła','Farma Kości','Różowa Wieża']);
 const PALETTES=[[0xfde68a,0xb45309],[0xfbcfe8,0x9d174d],[0xbfdbfe,0x1d4ed8],[0xbbf7d0,0x166534],[0xe7d4ff,0x7c3aed],[0xfef3c7,0x92400e]];
 function district(P){
   const city=CITY_POIS.has(P.name),idx=POIS.length;
@@ -413,6 +413,23 @@ poi('Świątynia Kości',52,118,24,4,'#fde68a',(x,z)=>{for(let i=0;i<6;i++){cons
 poi('Paw Plaza',0,-6,22,5,'#f472b6',(x,z)=>{cyl(island,x,.5,z,12,13,1,0xe7d4ff,32);ball(island,x,5.2,z,2.6,0xec4899);cyl(island,x,2.4,z,.5,.7,4.8,0x7c3aed,12);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;lamp(x+Math.cos(a)*10,z+Math.sin(a)*10,0xf9a8d4)}colliders.push({x,z,r:2})});
 poi('Wulkan Puppy',-66,42,24,4,'#f97316',(x,z)=>{const v=new THREE.Mesh(new THREE.ConeGeometry(17,15,28),mat(0x57534e,.95));v.position.set(x,7.5,z);v.castShadow=v.receiveShadow=true;island.add(v);cyl(island,x,15.2,z,4.6,5.6,1,0xf97316,24);for(let i=0;i<7;i++){const a=i/7*Math.PI*2;box(island,x+Math.cos(a)*11,3.2,z+Math.sin(a)*11,2.2,6.5,2.2,0xea580c,a)}colliders.push({x,z,r:13})});
 poi('Stadion Tanks',-52,-44,24,4,'#84cc16',(x,z)=>{cyl(island,x,.45,z,16,17,.9,0x65a30d,36);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;box(island,x+Math.cos(a)*17,2.4,z+Math.sin(a)*17,7,4.8,2.4,i%2?0x365314:0x84cc16,-a)}for(const dx of[-8,8]){box(island,x+dx,1.2,z,6.5,1.6,3.4,0x4d7c0f);box(island,x+dx,2.6,z,3.4,1.4,2.8,0x365314);cyl(island,x+dx+(dx<0?4.4:-4.4),2.8,z,.28,.28,5.5,0x1a2e05,10).rotation.z=Math.PI/2;colliders.push({x:x+dx,z,r:3.6})}lamp(x-14,z-12,0xd9f99d);lamp(x+14,z+12,0xd9f99d)});
+// SOLNE ŹRÓDŁA: Salty-scale suburb district. Enterable district buildings
+// (interiors/stairs/roof loot via district()) around turquoise salt spring
+// pools with white salt rims, fences, gardens. Original name and layout.
+poi('Solne Źródła',72,66,30,7,'#2dd4bf',(x,z)=>{
+  for(const [dx,dz,r] of [[-9,0,5.5],[9,1,4.6],[1,-9,3.8],[0,10,3.2]]){
+    cyl(island,x+dx,.32,z+dz,r+1.1,r+1.5,.65,0xffffff,30);
+    const pool=cyl(island,x+dx,.62,z+dz,r,r,.3,0x2dd4bf,30);pool.material.roughness=.12;
+    crystal(x+dx+r*.8,z+dz-r*.6,.8);
+  }
+  house(x-15,z-13,.12,0xfef3c7,0xb45309);house(x+15,z-13,-.18,0xffe4e6,0xbe123c);
+  house(x-15,z+13,-.1,0xdbeafe,0x1d4ed8);house(x+15,z+13,.2,0xdcfce7,0x15803d);
+  for(const [dx,dz] of [[-22,-5],[22,-5],[-22,7],[22,7],[-6,-20],[6,20]])tree(x+dx,z+dz,rand(.95,1.35));
+  fenceRun(x-22,z-18,10,0,0xffffff);fenceRun(x+3,z+18,10,0,0xffffff);
+  for(const [dx,dz] of [[-7,-7],[7,-7],[-7,8],[7,8]])lamp(x+dx,z+dz,0x99f6e4);
+  metalProp(x-10,z+5.2,-.08);metalProp(x+11,z-5.2,Math.PI+.1);
+  for(let i=0;i<10;i++)ball(island,x+rand(-22,22),.45,z+rand(-18,18),.6,0xffffff,1.3,.5,1);
+});
 window.__pawPoi=POIS.map(P=>[P.name,P.x,P.z]);
 // Terrain visuals: snow peaks, river ribbons, lakes, bridges, waterfall, ziplines.
 const waterMat=new THREE.MeshStandardMaterial({color:0x1fb6e8,roughness:.15,metalness:.05,transparent:true,opacity:.88});
@@ -1183,8 +1200,9 @@ if(_demo==='poi'||_demo==='interior'){
 // Playtest demo: ?demo=poi-<slug> lands at a large POI (lapkowe/rynek/port/jezioro).
 {const d=new URLSearchParams(location.search).get('demo')||'';
  const spots={'poi-lapkowe':[-30,-4,Math.PI,'ŁAPKOWE MIASTO'],'poi-rynek':[34,66,Math.PI,'RYNEK PAW'],
-  'poi-port':[112,88,Math.PI,'PORT KONTENERÓW'],'poi-jezioro':[62,-66,Math.PI,'JEZIORO MGŁY']};
+  'poi-port':[112,88,Math.PI,'PORT KONTENERÓW'],'poi-solne':[150,89,-Math.PI/2,'SOLNE ŹRÓDŁA'],'poi-jezioro':[62,-66,Math.PI,'JEZIORO MGŁY']};
  if(spots[d]){const [sx,sz,syaw,label]=spots[d];player.phase='ground';player.pos.set(sx,0,sz);yaw=syaw;
+  camera.position.set(sx-Math.sin(syaw)*11,7,sz-Math.cos(syaw)*11);
   bus.visible=false;banner(label,4000);updateHUD();}}
 const _terrainDemo=new URLSearchParams(location.search).get('demo');
 if(_terrainDemo==='terrain'){
