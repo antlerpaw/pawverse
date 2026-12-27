@@ -30,6 +30,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;c
 .dress{position:absolute;left:7px;bottom:0;width:60px;height:52px;background:var(--dress,#f472b6);clip-path:polygon(50% 0,100% 100%,0 100%);box-shadow:inset -12px 0 0 rgba(0,0,0,.16)}
 .gem{position:absolute;left:29px;top:58px;width:16px;height:16px;border-radius:50%;background:var(--accent,#fde68a);border:2px solid #fff}
 .face{position:absolute;left:0;top:24px;width:100%;text-align:center;font-size:15px;color:#181020;font-weight:900}
+.locker{max-width:1100px;margin:auto;padding:0 14px 28px}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:559px){.slots{grid-template-columns:repeat(2,1fr)}}.slot{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.45);border-radius:16px;padding:12px;min-height:64px}.slot b{display:block}.slot span{opacity:.92;font-size:14px}
 </style></head><body>
 <header><h1>🛒 Skins3D Shop</h1><span class="coins">🐾 300 PawCoins</span></header>
 <p class="note">Katalog Osaki do pawverse (swarm #1098): dane i reguły w
@@ -65,4 +66,12 @@ document.getElementById('grid').innerHTML=SKINS.map((s,i)=>{
  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div>
  <button ${owned||pass||missing?'disabled':''}>${label}</button>
  <details><summary>szczegóły</summary><p>${s[6]}. Kolory podglądu 3D: dress ${s[3]}, accent ${s[5]}. Tylko kosmetyka.</p></details></article>`}).join('');
+</script><section class="locker" aria-label="Szafka locker"><h2>🧺 Szafka (locker)</h2>
+<p class="note" style="padding:0">Jeden przedmiot na slot, zakładasz tylko to, co masz.
+Strój zawsze wraca do startera Sata Cloud Nap, model nigdy nie jest goły.
+Puste sloty mówią uczciwie „wkrótce”, bez udawanego przedmiotu.</p>
+<div class="slots" id="slots"></div></section>
+<script>
+const SLOTS=[["outfit","Sata Cloud Nap ✓ założony"],["pickaxe","puste — Bone Pickaxe 150 🐾"],["glider","puste — Antler Glider 350 🐾"],["emote","puste — Cloud Nap Emote 250 🐾"],["wrap","wkrótce, graj dalej"],["trail","wkrótce, graj dalej"],["banner","wkrótce, graj dalej"],["car","wkrótce, graj dalej"],["build","wkrótce, graj dalej"],["song","wkrótce, graj dalej"],["style","wkrótce, graj dalej"]];
+document.getElementById('slots').innerHTML=SLOTS.map(s=>`<div class="slot"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 </script></body></html>
