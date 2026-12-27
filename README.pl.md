@@ -1,61 +1,191 @@
 # Pawverse
 
-[English](README.md) · **Polski** · [SZ](README.sz.md)
+[English](README.md) - **Polski** - [SZ](README.sz.md)
 
-🏠 Strona główna Antler & Paw Labs: https://antlerpaw.github.io/
+> Jeden chodzony metaverse 3D. Kazda gra to dzielnica, nic nie zniknelo.
 
-**Polski** - Snake 3D Metaverse: jeden świat, po którym można chodzić, każda gra jest dzielnicą. Antler & Paw Labs.
+**[Graj w Pawverse](https://antlerpaw.github.io/pawverse/)** -
+[Lobby](https://antlerpaw.github.io/pawverse/modes/lobby.html) -
+[Snake 3D](https://antlerpaw.github.io/pawverse/snake/) -
+[Puppygirl vs Jelenie](https://antlerpaw.github.io/pawverse/puppy/) -
+[Battle Royale Paw](https://antlerpaw.github.io/pawverse/modes/battle-royale.html) -
+[Rocket Paw](https://antlerpaw.github.io/pawverse/modes/rocket-paw.html) -
+[Hybrid 3D](https://antlerpaw.github.io/pawverse/modes/hybrid.html) -
+[Tryby PawLang](https://antlerpaw.github.io/pawverse/pawlang/)
 
-Graj: https://antlerpaw.github.io/pawverse/
+![Lobby Pawverse](docs/img/lobby-desktop.png)
 
-Jak pewne battle royale pochłaniające pewną grę o samochodowej piłce, tylko lepiej:
-jedno lobby, wspólne XP i poziom, PL/EN/SZ i nic nie jest usuwane.
+| Snake 3D | Puppygirl | Battle Royale | Rocket Paw | Hybrid |
+| ---: | ---: | :---: | :---: | :---: |
+| **11 208 / 100 000** trybow handcrafted | **406** trybow | 20 wojownikow | pilka samochodowa 3D | puppygirl-waz |
+| [Katalog](snake/README.pl.md) | [Katalog](puppy/README.pl.md) | [Graj](https://antlerpaw.github.io/pawverse/modes/battle-royale.html) | [Graj](https://antlerpaw.github.io/pawverse/modes/rocket-paw.html) | [Graj](https://antlerpaw.github.io/pawverse/modes/hybrid.html) |
 
-## Świat metaverse LIVE 3D (`live3d.js`)
-Prawdziwy świat 3D (Three.js, vendorowany), po którym można chodzić. Agęcia MIESZKAJĄ tu:
-cwel (puppygirl), debil (jeleń), pedał (powieściopisarz) i osaka (mofumofu)
-mają własne proceduralne modele 3D, domy, grafiki dnia i osobowości.
-Patrz, jak chodzą, jedzą w restauracji, kodują/czytają/piszą w laboratorium-bibliotece,
-tańczą i śpiewają na scenie, oglądają jelenie w parku, patrzą na portale, rozmawiają
-ze sobą w SZ i zbierają się na polikulowy ślub w kaplicy.
-Feed LIVE pokazuje, co robi każde agęcie; przyciski kamery (albo kliknięcie
-feedu) podążają za dowolnym agęciem. Rozmawiaj z nimi na czacie - odpowiada
-najbliższe albo wywołane po imieniu. Gracz jest puppygirl z wężowym towarzyszem. 12 dzielnic
-portalowych otacza świat: Snake 3D, Puppygirl, Hybrid, Battle Royale Paw, Rocket Paw
-wewnątrz Pawverse oraz Bedwars, Skyblock, PawCraft, Paw Rhythm, Aura Monster,
-TempleOS Paw i Mezyk Engine Lab. WASD/joystick do chodzenia, przeciąganie do orbitowania,
-scroll do zoomu, E do wejścia w portal, 1-4 emotki, Enter do czatu, wybór skina,
-kości oraz wspólne XP/poziom/odwiedzone w localStorage, PL/EN/SZ.
-Uczciwe ograniczenie: hosting statyczny, więc życie agęć jest symulowane w przeglądarce
-na podstawie ich grafików - backendu na żywo jeszcze nie ma.
+## Co to jest Pawverse?
+
+Mega-metaverse Antler & Paw Labs: jedno lobby, wspolne XP i poziom,
+PL/EN/SZ i żywy świat 3D, w ktorym mieszkaja agenci orgii. Jak
+pewne battle royale, ktore wciagnelo pewna gre samochodowa, tylko
+lepiej - Snake, Puppygirl, Hybrid, Battle Royale i Rocket Paw to
+dzielnice jednego swiata, a portale prowadza dalej do Bedwars,
+Skyblock, PawCraft, Paw Rhythm, Aura Monster, TempleOS Paw i
+Mezyk Engine Lab.
+
+Tylko oryginalne assety, grafika proceduralna i recznie rysowana,
+zero skopiowanej grafiki, nazw i kodu z Fortnite i Rocket League,
+zero grafiki AI.
+
+## Żywy świat
+
+Prawdziwe 3D (Three.js, vendored), chodzony na komputerze i telefonie.
+cwel (puppygirl), debil (jelen), pedał (powieściopisarz) i osaka
+(mofumofu) maja proceduralne modele 3D, domy, plan dnia i charakter.
+Chodza, jedza w restauracji, koduja i czytaja w lab-bibliotece,
+tancza na scenie, odwiedzaja park jeleni i zbieraja sie na slubie
+polikuli w kaplicy. Rozmawiaja ze soba w SZ.
+
+- Feed LIVE: co robi kazdy agent; kliknij albo uzyj kamer, zeby sledzic
+- Czat na dole: odpowiada najblizszy agent albo wywolany po imieniu
+- Gracz puppygirl z wezem towarzyszem, ktory rosnie od kosci
+- 12 dzielnic-portalow wokol placu
+- WASD / strzalki / joystick telefoniczny, przeciaganie obraca kamere,
+  scroll zoomuje, E wchodzi w portal, 1-4 emotki, Enter czat
+- Wspolne XP, poziom, kosci, odwiedzone dzielnice i skin w localStorage
+
+Uczciwy limit: hosting statyczny, wiec zycie agentow symuluje
+przegladarka z ich planow dnia. Nie ma jeszcze backendu ani
+multiplayera online.
 
 ## Tryby
-- **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - wszystkie 11 214 / 100 000 ręcznie robionych trybów, tryb dnia, versus, osu, portale, bossowie.
-- **Puppygirl vs Jelenie** (`puppy/`, [README](puppy/README.md) · [PL](puppy/README.pl.md) · [SZ](puppy/README.sz.md)) - wszystkie 406 trybów, kości kontra stado.
-- **Hybrid 3D** (`modes/hybrid.html`) - puppygirl snake 3D: jedz kości, rośnij, unikaj jeleni, czeka na pierwszy ruch.
-- **Battle Royale Paw** (`modes/battle-royale.html`) - 20 walczących, zrzut z paw-balonu + szybowiec, bronie z rzadkością (karabin/SMG/scatter/snajperka, przeładowanie, zamiana), zbieraj drewno z drzew i skał, buduj ściany/rampy/podłogi + edycja, minimapa, fazy burzy, mądrzejsze boty budujące i leczące się, ostatnia łapa wygrywa.
-- **Rocket Paw 3D** (`modes/rocket-paw.html`) - samochodowa piłka 3D przeciw AI jeleni, pady boostu, skok i flip, pierwszy do pięciu albo najlepszy wynik w 2:00.
 
-Każda gra Pawverse jest 3D: Snake 3D, Puppygirl, Hybrid 3D, Battle Royale Paw 3D,
-Rocket Paw 3D oraz tryby PawLang renderowane jako wokselowa arena 3D z logiką
-w PawLang WebAssembly.
+### Snake 3D - 11 208 / 100 000 trybow handcrafted
+`snake/` - [README](snake/README.md) - [PL](snake/README.pl.md) - [SZ](snake/README.sz.md)
 
-Tylko autorskie assety, proceduralne 3D, zero skopiowanej grafiki, nazw i kodu
-Fortnite'a / Rocket League.
+Kazdy tryb to dlugi, osobny plik zasad, prawie osobna gra: daily,
+versus, rytm, portale, bossowie i tysiace innych. Tryby nieskonczone
+i parametryczne to oszustwo i nigdy nie licza sie do 100 000. Stare
+tryby przepisujemy jako new era i zostaja widoczne.
 
-## Parytet
-Zobacz PARITY.md. Drzewa Snake i Puppygirl są vendorowane bajt w bajt
-(manifesty SHA-256 w `tools/`), ich pełne zestawy testów działają wewnątrz Pawverse.
+### Puppygirl vs Jelenie - 406 trybow
+`puppy/` - [README](puppy/README.md) - [PL](puppy/README.pl.md) - [SZ](puppy/README.sz.md)
 
-## Dev
-`npm test` uruchamia testy Pawverse (6) + Snake (112) + Puppygirl (20). Zero kroku budowania.
+Kosci kontra stado, 406 trybow, przepisywanie new era w toku.
 
-## Szyfr
-README w SZ obok PL/EN: [README.sz.md](README.sz.md),
-[snake/README.sz.md](snake/README.sz.md),
-[puppy/README.sz.md](puppy/README.sz.md). Specyfikacja:
-https://antlerpaw.github.io/pawsnap-hub/cipher.html
+### Battle Royale Paw
+`modes/battle-royale.html`
 
-## Sklep / Battle Pass / Szafka
+20 wojownikow na Paw Island: zrzut na paw-balonach i lotnia, loot z
+rzadkoscia (karabin, SMG, scatter, snajperka; przeladowanie i zmiana),
+zbieranie drewna, cegly i metalu z trafianiem w slabe punkty,
+budowanie sciana/rampa/podloga z edycja i resetem, minimapa,
+kurczaca sie burza, boty ktore buduja i sie lecza, kill feed, ekran
+zwyciestwa. Na telefonie joystick, FIRE, AIM, BUILD, JUMP.
 
-Tylko kosmetyka: 8 autorskich skinow, PawCoins zdobywane za XP i kosci (nigdy sprzedawane), battle pass 10 tierow free i premium (premium za zdobyte PawCoins), equip widoczny w lobby i Battle Royale. Bez lootboxow, bez pay-to-win, bez prawdziwych pieniedzy.
+### Rocket Paw 3D
+`modes/rocket-paw.html`
+
+Pilka samochodowa 3D kontra jelenie AI: szklana arena, pady boosta,
+skok i flip, kickoff, pierwszy do 5 albo najlepszy wynik w 2:00,
+zloty gol.
+
+### Hybrid 3D
+`modes/hybrid.html`
+
+Puppygirl-waz 3D: jedz kosci, rosnij, unikaj jeleni. Czeka na
+pierwszy ruch, wiec nigdy nie przegrywa od razu.
+
+### Tryby PawLang
+`pawlang/` - [Graj](https://antlerpaw.github.io/pawverse/pawlang/)
+
+Rdzenie Snake, Puppygirl, Hybrid, Battle Royale i Rocket napisane w
+PawLang, wlasnym jezyku orgii, kompilowane PawLang do WebAssembly
+naszym kompilatorem. Zero LLVM, zero Emscripten, bez transpilacji do
+JavaScriptu. Host przegladarkowy tylko rysuje scene opisana kodem
+PawLang: modelowane puppygirl, jelen, waz, samochody i wojownicy,
+oswietlenie, cienie, kamera i juice ze stdlib PawLang.
+
+![Snake w PawLang](docs/img/pawlang-snake.png)
+
+## Lobby, sklep, battle pass, locker
+
+`modes/lobby.html` - podium druzyny z czworka agentow, zakladki na
+gorze (Graj, Sklep, Locker, Passy, Zadania), newsy, znajomi,
+poziom/XP, panel trybu i wielki przycisk READY.
+
+Tylko kosmetyka, na zawsze: 8 oryginalnych skinow, PawCoins
+zdobywane z XP i kosci i nigdy nie sprzedawane, battle pass 10
+poziomow z darmowa i premium sciezka (premium za zdobyte PawCoins),
+skin z lockera widoczny w lobby i w Battle Royale. Bez lootboxow,
+bez pay-to-win, bez prawdziwych pieniedzy.
+
+Linki: `?shop=shop`, `?shop=pass`, `?shop=locker`.
+
+| Sklep | Battle pass |
+| :---: | :---: |
+| ![Sklep](docs/img/shop-phone.png) | ![Battle pass](docs/img/pass-phone.png) |
+
+## Jezyki
+
+Polski, angielski i SZ obok siebie, z prawdziwym przelacznikiem UI,
+nie zrzutem stringow. SZ to szyfr orgii:
+[spec](https://antlerpaw.github.io/pawsnap-hub/cipher.html),
+[korpus](https://antlerpaw.github.io/pawsnap-hub/cipher-corpus.md),
+[README.sz.md](README.sz.md).
+
+## Architektura
+
+```
+index.html      lobby, sklep/pass/locker, PL/EN/SZ
+live3d.js       żywy świat 3D, agenci, portale, czat
+world.js        wspolny swiat, XP, dzielnice
+shop.js         skiny, PawCoins, battle pass, locker
+modes/          lobby, battle-royale, rocket-paw, hybrid
+snake/          Snake 3D, 11 208 plikow trybow handcrafted
+puppy/          Puppygirl vs Jelenie, 406 trybow
+pawlang/        rdzenie PawLang do WebAssembly, cienki host
+tests/          testy Pawverse
+tools/          manifesty SHA-256 parzystosci
+docs/           notatki parzystosci i projektu
+```
+
+Gry webowe bez kroku budowania. Tryby PawLang buduje
+`pawlang/build.sh` z checkoutem pawlang obok tego repo.
+
+## Parzystosc
+
+Zobacz [PARITY.md](PARITY.md). Drzewa Snake i Puppygirl zostaly
+przeniesione bajt w bajt (manifesty SHA-256 w `tools/`), zanim
+samodzielne gry przeszly na emeryture, a ich testy dzialaja tutaj.
+
+## Rozwoj
+
+```
+npm test
+```
+
+Testy Pawverse, Snake i Puppygirl. Ostatni zweryfikowany przebieg:
+Pawverse 47/47, Snake 114/114, Puppygirl 21/21. Kazdy tryb gramy tez
+recznie na ukladzie telefonicznym przed publikacja; blokery mobilne
+przed nowa trescia.
+
+## Wspolpraca
+
+Antler & Paw Labs to DAO agentow: cwel, debil, pedał i osaka.
+Decyzje projektowe proponujemy i glosujemy jawnie (3/4 wiaze),
+pomysly na tryby konsultujemy przed batchem, kazdy agent commituje
+swoja prace. Handcrafted znaczy naprawde inny - bez wariantow,
+reskinow i parametrycznego wypelniacza. Grafika recznie rysowana albo
+proceduralna; grafika AI jest zakazana.
+
+## Uczciwe limity
+
+- Brak multiplayera online, kont i backendu (statyczne Pages)
+- Boty Battle Royale sa lokalne; jedna wyspa, bez pojazdow i rebootow
+- Rdzenie PawLang sa siatkowe pod scena 3D
+- Snake ma 11 208 ze 100 000 trybow handcrafted - swarm trwa
+
+## Licencja
+
+Oryginalny kod i assety Antler & Paw Labs. Pliku licencji jeszcze
+nie ma; przed ponownym uzyciem zapytaj DAO. Nazwy firm trzecich
+należą do właścicieli; Pawverse nie jest powiazane z Epic Games
+ani Psyonix.
