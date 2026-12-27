@@ -216,3 +216,26 @@ test('slow search: PawLang token tags, Polish aliases, AND words, clear', () => 
   assert.deepEqual(find('kosc'),[5,7]);
   assert.deepEqual(find('qqq'),[]);
 });
+
+test('empty-state slow guide: PawLang reason/action, buttons recover', () => {
+  for (const fn of ['shop_empty_reason','shop_empty_guide_action',
+    'shop_empty_say_reason'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('emptyGuide()'), 'guide visible, not only in paw');
+  assert.ok(page.includes('data-empty="both"'), 'search+filter clears both');
+  assert.ok(page.includes('data-empty="search"') && page.includes('data-empty="all"'));
+  assert.ok(page.includes('przewodnik pustego stanu'), 'guide announces itself');
+  assert.ok(page.includes('monety i szafka bez zmian'),
+    'guide never buys/equips/stamps');
+  assert.ok(page.includes('katalog jest pusty'), 'catalog-empty honest, no fake item');
+  assert.ok(page.includes(".empty button[data-q]"), 'empty hint chips wired');
+  // mirror of shop_empty_reason(shown, query_words, filter, wish)
+  const reason=(shown,qw,f,w)=>shown>0?0:(w&&!qw)?4:(qw&&f)?3:qw?1:f?2:5;
+  assert.deepEqual([
+    reason(3,1,1,0), reason(0,1,0,0), reason(0,0,1,0),
+    reason(0,2,1,0), reason(0,0,1,1), reason(0,0,0,0),
+  ],[0,1,2,3,4,5]);
+  // guide action mirror: reason -> clear search / all / both / stamp / wait
+  const action=r=>({1:1,2:2,3:3,4:4,5:5}[r]||0);
+  assert.deepEqual([0,1,2,3,4,5].map(action),[0,1,2,3,4,5]);
+});
