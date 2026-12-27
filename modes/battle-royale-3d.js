@@ -118,8 +118,33 @@ for(let i=0;i<24;i++)box(island,0,.025,-207+i*18,6,.05,16,0xcbb27a);
 for(let i=0;i<24;i++)box(island,-207+i*18,.03,0,16,.05,6,0xd8bf83);
 for(let i=0;i<18;i++){const t=-187+i*22;box(island,t,.02,t*.72,18,.05,5,0xd8bf83,.62);box(island,t,.02,-t*.72,18,.05,5,0xcbb27a,-.62)}
 
-const colliders=[]; // {x,z,r}
+const colliders=[]; // {x,z,r,gone}
 const harvestables=[];
+// Breakable world (Fortnite parity): almost everything gives mats.
+// wood = trees/furniture/crates/fences, brick = houses/rocks/rubble/walls,
+// metal = cars/containers/barrels/lamps. Pickaxe harvests, guns only damage.
+const BREAKABLE_MATS={wood:{icon:'🪵',label:'drewno',color:0xa9744f},brick:{icon:'🧱',label:'cegła',color:0xb91c1c},metal:{icon:'🔩',label:'metal',color:0x64748b}};
+function registerBreakable(mesh,x,z,o={}){
+  const hp=o.hp||300;
+  const h={x,z,mesh,kind:o.kind||'prop',mat:o.mat||'wood',hp,maxHp:hp,yield:o.yield||5,
+    r:o.r??2,label:o.label||o.kind||'obiekt',colliders:o.colliders||[],platforms:o.platforms||[],
+    baseRotZ:mesh.rotation.z,shake:0,broken:false};
+  if(o.collide!==false){const c={x,z,r:o.r??2};colliders.push(c);h.colliders.push(c)}
+  harvestables.push(h);return h;
+}
+function breakObject(h){
+  h.broken=true;h.hp=0;h.mesh.visible=false;
+  for(const c of h.colliders)c.gone=true;
+  for(const pf of h.platforms)pf.gone=true;
+  spawnDebris(h,26);
+}
+function spawnDebris(h,n=10){
+  const color=BREAKABLE_MATS[h.mat].color;
+  for(let i=0;i<n;i++){
+    const m=box(scene,h.x+rand(-1.4,1.4),rand(.6,3.2),h.z+rand(-1.4,1.4),rand(.22,.55),rand(.22,.55),rand(.22,.55),color,rand(0,3));
+    fx.push({mesh:m,life:rand(.45,.9),vx:rand(-3.4,3.4),vy:rand(2.5,6.5),vz:rand(-3.4,3.4),spin:rand(-7,7)});
+  }
+}
 function house(x,z,ry,wall,roof){
   const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
   box(g,0,3,0,12.5,6,9.5,wall);
@@ -129,7 +154,7 @@ function house(x,z,ry,wall,roof){
   box(g,0,2.1,4.81,2.2,4.2,.18,0x5b341d);
   box(g,-3.8,3.7,4.82,2.1,2,.16,0xbfefff);box(g,3.8,3.7,4.82,2.1,2,.16,0xbfefff);box(g,-3.8,1.6,4.82,2.1,1.6,.16,0xbfefff);box(g,3.8,1.6,4.82,2.1,1.6,.16,0xbfefff);
   box(g,4.4,8.1,0,1,2.6,1,0x9a6a55);
-  colliders.push({x,z,r:7.2});return g;
+  registerBreakable(g,x,z,{kind:'house',mat:'brick',hp:900,yield:8,r:7.2,label:'dom'});return g;
 }
 house(-28,-24,.3,0xf6d7a8,0xb84a62);house(27,-30,-.25,0xbfe3ff,0x6d4ac8);house(-34,25,-.4,0xffc7d6,0x8b3d5c);house(34,26,.35,0xd9f2c2,0x2f7d5b);house(0,-52,0,0xfff0b8,0xd97706);house(-54,-2,1.2,0xe7d4ff,0x7c3aed);house(55,2,-1.1,0xcffafe,0x0e7490);
 
@@ -139,7 +164,7 @@ function tree(x,z,s=1){
   const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);island.add(g);
   cyl(g,0,1.8,0,.32,.48,3.6,0x7a4a2b);
   ball(g,0,4.7,0,2.2,0x2f8f46);ball(g,-1.3,3.9,.3,1.5,0x3da653);ball(g,1.25,4,-.25,1.55,0x27803f);
-  colliders.push({x,z,r:.75*s});harvestables.push({x,z,hp:450,maxHp:450,mesh:g,kind:'tree',mat:'wood',yield:7});return g;
+  registerBreakable(g,x,z,{kind:'tree',mat:'wood',hp:450,yield:7,r:.75*s,label:'drzewo'});return g;
 }
 for(let i=0;i<280;i++){
   const a=rand(0,Math.PI*2),r=rand(16,200),x=Math.cos(a)*r,z=Math.sin(a)*r;
@@ -150,17 +175,17 @@ for(let i=0;i<100;i++){
   if(!onLand(x,z,5)||nearPOISpot(x,z,-4)||inWater(x,z))continue;
   const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(.7,1.8),0),mat(0x8b939e,1));
   rock.position.set(x,.55,z);rock.rotation.set(rand(0,3),rand(0,3),rand(0,3));rock.castShadow=rock.receiveShadow=true;island.add(rock);
-  colliders.push({x,z,r:1.15});harvestables.push({x,z,hp:400,maxHp:400,mesh:rock,kind:'rock',mat:'brick',yield:6});
+  registerBreakable(rock,x,z,{kind:'rock',mat:'brick',hp:400,yield:6,r:1.15,label:'skała'});
 }
 // Metal: original paw-cars + containers (harvest metal).
 function metalProp(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
  box(g,0,.75,0,4.4,1.1,2,0x38bdf8);box(g,-.3,1.55,0,2.2,.8,1.8,0x1e3a5f);
  for(const sx of[-1.5,1.5])for(const sz of[-1,1]){const w=cyl(g,sx,.42,sz,.42,.42,.25,0x111827,12);w.rotation.x=Math.PI/2}
- colliders.push({x,z,r:2.2});harvestables.push({x,z,hp:500,maxHp:500,mesh:g,kind:'car',mat:'metal',yield:5});}
+ registerBreakable(g,x,z,{kind:'car',mat:'metal',hp:500,yield:5,r:2.2,label:'auto'});}
 [[-18,38,.4],[20,40,-.3],[-42,-38,1],[44,-42,.2],[8,-34,.9],[-8,64,-.6],[-96,72,.8],[102,-64,-.5],[-118,-44,.2],[88,96,1.1]].forEach(a=>metalProp(...a));
 function container(x,z,ry,c){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
  box(g,0,1.5,0,7,3,2.6,c);for(let i=-3;i<=3;i++)box(g,i,1.5,1.34,.18,2.8,.08,0x334155);
- colliders.push({x,z,r:3});harvestables.push({x,z,hp:600,maxHp:600,mesh:g,kind:'container',mat:'metal',yield:5});}
+ registerBreakable(g,x,z,{kind:'container',mat:'metal',hp:600,yield:5,r:3,label:'kontener'});}
 container(-58,34,.5,0x0ea5e9);container(58,38,-.4,0xf97316);container(38,-58,.1,0x22c55e);container(112,54,.2,0xec4899);container(104,62,-.15,0xfacc15);container(120,44,.45,0x38bdf8);
 // Paw tower landmark.
 const tower=new THREE.Group();tower.position.set(0,0,65);tower.scale.setScalar(1.55);island.add(tower);
@@ -210,6 +235,9 @@ function wallRun(g,x,z,ry,lx,lz,len,h,wall,alongX=true,gapAt=null,gapW=3.4){
 }
 function bigBuilding(x,z,ry,wall,roof,floors=2,w=18,d=14){
   districtBuildings++;districtBuildingList.push({x,z,ry,floors,w,d});
+  const _c0=colliders.length,_p0=platforms.length;
+  const furn=(mesh,lx,lz,kind,label,hp=150,yield_=5)=>{const [wx,wz]=_l2w(x,z,ry,lx,lz);
+    registerBreakable(mesh,wx,wz,{kind,mat:'wood',hp,yield:yield_,r:1.7,label,collide:false});return mesh};
   const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
   const fh=4.3,H=fh*floors;
   box(g,0,.16,0,w+.8,.32,d+.8,0x8a7a63); // slab
@@ -224,11 +252,14 @@ function bigBuilding(x,z,ry,wall,roof,floors=2,w=18,d=14){
     box(g,wx,f*fh+2.7,d/2+.3,2.3,1.9,.14,0xbfefff);box(g,wx,f*fh+2.7,-d/2-.3,2.3,1.9,.14,0xbfefff);
   }
   // interior: counter, tables, shelves, crates, sofa, bed upstairs
-  box(g,-w/4,.75,-d/4,5.5,1.5,1.6,0x8a5a2b);box(g,-w/4,1.65,-d/4,5.9,.3,1.9,0xf59e0b);
-  for(const [tx,tz] of [[w/4,-2],[w/4,2.6],[-2,3]]){box(g,tx,.85,tz,2.6,.22,2.6,0xb07a45);cyl(g,tx,.42,tz,.22,.22,.85,0x5b341d,8)}
-  for(let i=0;i<3;i++){box(g,-w/2+1,1.1+i*1.15,-d/4+i*2.6,.9,2.2,2.2,[0xec4899,0x38bdf8,0x22c55e][i])}
-  box(g,w/3,.7,d/3,4.6,1.4,2,0x7c3aed);box(g,w/3,1.55,d/3-.7,4.6,1.1,.7,0x6d28d9);
-  box(g,2,.65,-d/3,1.8,1.3,1.8,0xb45309);box(g,4,.65,-d/3,1.8,1.3,1.8,0x92400e);
+  furn(box(g,-w/4,.75,-d/4,5.5,1.5,1.6,0x8a5a2b),-w/4,-d/4,'counter','lada',200,6);
+  box(g,-w/4,1.65,-d/4,5.9,.3,1.9,0xf59e0b);
+  for(const [tx,tz] of [[w/4,-2],[w/4,2.6],[-2,3]]){furn(box(g,tx,.85,tz,2.6,.22,2.6,0xb07a45),tx,tz,'table','stół',120,4);cyl(g,tx,.42,tz,.22,.22,.85,0x5b341d,8)}
+  for(let i=0;i<3;i++){furn(box(g,-w/2+1,1.1+i*1.15,-d/4+i*2.6,.9,2.2,2.2,[0xec4899,0x38bdf8,0x22c55e][i]),-w/2+1,-d/4+i*2.6,'shelf','półka',150,5)}
+  furn(box(g,w/3,.7,d/3,4.6,1.4,2,0x7c3aed),w/3,d/3,'sofa','kanapa',180,5);
+  box(g,w/3,1.55,d/3-.7,4.6,1.1,.7,0x6d28d9);
+  furn(box(g,2,.65,-d/3,1.8,1.3,1.8,0xb45309),2,-d/3,'crate','skrzynia',150,6);
+  furn(box(g,4,.65,-d/3,1.8,1.3,1.8,0x92400e),4,-d/3,'crate','skrzynia',150,6);
   // stairs up the east wall to a partial upper floor, then roof
   const steps=8;
   for(let i=0;i<steps;i++){
@@ -245,8 +276,8 @@ function bigBuilding(x,z,ry,wall,roof,floors=2,w=18,d=14){
     // upper walls as bands (ground colliders already guard the perimeter)
     box(g,0,fy+fh/2,d/2,w,fh,.4,wall);box(g,0,fy+fh/2,-d/2,w,fh,.4,wall);
     box(g,-w/2,fy+fh/2,0,.4,fh,d,wall);box(g,w/2,fy+fh/2,0,.4,fh,d,wall);
-    box(g,-w/4,fy+.55,-d/4,4.4,1.1,2.4,0xfbcfe8);box(g,-w/4,fy+1.05,-d/4-1,4.4,.5,.5,0xec4899); // bed
-    box(g,w/5,fy+.8,d/4,3,.25,2,0xb07a45); // desk
+    furn(box(g,-w/4,fy+.55,-d/4,4.4,1.1,2.4,0xfbcfe8),-w/4,-d/4,'bed','łóżko',180,5);box(g,-w/4,fy+1.05,-d/4-1,4.4,.5,.5,0xec4899);
+    furn(box(g,w/5,fy+.8,d/4,3,.25,2,0xb07a45),w/5,d/4,'desk','biurko',120,4);
     const [lx2,lz2]=_l2w(x,z,ry,0,0);interiorLootSpots.push([lx2,lz2,fy]);
   }
   // roof: pitched slabs + walkable ridge platform with loot
@@ -257,6 +288,9 @@ function bigBuilding(x,z,ry,wall,roof,floors=2,w=18,d=14){
   interiorLootSpots.push([x,z,H+.5]);
   const [ix,iz]=_l2w(x,z,ry,-w/5,1);interiorLootSpots.push([ix,iz,0]);
   lamp(..._l2w(x,z,ry,-w/2-2,d/2+2),0xffd166);lamp(..._l2w(x,z,ry,w/2+2,d/2+2),0xffd166);
+  // Whole building is brick-breakable: walls, colliders and floor platforms go with it.
+  registerBreakable(g,x,z,{kind:'building',mat:'brick',hp:1600,yield:9,r:Math.max(w,d)/2,
+    label:'budynek',collide:false,colliders:colliders.slice(_c0),platforms:platforms.slice(_p0)});
   return g;
 }
 const CITY_POIS=new Set(['Łapkowe Miasto','Port Kontenerów','Rynek Paw','Paw Plaza','Elektrownia Aura','Stacja Balonowa','Stadion Tanks','Zamek Kintsugi','Solne Źródła','Farma Kości','Różowa Wieża']);
@@ -276,6 +310,10 @@ function district(P){
     P.buildings++;
   }
   if(city)metalProp(P.x+P.r*.45,P.z+P.r*.3,idx);
+  // Breakable scatter so every POI harvests wood + brick + metal on the spot.
+  for(let i=0;i<4;i++){const a=idx*2.1+i*1.7,px=P.x+Math.cos(a)*P.r*.42,pz=P.z+Math.sin(a)*P.r*.42;
+    if(!onLand(px,pz,4))continue;
+    if(i%3===0)crateProp(px,pz,a);else if(i%3===1)barrelProp(px,pz);else rubbleProp(px,pz);}
 }
 
 function poi(name,x,z,r,chests,color,build){
@@ -295,18 +333,39 @@ function poi(name,x,z,r,chests,color,build){
 function crystal(x,z,s=1,c=0xffffff){const g=new THREE.Group();g.position.set(x,0,z);island.add(g);
   for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(rand(.7,1.5)*s,0),mat(i%2?0xfbcfe8:c,.35));
    m.position.set(rand(-1.4,1.4)*s,rand(.8,1.9)*s,rand(-1.4,1.4)*s);m.scale.y=2.1;m.rotation.set(rand(-.3,.3),rand(0,3),rand(-.3,.3));m.castShadow=true;g.add(m)}
-  colliders.push({x,z,r:1.6*s});harvestables.push({x,z,hp:500,maxHp:500,mesh:g,kind:'salt',mat:'brick',yield:8});return g}
-function lamp(x,z,c=0xffd166){cyl(island,x,2.2,z,.12,.16,4.4,0x334155,8);ball(island,x,4.7,z,.42,c);colliders.push({x,z,r:.4})}
-function fenceRun(x,z,n,ry,c=0x8a5a2b){for(let i=0;i<n;i++){const px=x+Math.cos(ry)*i*2.2,pz=z-Math.sin(ry)*i*2.2;box(island,px,.8,pz,.22,1.6,.22,c);if(i<n-1)box(island,px+Math.cos(ry)*1.1,1.15,pz-Math.sin(ry)*1.1,2.3,.16,.14,c,ry)}}
+  registerBreakable(g,x,z,{kind:'salt',mat:'brick',hp:500,yield:8,r:1.6*s,label:'kryształ soli'});return g}
+function lamp(x,z,c=0xffd166){const g=new THREE.Group();g.position.set(x,0,z);island.add(g);
+  cyl(g,0,2.2,0,.12,.16,4.4,0x334155,8);ball(g,0,4.7,0,.42,c);
+  registerBreakable(g,x,z,{kind:'lamp',mat:'metal',hp:150,yield:4,r:.4,label:'lampa'});return g}
+function fenceRun(x,z,n,ry,c=0x8a5a2b){const g=new THREE.Group();island.add(g);
+  for(let i=0;i<n;i++){const px=x+Math.cos(ry)*i*2.2,pz=z-Math.sin(ry)*i*2.2;box(g,px,.8,pz,.22,1.6,.22,c);
+    if(i<n-1)box(g,px+Math.cos(ry)*1.1,1.15,pz-Math.sin(ry)*1.1,2.3,.16,.14,c,ry)}
+  const cx=x+Math.cos(ry)*(n-1)*1.1,cz=z-Math.sin(ry)*(n-1)*1.1;
+  registerBreakable(g,cx,cz,{kind:'fence',mat:'wood',hp:250,yield:6,r:n*1.1,label:'płot',collide:false});return g}
+// Scatter props every POI gets: wood crates/pallets, metal barrels, brick rubble.
+function crateProp(x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
+  box(g,0,.8,0,1.7,1.6,1.7,0xb45309);box(g,0,1.68,0,1.85,.16,1.85,0x92400e);
+  box(g,0,.8,.87,1.7,.22,.06,0x7a4a2b);box(g,0,.8,-.87,1.7,.22,.06,0x7a4a2b);
+  registerBreakable(g,x,z,{kind:'crate',mat:'wood',hp:150,yield:6,r:1.1,label:'skrzynia'});return g}
+function barrelProp(x,z){const g=new THREE.Group();g.position.set(x,0,z);island.add(g);
+  cyl(g,0,.85,0,.62,.62,1.7,0x2563eb,14);cyl(g,0,1.25,0,.66,.66,.18,0x1e3a5f,14);cyl(g,0,.45,0,.66,.66,.18,0x1e3a5f,14);
+  registerBreakable(g,x,z,{kind:'barrel',mat:'metal',hp:200,yield:6,r:.8,label:'beczka'});return g}
+function rubbleProp(x,z){const g=new THREE.Group();g.position.set(x,0,z);island.add(g);
+  for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(.45,.95),0),mat(i%2?0xb91c1c:0x9a6a55,1));
+    m.position.set(rand(-1.2,1.2),rand(.3,.8),rand(-1.2,1.2));m.rotation.set(rand(0,3),rand(0,3),rand(0,3));
+    m.castShadow=m.receiveShadow=true;g.add(m)}
+  registerBreakable(g,x,z,{kind:'rubble',mat:'brick',hp:250,yield:7,r:1.5,label:'gruz'});return g}
 // Large POI variants (docs/FORTNITE-POI-CHAPTERS.md): multi-storey tower block
 // with lit windows + roof loot pad, shop unit with awning/sign, street slab.
 function towerBlock(x,z,floors,w,d,c,accent){
-  const h=floors*3.1;box(island,x,h/2,z,w,h,d,c);
+  const g=new THREE.Group();g.position.set(x,0,z);island.add(g);
+  const h=floors*3.1;box(g,0,h/2,0,w,h,d,c);
   for(let f=0;f<floors;f++)for(let i=-1;i<=1;i++){
-    box(island,x+i*w*.3,1.7+f*3.1,z+d/2+.06,1.3,1.5,.12,(f+i)%3?0xbfefff:0xffe9a8);
-    box(island,x+i*w*.3,1.7+f*3.1,z-d/2-.06,1.3,1.5,.12,0xbfefff);}
-  box(island,x,h+.35,z,w+1,.7,d+1,accent);box(island,x,1.6,z+d/2+.1,2,3.2,.2,0x3b2a1a);
-  colliders.push({x,z,r:Math.max(w,d)*.62});return h;
+    box(g,i*w*.3,1.7+f*3.1,d/2+.06,1.3,1.5,.12,(f+i)%3?0xbfefff:0xffe9a8);
+    box(g,i*w*.3,1.7+f*3.1,-d/2-.06,1.3,1.5,.12,0xbfefff);}
+  box(g,0,h+.35,0,w+1,.7,d+1,accent);box(g,0,1.6,d/2+.1,2,3.2,.2,0x3b2a1a);
+  registerBreakable(g,x,z,{kind:'tower',mat:'brick',hp:floors*400,yield:9,r:Math.max(w,d)*.62,label:'wieżowiec'});
+  return h;
 }
 function clockTower(x,z){const h=towerBlock(x,z,6,6.5,6.5,0xe7d4ff,0x7c3aed);
   const face=cyl(island,x,h-1.6,z+3.35,1.9,1.9,.25,0xffffff,24);face.rotation.x=Math.PI/2;
@@ -316,13 +375,13 @@ function shopUnit(x,z,ry,c,accent){const g=new THREE.Group();g.position.set(x,0,
   box(g,0,2.6,0,8,5.2,6,c);box(g,0,5.6,0,8.8,.8,6.8,accent);
   box(g,0,2,3.05,5.6,3.2,.15,0xbfefff);box(g,0,4.35,3.35,7.6,.25,1.6,accent).rotation.x=.35;
   box(g,0,6.35,3.1,6.4,1.1,.3,0xffffff);ball(g,0,6.35,3.35,.45,accent);
-  colliders.push({x,z,r:4.6});return g}
+  registerBreakable(g,x,z,{kind:'shop',mat:'brick',hp:900,yield:8,r:4.6,label:'sklep'});return g}
 function street(x,z,w,d,ry=0){box(island,x,.06,z,w,.12,d,0x475569,ry);
   const n=Math.floor(Math.max(w,d)/4);for(let i=0;i<n;i++){const t=-Math.max(w,d)/2+2+i*4;
     box(island,x+(w>=d?t*Math.cos(ry):0),.14,z+(w>=d?-t*Math.sin(ry):t),w>=d?2:.35,.05,w>=d?.35:2,0xfacc15,ry)}}
 function garage(x,z,ry,c){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
   box(g,0,1.7,0,5.5,3.4,5,c);box(g,0,3.7,0,6.2,.5,5.7,0x64748b);box(g,0,1.5,2.55,4.2,3,.15,0x94a3b8);
-  colliders.push({x,z,r:3.4});return g}
+  registerBreakable(g,x,z,{kind:'garage',mat:'brick',hp:700,yield:7,r:3.4,label:'garaż'});return g}
 // KOPALNIA SOLI: terraced salt benches, brine pools, tunnel mouth, rails+cart, headframe.
 poi('Kopalnia Soli',-104,-78,30,5,'#f9a8d4',(x,z)=>{
   for(let i=0;i<5;i++){const t=cyl(island,x,0.5+i*.85,z,26-i*3.6,27-i*3.6,1.1,i%2?0xfdf2f8:0xfbcfe8,36);t.receiveShadow=true}
@@ -676,7 +735,7 @@ function repairBuild(){ // Fortnite: repair costs mats by damage share
 function groundHeight(pos){
   let h=terrainHeight(pos.x,pos.z);
   for(const pf of platforms){
-    if(pf.y>player.pos.y+1.6)continue; // do not snap up through floors
+    if(pf.gone||pf.y>player.pos.y+1.6)continue; // do not snap up through floors
     const dx=pos.x-pf.x,dz=pos.z-pf.z,c=Math.cos(pf.ry),sn=Math.sin(pf.ry);
     const lx=c*dx-sn*dz,lz=sn*dx+c*dz;
     if(Math.abs(lx)<pf.w/2&&Math.abs(lz)<pf.d/2)h=Math.max(h,pf.y);
@@ -694,19 +753,36 @@ function groundHeight(pos){
   return h;
 }
 let weak={h:null,ang:0,y:2};
-function nearestHarvest(){let best=null,bd=5;for(const h of harvestables)if(h.hp>0){const d=Math.hypot(h.x-player.pos.x,h.z-player.pos.z);if(d<bd){bd=d;best=h}}return best}
+// Distance to the object's edge, so big buildings harvest from the wall.
+function harvestDist(h){return Math.hypot(h.x-player.pos.x,h.z-player.pos.z)-Math.min(h.r||0,7)}
+function nearestHarvest(){let best=null,bs=1e9;
+  for(const h of harvestables)if(h.hp>0&&!h.broken){const d=harvestDist(h);
+    if(d<5){const score=d+Math.min(h.r||0,7)*.8; // small props win over the building around them
+      if(score<bs){bs=score;best=h}}}
+  return best}
 function rollWeak(h){weak={h,ang:Math.random()*Math.PI*2,y:1+Math.random()*2.2}}
+function damageBreakable(h,dmg,harvestIt=false,crit=false){
+  if(h.broken||h.hp<=0)return 0;
+  h.hp-=dmg;h.shake=1;spawnDebris(h,crit?16:9);
+  let gain=0;
+  if(harvestIt){gain=Math.min(MAT_CAP-player.mats[h.mat],h.yield*(crit?2:1));player.mats[h.mat]+=gain}
+  if(h.hp<=0){
+    breakObject(h);
+    if(harvestIt){const bonus=Math.min(MAT_CAP-player.mats[h.mat],10);player.mats[h.mat]+=bonus;gain+=bonus}
+    banner('💥 '+h.label+' zniszczony! +'+gain+' '+BREAKABLE_MATS[h.mat].icon+' '+BREAKABLE_MATS[h.mat].label,1100);
+    if(weak.h===h)weak.h=null;
+  }else if(harvestIt){
+    banner((crit?'◎ SŁABY PUNKT ':'')+BREAKABLE_MATS[h.mat].icon+' +'+gain+' '+BREAKABLE_MATS[h.mat].label+' · '+h.label+' HP '+Math.ceil(h.hp)+'/'+h.maxHp,650);
+    rollWeak(h);
+  }
+  return gain;
+}
 function harvest(crit=false){
   if(player.phase!=='ground')return;
   const best=crit&&weak.h&&weak.h.hp>0?weak.h:nearestHarvest();
-  if(!best)return banner('near tree/rock/car',650);
-  const dmg=crit?100:50; // pickaxe 50 world, weak point x2
-  best.hp-=dmg;
-  const gain=Math.min(MAT_CAP-player.mats[best.mat],best.yield*(crit?2:1));
-  player.mats[best.mat]+=gain;best.mesh.rotation.z+=.03;beep(crit?880:120,.08,'square');
-  banner((crit?'WEAK POINT ':'')+'+'+gain+' '+best.mat,650);
-  if(best.hp<=0){best.mesh.visible=false;const bonus=Math.min(MAT_CAP-player.mats[best.mat],10);player.mats[best.mat]+=bonus;banner('harvested +'+bonus+' '+best.mat+' bonus',900);weak.h=null}
-  else rollWeak(best);
+  if(!best)return banner('podejdź do drzewa, domu, skrzyni albo auta',650);
+  damageBreakable(best,crit?100:50,true,crit); // pickaxe 50 world, weak point x2
+  beep(crit?880:120,.08,'square');
   xp(crit?2:1);updateHUD();
 }
 function updateWeak(){
@@ -714,7 +790,8 @@ function updateWeak(){
   const h=player.phase==='ground'?nearestHarvest():null;
   if(!h){el.style.display='none';weak.h=null;return}
   if(weak.h!==h)rollWeak(h);
-  const v=V3(h.x+Math.cos(weak.ang)*1.1,weak.y,h.z+Math.sin(weak.ang)*1.1).project(camera);
+  const wr=Math.min(1.1+(h.r||0)*.18,3.2);
+  const v=V3(h.x+Math.cos(weak.ang)*wr,weak.y,h.z+Math.sin(weak.ang)*wr).project(camera);
   if(v.z>1){el.style.display='none';return}
   el.style.display='grid';el.style.left=((v.x*.5+.5)*innerWidth)+'px';el.style.top=((-v.y*.5+.5)*innerHeight)+'px';
   el.textContent='◎';
@@ -877,7 +954,18 @@ function shoot(){
     for(const b of builds){const d=Math.hypot(b.x-origin.x,b.z-origin.z);
       const to=V3(b.x-origin.x,0,b.z-origin.z).normalize();
       if(d<w.range&&dir.angleTo(to)<.16&&(!best||d<origin.distanceTo(best.pos))){hitBuild=b;break}}
-    if(hitBuild){end=V3(hitBuild.x,origin.y,hitBuild.z);hitBuild.hp-=w.dmg;
+    // World breakables block shots and take structure damage (no mats from guns).
+    let hitBreak=null,hitBreakD=1e9;
+    for(const h of harvestables){if(h.broken||h.hp<=0)continue;
+      const d=Math.hypot(h.x-origin.x,h.z-origin.z);
+      if(d>w.range||d>hitBreakD)continue;
+      const to=V3(h.x-origin.x,0,h.z-origin.z).normalize();
+      if(dir.angleTo(to)<clamp(Math.atan2(Math.min(h.r||1,7),Math.max(d,1)),.05,.4)){hitBreak=h;hitBreakD=d}}
+    if(hitBreak&&(!hitBuild||hitBreakD<Math.hypot(hitBuild.x-origin.x,hitBuild.z-origin.z))&&(!best||hitBreakD<origin.distanceTo(best.pos))){
+      end=V3(hitBreak.x,origin.y,hitBreak.z);damageBreakable(hitBreak,w.dmg,false);
+      if(!hitBreak.broken)banner(hitBreak.label+' HP '+Math.ceil(hitBreak.hp)+'/'+hitBreak.maxHp,500);
+    }
+    else if(hitBuild){end=V3(hitBuild.x,origin.y,hitBuild.z);hitBuild.hp-=w.dmg;
       if(hitBuild.hp<=0){scene.remove(hitBuild.mesh);builds.splice(builds.indexOf(hitBuild),1);banner('build broken!',600);collapseUnsupported()}}
     else if(best){
       end=best.pos.clone().add(V3(rand(-.25,.25),rand(1.5,2.35),rand(-.25,.25)));
@@ -900,7 +988,7 @@ function shoot(){
 
 function collide(pos,r=.75){
   const d=Math.hypot(pos.x,pos.z),lim=coastR(Math.atan2(pos.z,pos.x))+12;if(d>lim){pos.x*=lim/d;pos.z*=lim/d} // coast swim margin
-  for(const c of[...colliders,...builds.filter(b=>b.mode==='wall')]){
+  for(const c of[...colliders.filter(c=>!c.gone),...builds.filter(b=>b.mode==='wall')]){
     const dx=pos.x-c.x,dz=pos.z-c.z,dist=Math.hypot(dx,dz),min=c.r+r;
     if(dist>0&&dist<min){pos.x=c.x+dx/dist*min;pos.z=c.z+dz/dist*min}
   }
@@ -963,10 +1051,10 @@ function frame(now){
   function updatePrompt(){
   if(player.phase!=='ground')return;
   const l=loot.find(x=>!x.taken&&Math.hypot(x.pos.x-player.pos.x,x.pos.z-player.pos.z)<4);
-  const h=harvestables.find(x=>x.hp>0&&Math.hypot(x.x-player.pos.x,x.z-player.pos.z)<4.2);const sd=supplyDrops.find(d=>!d.opened&&d.landed&&Math.hypot(d.pos.x-player.pos.x,d.pos.z-player.pos.z)<7);
+  const h=nearestHarvest();const sd=supplyDrops.find(d=>!d.opened&&d.landed&&Math.hypot(d.pos.x-player.pos.x,d.pos.z-player.pos.z)<7);
   const near=nearestPOI(player.pos);const poiName=near.dist<near.poi.r?near.poi.name:'';
   if(poiName&&poiName!==currentPOI){currentPOI=poiName;banner(poiName.toUpperCase(),1800);feed('entered '+poiName)}else if(!poiName)currentPOI='';
-  $('prompt').textContent=driving?'DRIVING '+Math.round(Math.abs(driving.speed))+' · fuel '+Math.round(driving.fuel)+' · E exit':vehicles.some(v=>Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<5)?'E / tap: drive paw-car':bots.some(b=>b.teammate&&b.downed)?'revive teammate: stand close':bots.some(b=>b.rebootCard)?'REBOOT CARD held: blue van at POI':zipRide?'ZIPLINE - JUMP = zeskok':swimming?'🏊 PŁYWASZ - JUMP = wyskok z wody':nearZipline(player.pos)?'ZIPLINE - Z / przycisk ZIP':sd?'SUPPLY DROP - walk to open':l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('PICK harvest '+h.mat+' · tap ◎ weak x2'):'';
+  $('prompt').textContent=driving?'DRIVING '+Math.round(Math.abs(driving.speed))+' · fuel '+Math.round(driving.fuel)+' · E exit':vehicles.some(v=>Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<5)?'E / tap: drive paw-car':bots.some(b=>b.teammate&&b.downed)?'revive teammate: stand close':bots.some(b=>b.rebootCard)?'REBOOT CARD held: blue van at POI':zipRide?'ZIPLINE - JUMP = zeskok':swimming?'🏊 PŁYWASZ - JUMP = wyskok z wody':nearZipline(player.pos)?'ZIPLINE - Z / przycisk ZIP':sd?'SUPPLY DROP - walk to open':l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('⛏ PICK: '+h.label+' → '+BREAKABLE_MATS[h.mat].icon+' '+BREAKABLE_MATS[h.mat].label+' · HP '+Math.ceil(h.hp)+'/'+h.maxHp+' · ◎ weak x2'):'';
 }
 // Detailed map like Fortnite: zoomed minimap around player, full map with
 // grid coordinates, roads between POIs, building footprints, biome tints,
@@ -1215,7 +1303,12 @@ requestAnimationFrame(frame);
     }
   }
   updateSupplyDrops(dt);
-  for(let i=fx.length-1;i>=0;i--){fx[i].life-=dt;if(fx[i].life<=0){scene.remove(fx[i].mesh);fx.splice(i,1)}}
+  for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.life-=dt;
+    if(f.vy!==undefined){f.vy-=16*dt;f.mesh.position.x+=f.vx*dt;f.mesh.position.y=Math.max(.15,f.mesh.position.y+f.vy*dt);
+      f.mesh.position.z+=f.vz*dt;f.mesh.rotation.x+=f.spin*dt;f.mesh.rotation.z+=f.spin*.7*dt}
+    if(f.life<=0){scene.remove(f.mesh);fx.splice(i,1)}}
+  for(const h of harvestables)if(h.shake>0&&!h.broken){h.shake=Math.max(0,h.shake-dt*5);
+    h.mesh.rotation.z=h.baseRotZ+Math.sin(elapsed*46)*.035*h.shake}
 
   // Third-person camera, closer while aiming.
   const dist=window.__demoCamDist||(player.phase==='bus'?27:player.phase==='fall'?16:emoteId?7.5:aiming?6:9),height=window.__demoCamH||(player.phase==='bus'?9:player.phase==='fall'?6:emoteId?2.4:aiming?2.8:3.6);
@@ -1279,4 +1372,13 @@ if(new URLSearchParams(location.search).get('demo')==='mech'){
  stormPhase=2;stormTarget=120;stormNextC.x=30;stormNextC.z=-20;stormShrinking=true;stormTimer=20;
  banner('BR MECHANICS: DBNO + vehicle + storm ph3',4000);updateHUD();}
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide},PARTY,ZERO_BUILD,RARITY,STORM_PHASES,stormDps,stormC,stormNextC,get stormPhase(){return stormPhase},inStorm,vehicles,rebootVans,toggleVehicle,get driving(){return driving},downTeammate,reviveBot,damagePlayer};
+// Material yard near Paw Plaza + ?demo=breakable playtest spot.
+crateProp(-114,-4,.4);barrelProp(-110.5,-6);rubbleProp(-107,-3.5);crateProp(-113,0,-.3);barrelProp(-108.5,-.5);
+if(new URLSearchParams(location.search).get('demo')==='breakable'){
+  bus.visible=false;player.phase='ground';player.pos.set(-110.5,0,1.5);yaw=Math.PI;window.__demoCamDist=6.5;window.__demoCamH=2.6;
+  player.mats={wood:0,brick:0,metal:0};
+  banner('NISZCZALNE: skrzynia=drewno beczka=metal gruz=cegła',4000);
+  $('prompt').textContent='⛏ PICK / H = harvest · ◎ weak x2 · strzał niszczy bez matów';updateHUD();
+}
+// Test hooks (also useful for DAO playtests).
+window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide},PARTY,ZERO_BUILD,RARITY,STORM_PHASES,stormDps,stormC,stormNextC,get stormPhase(){return stormPhase},inStorm,vehicles,rebootVans,toggleVehicle,get driving(){return driving},downTeammate,reviveBot,damagePlayer,registerBreakable,damageBreakable,breakObject,BREAKABLE_MATS,nearestHarvest,harvestDist,get over(){return over},get shotCd(){return shotCd},set shotCd(v){shotCd=v}};

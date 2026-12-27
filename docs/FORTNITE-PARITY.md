@@ -13,6 +13,7 @@ Goal: 1:1 mechanics clone feel, zero copied Fortnite art/text/code/names. Cosmet
 - Wood: trees, furniture, pallets. Brick/stone: rocks, rubble, stone walls. Metal: cars, containers, metal roofs/poles.
 - Materials cap 500 each in BR (150 pieces total). Chests/drops also give mats.
 - Pawverse slice: tree=wood, rock=brick, paw-car/container=metal, cap 500, weak x2, final bonus +10. DONE.
+- Breakable world 2026-12-27: houses/buildings/towers/shops/garages=brick, furniture/crates/fences=wood, barrels/lamps=metal, rubble=brick; POI scatter props; guns damage breakables with no mats; shake+debris+HP banner. Notes: docs/fortnite-reference/HARVESTING.md, demo ?demo=breakable.
 
 ## Building
 - Pieces: wall, floor, stairs/ramp, roof/cone. Each costs 10 of selected material. Edit and reset are free. Repair costs by damage share. No upgrading in BR.

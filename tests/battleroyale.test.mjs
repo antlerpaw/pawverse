@@ -64,7 +64,7 @@ test('BR POIs are Fortnite-size districts: streets, enterable buildings, interio
  assert.ok(js.includes('Math.abs(player.pos.y-l.pos.y)<3.2'),'loot pickup respects floor height');
 });
 test('BR terrain rivers lakes mountains swim zipline',()=>{
- for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'map2'])assert.ok(js.includes(k)||html.includes(k),k);
+ for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'breakable2'])assert.ok(js.includes(k)||html.includes(k),k);
  assert.ok(html.includes('id="zip"'),'ZIP button');
  assert.ok((js.match(/name:'Zipline/g)||[]).length>=3,'3 ziplines');
  assert.ok(js.includes('h=terrainHeight(pos.x,pos.z)'),'ground height uses terrain');
@@ -82,4 +82,16 @@ test('BR mechanics: storm phases offset dps, rarity, zero build, DBNO reboot, ve
  for(const k of['STORM_PHASES','stormNextC','stormDps','next circle offset','Mythic','Uncommon','ZERO_BUILD','overshield','PARTY','teammate','downTeammate','reviveBot','rebootCard','rebootVans','REBOOT CARD','spawnVehicles','toggleVehicle','fuel','BR MECHANICS','DBNO'])assert.ok(js.includes(k),k);
  const doc=fs.readFileSync(new URL('../docs/FORTNITE-BR-MECHANICS.md',import.meta.url),'utf8');
  for(const k of['Storm','Zero Build','DBNO','reboot','Mythic','Vehicles','supply'])assert.ok(doc.includes(k),k);
+});
+test('BR breakable world: wood brick metal from buildings furniture props',()=>{
+ for(const k of['registerBreakable','BREAKABLE_MATS','damageBreakable','breakObject','spawnDebris',
+  "mat:'brick',hp:1600","label:'budynek'","label:'dom'","label:'wieżowiec'","label:'sklep'","label:'garaż'",
+  'stół','kanapa','łóżko',"label:'skrzynia'","label:'beczka'","label:'gruz'",
+  "label:'płot'","label:'lampa'","label:'drzewo'","label:'auto'",'crateProp','barrelProp','rubbleProp',
+  'Breakable scatter','demo=breakable','NISZCZALNE','no mats from guns','c.gone','pf.gone',
+  'small props win over the building'])assert.ok(js.includes(k),k);
+ const doc=fs.readFileSync(new URL('../docs/fortnite-reference/HARVESTING.md',import.meta.url),'utf8');
+ for(const k of['wood','brick','metal','weak point','500','furniture','registerBreakable'])assert.ok(doc.includes(k),k);
+ const idx=fs.readFileSync(new URL('../docs/fortnite-reference/README.md',import.meta.url),'utf8');
+ for(const k of['Check before you build','fortnite.fandom.com','HARVESTING.md','FORTNITE-POI-CHAPTERS.md'])assert.ok(idx.includes(k),k);
 });
