@@ -23,8 +23,9 @@ export const HYBRID_KINDS={
   'hc-011155':'pottery', 'hc-011156':'graft', 'hc-011157':'quench', 'hc-011158':'icecore', 'hc-011159':'seismograph', 'hc-011160':'turnstile',
   'hc-011161':'glassblow', 'hc-011162':'centrifuge', 'hc-011163':'bookbinder', 'hc-011164':'choir', 'hc-011165':'auction', 'hc-011166':'firebreak',
   'hc-011167':'sheepdog', 'hc-011168':'avalanche', 'hc-011169':'pianotune', 'hc-011170':'roundabout', 'hc-011171':'tidalbore', 'hc-011172':'bonsai',
+  'hc-011173':'boomerang', 'hc-011174':'waggle', 'hc-011175':'tightrope', 'hc-011176':'echomoth', 'hc-011177':'levee', 'hc-011178':'anttrail',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98, 'hc-011173':1.04, 'hc-011174':0.96, 'hc-011175':1, 'hc-011176':1.08, 'hc-011177':1.12, 'hc-011178':0.94};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -3189,10 +3190,249 @@ export function createHybrid3D(THREE,scene,arena=21){
     return st}
 
 
+  // ----- night swarm 2026-12-27 10:24: six more new mechanics -----
+  function buildBoomerang(){
+    const st=modernBase('boomerang','Boomerang Return Arc','Set angle and spin, be in the ring at return');
+    add(box(17,0.3,17,0x558b2f),0,0.15,0);
+    const pads=[[-6,'ANGLE',0x4fc3f7],[0,'THROW',0xffd166],[6,'SPIN',0xf48fb1]].map(([x,name,color])=>{
+      ringAt(x,6.5,1.9,color);
+      const t=textSprite(name,'#ffffff',1.5);t.position.set(x,2,6.5);group.add(t);
+      return{x,name}});
+    const rang=add(box(1.7,0.22,0.45,0xd7a86e,{emissive:0x8d6e63,emissiveIntensity:0.6}),0,1.4,6.5);
+    const catchRing=ringAt(0,-4,2,0x69f0ae);catchRing.visible=false;
+    const catchT=textSprite('CATCH','#ffffff',1.5);catchT.position.set(0,2,-4);catchT.visible=false;group.add(catchT);
+    let angle=0,spin=1,flying=false,ft=0,caught=0,last=-1,waited=0;
+    const bearing=()=>angle*Math.PI/4;
+    const catchPos=()=>({x:Math.sin(bearing())*(3+spin*1.6),z:-Math.cos(bearing())*(3+spin*1.6)});
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6.5,1.9))on=i});
+      if(on>=0&&on!==last&&!flying){
+        if(on===0){angle=(angle+1)%8;
+          events.push({type:'judge',label:'ANGLE '+(angle*45)+' DEG'})}
+        else if(on===2){spin=spin%3+1;
+          events.push({type:'judge',label:'SPIN '+['','LAZY','STEADY','FIERCE'][spin]})}
+        else{flying=true;ft=0;waited=0;
+          const cp=catchPos();
+          catchRing.position.set(cp.x,0.45,cp.z);catchRing.visible=true;
+          catchT.position.set(cp.x,2,cp.z);catchT.visible=true;
+          events.push({type:'judge',label:'THROWN - BE IN THE RING AT RETURN, NOT BEFORE'})}}
+      last=on;
+      if(flying){ft+=info.dt;const dur=4+spin;
+        const cp=catchPos(),ph=ft/dur*Math.PI*2;
+        const cx=cp.x/2,cz=(6.5+cp.z)/2,rx=Math.max(2,Math.abs(cp.x)/2+2),rz=Math.max(2,Math.abs(6.5-cp.z)/2+1);
+        rang.position.set(cx+Math.sin(ph)*rx,1.4+Math.sin(ft*9)*0.3,cz-Math.cos(ph)*rz+rz- (6.5-cz));
+        rang.rotation.y=ft*14;
+        const inRing=near(hw,cp.x,cp.z,2);
+        if(inRing&&ft<dur-1)waited+=info.dt;
+        if(ft>=dur){flying=false;catchRing.visible=false;catchT.visible=false;
+          rang.position.set(0,1.4,6.5);
+          if(inRing&&waited<1.2){caught++;
+            events.push({type:'judge',label:'CLEAN CATCH '+caught+'/2'});
+            if(caught>=2&&st.cool<info.t){st.cool=info.t+8;caught=0;
+              award(st,events,3,'BOOMERANG RETURNS TRUE')}}
+          else events.push({type:'judge',label:waited>=1.2?'WAITED IN THE RING - SPIN BLED OFF, FELL SHORT':'MISSED THE CATCH RING'})}}
+      else rang.rotation.y=Math.sin(info.t*2)*0.4};
+    return st}
+  function buildWaggle(){
+    const st=modernBase('waggle','Waggle Dance Decode','Angle is bearing, waggles are distance');
+    add(cyl(3,3.4,0.8,0xffb300),0,0.6,0);
+    const sun=add(sph(0.8,0xffd166,{emissive:0xff8f00,emissiveIntensity:1.8}),0,3.4,-7.5);
+    const sunT=textSprite('SUN','#ffffff',1.4);sunT.position.set(0,4.8,-7.5);group.add(sunT);
+    const bee=new THREE.Group();group.add(bee);
+    add(sph(0.55,0xffd166),0,1.5,0,bee);add(sph(0.34,0x212121),0.55,1.6,0,bee);
+    add(box(0.2,0.7,0.7,0x212121),-0.15,1.5,0,bee);
+    const flowers=[];
+    for(let i=0;i<6;i++){const a=i*Math.PI/3+0.5,r=i%2?7.6:5.2;
+      const x=Math.sin(a)*r,z=-Math.cos(a)*r;
+      ringAt(x,z,1.7,0xf48fb1);
+      add(cyl(0.12,0.12,1.6,0x2e7d32),x,1,z);
+      const head=add(sph(0.62,[0xef5350,0xab47bc,0x42a5f5,0xffa726,0xec407a,0x66bb6a][i],
+        {emissive:0x880e4f,emissiveIntensity:0.5}),x,2,z);
+      flowers.push({x,z,head,bearing:i,band:i%2})}
+    const dances=[[1,1],[4,0],[2,1],[5,0]];
+    let round=0,solved=0,last=-1,msg=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const [bearing,band]=dances[round%dances.length];
+      const waggles=band?5:2;
+      const danceA=bearing*Math.PI/3+0.5;
+      const run=Math.sin(info.t*1.6);
+      bee.position.set(Math.sin(danceA)*run*1.6+Math.sin(info.t*22)*0.14,0,
+        -Math.cos(danceA)*run*1.6);
+      bee.rotation.y=danceA;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'BEE: BEARING '+(bearing*60)+' DEG FROM SUN, '+waggles+' WAGGLES ('+(band?'FAR':'NEAR')+')'})}
+      let on=-1;flowers.forEach((f,i)=>{if(near(hw,f.x,f.z,1.7))on=i});
+      flowers.forEach((f,i)=>f.head.material.emissiveIntensity=i===on?2:0.5);
+      if(on>=0&&on!==last){const f=flowers[on];
+        if(f.bearing===bearing&&f.band===band){solved++;round++;msg=0;
+          events.push({type:'judge',label:'RIGHT FLOWER - POLLEN BURST '+solved+'/2'});
+          if(solved>=2&&st.cool<info.t){st.cool=info.t+8;solved=0;
+            award(st,events,3,'WAGGLE CODE READ TRUE')}}
+        else events.push({type:'judge',label:f.bearing!==bearing?'WRONG BEARING - NO NECTAR':'RIGHT BEARING, WRONG DISTANCE BAND'})}
+      last=on};
+    return st}
+  function buildTightrope(){
+    const st=modernBase('tightrope','Tightrope Lean Balance','Counter the lean, cross checkpoints balanced');
+    for(const sx of[-1,1]){add(box(1.2,6,1.2,0x6d4c41),sx*8,3,0);
+      add(box(3,0.4,3,0x8d6e63),sx*8,6.2,0)}
+    const rope=add(cyl(0.07,0.07,16,0xfff8e1,{emissive:0xffd166,emissiveIntensity:0.8}),0,6,0);
+    rope.rotation.z=Math.PI/2;
+    const walker=add(sph(0.7,0xf48fb1,{emissive:0xad1457,emissiveIntensity:0.9}),0,6.9,0);
+    const pole=add(cyl(0.06,0.06,5,0x4fc3f7),0,6.9,0);pole.rotation.x=Math.PI/2;
+    const checks=[-4.5,0,4.5].map(x=>({x,ring:ringAt(x,0,1.9,0xffd166),done:false}));
+    const pads=[[-6,'LEFT',-1,0x4fc3f7],[6,'RIGHT',1,0xf48fb1]].map(([x,name,dir,color])=>{
+      ringAt(x,6,2,color);
+      const t=textSprite(name,'#ffffff',1.5);t.position.set(x,2,6);group.add(t);
+      return{x,dir}});
+    let lean=0.2,vel=0.12,stage=0,done=0,last=-1,msg=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      vel+=lean*info.dt*0.55+Math.sin(info.t*0.7)*info.dt*0.05;
+      lean+=vel*info.dt;
+      if(Math.abs(lean)>1){lean=0;vel=0;
+        checks.forEach(c=>c.done=false);stage=0;
+        events.push({type:'judge',label:'LEAN RAN AWAY - WALKER RESETS TO THE TOWER'})}
+      walker.position.x=clamp(hw.x,-8,8);
+      walker.position.z=lean*2.2;pole.position.set(walker.position.x,6.9,lean*2.2);
+      pole.rotation.z=lean*0.7;
+      walker.material.emissiveIntensity=Math.abs(lean)<0.35?1.8:0.7;
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,2))on=i});
+      if(on>=0&&on!==last){vel+=pads[on].dir*0.55;
+        events.push({type:'judge',label:'COUNTERWEIGHT '+(pads[on].dir<0?'LEFT':'RIGHT')+' - LEAN '+(Math.abs(lean)<0.35?'IN THE GREEN':'STILL OFF')})}
+      last=on;
+      if(stage<3&&near(hw,checks[stage].x,0,1.9)){
+        if(Math.abs(lean)<0.35){checks[stage].done=true;stage++;
+          events.push({type:'judge',label:'CHECKPOINT CROSSED BALANCED '+stage+'/3'});
+          if(stage>=3){stage=0;done++;checks.forEach(c=>c.done=false);
+            lean=0.3;vel=0.2;
+            if(st.cool<info.t){st.cool=info.t+8;
+              award(st,events,3,'ROPE CROSSED TRUE')}}}
+        else if(info.t>msg){msg=info.t+3;
+          events.push({type:'judge',label:'AT CHECKPOINT BUT LEANING '+(lean>0?'RIGHT':'LEFT')+' - COUNTER IT FIRST'})}}
+      checks.forEach((c,i)=>c.ring.material.emissiveIntensity=c.done?2.2:i===stage?1.6:0.5)};
+    return st}
+  function buildEchomoth(){
+    const st=modernBase('echomoth','Echo Moth Ping','Ping, memorise the flash, intercept in the dark');
+    add(box(17,0.3,17,0x1a237e),0,0.15,0);
+    for(let i=0;i<7;i++)add(cone(0.7,2.6,0x283593),-7.5+i*2.5,1.4,i%2?7.6:-7.6);
+    ringAt(0,6.5,2,0x4fc3f7);
+    const pingT=textSprite('PING','#ffffff',1.6);pingT.position.set(0,2,6.5);group.add(pingT);
+    const moth=new THREE.Group();group.add(moth);
+    const body=add(sph(0.5,0xfff8e1,{emissive:0xffd166,emissiveIntensity:0}),0,1.6,0,moth);
+    const wingL=add(box(1.3,0.12,0.8,0xb39ddb,{emissive:0x7e57c2,emissiveIntensity:0}),-0.8,1.7,0,moth);
+    const wingR=add(box(1.3,0.12,0.8,0xb39ddb,{emissive:0x7e57c2,emissiveIntensity:0}),0.8,1.7,0,moth);
+    const ring=add(torus(1,0.08,0x4fc3f7,{emissive:0x0288d1,emissiveIntensity:1.6,transparent:true,opacity:0.9}),0,0.6,6.5);
+    ring.rotation.x=Math.PI/2;ring.visible=false;
+    const spots=[[-5.5,-4],[5,-5.5],[-4,1.5],[6,2],[0,-6.5]];
+    let round=0,caught=0,pingAt=-99,flashUntil=-99,glowUntil=-99,lastPing=false;
+    const spot=()=>spots[round%spots.length];
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const [mx,mz]=spot();moth.position.set(mx,0,mz);
+      wingL.rotation.z=Math.sin(info.t*16)*0.6;wingR.rotation.z=-Math.sin(info.t*16)*0.6;
+      const onPing=near(hw,0,6.5,2);
+      if(onPing&&!lastPing){
+        if(info.t<glowUntil){round++;
+          events.push({type:'judge',label:'PINGED AGAIN - MOTH STARTLES TO A NEW PERCH'})}
+        pingAt=info.t;ring.visible=true;
+        const dist=Math.hypot(mx,mz-6.5);
+        flashUntil=info.t+dist/5;glowUntil=flashUntil+6;
+        events.push({type:'judge',label:'PING SENT - WATCH FOR THE FLASH'})}
+      lastPing=onPing;
+      const ringR=(info.t-pingAt)*5;
+      if(ring.visible){ring.scale.setScalar(Math.max(0.1,ringR));
+        if(ringR>16)ring.visible=false}
+      const flashing=Math.abs(info.t-flashUntil)<0.35;
+      const glowing=info.t<glowUntil&&info.t>flashUntil;
+      body.material.emissiveIntensity=flashing?3:glowing?Math.max(0,(glowUntil-info.t)/6)*1.4:0;
+      wingL.material.emissiveIntensity=wingR.material.emissiveIntensity=body.material.emissiveIntensity;
+      if(near(hw,mx,mz,1.8)&&info.t>flashUntil&&info.t<glowUntil){
+        caught++;round++;glowUntil=-99;flashUntil=-99;
+        events.push({type:'judge',label:'MOTH INTERCEPTED FROM MEMORY '+caught+'/2'});
+        if(caught>=2&&st.cool<info.t){st.cool=info.t+8;caught=0;
+          award(st,events,3,'ECHO HUNT TRUE')}}
+      else if(near(hw,mx,mz,1.8)&&info.t>=glowUntil&&pingAt>0&&info.t-pingAt>1&&st.cool<info.t){
+        st.cool=info.t+4;
+        events.push({type:'judge',label:'AFTERGLOW DEAD - PING AGAIN, IT WILL MOVE'})}};
+    return st}
+  function buildLevee(){
+    const st=modernBase('levee','Levee Sandbag Plug','Plug each leak before its ring empties');
+    const river=add(box(17,1.2,4.5,0x0277bd,{emissive:0x01579b,emissiveIntensity:0.7}),0,0.8,-6.8);
+    add(box(17,2.6,1.2,0x8d6e63),0,1.5,-4.2);
+    add(box(17,0.3,9,0x33691e),0,0.15,2.5);
+    const leaks=[-6.5,-3.2,0,3.2,6.5,-1.6].map((x,i)=>{
+      const jet=add(cyl(0.16,0.3,2.2,0x4fc3f7,{emissive:0x0288d1,emissiveIntensity:1.6}),x,1.6,-3.4);
+      jet.rotation.x=0.7;jet.visible=false;
+      const ring=ringAt(x,-1.8,1.8,0xffd166);ring.visible=false;
+      const t=textSprite('LEAK','#ffffff',1.3);t.position.set(x,2.6,-1.8);t.visible=false;group.add(t);
+      return{x,jet,ring,t}});
+    let idx=0,plugged=0,bursts=0,deadline=0,level=0,msg=0;
+    const arm=t=>{deadline=t+Math.max(5,9-bursts*1.2);
+      leaks.forEach((l,i)=>{const on=i===idx%leaks.length;
+        l.jet.visible=on;l.ring.visible=on;l.t.visible=on})};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      if(!deadline){arm(info.t);
+        events.push({type:'judge',label:'FIRST LEAK SPRINGS - SANDBAG IT'})}
+      river.position.y=0.8+level*0.35;
+      river.material.emissiveIntensity=0.6+Math.sin(info.t*5)*0.25;
+      const leak=leaks[idx%leaks.length];
+      const left=deadline-info.t;
+      leak.ring.scale.setScalar(clamp(left/9,0.25,1));
+      leak.ring.material.emissiveIntensity=left<3?2.6:1.2;
+      leak.jet.scale.y=1+Math.sin(info.t*18)*0.25;
+      if(near(hw,leak.x,-1.8,1.8)){plugged++;idx++;
+        events.push({type:'judge',label:'LEAK SANDBAGGED '+plugged+'/6'});
+        if(plugged>=6&&st.cool<info.t){st.cool=info.t+8;plugged=0;level=0;
+          award(st,events,3,'LEVEE HELD AGAINST THE RIVER')}
+        arm(info.t)}
+      else if(left<=0){bursts++;level++;idx++;
+        events.push({type:'judge',label:'LEAK BURST - RIVER RISES, NEXT LEAK FASTER'});
+        if(level>=3){level=0;bursts=0;plugged=0;
+          events.push({type:'judge',label:'RIVER TOPPED THE WALL - CREW RESETS THE LEVEE'})}
+        arm(info.t)}
+      else if(info.t>msg){msg=info.t+4;
+        events.push({type:'judge',label:'LEAK '+(idx%leaks.length+1)+' - '+Math.ceil(left)+' s BEFORE IT BURSTS'})}};
+    return st}
+  function buildAnttrail(){
+    const st=modernBase('anttrail','Ant Trail Scent Graph','Strongest scent at each fork is the true trail');
+    add(box(17,0.3,17,0x4e342e),0,0.15,0);
+    add(cone(1.8,2.2,0x6d4c41),0,1.2,7.4);
+    const nestT=textSprite('NEST','#ffffff',1.4);nestT.position.set(0,3,7.4);group.add(nestT);
+    const food=add(sph(0.9,0xffd166,{emissive:0xff8f00,emissiveIntensity:1.5}),0,1.2,-7.4);
+    const foodT=textSprite('FOOD','#ffffff',1.4);foodT.position.set(0,2.8,-7.4);group.add(foodT);
+    const rows=[4.2,1.4,-1.4,-4.2];
+    const nodes=[];
+    rows.forEach((z,r)=>{for(let c=0;c<3;c++){const x=-5+c*5;
+      const ring=ringAt(x,z,1.7,0xffab91);
+      add(sph(0.32,0x212121),x,0.8,z);
+      nodes.push({x,z,r,c,ring})}});
+    const trails=[[1,2,0,1],[2,0,1,2]];
+    let walk=0,step=0,done=0,dim=0,last=-1,msg=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const trail=trails[walk%trails.length];
+      nodes.forEach(n=>{
+        const active=n.r===step;
+        const strength=active?(n.c===trail[step]?1:0.45):0.15;
+        n.ring.material.emissiveIntensity=Math.max(0.08,(strength-dim)*1.9);
+        n.ring.scale.setScalar(active?0.7+strength*0.55:0.6)});
+      food.scale.setScalar(1+Math.sin(info.t*4)*0.12);
+      if(info.t>msg){msg=info.t+8;
+        events.push({type:'judge',label:'FORK '+(step+1)+'/4 - FOLLOW THE BRIGHTEST SCENT'})}
+      let on=-1;nodes.forEach((n,i)=>{if(n.r===step&&near(hw,n.x,n.z,1.7))on=i});
+      if(on>=0&&on!==last){const n=nodes[on];
+        if(n.c===trail[step]){step++;dim=0;msg=0;
+          events.push({type:'judge',label:'FRESH SCENT - TRAIL HOLDS '+step+'/4'});
+          if(step>=4){step=0;walk++;done++;
+            events.push({type:'judge',label:'FOOD REACHED - TRAIL RE-ROUTED '+done+'/2'});
+            if(done>=2&&st.cool<info.t){st.cool=info.t+8;done=0;
+              award(st,events,3,'PHEROMONE TRAIL WALKED TRUE')}}}
+        else{dim=Math.min(0.35,dim+0.12);
+          events.push({type:'judge',label:'FADED SIDE TRAIL - SCENT EVAPORATES, BACK TO THE FORK'})}}
+      last=on};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail};
   return{
     group,
     get state(){return state},
