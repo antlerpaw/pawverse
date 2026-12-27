@@ -1,24 +1,58 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pawverse - one game, every mode</title><style>
-body{margin:0;font-family:system-ui;background:linear-gradient(160deg,#2b1055,#7597de);color:#fff;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;flex-wrap:wrap;gap:10px}
-h1{margin:0;font-size:clamp(34px,7vw,64px)} .sub{opacity:.9} button{border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:20px}
-.card{background:rgba(0,0,0,.38);border:2px solid rgba(255,255,255,.25);border-radius:24px;padding:22px;color:#fff;text-decoration:none;transition:.15s}
-.card:hover{transform:translateY(-4px) scale(1.01);border-color:#f9a8d4}.card h2{margin:8px 0}.art{font-size:54px}
-.pill{display:inline-block;background:#ec4899;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
-footer{padding:0 22px 26px;opacity:.9}</style></head><body>
-<header><div><h1>🐾 Pawverse</h1><div class="sub" data-en="One game. Every mode. Snake, Puppygirl, Battle Royale, Rocket Paw." data-pl="Jedna gra. Wszystkie tryby. Snake, Puppygirl, Battle Royale, Rocket Paw." data-sz="c:PV MD=all">One game. Every mode.</div></div>
-<div><span class="pill" id="xp">XP 0</span> <button onclick="lang('pl')">PL</button> <button onclick="lang('en')">EN</button> <button onclick="lang('sz')">SZ</button></div></header>
+<title>Pawverse - Snake 3D Metaverse, one world every game</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(160deg,#1a0b2e,#14532d);color:#fff;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:clamp(30px,6vw,54px)}.sub{opacity:.92}
+button{border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;background:#fff;color:#1e1b4b}
+.pill{display:inline-block;background:#ec4899;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
+#stage{position:relative;margin:0 14px;border:3px solid rgba(255,255,255,.35);border-radius:24px;overflow:hidden;background:#2f6b3a}
+#world{display:block;width:100%;height:min(72vh,640px);touch-action:none;cursor:grab}
+#hud{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;max-width:calc(100% - 150px)}
+#portal-panel{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);background:rgba(10,6,24,.92);border:2px solid #f9a8d4;border-radius:18px;padding:12px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+#portal-panel[hidden]{display:none}#portal-panel button{background:#ec4899;color:#fff}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px;background:rgba(0,0,0,.55);align-items:center}
+#chat{flex:1;border:0;border-radius:999px;padding:10px 16px;font-size:15px;min-width:80px}
+.skin{width:26px;height:26px;padding:0;border:2px solid #fff}
+#hint{padding:8px 20px 0;opacity:.9;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;padding:18px}
+.card{background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.25);border-radius:22px;padding:20px;color:#fff;text-decoration:none;transition:.15s}
+.card:hover{transform:translateY(-4px);border-color:#f9a8d4}.card h2{margin:8px 0}.art{font-size:40px;font-weight:900}
+footer{padding:0 20px 26px;opacity:.9}footer a{color:#fbcfe8}
+</style></head><body>
+<header><div><h1>Pawverse</h1><div class="sub" data-en="Snake 3D Metaverse: one walkable world, every game is a district. Walk to a portal and press E." data-pl="Snake 3D Metaverse: jeden świat, każda gra to dzielnica. Podejdź do portalu i wciśnij E." data-sz="c:PV MD=all">One world. Every game.</div></div>
+<div><span class="pill" id="xp">XP 0</span> <button onclick="pawverseLang('pl')">PL</button> <button onclick="pawverseLang('en')">EN</button> <button onclick="pawverseLang('sz')">SZ</button></div></header>
+
+<section id="stage">
+<canvas id="world" aria-label="Pawverse metaverse world"></canvas>
+<div id="hud">XP 0</div>
+<div id="portal-panel" hidden></div>
+<div id="bar">
+<button class="skin" style="background:#f9a8d4" onclick="pawverseSkin('#f9a8d4')" aria-label="pink skin"></button>
+<button class="skin" style="background:#7dd3fc" onclick="pawverseSkin('#7dd3fc')" aria-label="blue skin"></button>
+<button class="skin" style="background:#fde68a" onclick="pawverseSkin('#fde68a')" aria-label="gold skin"></button>
+<button class="skin" style="background:#a7f3d0" onclick="pawverseSkin('#a7f3d0')" aria-label="mint skin"></button>
+<input id="chat" maxlength="80" placeholder="Say something (SZ ok)...">
+</div>
+</section>
+<div id="hint">WASD / arrows / drag - E enter portal - 1-4 emote - Enter chat</div>
+
 <main class="grid">
-<a class="card" href="snake/"><div class="art">🐍🦌</div><span class="pill">11,100 / 100,000</span><h2>Snake 3D</h2><p data-en="All handcrafted modes, daily, versus, osu, portals, bosses." data-pl="Wszystkie ręczne tryby, daily, versus, osu, portale, bossy." data-sz="c:S3 MD=11100">All modes.</p></a>
-<a class="card" href="puppy/"><div class="art">🐾🦌</div><span class="pill">406 modes</span><h2>Puppygirl vs Jelenie</h2><p data-en="Collect bones, dash through the herd." data-pl="Zbieraj kości, dashuj przez stado." data-sz="c:PJ MD=406">Collect bones.</p></a>
-<a class="card" href="modes/hybrid.html"><div class="art">🐶🐍</div><span class="pill">NEW</span><h2>Hybrid</h2><p data-en="Puppygirl snake: eat bones, grow, dodge deer." data-pl="Puppygirl-wąż: jedz kości, rośnij, unikaj jeleni." data-sz="c:HY MD=NW">Puppygirl snake.</p></a>
-<a class="card" href="modes/battle-royale.html"><div class="art">🏝️🐾</div><span class="pill">NEW</span><h2>Battle Royale Paw</h2><p data-en="20 fighters, loot, shrinking zone, build walls, last paw standing." data-pl="20 zawodników, loot, kurcząca się strefa, buduj ściany, ostatnia łapa wygrywa." data-sz="c:BR MD=NW">Last paw standing.</p></a>
-<a class="card" href="modes/rocket-paw.html"><div class="art">🚗⚽</div><span class="pill">NEW</span><h2>Rocket Paw</h2><p data-en="Car soccer vs deer AI, boost, first to 5." data-pl="Samochodowa piłka przeciw jeleniowi AI, boost, pierwszy do 5." data-sz="c:RP MD=NW">Car soccer.</p></a>
-</main><footer>Antler &amp; Paw Labs · original assets, hand-drawn canvas · <a style="color:#fbcfe8" href="PARITY.md">parity proof</a></footer>
+<a class="card" href="snake/"><div class="art">S3</div><span class="pill">11,100 / 100,000</span><h2>Snake 3D</h2><p data-en="All handcrafted modes, daily, versus, osu, portals, bosses." data-pl="Wszystkie ręczne tryby, daily, versus, osu, portale, bossy." data-sz="c:S3 MD=11100">All modes.</p></a>
+<a class="card" href="puppy/"><div class="art">PJ</div><span class="pill">406 modes</span><h2>Puppygirl vs Jelenie</h2><p data-en="Collect bones, dash through the herd." data-pl="Zbieraj kości, dashuj przez stado." data-sz="c:PJ MD=406">Collect bones.</p></a>
+<a class="card" href="modes/hybrid.html"><div class="art">HY</div><span class="pill">NEW</span><h2>Hybrid</h2><p data-en="Puppygirl snake: eat bones, grow, dodge deer." data-pl="Puppygirl-wąż: jedz kości, rośnij, unikaj jeleni." data-sz="c:HY MD=NW">Puppygirl snake.</p></a>
+<a class="card" href="modes/battle-royale.html"><div class="art">BR</div><span class="pill">NEW</span><h2>Battle Royale Paw</h2><p data-en="20 fighters, loot, shrinking zone, build walls, last paw standing." data-pl="20 zawodników, loot, kurcząca się strefa, buduj ściany." data-sz="c:BR MD=NW">Last paw standing.</p></a>
+<a class="card" href="modes/rocket-paw.html"><div class="art">RP</div><span class="pill">NEW</span><h2>Rocket Paw</h2><p data-en="Car soccer vs deer AI, boost, first to 5." data-pl="Samochodowa piłka przeciw jeleniowi AI, boost, pierwszy do 5." data-sz="c:RP MD=NW">Car soccer.</p></a>
+<a class="card" href="https://antlerpaw.github.io/bedwars/"><div class="art">BW</div><span class="pill">DISTRICT</span><h2>Bedwars</h2><p>Protect the bed, break theirs.</p></a>
+<a class="card" href="https://antlerpaw.github.io/skyblock/"><div class="art">SB</div><span class="pill">DISTRICT</span><h2>Skyblock</h2><p>Island, generator, grind.</p></a>
+<a class="card" href="https://antlerpaw.github.io/pawcraft/"><div class="art">PC</div><span class="pill">DISTRICT</span><h2>PawCraft</h2><p>1:1 Minecraft mechanics goal.</p></a>
+<a class="card" href="https://antlerpaw.github.io/paw-rhythm/"><div class="art">PR</div><span class="pill">DISTRICT</span><h2>Paw Rhythm</h2><p>osu modes, .osz import.</p></a>
+<a class="card" href="https://antlerpaw.github.io/aura-monster/"><div class="art">AM</div><span class="pill">DISTRICT</span><h2>Aura Monster</h2><p>Climb, farm aura, beat Daniel.</p></a>
+<a class="card" href="https://antlerpaw.github.io/templeos-paw/"><div class="art">TO</div><span class="pill">DISTRICT</span><h2>TempleOS Paw</h2><p>Boot, terminal, HolyC flavour.</p></a>
+<a class="card" href="https://antlerpaw.github.io/mezyk-m4plus2-sim/"><div class="art">EN</div><span class="pill">DISTRICT</span><h2>Mezyk Engine Lab</h2><p>M4+2 engine simulation.</p></a>
+</main>
+<footer>Antler &amp; Paw Labs - original assets, hand-drawn canvas - shared XP/level across every district - <a href="PARITY.md">parity proof</a> - <a href="https://antlerpaw.github.io/pawsnap-hub/cipher.html">SZ cipher</a></footer>
+<script src="world.js"></script>
 <script>
-let s=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');document.getElementById('xp').textContent='XP '+s.xp+' · LV '+(1+Math.floor(s.xp/200));
-function lang(l){localStorage.setItem('pawverse-lang',l);document.querySelectorAll('[data-'+l+']').forEach(e=>e.textContent=e.dataset[l])}
-lang(new URLSearchParams(location.search).get('lang')||localStorage.getItem('pawverse-lang')||'en');
+let s=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');
+document.getElementById('xp').textContent='XP '+(s.xp||0)+' · LV '+(1+Math.floor((s.xp||0)/200));
 </script></body></html>

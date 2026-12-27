@@ -1,11 +1,22 @@
 # Pawverse
 
-**English** - one game, every mode. Antler & Paw Labs.
+**English** - Snake 3D Metaverse: one walkable world, every game is a district. Antler & Paw Labs.
 
 Play: https://antlerpaw.github.io/pawverse/
 
 Like a certain battle-royale absorbing a certain car-soccer game, but better:
 one lobby, shared XP/level, PL/EN/SZ, and nothing removed.
+
+## Metaverse world (`world.js`)
+Walk the plaza as a puppygirl with a snake companion (grows as you collect
+bones). 12 portal districts ring the plaza, paths and minimap included:
+Snake 3D, Puppygirl, Hybrid, Battle Royale Paw, Rocket Paw inside Pawverse,
+plus Bedwars, Skyblock, PawCraft, Paw Rhythm, Aura Monster, TempleOS Paw and
+Mezyk Engine Lab through portals. NPCs cwel / debil / pedal / osaka wander
+the plaza speaking SZ. WASD/arrows/drag to move, E to enter a portal,
+1-4 emotes, Enter to chat (SZ welcome), skin picker, quest: visit districts
+and collect bones. Shared XP/level/visited/bones in localStorage, PL/EN/SZ.
+District cards below the world stay as a no-walk shortcut.
 
 ## Modes
 - **Snake 3D** (`snake/`) - all 11,100 / 100,000 handcrafted modes, daily, versus, osu, portals, bosses.
