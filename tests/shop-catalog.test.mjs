@@ -97,3 +97,11 @@ test('preview buy flow: live coins, equip owned, lock says missing', () => {
   assert.ok(page.includes('aria-live="polite"'), 'result announced');
   assert.ok(page.includes('renderSlots()'), 'locker re-renders after buy/equip');
 });
+
+test('preview daily rotation visible: featured row mirrors PawLang, reduced motion', () => {
+  assert.ok(page.includes('Dzisiejsza rotacja'), 'daily row on the page, not only in paw');
+  assert.ok(page.includes('id="daily"'));
+  assert.ok(page.includes('slot*7)%12'), 'same permutation formula as shop_daily_skin');
+  assert.ok(page.includes('dziś w rotacji'), 'featured badge on cards');
+  assert.ok(page.includes('prefers-reduced-motion'), 'slow shop respects reduced motion');
+});
