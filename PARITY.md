@@ -138,3 +138,12 @@ charcoal-kiln-watch, lime-kiln-first-burn, salt-and-rope-finale,
 ice-harvest-saw-line, sled-workshop-runners, 406 total, 192 new era,
 214 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm 2026-12-27 19:13: Snake +6 new mechanics (hc-011239 to
+hc-011244, bellfounding, fishweir, seedvaultgerm, frescogiornata,
+ropewalklay, reedthatching), 11,244 total, 217 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 19: candle-dipping-rack,
+soap-boiling-yard, brick-kiln-clamp, blacksmith-forge-bellows,
+millstone-dressing, winter-apiary-check, 406 total, 198 new era,
+208 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
