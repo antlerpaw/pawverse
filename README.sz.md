@@ -9,3 +9,5 @@ c:PV UI SZ;RM PL;RM EN;RM SZ
 c!PV LV 3D;c/d/p/o RS+SL+LB+SC
 c.PV PA;T=167/167
 c:RM SZ https://antlerpaw.github.io/pawsnap-hub/cipher.html
+
+## c:PV shop/pass/locker;coins=earned;-lootbox;-p2w;-real$

@@ -375,7 +375,7 @@ async function init() {
   }
   function enter(p){ if(!save.visited.includes(p.id)){ save.visited.push(p.id); addXP(25); } persist(); location.href=p.url; }
   window.pawverseEnter=()=>{ if(near) enter(near); };
-  window.pawverseSkin=c=>{ save.skin=c; persist(); player.parts.dress.material.color.set(c); };
+  window.pawverseSkin=c=>{ const s=JSON.parse(localStorage.getItem('pawverse')||'{}'); Object.assign(save,s); save.skin=c; persist(); player.parts.dress.material.color.set(c); if(s.hair&&player.parts.hair)player.parts.hair.material.color.set(s.hair); };
   window.pawverseLang=l=>{ lang=l; localStorage.setItem('pawverse-lang',l);
     document.querySelectorAll('[data-en]').forEach(e=>{ if(e.dataset[l]) e.textContent=e.dataset[l]; });
     agents.forEach(setActivityLabel); };

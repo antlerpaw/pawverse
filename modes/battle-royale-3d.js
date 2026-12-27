@@ -146,7 +146,9 @@ const WEAPONS={
  sniper:{name:'Long Paw',dmg:78,rate:1.5,mag:5,reload:2.2,spread:.004,pellets:1,range:150,color:0xa855f7}};
 const RARITY=[['Common',0x9ca3af,1],['Rare',0x38bdf8,1.15],['Epic',0xa855f7,1.3],['Legendary',0xf59e0b,1.5]];
 function makeWeapon(type,rarity=0){const w=WEAPONS[type];return{type,...w,rarity,rarityName:RARITY[rarity][0],color:RARITY[rarity][1],dmg:Math.round(w.dmg*RARITY[rarity][2]),ammo:w.mag,reserve:type==='sniper'?15:120}}
-const player={mesh:character('puppy',0xec4899,0x7c2d12),pos:V3(-52,44,-52),velY:0,hp:100,shield:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
+const _save=JSON.parse(localStorage.getItem('pawverse')||'{}');
+const _hex=(c,d)=>{const n=parseInt(String(c||'').replace('#',''),16);return Number.isFinite(n)?n:d};
+const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0x7c2d12)),pos:V3(-52,44,-52),velY:0,hp:100,shield:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
 const weapon=()=>player.weapons[player.wi];
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,0xec4899,1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
 player.mesh.position.copy(player.pos);

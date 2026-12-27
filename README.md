@@ -48,3 +48,7 @@ README in SZ beside PL/EN: [README.sz.md](README.sz.md),
 [snake/README.sz.md](snake/README.sz.md),
 [puppy/README.sz.md](puppy/README.sz.md). Spec:
 https://antlerpaw.github.io/pawsnap-hub/cipher.html
+
+## Shop / Battle Pass / Locker
+
+Cosmetic only: 8 original skins, PawCoins earned from XP and bones (never sold), 10-tier battle pass with free and premium tracks (premium unlocks with earned PawCoins), locker equip visible in the lobby world and Battle Royale. No lootboxes, no pay-to-win, no real money. Deep links: `?shop=shop`, `?shop=pass`, `?shop=locker`, plus `modes/lobby.html`.

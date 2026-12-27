@@ -55,3 +55,7 @@ README w SZ obok PL/EN: [README.sz.md](README.sz.md),
 [snake/README.sz.md](snake/README.sz.md),
 [puppy/README.sz.md](puppy/README.sz.md). Specyfikacja:
 https://antlerpaw.github.io/pawsnap-hub/cipher.html
+
+## Sklep / Battle Pass / Szafka
+
+Tylko kosmetyka: 8 autorskich skinow, PawCoins zdobywane za XP i kosci (nigdy sprzedawane), battle pass 10 tierow free i premium (premium za zdobyte PawCoins), equip widoczny w lobby i Battle Royale. Bez lootboxow, bez pay-to-win, bez prawdziwych pieniedzy.

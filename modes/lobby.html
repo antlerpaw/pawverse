@@ -42,7 +42,7 @@ function pass(){const lv=1+Math.floor((S.xp||0)/200);tiers.innerHTML=Array.from(
 const reward=t%5===0;const got=S.claimed.includes(t);const can=reward&&t<=lv&&!got;
 return `<div class="tier ${got?'got':t>lv?'lock':''}"><b>${t}</b><div>${reward?'🎁':'·'}</div>${can?`<button onclick="claim(${t})">CLAIM</button>`:got?'✓':reward?'free':'XP'}</div>`}).join('')}
 function questsEl(){quests.innerHTML=[['Harvest 100 mats','+50 XP'],['Weak point x10','+50 XP'],['Top 5 in BR','+100 XP'],['Build 20 pieces','+50 XP']].map(q=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]} · tracked in BR soon</p></div>`).join('')}
-window.equip=id=>{S.equipped=id;render()};window.buy=id=>{const i=ITEMS.find(x=>x[0]===id);if(S.coins>=i[4]&&!S.owned.includes(id)){S.coins-=i[4];S.owned.push(id)}render()};
+window.equip=id=>{S.equipped=id;const i=ITEMS.find(x=>x[0]===id);if(i)S.skin=i[3];render()};window.buy=id=>{const i=ITEMS.find(x=>x[0]===id);if(S.coins>=i[4]&&!S.owned.includes(id)){S.coins-=i[4];S.owned.push(id)}render()};
 window.claim=t=>{S.claimed.push(t);S.coins+=50;render()};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
 ['play','locker','shop','pass','quests'].forEach(t=>document.getElementById('tab-'+t).hidden=t!==b.dataset.tab)});
