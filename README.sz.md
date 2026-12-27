@@ -1,13 +1,15 @@
-c:PV LV https://antlerpaw.github.io/pawverse/
-c!PV +S3 +PJ +MD
-c!S3 MD=11214/100000 https://antlerpaw.github.io/pawverse/snake/
-c!PJ MD=406 https://antlerpaw.github.io/pawverse/puppy/
-c!HY MD +S3 +PJ
-c!BR MD=20
-c!RP MD=5
-c:PV UI SZ;RM PL;RM EN;RM SZ
-c!PV LV 3D;c/d/p/o RS+SL+LB+SC
-c.PV PA;T=167/167
-c:RM SZ https://antlerpaw.github.io/pawsnap-hub/cipher.html
+# PV
 
-## c:PV shop/pass/locker;coins=earned;-lootbox;-p2w;-real$
+[EN](README.md) - [PL](README.pl.md) - **SZ**
+
+c!PV https://antlerpaw.github.io/pawverse/
+c:PV 3D world;c/d/p/o LIVE
+c:S3=11208/100000 PJ=406
+c:BR drop/harvest/build/storm
+c:RP car-ball;HY puppy-snake
+c:PL wasm x5;-LLVM;-JS-transpile
+c:shop/pass/locker;-real$;-lootbox;-p2w
+c:PL/EN/SZ UI
+c:T=47/47+114/114+21/21
+c:DAO 3/4;-AI-gfx
+c:gap -MP;-backend
