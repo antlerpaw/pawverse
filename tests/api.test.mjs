@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert';import http from 'node:http';
+process.env.PAWVERSE_DB='/tmp/pawverse-test-db.json';
+const {handle,POI,EMOTES}=await import('../api/server.mjs');
+test('api poi emotes health',async()=>{assert.equal(POI.length,18);assert.ok(POI[0].name.includes('Soli'));assert.equal(EMOTES.length,8);
+ const s=http.createServer(handle);await new Promise(r=>s.listen(0,r));const port=s.address().port;
+ const h=await (await fetch(`http://127.0.0.1:${port}/health`)).json();assert.equal(h.ok,true);
+ const name='u'+Date.now()%100000;
+ let r=await fetch(`http://127.0.0.1:${port}/api/register`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,password:'secret1'})});assert.equal(r.status,201);
+ r=await fetch(`http://127.0.0.1:${port}/api/login`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,password:'secret1'})});const j=await r.json();assert.ok(j.token);
+ r=await fetch(`http://127.0.0.1:${port}/api/party`,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+j.token},body:JSON.stringify({mode:'br',size:3,fill:true})});assert.equal((await r.json()).party.size,3);
+ s.close()});

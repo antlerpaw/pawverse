@@ -98,6 +98,15 @@ const tower=new THREE.Group();tower.position.set(0,0,48);island.add(tower);
 cyl(tower,0,7,0,3.2,4.2,14,0x8b5cf6,8);cyl(tower,0,15,0,4.8,3.4,2.4,0xec4899,8);
 ball(tower,0,18,0,2.2,0xffd166);colliders.push({x:0,z:48,r:4.5});
 
+// Handmade POI: 18 named places, salt mine with white crystal walls + mine carts.
+const POI=[['Kopalnia Soli',-62,-52],['Paw Plaza',0,0],['Jeleni Las',-45,18],['Kosciany Port',62,34],['Rozowa Latarnia',68,-18],['Zamek Cwela',-20,-64],['Farma Marchewek',34,58],['Stacja Paw',18,-38],['Wulkan Puppy',-66,52],['Lodowa Zatoka',58,64],['Pustynia Kota',44,-64],['Bagna Debila',-58,66],['Wieza Osaki',0,48],['Biblioteka Pedala',-34,-28],['Tory Rocket',52,8],['Stadion Tanks',-52,-8],['Jaskinia Krysztalow',24,34],['Wyspa Emotek',-14,62]];
+window.__pawPoi=POI;
+POI.forEach(([name,x,z],i)=>{const g=new THREE.Group();g.position.set(x,0,z);island.add(g);
+ box(g,0,2.2,0,.35,4.4,.35,0x7c4a21);box(g,0,4.6,0,5.2,1.1,.25,i%2?0xec4899:0x38bdf8);
+ if(i===0){for(let k=0;k<8;k++)box(g,-4+k*1.1,1+k%3,-3,1,2+k%3,1,0xffffff);box(g,3,.6,2,2.4,1,1.4,0x475569);box(g,-3,.6,2,2.4,1,1.4,0x64748b)}
+ else if(i%3===0)house(x+6,z+5,i,0xfff7ed,0xec4899);else if(i%3===1)tree(x+5,z-4,1.4);else container(x+6,z+4,i,0xf59e0b);
+});
+
 // Original procedural character: puppygirl for player, deer rivals for bots.
 function character(kind,dress,hair){
   const g=new THREE.Group(),parts={};

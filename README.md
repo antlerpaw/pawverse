@@ -184,3 +184,6 @@ procedural; AI graphics are banned.
 Original code and assets by Antler & Paw Labs. No license file yet;
 ask the DAO before reusing. Third-party names belong to their owners;
 Pawverse is not affiliated with Epic Games or Psyonix.
+
+## Pawverse API
+`node api/server.mjs` - konta, znajomi, party, creative, emotki, POI. VPS: `PAWVERSE_DB=/var/lib/pawverse/db.json PORT=8787`.
