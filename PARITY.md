@@ -255,3 +255,10 @@ palm-house-mist, watchmaker-bench, winter-apiary-round,
 salt-pan-sunrise-harvest, bookshop-cat-loft, 406 total, 270 new era,
 136 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm batch 32 2026-12-27: Snake +6 new mechanics (hc-011317 to
+hc-011322, coraclepitch, oysterrelay, flintknap, kelpash,
+leadcame, sundialalign), 11,322 total, 295 new era per-mode files,
+11,027 still old. Puppygirl unchanged this batch: 406 total, 270 new
+era, 136 still old. Manifest hashes refreshed for changed files and
+the six new mode files added.
