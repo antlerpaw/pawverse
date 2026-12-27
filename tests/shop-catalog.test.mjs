@@ -75,5 +75,25 @@ test('locker: 11 slots, equip owned only, outfit starter fallback, honest empty'
     assert.ok(page.includes('"'+slot+'"'), 'preview slot '+slot);
   assert.ok(page.includes('Szafka (locker)'));
   assert.ok(page.includes('wkrótce, graj dalej'), 'empty slots honest, no fake item');
-  assert.ok(page.includes('Sata Cloud Nap ✓ założony'));
+  assert.ok(page.includes('equipped={outfit:0}'), 'starter outfit equipped by default');
+  assert.ok(page.includes("' ✓ założony'"), 'equipped slot labelled');
+});
+
+test('buy apply: coins/mask change only on result 0, wrap/trail honest empty', () => {
+  for (const fn of ['shop_coins_after_buy','shop_mask_after_buy'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(paw.includes('if (shop_buy_result(coins, mask, i) != 0) { return coins; }'));
+  assert.ok(paw.includes('if (shop_buy_result(coins, mask, i) != 0) { return mask; }'));
+  // only outfit/pickaxe/glider/emote have catalog items; wrap..style empty
+  assert.ok(paw.includes('if (slot >= 0 && slot <= 3) { return 1; }'));
+  assert.ok(!paw.includes('slot <= 5'), 'no fake wrap/trail item');
+});
+
+test('preview buy flow: live coins, equip owned, lock says missing', () => {
+  assert.ok(page.includes('id="coins"'), 'coins pill updates live');
+  assert.ok(page.includes('kupione i założone'), 'buy lands in locker equipped');
+  assert.ok(page.includes('założone: '), 'owned item can be equipped');
+  assert.ok(page.includes('🔒 brakuje '), 'lock + missing count, not silent');
+  assert.ok(page.includes('aria-live="polite"'), 'result announced');
+  assert.ok(page.includes('renderSlots()'), 'locker re-renders after buy/equip');
 });
