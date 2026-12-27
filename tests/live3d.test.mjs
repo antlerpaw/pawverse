@@ -31,4 +31,10 @@ test('joystick and WASD are not inverted',()=>{
   const src=read('live3d.js');
   assert.ok(src.includes('let mz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)'));
   assert.ok(src.includes('mz=-joyVec.y'));
+  // movement input always brings the camera back to the player
+  assert.ok(src.includes("if(followId!=='player') follow('player')"));
+  // joystick vector is set on pointerdown too, not only on move
+  assert.ok(src.includes('joy.setPointerCapture(jid); setJoy(e)'));
+  // cache-bust so phones do not keep running the old inverted build
+  assert.ok(read('index.html').includes('live3d.js?v='));
 });

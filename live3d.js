@@ -305,6 +305,7 @@ async function init() {
     document.querySelectorAll('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===id));
     if(id!=='player'&&id!=='free') feedLog(id,'👀 kamera śledzi','#7dd3fc'); }
   window.pawverseFollow=follow;
+  window.pawverseState=()=>({x:player.x,z:player.z,yaw,pitch,followId,joyVec});
   document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>follow(b.dataset.cam));
 
   function say(a,text,dur=4.2){ a.parts.bubble.userData.set(text); a.sayT=dur; }
@@ -363,12 +364,12 @@ async function init() {
   renderer.domElement.addEventListener('wheel',e=>{ dist=Math.max(13,Math.min(70,dist+e.deltaY*.03)); },{passive:true});
   const joy=document.getElementById('joy'), knob=document.getElementById('joy-knob');
   if(joy){ let jid=null;
-    joy.addEventListener('pointerdown',e=>{ jid=e.pointerId; joy.setPointerCapture(jid); });
-    joy.addEventListener('pointermove',e=>{ if(e.pointerId!==jid) return;
-      const r=joy.getBoundingClientRect(), dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
+    const setJoy=e=>{ const r=joy.getBoundingClientRect(), dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
       const d=Math.min(1,Math.hypot(dx,dy)/42), a=Math.atan2(dy,dx);
       joyVec={x:Math.cos(a)*d,y:Math.sin(a)*d};
-      knob.style.transform=`translate(${Math.cos(a)*d*30}px,${Math.sin(a)*d*30}px)`; });
+      knob.style.transform=`translate(${Math.cos(a)*d*30}px,${Math.sin(a)*d*30}px)`; };
+    joy.addEventListener('pointerdown',e=>{ jid=e.pointerId; joy.setPointerCapture(jid); setJoy(e); });
+    joy.addEventListener('pointermove',e=>{ if(e.pointerId===jid) setJoy(e); });
     const end=e=>{ if(e.pointerId===jid){ jid=null; joyVec=null; knob.style.transform=''; } };
     joy.addEventListener('pointerup',end); joy.addEventListener('pointercancel',end);
   }
@@ -424,7 +425,8 @@ async function init() {
       const sin=Math.sin(yaw),cos=Math.cos(yaw);
       player.x+=(mx*cos-mz*sin)/d*sp; player.z+=(-mx*sin-mz*cos)/d*sp;
       const r=Math.hypot(player.x,player.z); if(r>66){ player.x*=66/r; player.z*=66/r; }
-      player.g.rotation.y=Math.atan2((mx*cos-mz*sin),(-mx*sin-mz*cos)); followId=followId==='free'?'player':followId; }
+      player.g.rotation.y=Math.atan2((mx*cos-mz*sin),(-mx*sin-mz*cos));
+      if(followId!=='player') follow('player'); }
     animateChar(player,t,dt,moving);
     trail.unshift({x:player.x,z:player.z}); if(trail.length>80)trail.pop();
     playerSnake.forEach((s,i)=>{ const q=trail[Math.min(trail.length-1,5+i*4)]||player;
