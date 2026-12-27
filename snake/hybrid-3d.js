@@ -32,8 +32,9 @@ export const HYBRID_KINDS={
   'hc-011209':'fresnel', 'hc-011210':'lockstitch', 'hc-011211':'hiveframe', 'hc-011212':'funicular', 'hc-011213':'darkroom', 'hc-011214':'cablestay',
   'hc-011215':'espresso', 'hc-011216':'canopyflare', 'hc-011217':'turbineyaw', 'hc-011218':'pushback', 'hc-011219':'coxswain', 'hc-011220':'firstlayer',
   'hc-011221':'archerywind', 'hc-011222':'deadreckon', 'hc-011223':'zdrag', 'hc-011224':'siphonhead', 'hc-011225':'seedstrat', 'hc-011226':'affinage',
+  'hc-011227':'tidegauge', 'hc-011228':'annealing', 'hc-011229':'lunardistance', 'hc-011230':'reefing', 'hc-011231':'marbling', 'hc-011232':'electroplate',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98, 'hc-011173':1.04, 'hc-011174':0.96, 'hc-011175':1, 'hc-011176':1.08, 'hc-011177':1.12, 'hc-011178':0.94, 'hc-011179':1.02, 'hc-011180':0.96, 'hc-011181':0.98, 'hc-011182':0.94, 'hc-011183':1.06, 'hc-011184':1, 'hc-011185':0.98, 'hc-011186':1, 'hc-011187':1.04, 'hc-011188':1.08, 'hc-011189':0.96, 'hc-011190':1.02, 'hc-011191':0.96, 'hc-011192':1.04, 'hc-011193':0.94, 'hc-011194':1.0, 'hc-011195':1.08, 'hc-011196':1.02, 'hc-011197':0.98, 'hc-011198':0.94, 'hc-011199':1.0, 'hc-011200':0.96, 'hc-011201':1.06, 'hc-011202':1.02, 'hc-011203':0.98, 'hc-011204':1.04, 'hc-011205':0.96, 'hc-011206':1.1, 'hc-011207':1.0, 'hc-011208':0.94, 'hc-011209':0.98, 'hc-011210':1.04, 'hc-011211':0.96, 'hc-011212':1.02, 'hc-011213':0.94, 'hc-011214':1.06, 'hc-011215':0.98, 'hc-011216':1.04, 'hc-011217':1.0, 'hc-011218':0.94, 'hc-011219':1.08, 'hc-011220':0.96, 'hc-011221':1.0, 'hc-011222':0.96, 'hc-011223':0.98, 'hc-011224':1.02, 'hc-011225':0.94, 'hc-011226':0.96};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98, 'hc-011173':1.04, 'hc-011174':0.96, 'hc-011175':1, 'hc-011176':1.08, 'hc-011177':1.12, 'hc-011178':0.94, 'hc-011179':1.02, 'hc-011180':0.96, 'hc-011181':0.98, 'hc-011182':0.94, 'hc-011183':1.06, 'hc-011184':1, 'hc-011185':0.98, 'hc-011186':1, 'hc-011187':1.04, 'hc-011188':1.08, 'hc-011189':0.96, 'hc-011190':1.02, 'hc-011191':0.96, 'hc-011192':1.04, 'hc-011193':0.94, 'hc-011194':1.0, 'hc-011195':1.08, 'hc-011196':1.02, 'hc-011197':0.98, 'hc-011198':0.94, 'hc-011199':1.0, 'hc-011200':0.96, 'hc-011201':1.06, 'hc-011202':1.02, 'hc-011203':0.98, 'hc-011204':1.04, 'hc-011205':0.96, 'hc-011206':1.1, 'hc-011207':1.0, 'hc-011208':0.94, 'hc-011209':0.98, 'hc-011210':1.04, 'hc-011211':0.96, 'hc-011212':1.02, 'hc-011213':0.94, 'hc-011214':1.06, 'hc-011215':0.98, 'hc-011216':1.04, 'hc-011217':1.0, 'hc-011218':0.94, 'hc-011219':1.08, 'hc-011220':0.96, 'hc-011221':1.0, 'hc-011222':0.96, 'hc-011223':0.98, 'hc-011224':1.02, 'hc-011225':0.94, 'hc-011226':0.96, 'hc-011227':0.98, 'hc-011228':0.94, 'hc-011229':1.0, 'hc-011230':1.06, 'hc-011231':0.96, 'hc-011232':1.02};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -5232,10 +5233,216 @@ export function createHybrid3D(THREE,scene,arena=21){
       last=on};
     return st}
 
+  function buildTidegauge(){
+    const st=modernBase('tidegauge','Tide Gauge Stilling Well','Damp the swell, read the mean');
+    add(box(17,0.3,17,0x12303e),0,0.15,0);
+    add(box(7,1.2,5,0x1565c0,{transparent:true,opacity:0.75,emissive:0x0288d1,emissiveIntensity:0.7}),-4.4,1.1,-3.4);
+    const well=add(cyl(1.15,1.15,5.4,0x90a4ae,{transparent:true,opacity:0.55}),2.8,2.7,-3.4);
+    const float=add(cyl(0.85,0.85,0.5,0xffd166,{emissive:0xff8f00,emissiveIntensity:1}),2.8,2.2,-3.4);
+    const chart=add(box(3.4,4.2,0.3,0xfff8e1),6.6,2.6,-3.4);
+    const pads=[[-6,'ZERO'],[-2,'ORIFICE'],[2,'SETTLE'],[6,'LOG']].map(([x,name])=>{
+      ringAt(x,6,1.7,0x4fc3f7);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let zeroed=false,orifice=3,settled=0,round=0,msg=0,last=-1;
+    const ideal=()=>round?2:3;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const swell=Math.sin(info.t*3.1)*(round?0.85:0.6);
+      const damp=orifice===ideal()?0.12:orifice<ideal()?0.05:0.75;
+      float.position.y=2.2+round*0.5+swell*damp;
+      chart.rotation.z=swell*damp*0.2;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'ORIFICE '+orifice+' '+(zeroed?'ZEROED':'NOT ZEROED')+' SETTLED '+settled+'/3 TIDE '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){zeroed=true;events.push({type:'judge',label:'ZEROED TO BENCHMARK'})}
+        else if(on===1){orifice=orifice>=5?1:orifice+1;settled=0;
+          events.push({type:'judge',label:'ORIFICE NOW '+orifice})}
+        else if(on===2){if(!zeroed)events.push({type:'judge',label:'FLOAT BOUNCES - ZERO FIRST'});
+          else if(orifice!==ideal())events.push({type:'judge',label:orifice<ideal()?'WELL LAGS THE TIDE - OPEN ORIFICE':'CHOP IN THE WELL - NARROW ORIFICE'});
+          else{settled++;events.push({type:'judge',label:'MEAN HELD STEADY '+settled+'/3'})}}
+        else if(zeroed&&orifice===ideal()&&settled>=3){round++;
+          zeroed=false;orifice=4;settled=0;
+          events.push({type:'judge',label:'MEAN SEA LEVEL LOGGED '+round+'/2'});
+          if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'TIDE GAUGE TRUE')}}}
+        else events.push({type:'judge',label:!zeroed?'DATUM UNKNOWN - ZERO IT':orifice!==ideal()?'READING IS NOISE OR LAG':'LET IT SETTLE THREE READS'})}
+      last=on};
+    return st}
+  function buildAnnealing(){
+    const st=modernBase('annealing','Glass Annealing Lehr','Soak, then cool slowly');
+    add(box(17,0.3,17,0x2b1a12),0,0.15,0);
+    add(box(11,4.6,4.6,0x6d4c41),0,2.3,-3.6);
+    const piece=add(sph(1.5,0xffab40,{transparent:true,opacity:0.85,emissive:0xff6d00,emissiveIntensity:1.4}),0,2.4,-3.2);
+    add(box(12,0.4,2.6,0x37474f),0,0.9,-3.2);
+    const pads=[[-6,'LOAD'],[-2,'SOAK'],[2,'RAMP'],[6,'CHECK']].map(([x,name])=>{
+      ringAt(x,6,1.7,0xffab40);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let loaded=false,soak=0,ramp=0,stress=0,round=0,msg=0,last=-1;
+    const needSoak=()=>round?5:3,needRamp=()=>round?6:4;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      piece.material.emissiveIntensity=loaded?Math.max(0.25,1.6-ramp*0.2):0.5;
+      piece.position.x=-3+ramp*1.1;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'SOAK '+soak+'/'+needSoak()+' RAMP '+ramp+'/'+needRamp()+' STRESS '+stress+' PIECE '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){loaded=true;soak=0;ramp=0;stress=0;
+          events.push({type:'judge',label:'PIECE IN THE LEHR, STILL GLOWING'})}
+        else if(on===1){if(!loaded)events.push({type:'judge',label:'EMPTY LEHR - LOAD FIRST'});
+          else if(ramp>0)events.push({type:'judge',label:'ALREADY COOLING - SOAK WINDOW GONE'});
+          else{soak++;events.push({type:'judge',label:'STRESS RELAXING '+soak+'/'+needSoak()})}}
+        else if(on===2){if(!loaded)events.push({type:'judge',label:'NOTHING TO COOL'});
+          else{ramp++;if(soak<needSoak())stress+=2;
+            events.push({type:'judge',label:soak<needSoak()?'RAMPED UNSOAKED - STRESS LOCKED IN':'SLOW RAMP STEP '+ramp+'/'+needRamp()})}}
+        else if(loaded&&soak>=needSoak()&&ramp>=needRamp()&&stress===0){round++;
+          loaded=false;soak=0;ramp=0;
+          events.push({type:'judge',label:'POLARISCOPE CLEAN, NO STRAIN '+round+'/2'});
+          if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'ANNEALED TRUE')}}}
+        else events.push({type:'judge',label:!loaded?'LOAD A PIECE FIRST':stress>0?'CRACKED UNDER THE SCOPE - RELOAD AND SOAK':soak<needSoak()?'STILL STRESSED - SOAK LONGER':'STILL HOT - FINISH THE RAMP'})}
+      last=on};
+    return st}
+  function buildLunardistance(){
+    const st=modernBase('lunardistance','Lunar Distance Sight','Moon to star gives Greenwich time');
+    add(box(17,0.3,17,0x10162e),0,0.15,0);
+    const moon=add(sph(1.6,0xf5f3ce,{emissive:0xfff9c4,emissiveIntensity:1.2}),-4.6,5.2,-4);
+    const star=add(sph(0.55,0xffffff,{emissive:0xffffff,emissiveIntensity:2}),4.8,5.8,-4);
+    add(cyl(0.12,0.12,9.6,0xffd166,{emissive:0xff8f00,emissiveIntensity:0.8}),0,5.5,-4).rotation.z=Math.PI/2;
+    add(box(6,1,3,0x37474f),0,0.8,-3.4);
+    const pads=[[-6,'SIGHT'],[-2,'LIMB'],[2,'CLEAR'],[6,'FIX']].map(([x,name])=>{
+      ringAt(x,6,1.7,0xfff9c4);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let sight=false,limb=false,cleared=false,round=0,msg=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      moon.position.y=5.2+Math.sin(info.t*0.8)*0.25;
+      star.material.emissiveIntensity=1.4+Math.sin(info.t*5)*0.7;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:(sight?'ANGLE READ':'NO SIGHT')+' '+(limb?'LIMB CORRECTED':'LIMB RAW')+' '+(cleared?'CLEARED':'UNCLEARED')+' SIGHT '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){sight=true;events.push({type:'judge',label:'SEXTANT ANGLE READ, MOON TO STAR'})}
+        else if(on===1){if(!sight)events.push({type:'judge',label:'NO ANGLE TO CORRECT'});
+          else{limb=true;events.push({type:'judge',label:'SEMIDIAMETER ADDED, CENTRE FOUND'})}}
+        else if(on===2){if(!limb)events.push({type:'judge',label:'CLEAR THE CENTRE, NOT THE LIMB'});
+          else{cleared=true;events.push({type:'judge',label:'PARALLAX AND REFRACTION CLEARED'})}}
+        else if(sight&&limb&&cleared){round++;
+          sight=false;limb=false;cleared=false;
+          events.push({type:'judge',label:'GREENWICH TIME FROM THE MOON '+round+'/2'});
+          if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'LUNAR FIX TRUE')}}}
+        else events.push({type:'judge',label:!sight?'TAKE THE SIGHT FIRST':!limb?'HALF A DEGREE OFF - LIMB':'MOON IS CLOSE - CLEAR PARALLAX'})}
+      last=on};
+    return st}
+  function buildReefing(){
+    const st=modernBase('reefing','Sail Reefing Gust Front','Shorten sail before the gust');
+    add(box(17,0.3,17,0x0e2a3a),0,0.15,0);
+    add(box(7,0.8,2.6,0x8d6e63),0,1,-3);
+    add(cyl(0.16,0.16,7.6,0xd7ccc8),-0.8,4.6,-3);
+    const sail=add(box(0.25,5.6,4.6,0xfff8e1,{emissive:0xffe082,emissiveIntensity:0.35}),0.9,4.6,-3);
+    const front=add(box(2.2,5,13,0x263238,{transparent:true,opacity:0.7}),-7,2.8,0);
+    const pads=[[-6,'EASE'],[-2,'DROP'],[2,'TIE'],[6,'SHAKE']].map(([x,name])=>{
+      ringAt(x,6,1.7,0xfff8e1);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let eased=false,dropped=false,tied=false,gust=0,round=0,msg=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      gust=clamp(gust+info.dt*(round?0.11:0.08),0,1);
+      front.position.x=-7+gust*11;
+      sail.scale.y=dropped?0.55:1;sail.position.y=dropped?3.4:4.6;
+      sail.rotation.z=gust>0.75&&!tied?Math.sin(info.t*6)*0.14:Math.sin(info.t*2)*0.03;
+      if(gust>=1){gust=0;
+        if(tied){events.push({type:'judge',label:'GUST HIT, REEF HELD, BOAT FLAT'})}
+        else{eased=false;dropped=false;
+          events.push({type:'judge',label:'ROUNDED UP IN THE GUST - REEF EARLIER'})}
+        tied=false;msg=0}
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'GUST '+Math.round(gust*100)+'% '+(eased?'EASED':'SHEET ON')+' '+(dropped?'REEFED':'FULL SAIL')+' '+(tied?'TIED':'UNTIED')+' FRONT '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){eased=true;events.push({type:'judge',label:'SHEET EASED, SAIL SPILLS WIND'})}
+        else if(on===1){if(!eased)events.push({type:'judge',label:'HALYARD LOADED - EASE FIRST'});
+          else{dropped=true;events.push({type:'judge',label:'DOWN TO THE REEF POINT'})}}
+        else if(on===2){if(!dropped)events.push({type:'judge',label:'NOTHING TO TIE - DROP FIRST'});
+          else{tied=true;events.push({type:'judge',label:'REEF TIED, OUTHAUL TENSIONED'})}}
+        else if(tied&&gust>0.8){round++;gust=0;eased=false;dropped=false;tied=false;
+          events.push({type:'judge',label:'SHAKEN OUT AFTER THE FRONT '+round+'/2'});
+          if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'REEFED TRUE')}}}
+        else events.push({type:'judge',label:!tied?'GUST STILL COMING - FINISH THE REEF':'FRONT NOT HERE YET - HOLD THE REEF'})}
+      last=on};
+    return st}
+  function buildMarbling(){
+    const st=modernBase('marbling','Paper Marbling Bath','Float, comb, lift once');
+    add(box(17,0.3,17,0x241a2e),0,0.15,0);
+    add(box(10,1,6.4,0x37474f),0,0.8,-3.2);
+    const bath=add(box(9.2,0.35,5.6,0x4a148c,{emissive:0x6a1b9a,emissiveIntensity:0.7}),0,1.45,-3.2);
+    const rings=[0xef5350,0xffd166,0x4fc3f7,0x69f0ae].map((c,i)=>{
+      const r=add(torus(0.7+i*0.45,0.13,c,{emissive:c,emissiveIntensity:1}),-2.6+i*1.7,1.75,-3.2);
+      r.rotation.x=Math.PI/2;r.visible=false;return r});
+    const pads=[[-6,'SIZE'],[-2,'DROP'],[2,'COMB'],[6,'LIFT']].map(([x,name])=>{
+      ringAt(x,6,1.7,0xba68c8);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let sized=false,drops=0,combed=0,round=0,msg=0,last=-1;
+    const needDrops=()=>round?5:4;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      rings.forEach((r,i)=>{r.visible=drops>i;r.scale.setScalar(1+combed*0.25+Math.sin(info.t*2+i)*0.04)});
+      bath.material.emissiveIntensity=sized?0.9:0.35;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:(sized?'BATH SIZED':'BATH THIN')+' DROPS '+drops+'/'+needDrops()+' COMB '+combed+'/2 BATH '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){sized=true;drops=0;combed=0;
+          events.push({type:'judge',label:'SIZE FLOATED, SURFACE HOLDS'})}
+        else if(on===1){if(!sized)events.push({type:'judge',label:'PIGMENT SANK - SIZE THE BATH'});
+          else if(combed>0)events.push({type:'judge',label:'PATTERN COMBED - DROPS TEAR IT'});
+          else{drops++;events.push({type:'judge',label:'PIGMENT RING FLOATS '+drops+'/'+needDrops()})}}
+        else if(on===2){if(drops<needDrops())events.push({type:'judge',label:'TOO LITTLE PIGMENT TO COMB'});
+          else if(combed>=2)events.push({type:'judge',label:'FEATHERS TEARING - STOP COMBING'});
+          else{combed++;events.push({type:'judge',label:'COMB PASS '+combed+'/2, FEATHERS FORM'})}}
+        else if(sized&&drops>=needDrops()&&combed>=1){round++;
+          sized=false;drops=0;combed=0;
+          events.push({type:'judge',label:'PRINT LIFTED CLEAN '+round+'/2'});
+          if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'MARBLED TRUE')}}}
+        else events.push({type:'judge',label:!sized?'SIZE THE BATH FIRST':drops<needDrops()?'MORE PIGMENT RINGS':'COMB BEFORE YOU LIFT'})}
+      last=on};
+    return st}
+  function buildElectroplate(){
+    const st=modernBase('electroplate','Copper Electroplating Bath','Current density plates, excess burns');
+    add(box(17,0.3,17,0x1a2332),0,0.15,0);
+    add(box(10,2.2,5.6,0x1565c0,{transparent:true,opacity:0.65,emissive:0x0288d1,emissiveIntensity:0.6}),0,1.4,-3.4);
+    const anode=add(box(0.5,3.6,3.6,0xb87333,{emissive:0x8d5524,emissiveIntensity:0.8}),-3.6,2.6,-3.4);
+    const work=add(box(0.5,3.2,3,0x90a4ae,{emissive:0xb87333,emissiveIntensity:0.1}),3.6,2.6,-3.4);
+    const pads=[[-6,'CLEAN'],[-2,'CURRENT'],[2,'AGITATE'],[6,'PLATE']].map(([x,name])=>{
+      ringAt(x,6,1.7,0xffab40);const t=textSprite(name,'#ffffff',1.05);
+      t.position.set(x,2,6);group.add(t);return{x}});
+    let clean=false,current=2,agitated=false,thick=0,round=0,msg=0,last=-1;
+    const ideal=()=>round?3:4;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      work.material.emissiveIntensity=0.1+thick*0.22;
+      anode.position.x=-2.2-current*0.35;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'CURRENT '+current+' '+(clean?'CLEAN':'GREASY')+' '+(agitated?'AGITATED':'STILL')+' COAT '+thick+'/4 PART '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){clean=true;thick=0;agitated=false;
+          events.push({type:'judge',label:'WORK DEGREASED, COPPER WILL STICK'})}
+        else if(on===1){current=current>=7?1:current+1;
+          events.push({type:'judge',label:'CURRENT DENSITY NOW '+current})}
+        else if(on===2){agitated=true;
+          events.push({type:'judge',label:'BATH AGITATED, IONS FED TO RECESSES'})}
+        else if(!clean)events.push({type:'judge',label:'PLATE PEELED OFF GREASE - CLEAN FIRST'});
+        else if(current>ideal()+1){thick=0;clean=false;
+          events.push({type:'judge',label:'BURNT BLACK AND POWDERY - LOWER CURRENT'})}
+        else if(current<ideal()-1)events.push({type:'judge',label:'PATCHY AND THIN - RAISE CURRENT'});
+        else if(round&&!agitated)events.push({type:'judge',label:'RECESSES STARVED - AGITATE'});
+        else{thick++;
+          events.push({type:'judge',label:'EVEN COPPER LAYER '+thick+'/4'});
+          if(thick>=4){round++;clean=false;current=2;agitated=false;thick=0;
+            events.push({type:'judge',label:'THICKNESS TRUE, EDGES CLEAN '+round+'/2'});
+            if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'PLATED TRUE')}}}}}
+      last=on};
+    return st}
+
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail,dominotopple:buildDominotopple,ikebana:buildIkebana,clepsydra:buildClepsydra,pressedflower:buildPressedflower,divingbell:buildDivingbell,dreamcatcher:buildDreamcatcher,docking:buildDocking,gelbands:buildGelbands,pcrcycle:buildPcrcycle,packetttl:buildPacketttl,planetarium:buildPlanetarium,ropebridge:buildRopebridge,calligraphy:buildCalligraphy, headway:buildHeadway, changering:buildChangering, lifostack:buildLifostack, morsekey:buildMorsekey, tacking:buildTacking, foucault:buildFoucault, braille:buildBraille, knitting:buildKnitting, organstops:buildOrganstops, greenwave:buildGreenwave, harmonics:buildHarmonics, astrolabe:buildAstrolabe, mycelium:buildMycelium, brewery:buildBrewery, falconry:buildFalconry, resurfacer:buildResurfacer, goko:buildGoko, fresnel:buildFresnel, lockstitch:buildLockstitch, hiveframe:buildHiveframe, funicular:buildFunicular, darkroom:buildDarkroom, cablestay:buildCablestay, espresso:buildEspresso, canopyflare:buildCanopyflare, turbineyaw:buildTurbineyaw, pushback:buildPushback, coxswain:buildCoxswain, firstlayer:buildFirstlayer, archerywind:buildArcherywind, deadreckon:buildDeadreckon, zdrag:buildZdrag, siphonhead:buildSiphonhead, seedstrat:buildSeedstrat, affinage:buildAffinage};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail,dominotopple:buildDominotopple,ikebana:buildIkebana,clepsydra:buildClepsydra,pressedflower:buildPressedflower,divingbell:buildDivingbell,dreamcatcher:buildDreamcatcher,docking:buildDocking,gelbands:buildGelbands,pcrcycle:buildPcrcycle,packetttl:buildPacketttl,planetarium:buildPlanetarium,ropebridge:buildRopebridge,calligraphy:buildCalligraphy, headway:buildHeadway, changering:buildChangering, lifostack:buildLifostack, morsekey:buildMorsekey, tacking:buildTacking, foucault:buildFoucault, braille:buildBraille, knitting:buildKnitting, organstops:buildOrganstops, greenwave:buildGreenwave, harmonics:buildHarmonics, astrolabe:buildAstrolabe, mycelium:buildMycelium, brewery:buildBrewery, falconry:buildFalconry, resurfacer:buildResurfacer, goko:buildGoko, fresnel:buildFresnel, lockstitch:buildLockstitch, hiveframe:buildHiveframe, funicular:buildFunicular, darkroom:buildDarkroom, cablestay:buildCablestay, espresso:buildEspresso, canopyflare:buildCanopyflare, turbineyaw:buildTurbineyaw, pushback:buildPushback, coxswain:buildCoxswain, firstlayer:buildFirstlayer, archerywind:buildArcherywind, deadreckon:buildDeadreckon, zdrag:buildZdrag, siphonhead:buildSiphonhead, seedstrat:buildSeedstrat, affinage:buildAffinage, tidegauge:buildTidegauge, annealing:buildAnnealing, lunardistance:buildLunardistance, reefing:buildReefing, marbling:buildMarbling, electroplate:buildElectroplate};
   return{
     group,
     get state(){return state},

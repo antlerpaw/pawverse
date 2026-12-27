@@ -120,3 +120,12 @@ Post-absorption locker round (2026-12-27, every game supports
 battle-pass rewards): `snake/index.html` + `puppy/index.html` gained the
 shared `../locker.js` badge script; manifest hashes refreshed. Mode data
 and counts untouched.
+
+Swarm 2026-12-27 17:17: Snake +6 new mechanics (hc-011227 to
+hc-011232, tidegauge, annealing, lunardistance, reefing, marbling,
+electroplate), 11,232 total, 205 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 17: cooperage-barrel-roll,
+dye-works-indigo-vat, flax-retting-pond, peat-cutting-season,
+oyster-bed-low-tide, cranberry-bog-flood, 406 total, 186 new era,
+220 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
