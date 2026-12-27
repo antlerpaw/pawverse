@@ -434,7 +434,7 @@ requestAnimationFrame(frame);
   const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
   const sprint=keys.shift||ml>.92;
   const speed=!player.alive||player.phase==='bus'?0:player.phase==='fall'?16:(aiming?4.2:sprint?9.5:6.4);
-  const forward=V3(Math.sin(yaw),0,Math.cos(yaw)),right=V3(forward.z,0,-forward.x);
+  const forward=V3(Math.sin(yaw),0,Math.cos(yaw)),right=V3(-forward.z,0,forward.x) /* screen right, was inverted */;
   const move=forward.multiplyScalar(mz).add(right.multiplyScalar(mx));
   if(player.alive&&ml>.05){
     player.pos.addScaledVector(move,speed*dt);collide(player.pos);

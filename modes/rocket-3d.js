@@ -657,7 +657,7 @@ window.rocketState = () => ({
   game: 'rocket-paw-3d', phase: state.phase, you: state.you, deer: state.deer,
   clock: Math.round(state.clock), golden: state.golden, winScore: WIN_SCORE,
   boost: Math.round(player.boost), speed: Math.round((player.speed || 0) * 10) / 10,
-  car: { x: Math.round(player.pos.x * 10) / 10, y: Math.round(player.pos.y * 10) / 10, z: Math.round(player.pos.z * 10) / 10 },
+  yaw: Math.round(player.yaw*1000)/1000, joy:{x:joy.x,y:joy.y}, car: { x: Math.round(player.pos.x * 10) / 10, y: Math.round(player.pos.y * 10) / 10, z: Math.round(player.pos.z * 10) / 10 },
   deerCar: { x: Math.round(deer.pos.x * 10) / 10, z: Math.round(deer.pos.z * 10) / 10 },
   ball: { x: Math.round(ball.pos.x * 10) / 10, y: Math.round(ball.pos.y * 10) / 10, z: Math.round(ball.pos.z * 10) / 10 },
   padsUp: pads.filter(p => p.timer <= 0).length, padsTotal: pads.length,

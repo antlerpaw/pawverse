@@ -338,3 +338,5 @@ function frame(now){
   renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
+
+window.hybridState=()=>({started,over,dir:{...dir},head:body[0]?{...body[0]}:null});

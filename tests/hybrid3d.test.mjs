@@ -13,7 +13,7 @@ test('hybrid is real 3D with three.js WebGL and a perspective camera',()=>{
   assert.ok(e.includes('GridHelper'));
   assert.ok(e.includes('floorTexture'));
   assert.ok(!e.includes("getContext('2d')")||e.includes('CanvasTexture'));
-  assert.ok(html().includes('<script type="module" src="hybrid-3d.js"></script>'));
+  assert.ok(html().includes('<script type="module" src="hybrid-3d.js?v=joy2"></script>'));
   assert.ok(!html().includes('engine.js'));
 });
 
