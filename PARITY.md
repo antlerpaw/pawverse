@@ -201,3 +201,12 @@ pottery-kiln-yard, sheep-shearing-shed, watermill-sluice-gate,
 paper-mill-drying-loft, vineyard-cellar-barrels, 406 total, 234 new era,
 172 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm batch 26 2026-12-27 22:10: Snake +6 new mechanics (hc-011281 to
+hc-011286, pigmentstop, madderdips, gearmesh, reheatwindow, backsplice,
+saggarstack), 11,286 total, 259 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 26: level-crossing-keeper,
+fish-smokehouse-racks, sail-loft-canvas, ice-house-cold-store,
+lifeboat-station-launch, alpine-cheese-dairy, 406 total, 240 new era,
+166 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
