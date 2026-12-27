@@ -15,8 +15,9 @@ export const HYBRID_KINDS={
   'hc-010533':'pong', 'hc-010534':'maze', 'hc-010535':'falling', 'hc-010536':'chess', 'hc-010537':'dice', 'hc-010538':'taiko', 'hc-010539':'breakout', 'hc-010540':'sokoban', 'hc-010541':'mines', 'hc-010542':'pinball', 'hc-010543':'tower', 'hc-010544':'chess', 'hc-011052':'pong', 'hc-011053':'maze', 'hc-011054':'falling', 'hc-011055':'chess', 'hc-011056':'dice', 'hc-011057':'taiko', 'hc-011058':'breakout', 'hc-011059':'sokoban', 'hc-011060':'mines', 'hc-011061':'pinball', 'hc-011062':'tower', 'hc-011063':'chess', 'hc-011064':'pong', 'hc-011065':'maze', 'hc-011066':'falling', 'hc-011067':'chess', 'hc-011068':'dice', 'hc-011070':'taiko', 'hc-011071':'breakout', 'hc-011072':'sokoban', 'hc-011073':'mines', 'hc-011074':'pinball', 'hc-011075':'tower', 'hc-011076':'pong', 'hc-011077':'maze', 'hc-011078':'falling', 'hc-011079':'chess', 'hc-011080':'dice', 'hc-011082':'taiko', 'hc-011083':'breakout', 'hc-011084':'sokoban', 'hc-011085':'mines', 'hc-011086':'pinball', 'hc-011087':'tower',
   'hc-011088':'timeloop', 'hc-011089':'pocket', 'hc-011090':'joker', 'hc-011091':'possess', 'hc-011092':'bomb', 'hc-011093':'stretch', 'hc-011094':'audio', 'hc-011095':'deck', 'hc-011096':'bullet', 'hc-011097':'portalboss', 'hc-011098':'perspective', 'hc-011099':'impossible', 'hc-011100':'mathkey',
   'hc-011101':'slingshot', 'hc-011102':'sonar', 'hc-011103':'current', 'hc-011104':'escapement', 'hc-011105':'magnet', 'hc-011106':'vine', 'hc-011107':'floe', 'hc-011108':'pollinate', 'hc-011109':'beam', 'hc-011110':'switchyard', 'hc-011111':'vent', 'hc-011112':'shadow',
+  'hc-011113':'sluice', 'hc-011114':'constellation', 'hc-011115':'oven', 'hc-011116':'crevasse', 'hc-011117':'sorting', 'hc-011118':'pressure', 'hc-011119':'kite', 'hc-011120':'smoker', 'hc-011121':'canallock', 'hc-011122':'spotlight', 'hc-011123':'irrigation', 'hc-011124':'comet',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1528,11 +1529,274 @@ export function createHybrid3D(THREE,scene,arena=21){
       if(held>2&&st.cool<info.t){st.cool=info.t+8;held=0;
         award(st,events,3,'SHADOW FILLED THE RING')}};
     return st}
+  // ----- hourly batch 2026-12-27: twelve more new mechanics -----
+  function buildSluice(){
+    const st=modernBase('sluice','Tidepool Sluice','Open gates in tide order, then swim the pool ring');
+    add(cyl(4.6,5,0.5,0x0277bd),0,0.25,0);
+    const gates=[[-7,-6,0xef5350],[0,-8,0xffd166],[7,-6,0x69f0ae]].map(([x,z,c])=>{
+      add(box(3.4,3.6,0.7,0x546e7a),x,1.8,z);
+      const lamp=add(sph(0.55,c,{emissive:c,emissiveIntensity:0.3}),x,4.1,z);
+      ringAt(x,z+2.6,2,c);return{x,z:z+2.6,lamp}});
+    ringAt(0,2,2.6,0x4fc3f7);
+    let step=0,order=[0,1,2],last=-1,filled=-9;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      gates.forEach((g,i)=>{g.lamp.material.emissiveIntensity=
+        order[step]===i?2:0.3;g.lamp.scale.setScalar(order[step]===i?1.35:1)});
+      let on=-1;gates.forEach((g,i)=>{if(near(hw,g.x,g.z,2))on=i});
+      if(on>=0&&on!==last){
+        if(on===order[step]){step++;
+          events.push({type:'judge',label:'SLUICE GATE '+step+' OPEN'});
+          if(step===3){filled=info.t;step=0;
+            order=[order[1],order[2],order[0]]}}
+        else{step=0;events.push({type:'judge',label:'WRONG GATE - POOL DRAINED'})}}
+      last=on;
+      if(info.t-filled<5&&near(hw,0,2,2.6)&&st.cool<info.t){
+        st.cool=info.t+7;filled=-9;award(st,events,3,'TIDEPOOL FILLED AND SWUM')}};
+    return st}
+  function buildConstellation(){
+    const st=modernBase('constellation','Constellation Chart','Connect the lit stars in chart order');
+    add(sph(3.2,0x283593,{transparent:true,opacity:0.35,emissive:0x3949ab,emissiveIntensity:0.5}),0,5.4,-8);
+    const stars=[[-7,-4],[ -2,-7],[3,-5],[7,-1]].map(([x,z],i)=>{
+      const s=add(sph(0.62,0xfff9c4,{emissive:0xffd166,emissiveIntensity:0.6}),x,2.6,z);
+      add(cyl(0.12,0.18,2.6,0x90a4ae),x,1.3,z);ringAt(x,z,1.9,0xffd166);
+      return{x,z,s}});
+    ringAt(0,7,2.4,0xba68c8);
+    let step=0,start=0,last=-1,doneAt=-9;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const want=(start+step)%4;
+      stars.forEach((s,i)=>{const lit=i===want;
+        s.s.material.emissiveIntensity=lit?2.2:0.6;
+        s.s.scale.setScalar(lit?1.45:1)});
+      let on=-1;stars.forEach((s,i)=>{if(near(hw,s.x,s.z,1.9))on=i});
+      if(on>=0&&on!==last){
+        if(on===want){step++;
+          events.push({type:'judge',label:'STAR '+step+' CONNECTED'});
+          if(step===4){doneAt=info.t;step=0;start=(start+1)%4}}
+        else{step=0;events.push({type:'judge',label:'WRONG STAR - CHART RESET'})}}
+      last=on;
+      if(info.t-doneAt<5&&near(hw,0,7,2.4)&&st.cool<info.t){
+        st.cool=info.t+7;doneAt=-9;award(st,events,3,'CONSTELLATION DRAWN')}};
+    return st}
+  function buildOven(){
+    const st=modernBase('oven','Bakery Oven Temp','Charge in the hot ring, bank in the cool ring');
+    add(box(9,6,3,0x8d6e63),0,3,-8);
+    const mouth=add(box(5,3.4,0.6,0xff7043,{emissive:0xd84315,emissiveIntensity:1.2}),0,2.2,-6.4);
+    add(cyl(0.7,0.9,3.4,0x546e7a),3,7.4,-8);
+    ringAt(0,-4,2.6,0xff7043);ringAt(0,7,2.6,0x4fc3f7);
+    add(box(6,0.8,2.4,0xb08968),0,1.2,8.6);
+    for(let i=0;i<3;i++)add(sph(0.85,0xffcc80),-2+i*2,2,8.6);
+    let heat=0,hotAt=-9;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      mouth.material.emissiveIntensity=1+heat*0.8;
+      if(near(hw,0,-4,2.6)){heat=Math.min(1.4,heat+info.dt*0.55);hotAt=info.t;
+        if(heat>=1.4){heat=0;events.push({type:'judge',label:'OVERHEATED - LOAF BURNT'})}}
+      else if(heat>0&&info.t-hotAt>3.5){heat=0;
+        events.push({type:'judge',label:'HEAT LOST - CHARGE AGAIN'})}
+      if(heat>=0.7&&near(hw,0,7,2.6)&&st.cool<info.t){
+        st.cool=info.t+7;heat=0;award(st,events,3,'LOAF BANKED GOLDEN')}};
+    return st}
+  function buildCrevasse(){
+    const st=modernBase('crevasse','Crevasse Planks','Cross plank by plank, each sinks behind you');
+    add(box(3.2,0.4,20,0x0d2137),0,0.2,0);
+    add(box(7,1.2,20,0xe1f5fe),-6.4,0.6,0);add(box(7,1.2,20,0xe1f5fe),6.4,0.6,0);
+    const planks=[[-3.4,-6],[-1.2,-2],[1.2,2],[3.4,6]].map(([x,z])=>{
+      const m=add(box(3.6,0.5,2,0xb08968),x,1,z);
+      ringAt(x,z,1.8,0xffd166);return{x,z,m,sunk:-9}});
+    ringAt(7.6,6,2.2,0x69f0ae);add(cyl(0.16,0.22,4.4,0x90a4ae),7.6,2.2,8.4);
+    add(box(2,1.2,0.2,0xef5350),8.6,4,8.4);
+    let step=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      planks.forEach((p,i)=>{const sunk=info.t-p.sunk<4;
+        p.m.position.y=sunk?0.25:1;
+        p.m.material.emissive=new THREE.Color(i===step?0x8a6d00:0x000000)});
+      let on=-1;planks.forEach((p,i)=>{if(near(hw,p.x,p.z,1.8))on=i});
+      if(on>=0&&on!==last){
+        if(on===step){planks[on].sunk=info.t;step++;
+          events.push({type:'judge',label:'PLANK '+(on+1)+' CROSSED'})}
+        else if(on>step)events.push({type:'judge',label:'PLANK TOO FAR - CROSS IN ORDER'})}
+      last=on;
+      if(step===4&&near(hw,7.6,6,2.2)&&st.cool<info.t){
+        st.cool=info.t+8;step=0;award(st,events,3,'CREVASSE CROSSED')}};
+    return st}
+  function buildSorting(){
+    const st=modernBase('sorting','Parcel Sorting','Deliver yourself to the chute matching the lamp');
+    const chutes=[[-6,0xef5350],[0,0xffd166],[6,0x69f0ae]].map(([x,c])=>{
+      add(box(3.6,4.6,2.6,c,{emissive:c,emissiveIntensity:0.25}),x,2.3,-7.6);
+      add(box(2.4,1.6,0.4,0x263238),x,1.4,-6.2);
+      ringAt(x,-4,2.1,c);return{x,c}});
+    const lamp=add(sph(0.9,0xef5350,{emissive:0xef5350,emissiveIntensity:1.4}),0,5.6,-7.6);
+    add(box(4,2.6,4,0xb08968),0,1.3,6.4);ringAt(0,6.4,2.4,0xffffff);
+    let want=0,last=-1,sorted=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const cycle=7-Math.min(3,sorted);
+      want=Math.floor(info.t/cycle)%3;
+      lamp.material.color=new THREE.Color(chutes[want].c);
+      lamp.material.emissive=new THREE.Color(chutes[want].c);
+      let on=-1;chutes.forEach((c,i)=>{if(near(hw,c.x,-4,2.1))on=i});
+      if(on>=0&&on!==last&&st.cool<info.t){
+        if(on===want){sorted++;st.cool=info.t+3;
+          award(st,events,2,'PARCEL SORTED RIGHT')}
+        else{st.score-=1;st.cool=info.t+2;
+          events.push({type:'judge',label:'WRONG CHUTE -1'})}}
+      last=on};
+    return st}
+  function buildPressure(){
+    const st=modernBase('pressure','Pressure Valves','Alternate valves to balance, then the hatch');
+    add(cyl(3,3.4,2.2,0x546e7a),0,1.4,-7.6);
+    const hatch=add(torus(1.9,0.35,0xffd166,{emissive:0xff8f00,emissiveIntensity:0.7}),0,3.2,-6.2);
+    ringAt(0,-3.4,2.3,0xffd166);
+    const valves=[[-6.5,3,0xef5350],[6.5,3,0x42a5f5]].map(([x,z,c])=>{
+      add(cyl(0.35,0.45,2.6,0x90a4ae),x,1.3,z);
+      const wheel=add(torus(1.25,0.22,c,{emissive:c,emissiveIntensity:0.6}),x,3,z);
+      ringAt(x,z,2.1,c);return{x,z,wheel}});
+    let balance=0,lastValve=-1,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      valves.forEach((v,i)=>{v.wheel.rotation.z=info.t*(i? -1.4:1.4)});
+      hatch.rotation.z=balance*0.9;
+      let on=-1;valves.forEach((v,i)=>{if(near(hw,v.x,v.z,2.1))on=i});
+      if(on>=0&&on!==last){
+        if(on!==lastValve){balance=Math.min(4,balance+1);lastValve=on;
+          events.push({type:'judge',label:'PRESSURE '+balance+'/4'})}
+        else{balance=Math.max(0,balance-1);
+          events.push({type:'judge',label:'SAME VALVE - PRESSURE SLIPS'})}}
+      last=on;
+      if(balance>=4&&near(hw,0,-3.4,2.3)&&st.cool<info.t){
+        st.cool=info.t+8;balance=0;lastValve=-1;
+        award(st,events,3,'HATCH OPENED AT BALANCE')}};
+    return st}
+  function buildKite(){
+    const st=modernBase('kite','Kite Gusts','Claim ribbon rings only while the gust blows');
+    add(cyl(0.16,0.22,6.4,0x90a4ae),0,3.2,-8);
+    const flag=add(box(2.8,1.1,0.16,0xef5350,{emissive:0xb71c1c,emissiveIntensity:0.6}),1.5,5.8,-8);
+    const kites=[[-7,-3,0xff80ab],[0,2,0x4fc3f7],[7,-3,0xffd166]].map(([x,z,c])=>{
+      const k=add(box(2.4,3,0.18,c,{emissive:c,emissiveIntensity:0.45}),x,5.6,z);
+      k.rotation.z=0.7;ringAt(x,z+3,2.1,c);return{x,z:z+3,k,c}});
+    let last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const gust=Math.floor(info.t/6)%2===0;
+      const live=Math.floor(info.t/6)%3;
+      flag.rotation.y=gust?0.5:-0.5;flag.scale.x=gust?1.25:0.7;
+      kites.forEach((k,i)=>{k.k.position.y=5.6+Math.sin(info.t*2+i)*0.5;
+        k.k.material.emissiveIntensity=gust&&i===live?1.6:0.45});
+      let on=-1;kites.forEach((k,i)=>{if(near(hw,k.x,k.z,2.1))on=i});
+      if(on>=0&&on!==last){
+        if(gust&&on===live&&st.cool<info.t){st.cool=info.t+6;
+          award(st,events,2,'RIBBON CAUGHT ON THE GUST')}
+        else events.push({type:'judge',label:gust?'WRONG RIBBON FOR THIS GUST':'CALM AIR - WAIT FOR THE FLAG'})}
+      last=on};
+    return st}
+  function buildSmoker(){
+    const st=modernBase('smoker','Apiary Smoker','Puff the pads to calm the hive, take the honey');
+    for(let i=0;i<4;i++)add(sph(1.9-i*0.26,0xffca28,{emissive:0xff8f00,emissiveIntensity:0.35}),0,4.8-i*1.1,-8);
+    ringAt(0,-5,2.5,0xffd166);
+    const pads=[[-7,3],[0,7],[7,3]].map(([x,z])=>{
+      add(cyl(0.8,1,1.8,0x90a4ae),x,0.9,z);
+      const puff=add(sph(1,0xeceff1,{transparent:true,opacity:0.55}),x,2.6,z);
+      ringAt(x,z,2.1,0xb0bec5);return{x,z,puff}});
+    let calm=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      calm=Math.max(0,calm-info.dt*0.16);
+      pads.forEach((p,i)=>{p.puff.position.y=2.6+Math.sin(info.t*2.4+i*2)*0.35;
+        p.puff.scale.setScalar(1+calm*0.3)});
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,p.z,2.1))on=i});
+      if(on>=0&&on!==last){calm=Math.min(1,calm+0.45);
+        events.push({type:'judge',label:'SMOKE PUFF - HIVE CALMING'})}
+      last=on;
+      if(calm>0.65&&near(hw,0,-5,2.5)&&st.cool<info.t){
+        st.cool=info.t+8;calm=0;award(st,events,3,'HONEY TAKEN CALMLY')}};
+    return st}
+  function buildCanalLock(){
+    const st=modernBase('canallock','Canal Lock Level','Crank both pads to raise the water, board the boat');
+    add(box(9,0.5,15,0x1565c0),0,0.25,0);
+    add(box(1.2,4.4,15,0x8d6e63),-5.2,2.2,0);add(box(1.2,4.4,15,0x8d6e63),5.2,2.2,0);
+    const boat=new THREE.Group();group.add(boat);
+    add(box(3.6,1,6.4,0xef5350),0,0.6,0,boat);
+    add(box(2.4,1.6,2.6,0xfff3e0),0,1.8,-0.6,boat);
+    ringAt(0,0,2.6,0xffd166);
+    const cranks=[[-7.6,-5],[7.6,5]].map(([x,z])=>{
+      add(box(1.4,1.6,1.4,0x546e7a),x,0.8,z);
+      const arm=add(cyl(0.13,0.13,2.8,0xffd166),x,2.6,z);
+      ringAt(x,z,2.1,0xffd166);return{x,z,arm}});
+    let level=0,lastCrank=-1,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      boat.position.y=level*0.85+Math.sin(info.t*1.8)*0.08;
+      let on=-1;cranks.forEach((c,i)=>{if(near(hw,c.x,c.z,2.1))on=i});
+      if(on>=0&&on!==last){
+        if(on!==lastCrank){level=Math.min(4,level+1);lastCrank=on;
+          cranks[on].arm.rotation.z+=1.2;
+          events.push({type:'judge',label:'WATER LEVEL '+level+'/4'})}
+        else events.push({type:'judge',label:'OTHER CRANK - GATES BIND'})}
+      last=on;
+      if(level>=4&&near(hw,0,0,2.6)&&st.cool<info.t){
+        st.cool=info.t+8;level=0;lastCrank=-1;
+        award(st,events,3,'BOAT RAISED AND BOARDED')}};
+    return st}
+  function buildSpotlight(){
+    const st=modernBase('spotlight','Spotlight Marks','Hold inside the moving spotlight');
+    add(box(17,7,0.7,0x4a148c),0,3.5,-8.8);
+    for(let i=0;i<7;i++)add(box(1.1,7,0.4,0x6a1b9a),-8+i*2.7,3.5,-8.3);
+    add(cyl(0.3,0.45,3.4,0x37474f),0,1.7,8.6);
+    const lamp=add(sph(0.85,0xfff9c4,{emissive:0xffd166,emissiveIntensity:1.6}),0,3.9,8.6);
+    const spot=ringAt(0,0,2.7,0xfff9c4);
+    let held=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const sx=Math.sin(info.t*0.55)*5.6,sz=Math.cos(info.t*0.42)*4.2;
+      spot.position.x=sx;spot.position.z=sz;lamp.position.x=sx*0.4;
+      const inside=Math.hypot(hw.x-sx,hw.z-sz)<2.7;
+      held=inside?held+info.dt:Math.max(0,held-info.dt*1.6);
+      spot.scale.setScalar(1+Math.min(held,2.4)*0.1);
+      if(held>2.4&&st.cool<info.t){st.cool=info.t+8;held=0;
+        award(st,events,3,'APPLAUSE - MARK HELD')}};
+    return st}
+  function buildIrrigation(){
+    const st=modernBase('irrigation','Irrigation Channels','Route water pad to pad, then the bloom ring');
+    add(box(15,0.4,3,0x6d4c41),0,0.2,-7.6);
+    const beds=[-5,0,5].map(x=>{const m=add(sph(1.15,0x8d6e63),x,0.8,-7.6);
+      add(cyl(0.16,0.22,1.6,0x33691e),x,1.9,-7.6);return m});
+    const pads=[[-6.5,5,0x4fc3f7],[0,1,0x29b6f6],[6.5,-3,0x0288d1]].map(([x,z,c])=>{
+      add(cyl(1.5,1.8,0.9,c,{emissive:c,emissiveIntensity:0.4}),x,0.45,z);
+      ringAt(x,z,2.1,c);return{x,z}});
+    ringAt(0,-5.4,2.5,0x69f0ae);
+    let step=0,last=-1,flowAt=-9;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      beds.forEach((b,i)=>{b.material.color=new THREE.Color(
+        info.t-flowAt<5?0x66bb6a:0x8d6e63)});
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,p.z,2.1))on=i});
+      if(on>=0&&on!==last){
+        if(on===step){step++;
+          events.push({type:'judge',label:'CHANNEL '+step+' FLOWING'});
+          if(step===3){flowAt=info.t;step=0}}
+        else{step=0;events.push({type:'judge',label:'WRONG CHANNEL - FLOODED'})}}
+      last=on;
+      if(info.t-flowAt<5&&near(hw,0,-5.4,2.5)&&st.cool<info.t){
+        st.cool=info.t+7;flowAt=-9;award(st,events,3,'BEDS BLOOMING')}};
+    return st}
+  function buildComet(){
+    const st=modernBase('comet','Comet Stardust','Sweep three stardust orbs, then the nucleus');
+    const nucleus=add(sph(1.7,0xb3e5fc,{emissive:0x4fc3f7,emissiveIntensity:0.9}),0,3.4,-6);
+    ringAt(0,-6,2.5,0x4fc3f7);
+    const orbs=[0,1,2].map(i=>{
+      const m=add(sph(0.62,0xfff9c4,{emissive:0xffd166,emissiveIntensity:1.3}),0,1.4,0);
+      return{m,ph:i*Math.PI*2/3,got:false,x:0,z:0}});
+    let got=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      nucleus.rotation.y=info.t*1.6;
+      for(const o of orbs){const a=info.t*0.65+o.ph;
+        o.x=Math.cos(a)*6.4;o.z=-1+Math.sin(a)*5.2;
+        o.m.position.set(o.x,1.4+Math.sin(info.t*3+o.ph)*0.3,o.z);
+        o.m.visible=!o.got;
+        if(!o.got&&near(hw,o.x,o.z,1.7)){o.got=true;got++;
+          events.push({type:'judge',label:'STARDUST '+got+'/3'})}}
+      if(got>=3&&near(hw,0,-6,2.5)&&st.cool<info.t){
+        st.cool=info.t+8;got=0;orbs.forEach(o=>o.got=false);
+        award(st,events,3,'COMET TAIL BANKED')}};
+    return st}
+
 
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet};
   return{
     group,
     get state(){return state},

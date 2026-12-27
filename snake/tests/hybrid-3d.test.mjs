@@ -69,12 +69,14 @@ test('black engine replies with a legal move',()=>{
 
 test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
-    ['audio','beam','bomb','breakout','bullet','chess','current','deck','dice',
-     'escapement','falling','floe','impossible','joker','magnet','mathkey','maze',
-     'mines','perspective','pinball','pocket','pollinate','pong','portalboss',
-     'possess','shadow','slingshot','sokoban','sonar','stretch','switchyard',
-     'taiko','timeloop','tower','vent','vine']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,82);
+    ['audio','beam','bomb','breakout','bullet','canallock','chess','comet',
+     'constellation','crevasse','current','deck','dice','escapement','falling',
+     'floe','impossible','irrigation','joker','kite','magnet','mathkey','maze',
+     'mines','oven','perspective','pinball','pocket','pollinate','pong',
+     'portalboss','possess','pressure','shadow','slingshot','sluice','smoker',
+     'sokoban','sonar','sorting','spotlight','stretch','switchyard','taiko',
+     'timeloop','tower','vent','vine']);
+  assert.equal(Object.keys(HYBRID_KINDS).length,94);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -91,6 +93,11 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011105-snake-magnet-polarity-switch'),'magnet');
   assert.equal(kindOf('hc-011110-snake-subway-switchyard'),'switchyard');
   assert.equal(kindOf('hc-011112-snake-shadow-puppet-theatre'),'shadow');
+  // hourly batch 2026-12-27 later: twelve more new families, no variants
+  assert.equal(kindOf('hc-011113-snake-tidepool-sluice'),'sluice');
+  assert.equal(kindOf('hc-011118-snake-pressure-valves'),'pressure');
+  assert.equal(kindOf('hc-011121-snake-canal-lock-level'),'canallock');
+  assert.equal(kindOf('hc-011124-snake-comet-stardust'),'comet');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{

@@ -16,9 +16,9 @@ test('browse all modes is paginated at 24 per page', () => {
 
 test('new era handcrafted is a separate category', () => {
   assert.equal(NEW_ERA_LABEL, 'New era handcrafted');
-  assert.equal(NEW_ERA_IDS.length, 144);
+  assert.equal(NEW_ERA_IDS.length, 156);
   assert.ok(NEW_ERA_IDS.every(id => isNewEraMode(id) && PVJ_MODES.some(m => m.id === id)));
-  assert.ok(isNewEraMode('classic') && isNewEraMode('tiny-herd') && isNewEraMode('mountain-hut-soup') && isNewEraMode('fire-station-bell-drill') && !isNewEraMode('weather-station-anemometer'));
+  assert.ok(isNewEraMode('classic') && isNewEraMode('tiny-herd') && isNewEraMode('mountain-hut-soup') && isNewEraMode('fire-station-bell-drill') && isNewEraMode('weather-station-anemometer') && isNewEraMode('fire-lookout-smoke-watch') && !isNewEraMode('cinema-projection-booth'));
   assert.match(html, /value="new-era"/);
   assert.match(html, /NEW ERA/);
   assert.match(html, /value="all"/);
