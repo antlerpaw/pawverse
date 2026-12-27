@@ -225,6 +225,9 @@ fn draw_pad(gx: int, gy: int, cooldown: int, tick: int) -> void {
 }
 
 fn draw(tick: int) -> void {
+    scene_begin(tick);
+    scene_light(235);
+    scene_focus(ball_x, ball_y);
     fb_clear(142370);
     pitch();
     // Drifting cloud shade over the stadium pitch.
@@ -268,16 +271,20 @@ fn draw(tick: int) -> void {
     draw_cell(ai_x + 1, ai_y - 1, 16639626);
     draw_cell(ai_x, ai_y + 1, mix_color(11105359, 16777215, 1, 2));
     draw_cell(ai_x, ai_y, 11105359);
+    scene_entity(12, ai_x, ai_y, scene_dir(ball_x - ai_x, ball_y - ai_y), 0);
     // Player car: pink body, pale cabin, dark wheels.
     draw_cell(car_x, car_y - 1, 16622767);
     draw_cell(car_x - 1, car_y + 1, 5722958);
     draw_cell(car_x + 1, car_y + 1, 5722958);
     draw_cell(car_x, car_y, 15485081);
+    scene_entity(11, car_x, car_y, 1, boost);
     // Ball pulses white/yellow on top of everything.
     let ball_c: int = pal16(15);
     if (pulse(tick, 36) > 190) { ball_c = pal16(14); }
     draw_cell(ball_x, ball_y, ball_c);
+    scene_entity(13, ball_x, ball_y, 0, pulse(tick, 36));
     particles_draw();
+    scene_end();
 }
 
 fn frame(tick: int, key: int) -> int {

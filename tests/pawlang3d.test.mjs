@@ -29,14 +29,14 @@ test("cell sampling reads the center pixel, background cells stay flat", () => {
     "sampleCell reads the cell center pixel");
   assert.ok(host.includes("bgColor=color&0xffffff;fb.fill(bgColor)"),
     "fb_clear tracks the background color");
-  assert.ok(host.includes("if(color===bgColor||color===1005106)"), "background cells get no voxel");
-  assert.ok(host.includes("if(color===prevCell[i])continue"),
+  assert.ok(host.includes("color===bgColor||color===1005106||isEntity||accessory"), "background/entity cells get no voxel");
+  assert.ok(host.includes("if(color===prevCell[i]&&!isEntity&&!accessory)continue"),
     "only changed cells update their instance");
   assert.ok(host.includes("voxelHeight(color)"), "non-background cells extrude");
 });
 
 test("wasm loading and controls are preserved exactly", () => {
-  assert.ok(host.includes('fetch("wasm/"+name+".wasm?v=6")'), "loads committed wasm");
+  assert.ok(host.includes('fetch("wasm/"+name+".wasm?v=7")'), "loads committed wasm");
   assert.ok(host.includes("WebAssembly.instantiate"), "instantiates wasm");
   for (const m of ["snake", "puppygirl", "hybrid", "battle", "rocket"]) {
     assert.ok(host.includes(`data-app="${m}"`), m + " mode button");
@@ -91,5 +91,28 @@ test("every PawLang core yields a non-empty voxel scene via center sampling", as
     assert.ok(voxels >= 3, `${m}: ${voxels} voxel cells`);
     assert.ok(voxels < 220, `${m}: ground paint stays flat, board not filled (${voxels}/768)`);
     assert.ok(colors >= 2, `${m}: ${colors} distinct voxel colors`);
+  }
+});
+
+test("AAA scene layer: PawLang emits modeled entities, host builds assets", async () => {
+  for (const s of ["scene_entity","puppyModel","deerModel","snakeHeadModel","carModel",
+    "ACESFilmicToneMapping","syncEntities","ENTITY_POOL"])
+    assert.ok(host.includes(s), s);
+  const stdlib = readFileSync(new URL("../pawlang/stdlib.paw", import.meta.url), "utf8");
+  for (const s of ["scene_begin","scene_entity","scene_focus","scene_light","scene_shake","juice_squash"])
+    assert.ok(stdlib.includes(s), "stdlib " + s);
+  const want = {snake:[1,2,3],puppygirl:[4,5,6],hybrid:[1,2,5,6],battle:[7,8,10],rocket:[11,12,13]};
+  for (const [name,kinds] of Object.entries(want)) {
+    const env={print_i32:()=>{},print_str:()=>{},fb_pixel:()=>{},fb_clear:()=>{},
+      key_poll:()=>0,beep:()=>{},timer_now_s:()=>0,timer_ms:()=>0,rand_below:n=>67%n};
+    const {instance}=await WebAssembly.instantiate(
+      readFileSync(new URL(`../pawlang/wasm/${name}.wasm`,import.meta.url)),{env});
+    instance.exports.main();
+    for(let t=0;t<40;t++)instance.exports.frame(t,t===0?4:0);
+    const dv=new DataView(instance.exports.memory.buffer);
+    assert.equal(dv.getInt32(44000,true),1347175505,name+" scene magic");
+    const n=dv.getInt32(44004,true);assert.ok(n>=3,name+" entities "+n);
+    const got=new Set();for(let i=0;i<n;i++)got.add(dv.getInt32(44032+i*20,true));
+    for(const k of kinds)assert.ok(got.has(k),`${name} kind ${k} in ${[...got]}`);
   }
 });

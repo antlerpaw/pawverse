@@ -211,6 +211,9 @@ fn decor() -> void {
 }
 
 fn draw(tick: int) -> void {
+    scene_begin(tick);
+    scene_light(190);
+    scene_focus(px, py);
     fb_clear(274222);
     decor();
     // Cloud shade, then the storm: dark violet cells outside the
@@ -257,6 +260,7 @@ fn draw(tick: int) -> void {
             draw_cell(loot_x(i), loot_y(i),
                       mix_color(c, 16777215,
                                 pulse(tick + i * 7, 48), 510));
+            scene_entity(10, loot_x(i), loot_y(i), 0, loot_k(i));
         }
         i = i + 1;
     }
@@ -265,6 +269,7 @@ fn draw(tick: int) -> void {
     while (i < wall_n) {
         draw_cell(wall_x(i), wall_y(i),
                   mix_color(7877903, 11817737, i % 8, 7));
+        scene_entity(9, wall_x(i), wall_y(i), 0, i % 8);
         i = i + 1;
     }
     // Bots shade from deer brown to wounded red as hp drops.
@@ -274,6 +279,7 @@ fn draw(tick: int) -> void {
             draw_cell(bot_x(i), bot_y(i),
                       mix_color(11105359, 15680580,
                                 60 - paw_clamp(bot_hp(i), 0, 60), 60));
+            scene_entity(8, bot_x(i), bot_y(i), scene_dir(px - bot_x(i), py - bot_y(i)), bot_hp(i));
         }
         i = i + 1;
     }
@@ -285,6 +291,7 @@ fn draw(tick: int) -> void {
         draw_cell(px, py + 1, pal16(14));
     }
     draw_cell(px, py, 16361684);
+    scene_entity(7, px, py, 2, hp);
     if (alive == 0) { draw_cell(px, py, pal16(12)); }
     // Hp bar along the top row, red to pink gradient.
     i = 0;
@@ -297,6 +304,7 @@ fn draw(tick: int) -> void {
         i = i + 1;
     }
     particles_draw();
+    scene_end();
 }
 
 fn frame(tick: int, key: int) -> int {

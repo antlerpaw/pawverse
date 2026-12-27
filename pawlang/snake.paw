@@ -127,6 +127,9 @@ fn decor() -> void {
 }
 
 fn draw(tick: int) -> void {
+    scene_begin(tick);
+    scene_light(215);
+    scene_focus(head_x, head_y);
     fb_clear(339478);
     decor();
     // Drifting cloud shade over the meadow, 24 s cloud timer.
@@ -146,6 +149,7 @@ fn draw(tick: int) -> void {
     if (pulse(tick, 40) > 170) { apple_c = pal16(13); }
     draw_ground_cell(apple_x, apple_y - 1, mix_color(pal16(10), 339478, 1, 2));
     draw_cell(apple_x, apple_y, apple_c);
+    scene_entity(3, apple_x, apple_y, 0, pulse(tick, 40));
     // Body gradient: yellow head, pink through violet tail. Never
     // green on the green meadow (Jan: to nie snake).
     let i: int = length - 1;
@@ -155,6 +159,8 @@ fn draw(tick: int) -> void {
         if (i == 1) { c = 16361684; }
         if (i == 0) { c = 16777045; }
         draw_cell(seg_x(i), seg_y(i), c);
+        if (i == 0) { scene_entity(1, seg_x(i), seg_y(i), scene_dir(dir_x, dir_y), length); }
+        if (i > 0) { scene_entity(2, seg_x(i), seg_y(i), 0, i); }
         i = i - 1;
     }
     if (alive == 0) {
@@ -162,6 +168,7 @@ fn draw(tick: int) -> void {
                   pal16(15));
     }
     particles_draw();
+    scene_end();
 }
 
 fn frame(tick: int, key: int) -> int {

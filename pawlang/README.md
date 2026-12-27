@@ -67,3 +67,7 @@ node --test tests/pawlang.test.mjs
 - Hybrid and Snake wait for the first input, so a phone player
   cannot lose instantly before moving. Restart works in every mode.
 - Original assets only, hand-drawn cells, zero copied game art.
+
+AAA scene layer: games call stdlib.paw scene_entity() and the host
+renders modeled puppygirl/deer/snake/car/fighter assets with
+animation, ACES lighting, rim/fill lights and camera focus.

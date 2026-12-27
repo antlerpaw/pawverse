@@ -155,6 +155,9 @@ fn decor() -> void {
 }
 
 fn draw(tick: int) -> void {
+    scene_begin(tick);
+    scene_light(220);
+    scene_focus(head_x, head_y);
     fb_clear(1708085);
     decor();
     // Drifting cloud shade: dark meadow voxels sliding over the
@@ -174,6 +177,7 @@ fn draw(tick: int) -> void {
     let bone_c: int = pal16(15);
     if (pulse(tick, 40) > 170) { bone_c = pal16(14); }
     draw_cell(bone_x, bone_y, bone_c);
+    scene_entity(6, bone_x, bone_y, 0, pulse(tick, 40));
     if (tick % 40 < 8) {
         draw_cell(bone_x - 1, bone_y, pal16(14));
         draw_cell(bone_x + 1, bone_y, pal16(14));
@@ -183,6 +187,7 @@ fn draw(tick: int) -> void {
     let i: int = 0;
     while (i < deer_n) {
         draw_cell(deer_x(i), deer_y(i), 11105359);
+        scene_entity(5, deer_x(i), deer_y(i), scene_dir(head_x - deer_x(i), head_y - deer_y(i)), i);
         i = i + 1;
     }
     // Body gradient: pink head through violet to teal tail.
@@ -192,10 +197,13 @@ fn draw(tick: int) -> void {
         if (i > 6) { c = mix_color(10980346, 3100495, i - 6, 12); }
         if (i == 0) { c = 16361684; }
         draw_cell(seg_x(i), seg_y(i), c);
+        if (i == 0) { scene_entity(1, seg_x(i), seg_y(i), scene_dir(dir_x, dir_y), length); }
+        if (i > 0) { scene_entity(2, seg_x(i), seg_y(i), 0, i); }
         i = i - 1;
     }
     if (alive == 0) { draw_cell(head_x, head_y, pal16(12)); }
     particles_draw();
+    scene_end();
 }
 
 fn frame(tick: int, key: int) -> int {

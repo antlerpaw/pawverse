@@ -92,6 +92,9 @@ fn decor() -> void {
 }
 
 fn draw(tick: int) -> void {
+    scene_begin(tick);
+    scene_light(225);
+    scene_focus(pup_x, pup_y);
     fb_clear(5244708);
     decor();
     // Drifting cloud shade over the meadow, 24 s cloud timer.
@@ -116,25 +119,30 @@ fn draw(tick: int) -> void {
         draw_cell(bone_x, bone_y + 1, pal16(14));
     }
     draw_cell(bone_x, bone_y, bone_c);
+    scene_entity(6, bone_x, bone_y, 0, pulse(tick, 40));
     // Deer: brown body, tan antlers, cream muzzle cell below.
     draw_cell(deer_x - 1, deer_y - 1, 16639626);
     draw_cell(deer_x + 1, deer_y - 1, 16639626);
     draw_cell(deer_x, deer_y + 1, mix_color(11105359, 16777215, 1, 2));
     draw_cell(deer_x, deer_y, 11105359);
+    scene_entity(5, deer_x, deer_y, scene_dir(pup_x - deer_x, pup_y - deer_y), 0);
     // Puppygirl: pink body, darker ears, pale tail cell behind.
     draw_cell(pup_x - 1, pup_y - 1, 12458077);
     draw_cell(pup_x + 1, pup_y - 1, 12458077);
     draw_cell(pup_x, pup_y + 1, 16361684);
     draw_cell(pup_x, pup_y, 15485081);
+    scene_entity(4, pup_x, pup_y, 2, lives);
     // Life hearts pulse along the top row.
     let heart_c: int = pal16(12);
     if (pulse(tick, 50) > 170) { heart_c = pal16(13); }
     let i: int = 0;
     while (i < lives) {
         draw_cell(i, 0, heart_c);
+        scene_entity(15, i, 0, 0, i);
         i = i + 1;
     }
     particles_draw();
+    scene_end();
 }
 
 fn frame(tick: int, key: int) -> int {
