@@ -48,7 +48,7 @@ bez pay-to-win, bez prawdziwych pieniędzy. Najedź albo dotknij karty, żeby ob
 tylko przy udanym zakupie, a kupiona rzecz ląduje w szafce poniżej i da się założyć.</p>
 <p class="note" id="msg" role="status" aria-live="polite"></p>
 <p class="note" id="all-summary" role="status" aria-live="polite" style="font-weight:800"></p>
-<div class="progress"><div class="track" id="collection-bar" role="progressbar" aria-label="Postęp kolekcji sklepu" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1"><div class="fill" id="collection-fill" style="width:8%"></div></div><p class="note" id="collection-note" role="status" aria-live="polite" style="padding:6px 0 0;font-weight:800"></p></div>
+<div class="progress"><div class="track" id="collection-bar" role="progressbar" aria-label="Postęp kolekcji sklepu" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1"><div class="fill" id="collection-fill" style="width:8%"></div></div><p class="note" id="collection-note" role="status" aria-live="polite" style="padding:6px 0 0;font-weight:800"></p><p class="note" id="collection-stamps" role="status" aria-live="polite" style="padding:2px 0 0;font-weight:800"></p></div>
 <p class="note" id="coins-summary" role="status" aria-live="polite" style="font-weight:800"></p>
 <p class="note" id="wish-summary" role="status" aria-live="polite" style="font-weight:800"></p>
 <section class="daily" aria-label="Dzisiejsza rotacja"><h2>☀️ Dzisiejsza rotacja</h2>
@@ -295,6 +295,10 @@ function render(){
  document.getElementById('collection-fill').style.width=pct+'%';
  document.getElementById('collection-bar').setAttribute('aria-valuenow',owned.size);
  document.getElementById('collection-note').textContent='🌸 powolny pasek kolekcji: twoje '+owned.size+'/12 ('+pct+'%) · zostało '+left+' · pasek tylko czyta, nie kupuje i nie pogania, nic nie wygasa (PawLang shop_all_summary_owned_percent / shop_all_summary_remaining_count)';
+ const stamps=owned.size>=12?4:owned.size>=9?3:owned.size>=6?2:owned.size>=3?1:0;
+ const nextStamp=owned.size>=12?0:owned.size>=9?12:owned.size>=6?9:owned.size>=3?6:3;
+ const stampNames=['chmurka','sata andagi','jelenik','całe powolne popołudnie'];
+ document.getElementById('collection-stamps').textContent='🌸 pieczątki kolekcji: '+'●'.repeat(stamps)+'○'.repeat(4-stamps)+' '+stamps+'/4'+(stamps?' · ostatnia: '+stampNames[stamps-1]:'')+(nextStamp?' · następna przy '+nextStamp+'/12':' · karta pełna')+' · pieczątki tylko się cieszą, bez nagrody, bez kary, nic nie wygasa (PawLang shop_all_summary_stamp_count / shop_all_summary_next_stamp_at)';
  document.getElementById('coins-summary').textContent=coinsSummary()+' · podsumowanie monet tylko czyta, nie kupuje ani nie zdejmuje monet (PawLang shop_coins_summary_state)';
  document.getElementById('wish-summary').textContent=wishSummary()+' · podsumowanie pieczątek tylko czyta, nie kupuje, nie stawia pieczątki samo ani nie zdejmuje monet (PawLang shop_wish_summary_state)';
  const shown=SKINS.map((s,i)=>i).filter(i=>matchFilter(i)&&matchSearch(i)).sort((a,b)=>sortKey(a)-sortKey(b)||a-b);

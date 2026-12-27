@@ -730,3 +730,18 @@ test('shop collection progress bar: PawLang percent/remaining, bar only reads', 
   assert.deepEqual([pct(1),left(1),pct(6),left(6),pct(12),left(12)],
     [8,11,50,6,100,0],'starter 8%, half 50%, whole 100%');
 });
+
+test('shop collection stamps: PawLang stamp count/next, card only celebrates', () => {
+  for (const fn of ['shop_all_summary_stamp_count',
+    'shop_all_summary_next_stamp_at'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="collection-stamps"'), 'stamp card under bar');
+  assert.ok(page.includes('pieczątki kolekcji'));
+  assert.ok(page.includes('sata andagi'), 'cute slow stamp name');
+  assert.ok(page.includes('pieczątki tylko się cieszą, bez nagrody, bez kary'));
+  const stamps=n=>n>=12?4:n>=9?3:n>=6?2:n>=3?1:0;
+  const next=n=>n>=12?0:n>=9?12:n>=6?9:n>=3?6:3;
+  assert.deepEqual([stamps(1),next(1),stamps(3),next(3),stamps(6),
+    next(6),stamps(9),next(9),stamps(12),next(12)],
+    [0,3,1,6,2,9,3,12,4,0],'stamps at 3/6/9/12, full card has no next');
+});
