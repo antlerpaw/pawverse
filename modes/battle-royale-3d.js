@@ -135,6 +135,31 @@ function crystal(x,z,s=1,c=0xffffff){const g=new THREE.Group();g.position.set(x,
   colliders.push({x,z,r:1.6*s});harvestables.push({x,z,hp:500,maxHp:500,mesh:g,kind:'salt',mat:'brick',yield:8});return g}
 function lamp(x,z,c=0xffd166){cyl(island,x,2.2,z,.12,.16,4.4,0x334155,8);ball(island,x,4.7,z,.42,c);colliders.push({x,z,r:.4})}
 function fenceRun(x,z,n,ry,c=0x8a5a2b){for(let i=0;i<n;i++){const px=x+Math.cos(ry)*i*2.2,pz=z-Math.sin(ry)*i*2.2;box(island,px,.8,pz,.22,1.6,.22,c);if(i<n-1)box(island,px+Math.cos(ry)*1.1,1.15,pz-Math.sin(ry)*1.1,2.3,.16,.14,c,ry)}}
+// Large POI variants (docs/FORTNITE-POI-CHAPTERS.md): multi-storey tower block
+// with lit windows + roof loot pad, shop unit with awning/sign, street slab.
+function towerBlock(x,z,floors,w,d,c,accent){
+  const h=floors*3.1;box(island,x,h/2,z,w,h,d,c);
+  for(let f=0;f<floors;f++)for(let i=-1;i<=1;i++){
+    box(island,x+i*w*.3,1.7+f*3.1,z+d/2+.06,1.3,1.5,.12,(f+i)%3?0xbfefff:0xffe9a8);
+    box(island,x+i*w*.3,1.7+f*3.1,z-d/2-.06,1.3,1.5,.12,0xbfefff);}
+  box(island,x,h+.35,z,w+1,.7,d+1,accent);box(island,x,1.6,z+d/2+.1,2,3.2,.2,0x3b2a1a);
+  colliders.push({x,z,r:Math.max(w,d)*.62});return h;
+}
+function clockTower(x,z){const h=towerBlock(x,z,6,6.5,6.5,0xe7d4ff,0x7c3aed);
+  const face=cyl(island,x,h-1.6,z+3.35,1.9,1.9,.25,0xffffff,24);face.rotation.x=Math.PI/2;
+  box(island,x,h-1.6,z+3.55,.18,1.5,.1,0x111827);const hand=box(island,x+.55,h-1.95,z+3.55,1.2,.18,.1,0x111827);
+  const spire=new THREE.Mesh(new THREE.ConeGeometry(4.6,4.5,4),mat(0xec4899));spire.position.set(x,h+2.9,z);spire.rotation.y=Math.PI/4;spire.castShadow=true;island.add(spire);return h}
+function shopUnit(x,z,ry,c,accent){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
+  box(g,0,2.6,0,8,5.2,6,c);box(g,0,5.6,0,8.8,.8,6.8,accent);
+  box(g,0,2,3.05,5.6,3.2,.15,0xbfefff);box(g,0,4.35,3.35,7.6,.25,1.6,accent).rotation.x=.35;
+  box(g,0,6.35,3.1,6.4,1.1,.3,0xffffff);ball(g,0,6.35,3.35,.45,accent);
+  colliders.push({x,z,r:4.6});return g}
+function street(x,z,w,d,ry=0){box(island,x,.06,z,w,.12,d,0x475569,ry);
+  const n=Math.floor(Math.max(w,d)/4);for(let i=0;i<n;i++){const t=-Math.max(w,d)/2+2+i*4;
+    box(island,x+(w>=d?t*Math.cos(ry):0),.14,z+(w>=d?-t*Math.sin(ry):t),w>=d?2:.35,.05,w>=d?.35:2,0xfacc15,ry)}}
+function garage(x,z,ry,c){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
+  box(g,0,1.7,0,5.5,3.4,5,c);box(g,0,3.7,0,6.2,.5,5.7,0x64748b);box(g,0,1.5,2.55,4.2,3,.15,0x94a3b8);
+  colliders.push({x,z,r:3.4});return g}
 // KOPALNIA SOLI: terraced salt benches, brine pools, tunnel mouth, rails+cart, headframe.
 poi('Kopalnia Soli',-104,-78,30,5,'#f9a8d4',(x,z)=>{
   for(let i=0;i<5;i++){const t=cyl(island,x,0.5+i*.85,z,26-i*3.6,27-i*3.6,1.1,i%2?0xfdf2f8:0xfbcfe8,36);t.receiveShadow=true}
@@ -159,17 +184,65 @@ poi('Kopalnia Soli',-104,-78,30,5,'#f9a8d4',(x,z)=>{
   cyl(island,x+16,6,z+2,.06,.06,11,0x111827,6);box(island,x+16,.9,z+2,2.4,1.8,2.4,0xf59e0b);
   colliders.push({x:x+16,z:z+2,r:3.4});lamp(x-8,z+18,0xf9a8d4);lamp(x+9,z+16,0xf9a8d4);lamp(x,z+24,0x67e8f9);
 });
-poi('Łapkowe Miasto',-30,-28,26,5,'#f59e0b',(x,z)=>{house(x-13,z-9,.2,0xfde68a,0xb45309);house(x+12,z-11,-.3,0xfbcfe8,0x9d174d);house(x-11,z+12,-.15,0xbfdbfe,0x1d4ed8);house(x+13,z+11,.35,0xbbf7d0,0x166534);cyl(island,x,2.6,z,3.4,3.8,.5,0x94a3b8,20);ball(island,x,3.6,z,1.15,0xec4899);lamp(x-7,z);lamp(x+7,z);lamp(x,z-7);lamp(x,z+7)});
+// ŁAPKOWE MIASTO large: Pleasant Park suburb (7 houses, pitch, garages, streets)
+// + Tilted-style Krzywe Wieże towers and clock tower, most loot on the map.
+poi('Łapkowe Miasto',-30,-28,34,8,'#f59e0b',(x,z)=>{
+  street(x,z,64,7);street(x,z,7,58);
+  house(x-24,z-14,.1,0xfde68a,0xb45309);house(x-13,z-15,-.08,0xfbcfe8,0x9d174d);house(x+16,z-15,.12,0xbfdbfe,0x1d4ed8);house(x+26,z-13,-.15,0xbbf7d0,0x166534);
+  house(x-25,z+15,Math.PI+.1,0xfff0b8,0xd97706);house(x+24,z+16,Math.PI-.12,0xe7d4ff,0x7c3aed);house(x-8,z+24,Math.PI,0xcffafe,0x0e7490);
+  garage(x-18,z-8,0,0xfca5a5);garage(x+21,z-8,0,0x93c5fd);garage(x+18,z+10,Math.PI,0xfde68a);
+  // football pitch with goals (Pleasant Park pattern)
+  box(island,x-16,.08,z+13,20,.16,12,0x3da653);box(island,x-16,.17,z+13,.4,.06,12,0xffffff);
+  const ring=cyl(island,x-16,.18,z+13,3,3,.06,0xffffff,28);ring.material=mat(0xffffff);
+  for(const gx of[-25.5,-6.5]){box(island,gx,1.5,z+10,.25,3,.25,0xffffff);box(island,gx,1.5,z+16,.25,3,.25,0xffffff);box(island,gx,3,z+13,.25,.25,6.2,0xffffff)}
+  // Krzywe Wieże: 4-6 floor towers + clock tower, streets between
+  towerBlock(x+8,z+12,5,9,9,0xfde68a,0xb45309);towerBlock(x+19,z+22,4,8,8,0xfbcfe8,0x9d174d);
+  towerBlock(x-2,z-22,4,8.5,8.5,0xbfdbfe,0x1d4ed8);clockTower(x+7,z-21);
+  cyl(island,x,2.6,z,3.4,3.8,.5,0x94a3b8,20);ball(island,x,3.6,z,1.15,0xec4899);
+  for(const [dx,dz] of [[-28,0],[28,0],[0,-26],[0,26],[-14,-6],[14,6]])lamp(x+dx,z+dz);
+  for(let i=0;i<8;i++)tree(x-30+i*8.5,z+(i%2?20:-20),1);
+});
 poi('Różowa Wieża',0,48,20,4,'#ec4899',(x,z)=>{for(let i=0;i<8;i++){const a=i/8*Math.PI*2;tree(x+Math.cos(a)*13,z+Math.sin(a)*13,1.15)}fenceRun(x-13,z+13,12,0,0xec4899);lamp(x-6,z+8,0xf9a8d4);lamp(x+6,z+8,0xf9a8d4)});
-poi('Port Kontenerów',112,52,26,5,'#38bdf8',(x,z)=>{container(x-9,z-12,.15,0x7c3aed);container(x+8,z-10,-.2,0x16a34a);container(x-4,z+13,.5,0xdc2626);const crane=new THREE.Group();crane.position.set(x,0,z);island.add(crane);for(const sx of[-6,6])box(crane,sx,9,0,.8,18,.8,0xf59e0b);box(crane,0,18.4,0,17,.9,.9,0xf59e0b);cyl(crane,3,13.5,0,.06,.06,9,0x111827,6);box(crane,3,8.6,0,5.5,2.4,2.6,0x0ea5e9);colliders.push({x,z,r:5});lamp(x-12,z+6,0x7dd3fc);lamp(x+12,z+6,0x7dd3fc)});
+poi('Port Kontenerów',112,52,32,7,'#38bdf8',(x,z)=>{
+  street(x,z+16,58,7);
+  for(let i=0;i<6;i++)container(x-22+i*8.5,z-16,(i%3-1)*.12,[0x7c3aed,0x16a34a,0xdc2626,0x0ea5e9,0xf59e0b,0xec4899][i]);
+  for(let i=0;i<4;i++){const cx=x-16+i*10;container(cx,z-9.5,.05,0x334155);box(island,cx,4.6,z-9.5,7,3,2.6,[0xfacc15,0x22c55e,0x38bdf8,0xf97316][i])}
+  // warehouses with big doors (Dirty Docks / Seaport pattern)
+  for(const [dx,c] of [[-18,0x94a3b8],[14,0xb6c2d2]]){box(island,x+dx,4.5,z+6,16,9,11,c);box(island,x+dx,9.6,z+6,17.4,1.2,12.4,0x475569);
+    box(island,x+dx,3,z+11.6,7,6,.3,0x1e293b);for(let i=0;i<4;i++)box(island,x+dx-6+i*4,7.4,z+11.6,2.4,1.6,.2,0xbfefff);
+    colliders.push({x:x+dx,z:z+6,r:8})}
+  const crane=new THREE.Group();crane.position.set(x,0,z-2);island.add(crane);
+  for(const sx of[-6,6])box(crane,sx,9,0,.8,18,.8,0xf59e0b);box(crane,0,18.4,0,17,.9,.9,0xf59e0b);
+  cyl(crane,3,13.5,0,.06,.06,9,0x111827,6);box(crane,3,8.6,0,5.5,2.4,2.6,0x0ea5e9);colliders.push({x,z:z-2,r:5});
+  lamp(x-26,z+10,0x7dd3fc);lamp(x+26,z+10,0x7dd3fc);lamp(x,z+22,0x7dd3fc)});
 poi('Farma Kości',-96,74,26,4,'#a3e635',(x,z)=>{house(x-10,z-8,.4,0xfef3c7,0x92400e);box(island,x+11,4,z-9,10,8,9,0xb91c1c);const br=box(island,x+11,9.2,z-9,11.4,.6,10.4,0x7f1d1d);box(island,x+11,3,z-4.4,4.5,6,.3,0x451a03);colliders.push({x:x+11,z:z-9,r:6});for(let i=0;i<6;i++){box(island,x-14+i*5,.35,z+9,4.2,.5,7,i%2?0xfacc15:0x84cc16)}for(let i=0;i<8;i++)ball(island,x+rand(-15,15),.55,z+rand(2,16),.75,0xffffff,1.6,.55,.7);fenceRun(x-16,z+18,15,0);fenceRun(x-16,z-16,15,0)});
 poi('Las Szyszek',-118,8,26,3,'#22c55e',(x,z)=>{for(let i=0;i<26;i++)tree(x+rand(-20,20),z+rand(-20,20),rand(.9,1.8));for(let i=0;i<10;i++)ball(island,x+rand(-18,18),.5,z+rand(-18,18),.8,0x92400e,.8,1.25,.8)});
-poi('Jezioro Mgły',62,-104,28,4,'#67e8f9',(x,z)=>{const lake=cyl(island,x,.18,z,19,19,.35,0x38bdf8,40);lake.material.roughness=.12;cyl(island,x,.5,z,6,7,.7,0x65b957,24);tree(x,z,1.5);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;ball(island,x+Math.cos(a)*20,.5,z+Math.sin(a)*20,rand(1,2),0x94a3b8)}lamp(x-16,z+12,0xa5f3fc);lamp(x+16,z+12,0xa5f3fc)});
+poi('Jezioro Mgły',62,-104,30,6,'#67e8f9',(x,z)=>{
+  const lake=cyl(island,x,.18,z,21,21,.35,0x38bdf8,40);lake.material.roughness=.12;
+  cyl(island,x,.5,z,8,9,.8,0x65b957,26);house(x,z,0.4,0xfff7ed,0x0e7490);tree(x+6,z+5,1.4);tree(x-6,z-5,1.2);
+  // pier from shore to island house (Loot Lake pattern)
+  for(let i=0;i<6;i++)box(island,x,.45,z+9+i*2.4,3,.25,2.4,0x8a5a2b);
+  for(const [dx,dz] of [[-17,13],[17,13],[-19,-9],[19,-9]])house(x+dx,z+dz,dx<0?.5:-.5,0xe0f2fe,0x0369a1);
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;ball(island,x+Math.cos(a)*22,.5,z+Math.sin(a)*22,rand(1,2),0x94a3b8)}
+  lamp(x-16,z+16,0xa5f3fc);lamp(x+16,z+16,0xa5f3fc)});
 poi('Zamek Kintsugi',88,-52,26,5,'#facc15',(x,z)=>{for(const [dx,dz] of [[-11,-11],[11,-11],[-11,11],[11,11]]){cyl(island,x+dx,7,z+dz,3.2,3.8,14,0xe7e5e4,12);const roof=new THREE.Mesh(new THREE.ConeGeometry(4.4,5,12),mat(0x7c3aed));roof.position.set(x+dx,16.5,z+dz);roof.castShadow=true;island.add(roof);colliders.push({x:x+dx,z:z+dz,r:3.8})}box(island,x,5,z-11,19,10,3,0xd6d3d1);box(island,x,5,z+11,19,10,3,0xd6d3d1);box(island,x-11,5,z,3,10,19,0xe7e5e4);box(island,x+11,5,z,3,10,19,0xe7e5e4);for(let i=0;i<7;i++)box(island,x-9+i*3,10.8,z-11,1.6,1.8,3.2,0xf59e0b);box(island,x,3.4,z-12.7,5,6.8,.5,0x451a03);ball(island,x,12.5,z,2,0xfacc15);colliders.push({x,z:z-11,r:6},{x,z:z+11,r:6})});
 poi('Stacja Balonowa',-58,-112,24,4,'#f472b6',(x,z)=>{cyl(island,x,.6,z,13,14,1.2,0x64748b,32);for(let i=0;i<3;i++){const bx=x-11+i*11;ball(island,bx,8.5,z-6,3.6,[0xec4899,0x38bdf8,0xf59e0b][i],1,1.12,1);box(island,bx,3.6,z-6,3,2,3.6,0x8a5a2b);colliders.push({x:bx,z:z-6,r:2.4})}house(x,z+12,0,0xfbcfe8,0x9d174d);lamp(x-12,z+8,0xf9a8d4);lamp(x+12,z+8,0xf9a8d4)});
 poi('Plaża Muszelek',118,-18,24,3,'#fda4af',(x,z)=>{for(let i=0;i<9;i++){const ux=x+rand(-16,16),uz=z+rand(-14,14);cyl(island,ux,1.7,uz,.09,.12,3.4,0xffffff,8);const um=new THREE.Mesh(new THREE.ConeGeometry(2.6,1.1,12),mat([0xec4899,0x38bdf8,0xf59e0b][i%3]));um.position.set(ux,3.7,uz);um.castShadow=true;island.add(um);box(island,ux+.8,.18,uz+1.6,3.4,.22,1.7,[0xfbcfe8,0xbae6fd,0xfde68a][i%3],rand(0,3))}for(let i=0;i<14;i++)ball(island,x+rand(-18,18),.3,z+rand(-16,16),.55,0xfff7ed,1.3,.5,1)});
 poi('Wzgórze Jeleni',-38,112,26,4,'#fb923c',(x,z)=>{for(let i=0;i<5;i++)ball(island,x+rand(-14,14),-1.5,z+rand(-12,12),rand(8,13),0x65b957,1,.42,1);for(let i=0;i<7;i++){const dx=x+rand(-15,15),dz=z+rand(-13,13);ball(island,dx,2.1,dz,1.25,0xa9744f,1.35,.85,.8);ball(island,dx+1.7,3,dz,.62,0xb98a5e);for(const s of[-1,1]){const a=cyl(island,dx+1.7+s*.25,4.1,dz+s*.3,.05,.08,1.5,0xe8d8b0,6);a.rotation.z=-.4;a.rotation.x=s*.35}colliders.push({x:dx,z:dz,r:1.4})}for(let i=0;i<12;i++)tree(x+rand(-19,19),z+rand(-17,17),rand(.8,1.3))});
-poi('Rynek Paw',34,34,24,5,'#a78bfa',(x,z)=>{for(let i=0;i<8;i++){const a=i/8*Math.PI*2,sx=x+Math.cos(a)*13,sz=z+Math.sin(a)*13;box(island,sx,1.4,sz,4.6,2.8,3.4,[0xec4899,0x38bdf8,0xf59e0b,0x22c55e][i%4],-a);const aw=box(island,sx,3.4,sz,5.4,.35,4.2,0xffffff,-a);colliders.push({x:sx,z:sz,r:2.8})}cyl(island,x,2.2,z,3,3.6,.6,0x38bdf8,22);ball(island,x,4.6,z,1.3,0xf472b6);lamp(x-8,z-8,0xc4b5fd);lamp(x+8,z+8,0xc4b5fd)});
+// RYNEK PAW large: Retail Row shop row + parking + market stalls.
+poi('Rynek Paw',34,34,30,7,'#a78bfa',(x,z)=>{
+  street(x,z+8,56,8);
+  shopUnit(x-21,z-8,0,0xfbcfe8,0xec4899);shopUnit(x-10.5,z-8,0,0xbfdbfe,0x2563eb);
+  shopUnit(x,z-8,0,0xfde68a,0xf59e0b);shopUnit(x+10.5,z-8,0,0xbbf7d0,0x16a34a);shopUnit(x+21,z-8,0,0xe7d4ff,0x7c3aed);
+  // parking lot with paw-cars
+  box(island,x,.05,z+19,44,.1,13,0x64748b);
+  for(let i=0;i<7;i++)box(island,x-18+i*6,.13,z+19,.35,.05,11,0xffffff);
+  metalProp(x-15,z+19,0);metalProp(x-3,z+19,.15);metalProp(x+9,z+19,-.1);metalProp(x+18,z+19,0);
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2,sx=x+Math.cos(a)*14,sz=z+2+Math.sin(a)*5;
+    box(island,sx,1.4,sz,4.6,2.8,3.4,[0xec4899,0x38bdf8,0xf59e0b,0x22c55e][i%4],-a);
+    box(island,sx,3.4,sz,5.4,.35,4.2,0xffffff,-a);colliders.push({x:sx,z:sz,r:2.8})}
+  cyl(island,x,2.2,z+2,3,3.6,.6,0x38bdf8,22);ball(island,x,4.6,z+2,1.3,0xf472b6);
+  lamp(x-24,z+8,0xc4b5fd);lamp(x+24,z+8,0xc4b5fd);lamp(x,z-16,0xc4b5fd)});
 poi('Elektrownia Aura',104,108,24,4,'#c084fc',(x,z)=>{for(let i=0;i<3;i++){const tx=x-12+i*12;cyl(island,tx,8,z-6,3.4,4.2,16,0xcbd5e1,18);ball(island,tx,17.2,z-6,2.2,0xa855f7);colliders.push({x:tx,z:z-6,r:4.2})}for(let i=0;i<6;i++){box(island,x-15+i*6,2.4,z+10,3.6,4.8,3,0x334155);ball(island,x-15+i*6,5.4,z+10,.8,0xe879f9)}lamp(x,z+16,0xe879f9)});
 poi('Lodowa Grota',-8,-128,24,4,'#bae6fd',(x,z)=>{for(let i=0;i<16;i++)crystal(x+rand(-18,18),z+rand(-15,15),rand(1,2.1),0xe0f2fe);box(island,x,5,z-16,20,10,6,0xe0f2fe);box(island,x,3.6,z-12.6,8,7.2,1.2,0x082f49);const arch=cyl(island,x,7,z-12.4,4.2,4.2,1,0x0c4a6e,20);arch.rotation.x=Math.PI/2;colliders.push({x,z:z-16,r:7});const ice=cyl(island,x+8,.25,z+9,9,9,.4,0xa5f3fc,30);ice.material.roughness=.1});
 poi('Świątynia Kości',52,118,24,4,'#fde68a',(x,z)=>{for(let i=0;i<6;i++){const px=x-12.5+i*5;cyl(island,px,5,z-8,1,1.2,10,0xfef3c7,12);cyl(island,px,5,z+8,1,1.2,10,0xfef3c7,12);colliders.push({x:px,z:z-8,r:1.2},{x:px,z:z+8,r:1.2})}box(island,x,11,z,30,1.6,20,0xf59e0b);const ped=new THREE.Mesh(new THREE.ConeGeometry(16,5,4),mat(0xb45309));ped.position.set(x,14.2,z);ped.rotation.y=Math.PI/4;ped.scale.z=.62;ped.castShadow=true;island.add(ped);ball(island,x,3.2,z,2.1,0xffffff,1.5,.8,1);lamp(x-10,z,0xfde68a);lamp(x+10,z,0xfde68a)});
@@ -222,7 +295,7 @@ const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0
 const weapon=()=>player.weapons[player.wi];
 const _lo=window.PawLocker?PawLocker.colors():{};const _load=window.PawLocker?PawLocker.loadout():{};
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,_hex(_lo.trail,0xec4899),1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
-player.mesh.position.copy(player.pos);
+player.mesh.position.copy(player.pos); // crouching declared later (mobile HUD), no TDZ here
 // Cosmetics in-scene: wrap recolors blaster, pickaxe on back, trail ribbon.
 try{const _gun=player.mesh.userData.parts.gun;_gun.children.forEach(m=>{if(m.material)m.material=mat(_hex(_lo.wrap,0xec4899))});
 const _pick=new THREE.Group();_pick.position.set(-.2,.1,-.5);_pick.rotation.z=.7;player.mesh.userData.parts.bones.chest.add(_pick);
@@ -774,5 +847,11 @@ if(new URLSearchParams(location.search).get('demo')==='br'){
   const w=builds[1];w.hp=w.maxHp*.4;w.tiles[4]=false;w.tiles[7]=false;applyEdit(w);builds.forEach(b=>{b.buildT=b.buildDur;b.mesh.scale.y=1;b.hp=Math.max(b.hp,b.maxHp*.4)});builds[0].hp=builds[0].maxHp;
   const sd=spawnSupplyDrop(-104,-52);sd.pos.y=11;sd.mesh.position.copy(sd.pos);bus.visible=false;banner('KOPALNIA SOLI',3000);$('prompt').textContent='BUILD hold=turbo · PICK hold=harvest';updateHUD();
 }
+// Playtest demo: ?demo=poi-<slug> lands at a large POI (lapkowe/rynek/port/jezioro).
+{const d=new URLSearchParams(location.search).get('demo')||'';
+ const spots={'poi-lapkowe':[-30,-4,Math.PI,'ŁAPKOWE MIASTO'],'poi-rynek':[34,66,Math.PI,'RYNEK PAW'],
+  'poi-port':[112,88,Math.PI,'PORT KONTENERÓW'],'poi-jezioro':[62,-66,Math.PI,'JEZIORO MGŁY']};
+ if(spots[d]){const [sx,sz,syaw,label]=spots[d];player.phase='ground';player.pos.set(sx,0,sz);yaw=syaw;
+  bus.visible=false;banner(label,4000);updateHUD();}}
 // Test hooks (also useful for DAO playtests).
 window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape};

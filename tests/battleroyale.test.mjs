@@ -50,3 +50,8 @@ test('BR irregular island coastline biomes rivers not circle',()=>{
  const m=js.match(/COAST=\[([\d,]+)\]/);const r=m[1].split(',').map(Number);
  assert.ok(r.length>=20&&Math.max(...r)-Math.min(...r)>=40,'coast varies bays/peninsulas');
 });
+test('BR large POI variants + chapters research doc',()=>{
+ for(const k of['towerBlock','clockTower','shopUnit','street(','garage(','Krzywe Wieże','football pitch','warehouses with big doors','pier from shore','Retail Row shop row','poi-lapkowe','poi-rynek'])assert.ok(js.includes(k),k);
+ const doc=fs.readFileSync(new URL('../docs/FORTNITE-POI-CHAPTERS.md',import.meta.url),'utf8');
+ for(const k of['Athena','Apollo','Artemis','Asteria','Helios','Oninoshima','Pleasant Park','Tilted Towers','Salty Springs','Reload','Blitz','irregular','Łapkowe Przedmieście','Krzywe Wieże'])assert.ok(doc.includes(k),k);
+});
