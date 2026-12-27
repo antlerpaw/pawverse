@@ -727,6 +727,40 @@ fn shop_equip_say_confirm(state: int) -> void {
     if (state == 4) { say("not yours yet, buy first, preview free"); }
 }
 
+// Buy slow confirm (Osaka): before tapping Kup, say plainly what
+// happens. Affordable: exactly the price leaves, the rest stays,
+// the thing lands in the locker and equipping later is separate
+// and free. Owned never buys twice, pass takes no coins, missing
+// takes nothing. Confirm note only reads: never buys, equips,
+// stamps or moves coins.
+// State: 0 no such skin, 1 yours, no second buy, 2 pass tier 10,
+//        3 affordable, confirm price, 4 missing, nothing taken.
+fn shop_buy_confirm_state(i: int, coins: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 2; }
+    if (shop_missing_coins(coins, i) > 0) { return 4; }
+    return 3;
+}
+
+// Coins left if bought; unchanged unless state 3.
+fn shop_buy_confirm_after(i: int, coins: int, mask: int) -> int {
+    return shop_coins_after_buy(coins, mask, i);
+}
+
+// Still missing before any buy; 0 when affordable, owned or pass.
+fn shop_buy_confirm_missing(i: int, coins: int, mask: int) -> int {
+    if (shop_buy_confirm_state(i, coins, mask) != 4) { return 0; }
+    return shop_missing_coins(coins, i);
+}
+
+fn shop_buy_say_confirm(state: int) -> void {
+    if (state == 1) { say("yours already, no second buy"); }
+    if (state == 2) { say("pass tier 10, no PawCoins taken"); }
+    if (state == 3) { say("confirm price, lands in locker, equip free later"); }
+    if (state == 4) { say("missing PawCoins, nothing taken, preview free"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
