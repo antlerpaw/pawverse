@@ -20,3 +20,11 @@ PL counts refreshed, and `README.sz.md` cipher versions added beside
 PL/EN (root, `snake/`, `puppy/`). Manifest hashes for those README files
 were refreshed; game code and mode data are untouched, so the absorption
 parity proof above still stands for everything else.
+
+Post-absorption M3E audit round (2026-12-27, DAO UI 4/4): Snake UI
+files changed on purpose (settings chips, language segmented group,
+HUD labels, rhythm chrome, loading shape); manifest hashes for
+`bug-report.js`, `docs/material-3-expressive.md`, `i18n.js`,
+`index.html`, `m3-expressive.css`, `m3-expressive.js` and
+`tests/m3-expressive.test.mjs` refreshed. Mode data and counts
+untouched: Snake still 11,124/100,000, 97 new era.

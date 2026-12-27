@@ -45,3 +45,26 @@ test('audit doc is honest about fake M3E gaps', () => {
   assert.ok(!css.includes('\u2014'), 'no em dashes in css');
   assert.ok(!js.includes('\u2014'), 'no em dashes in js');
 });
+
+test('audit fix round: settings chips, loading shape, zero overlap', () => {
+  assert.match(js, /m3e-seg-chip/);
+  assert.match(js, /radiogroup/);
+  assert.match(js, /m3e-native-hidden/);
+  assert.match(js, /m3e-loading/);
+  assert.match(js, /More ways to play/);
+  assert.match(css, /\.m3e-seg-chip\[aria-checked="true"\]\{[^}]*border-radius:var\(--m3e-shape-full\)/);
+  assert.match(css, /body:has\(#pause\[style\*="flex"\]\) #mascotWrap/);
+  assert.match(css, /@keyframes m3e-loading-morph/);
+  assert.match(css, /#songplay\{[^}]*border-radius:32px 32px 32px 12px/);
+  assert.match(css, /\.m3e-list-item:first-child\{border-radius:24px 24px 8px 8px\}/);
+  assert.match(html, /id="score">Score 0/);
+  assert.ok(!html.includes("textContent='🍎 '"), 'HUD score must not use emoji as icon');
+});
+
+test('language toggle is a segmented button group on role tokens', () => {
+  const i18n = readFileSync(new URL('../i18n.js', import.meta.url), 'utf8');
+  assert.match(i18n, /Segmented button group/);
+  assert.match(i18n, /min-height:48px/);
+  assert.match(i18n, /--md-sys-color-primary-container/);
+  assert.ok(!i18n.includes('#ffd23f'), 'no raw brand hex in toggle');
+});

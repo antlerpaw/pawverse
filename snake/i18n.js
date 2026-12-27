@@ -978,12 +978,224 @@
       "pl": "włączone",
       "sz": "c+"
     },
+    "Eat apples, grow long, don't bite your tail.": {
+      "pl": "Jedz jabłka, rośnij w długość, nie gryź własnego ogona.",
+      "sz": "🍎c+ 🐍c+ c-S3"
+    },
+    "Browse all modes": {
+      "pl": "Przeglądaj wszystkie tryby",
+      "sz": "📚MD"
+    },
+    "New era handcrafted (per-mode files)": {
+      "pl": "Nowa era, robione ręcznie (osobne pliki)",
+      "sz": "✨MD"
+    },
+    "Featured": {
+      "pl": "Polecane",
+      "sz": "⭐MD"
+    },
+    "Handcrafted packs": {
+      "pl": "Paczki robione ręcznie",
+      "sz": "🖐️MD"
+    },
+    "Special modes": {
+      "pl": "Tryby specjalne",
+      "sz": "🦌MD"
+    },
+    "More ways to play": {
+      "pl": "Więcej sposobów gry",
+      "sz": "c+MD"
+    },
+    "Settings": {
+      "pl": "Ustawienia",
+      "sz": "⚙️c:"
+    },
+    "Loading Snake 3D": {
+      "pl": "Ładowanie Snake 3D",
+      "sz": "🐍S3 c~"
+    },
+    "Speed": {
+      "pl": "Szybkość",
+      "sz": "⚙️c:"
+    },
+    "Snake skin": {
+      "pl": "Skin węża",
+      "sz": "🐍🎨c:"
+    },
+    "Arena theme": {
+      "pl": "Motyw areny",
+      "sz": "🎨c:"
+    },
+    "Touch controls": {
+      "pl": "Sterowanie dotykowe",
+      "sz": "📱MB c:"
+    },
+    "Ghost: on": {
+      "pl": "Duch: włączony",
+      "sz": "👻c+"
+    },
+    "Ghost: off": {
+      "pl": "Duch: wyłączony",
+      "sz": "👻c-"
+    },
+    "Hide D-pad: off": {
+      "pl": "Ukryj D-pad: wyłączone",
+      "sz": "🎮c-"
+    },
+    "Hide D-pad: on": {
+      "pl": "Ukryj D-pad: włączone",
+      "sz": "🎮c+"
+    },
+    "Haptics: on": {
+      "pl": "Wibracje: włączone",
+      "sz": "📳c+"
+    },
+    "Haptics: off": {
+      "pl": "Wibracje: wyłączone",
+      "sz": "📳c-"
+    },
+    "Daily Challenge": {
+      "pl": "Wyzwanie dnia",
+      "sz": "📅MD"
+    },
+    "Share Score": {
+      "pl": "Udostępnij wynik",
+      "sz": "📤c:"
+    },
+    "Achievements": {
+      "pl": "Osiągnięcia",
+      "sz": "🏅c!"
+    },
+    "Watch Replay / Ghost": {
+      "pl": "Obejrzyj powtórkę / ducha",
+      "sz": "👻c>"
+    },
+    "Save Game": {
+      "pl": "Zapisz grę",
+      "sz": "c."
+    },
+    "Load Game": {
+      "pl": "Wczytaj grę",
+      "sz": "c>"
+    },
+    "Export Save JSON": {
+      "pl": "Eksportuj zapis JSON",
+      "sz": "⬇️c."
+    },
+    "Import Save JSON": {
+      "pl": "Importuj zapis JSON",
+      "sz": "⬆️c>"
+    },
+    "Resume": {
+      "pl": "Wznów",
+      "sz": "c>"
+    },
+    "Restart": {
+      "pl": "Od nowa",
+      "sz": "c@"
+    },
+    "Camera: Orbit": {
+      "pl": "Kamera: orbita",
+      "sz": "🎥c:"
+    },
+    "Sound: on": {
+      "pl": "Dźwięk: włączony",
+      "sz": "🔊c+"
+    },
+    "Sound: off": {
+      "pl": "Dźwięk: wyłączony",
+      "sz": "🔇c-"
+    },
+    "Save game": {
+      "pl": "Zapisz grę",
+      "sz": "c."
+    },
+    "Load game": {
+      "pl": "Wczytaj grę",
+      "sz": "c>"
+    },
+    "Orbit": {
+      "pl": "Orbita",
+      "sz": "🎥c:"
+    },
+    "Sound": {
+      "pl": "Dźwięk",
+      "sz": "🔊c:"
+    },
+    "Rewind": {
+      "pl": "Cofnij czas",
+      "sz": "⏪c~"
+    },
+    "Pause": {
+      "pl": "Pauza",
+      "sz": "c~"
+    },
+    "Prev": {
+      "pl": "Poprzednia",
+      "sz": "◀MD"
+    },
+    "Next": {
+      "pl": "Następna",
+      "sz": "MD▶"
+    },
+    "Rhythm beatmaps: import from osu! (.osz / .osu / .osk)": {
+      "pl": "Beatmapy rytmiczne: import z osu! (.osz / .osu / .osk)",
+      "sz": "🎯RM 📂"
+    },
+    "Open on osu.ppy.sh": {
+      "pl": "Otwórz na osu.ppy.sh",
+      "sz": "↗RM"
+    },
+    "Download from osu.ppy.sh": {
+      "pl": "Pobierz z osu.ppy.sh",
+      "sz": "⬇RM"
+    },
+    "Import .osz / .osu / .osk": {
+      "pl": "Importuj .osz / .osu / .osk",
+      "sz": "📂RM"
+    },
+    "Play built-in original map": {
+      "pl": "Graj wbudowaną oryginalną mapę",
+      "sz": "🐍RM c+"
+    },
+    "Open song select": {
+      "pl": "Otwórz wybór piosenki",
+      "sz": "🎯RM c>"
+    },
+    "Open 1:1 web port": {
+      "pl": "Otwórz port web 1:1",
+      "sz": "🎯RM 1:1"
+    },
+    "No scores yet on this board. Be the first!": {
+      "pl": "Brak wyników na tej tablicy. Bądź pierwszy!",
+      "sz": "c: - c!"
+    },
+    "Clear search": {
+      "pl": "Wyczyść wyszukiwanie",
+      "sz": "🔎x"
+    },
+    "Browse filter chips": {
+      "pl": "Filtry przeglądania",
+      "sz": "MD🔎"
+    },
+    "More play options": {
+      "pl": "Więcej opcji gry",
+      "sz": "c+MD"
+    },
     "off": {
       "pl": "wyłączone",
       "sz": "c-"
     }
   };
   var PATTERNS = [
+    { re: /^New era handcrafted: ([\d,]+) modes with a long separate rules file each, find them under the new era filter below\.$/, pl: "Nowa era, robione ręcznie: $1 trybów, każdy z długim osobnym plikiem zasad, znajdziesz je pod filtrem nowej ery poniżej.", sz: "✨MD $1 🔎c>" },
+    { re: /^Best ([\d,]+)$/, pl: "Rekord $1", sz: "⭐c: $1" },
+    { re: /^Score ([\d,]+)$/, pl: "Wynik $1", sz: "c: $1" },
+    { re: /^Length ([\d,]+)$/, pl: "Długość $1", sz: "🐍c: $1" },
+    { re: /^AI score ([\d,]+)$/, pl: "Wynik AI $1", sz: "🤖c: $1" },
+    { re: /^P2 score ([\d,]+)$/, pl: "Wynik P2 $1", sz: "P2 c: $1" },
+    { re: /^Achievements \(([\d,]+)\/([\d,]+)\)$/, pl: "Osiągnięcia ($1/$2)", sz: "🏅c! ($1/$2)" },
+    { re: /^Search ([\d,]+) modes$/, pl: "Szukaj trybów ($1)", sz: "🔎MD $1" },
     { re: /^🏆 best ([\d,]+)$/, pl: "🏆 rekord $1", sz: "⭐c: $1" },
     { re: /^Score: ([\d,]+)$/, pl: "Wynik: $1", sz: "c: $1" },
     { re: /^Page ([\d,]+) of ([\d,]+) · ([\d,]+) modes$/, pl: "Strona $1 z $2 · trybów: $3", sz: "📄$1/$2 · MD $3" },
@@ -1153,9 +1365,18 @@
     toggleEl.querySelectorAll("button[data-lang]").forEach(function (btn) {
       var active = btn.getAttribute("data-lang") === lang;
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.style.background = active ? "#ffd23f" : "rgba(17,17,17,.82)";
-      btn.style.color = active ? "#111" : "#eee";
+      // Segmented button group: selected segment morphs rounder and
+      // fills with primary-container, state by shape and color.
+      btn.style.background = active
+        ? "var(--md-sys-color-primary-container,#EADDFF)"
+        : "var(--md-sys-color-surface-container-high,#ECE6F0)";
+      btn.style.color = active
+        ? "var(--md-sys-color-on-primary-container,#21005D)"
+        : "var(--md-sys-color-on-surface-variant,#49454F)";
       btn.style.fontWeight = active ? "800" : "600";
+      btn.style.borderRadius = active ? "999px" : "12px";
+      btn.style.boxShadow = active
+        ? "inset 0 0 0 2px var(--md-sys-color-primary,#6750A4)" : "none";
     });
   }
 
@@ -1187,14 +1408,14 @@
     toggleEl.id = "paw-lang-toggle";
     toggleEl.setAttribute("role", "group");
     toggleEl.setAttribute("aria-label", "PL EN SZ");
-    toggleEl.style.cssText = "position:fixed;top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));z-index:999999;display:flex;gap:4px;pointer-events:none;font-family:system-ui,sans-serif";
+    toggleEl.style.cssText = "position:fixed;top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));z-index:999999;display:flex;gap:2px;padding:4px;border-radius:28px;background:var(--md-sys-color-surface-container-high,#ECE6F0);box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;font-family:Roboto,system-ui,sans-serif";
     LANGS.forEach(function (code) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = code.toUpperCase();
       btn.setAttribute("data-lang", code);
       btn.setAttribute("aria-pressed", "false");
-      btn.style.cssText = "pointer-events:auto;min-width:38px;min-height:32px;padding:4px 8px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(17,17,17,.82);color:#eee;font-size:13px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";
+      btn.style.cssText = "pointer-events:auto;min-width:48px;min-height:48px;padding:10px 12px;border:0;border-radius:12px;background:var(--md-sys-color-surface-container-high,#ECE6F0);color:var(--md-sys-color-on-surface-variant,#49454F);font-size:14px;font-weight:600;line-height:1;cursor:pointer;transition:border-radius .38s cubic-bezier(.34,1.56,.64,1),background .18s cubic-bezier(.2,0,0,1),transform .38s cubic-bezier(.34,1.56,.64,1)";
       btn.addEventListener("click", function () { setLang(code); });
       toggleEl.appendChild(btn);
     });

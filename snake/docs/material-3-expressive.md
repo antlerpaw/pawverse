@@ -162,3 +162,44 @@ Honest gaps found before this fix:
    toolbar with grouped icon buttons.
 10. Ladybug FAB and SKIN were recolored but not integrated: SKIN sat
     outside the menu hierarchy and the picker was a plain grid.
+
+## Audit fix round 2026-12-27 (DAO UI vote passed 4/4)
+
+Fixed after the night audit of 21 screens, in the Pawverse Snake UI:
+
+- Settings native selects replaced as the visible choice UI by
+  segmented chip groups (selected chip morphs to a full pill with a
+  check and primary outline). Selects stay in the DOM so game logic,
+  saved settings and change events are untouched.
+- Toggle settings (ghost, D-pad, haptics) show state by shape and
+  color with aria-pressed, not text alone.
+- PL, EN, SZ language toggle rebuilt as a connected segmented button
+  group on role tokens with 48dp targets; raw hex removed.
+- HUD pills use text labels (Score, Length, Best) instead of emoji
+  icons; settings, beatmap and section labels stripped of emoji icons;
+  new PL and SZ dictionary entries cover the stripped strings.
+- Menu sheet gained section hierarchy headings (More ways to play,
+  Settings) under the hero, search, stats and split PLAY primary.
+- Morphing cookie loading indicator while the 3D engine boots,
+  reduced motion honored; boot error is now a 28dp-plus dialog sheet
+  with expressive error shape and an XL primary reload button.
+- Zero overlap: ladybug FAB and SKIN hide while pause, bug dialog,
+  mascot picker or boot error is open.
+- Achievements and leaderboard are grouped connected lists with shape
+  marks; beatmap mods are filter chips with selection morph.
+- Rhythm song select and results moved to role tokens, pill search,
+  chip mods, FAB play with press morph and emphasized grade type.
+  The skewed carousel stays on purpose as the osu-style identity.
+
+Honest remaining gaps, not claimed as done:
+
+- Mode names in the catalog still carry emoji as content labels, and
+  toast strings still use emoji; chrome is clean, content is not yet.
+- Rhythm playing HUD keeps osu-style corner readouts by design; it is
+  not a floating toolbar.
+- Pawverse lobby, metaverse and live 3D chrome were audited as fake
+  M3E and are not fixed in this Snake round.
+- No container transform from mode card to detail yet; press and
+  selection morph plus spring dialog enter are the motion proof.
+- Mascot picker names still reference outside franchises; that is a
+  content decision for the DAO, flagged for the Gamevision packet.

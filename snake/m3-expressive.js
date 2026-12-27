@@ -114,6 +114,116 @@
     split.appendChild(toggle);
   }
 
+  // Section headings give the long menu sheet an emphasis hierarchy:
+  // hero, search, stats, PLAY, modes, then quieter grouped sections.
+  function sectionHeading(before, text) {
+    if (!before || before.previousElementSibling &&
+        before.previousElementSibling.classList.contains('m3e-section')) return;
+    var h = document.createElement('h2');
+    h.className = 'm3e-section';
+    h.textContent = text;
+    before.parentElement.insertBefore(h, before);
+  }
+  sectionHeading(card.querySelector('.metarow'), 'More ways to play');
+  sectionHeading(card.querySelector('.settings'), 'Settings');
+
+  // Settings: native selects are fake M3E as the only choice UI, so each
+  // select gets a segmented chip group in front of it. The select stays
+  // in the DOM (game logic and saved settings keep working untouched),
+  // chips write through it and fire the same change event.
+  var segGroups = [];
+  function buildSeg(select) {
+    var label = select.closest('label');
+    if (!label) return;
+    var seg = label.querySelector('.m3e-seg');
+    var signature = Array.prototype.map.call(select.options, function (o) {
+      return o.value;
+    }).join('|');
+    if (!seg) {
+      seg = document.createElement('div');
+      seg.className = 'm3e-seg';
+      seg.setAttribute('role', 'radiogroup');
+      label.appendChild(seg);
+      select.classList.add('m3e-native-hidden');
+      select.setAttribute('aria-hidden', 'true');
+      select.tabIndex = -1;
+      segGroups.push({ select: select, seg: seg, signature: '' });
+    }
+    var entry = segGroups.filter(function (g) { return g.select === select; })[0];
+    if (entry.signature === signature && seg.children.length) return;
+    entry.signature = signature;
+    seg.setAttribute('aria-label',
+      (label.childNodes[0] && label.childNodes[0].textContent || select.id).trim());
+    seg.innerHTML = '';
+    Array.prototype.forEach.call(select.options, function (opt) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'm3e-seg-chip';
+      chip.dataset.value = opt.value;
+      chip.setAttribute('role', 'radio');
+      chip.textContent = opt.textContent.replace(/^[^\w]+/, '').trim() || opt.value;
+      chip.addEventListener('click', function () {
+        if (select.value !== opt.value) {
+          select.value = opt.value;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        syncSegs();
+      });
+      seg.appendChild(chip);
+    });
+  }
+  function syncSegs() {
+    segGroups.forEach(function (g) {
+      g.seg.querySelectorAll('.m3e-seg-chip').forEach(function (chip) {
+        var on = chip.dataset.value === g.select.value;
+        if (chip.getAttribute('aria-checked') !== String(on)) {
+          chip.setAttribute('aria-checked', String(on));
+          chip.setAttribute('aria-pressed', String(on));
+        }
+      });
+    });
+    // Toggle settings show state by shape and color, not text alone.
+    ['ghostbtn', 'hapticsbtn'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) return;
+      var on = /(: on|włącz|\+)$/.test(b.textContent.trim());
+      if (b.getAttribute('aria-pressed') !== String(on)) {
+        b.setAttribute('aria-pressed', String(on));
+      }
+      b.classList.add('m3e-toggle');
+    });
+    var dpad = document.getElementById('dpadbtn');
+    if (dpad) dpad.classList.add('m3e-toggle');
+  }
+  document.querySelectorAll('.settings select').forEach(buildSeg);
+  syncSegs();
+  // Skin and theme options are filled by the game module after this
+  // script runs, and syncSettingsUI sets values without events, so a
+  // light poll keeps chips honest without touching game logic.
+  setInterval(function () {
+    document.querySelectorAll('.settings select').forEach(buildSeg);
+    syncSegs();
+  }, 700);
+
+  // Morphing loading indicator: cookie shape springs while the 3D
+  // engine boots, then leaves. Reduced motion is honored in CSS.
+  if (!window.__gameBooted && !document.getElementById('m3e-loading')) {
+    var loading = document.createElement('div');
+    loading.id = 'm3e-loading';
+    loading.setAttribute('role', 'status');
+    loading.innerHTML = '<div class="m3e-loading-shape" aria-hidden="true"></div>' +
+      '<div class="m3e-loading-text">Loading Snake 3D</div>';
+    document.body.appendChild(loading);
+    var loadingTimer = setInterval(function () {
+      if (window.__gameBooted || document.getElementById('booterror')) {
+        clearInterval(loadingTimer);
+        loading.classList.add('done');
+        setTimeout(function () { loading.remove(); }, 350);
+      }
+    }, 150);
+    setTimeout(function () { clearInterval(loadingTimer); loading.remove(); }, 13000);
+  }
+
   // Strip leading emoji used as icons from static controls. Mode names
   // generated later keep their text, selection is shown by shape and check.
   document.querySelectorAll('#controls button, #pause button, .metarow button, #modepager button')
@@ -121,9 +231,18 @@
       button.textContent = button.textContent.replace(/^[^\w▶↻◀]+/, '').trim();
     });
   function stripModeIcons(root) {
-    root.querySelectorAll('.modes button, #pause button, #controls button').forEach(function (button) {
+    root.querySelectorAll('.modes button, #pause button, #controls button, ' +
+      '#beatmapbox button, .settings button').forEach(function (button) {
+      if (button.classList.contains('m3e-seg-chip')) return;
       var clean = button.textContent.replace(/^[^\w]+/, '').trim();
       if (clean && clean !== button.textContent) button.textContent = clean;
+    });
+    root.querySelectorAll('.settings label, #beatmapbox summary').forEach(function (el) {
+      var node = el.childNodes[0];
+      if (node && node.nodeType === 3) {
+        var clean = node.textContent.replace(/^[^\w]+/, '');
+        if (clean && clean !== node.textContent) node.textContent = clean;
+      }
     });
   }
   stripModeIcons(document);

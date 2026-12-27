@@ -90,7 +90,7 @@ document.body.appendChild(btn);
 const wrap = document.createElement('div');
 wrap.id = 'bugwrap';
 wrap.innerHTML = `<div id="bugcard" role="dialog" aria-label="Report a bug">
-<h2>🐞 Report a bug</h2>
+<h2>Report a bug</h2>
 <p>No account, no GitHub. Tell the DAO what happened and tap Send, the game
 sends it for you with a screenshot plus the mode, score, browser and recent
 errors attached automatically.</p>
