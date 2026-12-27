@@ -184,3 +184,35 @@ test('locker name plate: PawLang state/filled/plate, plate only reads', () => {
   assert.equal(state(2,new Set([0]),8),2);
   assert.equal(state(4,new Set([0]),0),0);
 });
+
+test('slow search: PawLang token tags, Polish aliases, AND words, clear', () => {
+  for (const fn of ['shop_search_tag_mask','shop_search_match',
+    'shop_search_count','shop_search_say_token'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="shop-search"') && page.includes('type="search"'),
+    'real search input, phone keyboard');
+  assert.ok(page.includes('Szukaj powoli') && page.includes('id="search-clear"'));
+  assert.ok(page.includes('id="search-chips"'), 'hint chips visible');
+  assert.ok(page.includes('szukanie tylko chowa karty'),
+    'search never buys/equips/changes price');
+  assert.ok(page.includes('nic nie znalazłam dla'), 'honest empty search state');
+  assert.ok(page.includes("normalize('NFD')"), 'diacritics optional');
+  // PawLang token counts mirror: cloud3 deer1 bone2 night4 nap2 sky3
+  const masks=[17,33,256,520,2,132,200,4,1056,17,40,2056];
+  const count=t=>masks.filter(m=>(m>>t)%2===1).length;
+  assert.deepEqual([0,1,2,3,4,5,6,7].map(count),[3,1,2,4,2,3,1,2]);
+  // page alias mirror: every typed word must match
+  const alias=["chmura cloud drzemka nap sata","chmura cloud niebo sky mofumofu",
+    "mieta mint laka meadow","ksiazka book noc night fiolet violet",
+    "jelen deer piknik picnic","kosc bone zloto gold parada parade",
+    "noc night herbata tea zloto gold","kosc bone kilof pickaxe drewno wood",
+    "poroze antler glider niebo sky ladowanie","chmura cloud drzemka nap emote",
+    "zorza aurora niebo sky noc night pass","neon noc night beat rytm pass"];
+  const find=q=>alias.map((a,i)=>i).filter(i=>
+    q.split(' ').every(w=>alias[i].includes(w)));
+  assert.deepEqual(find('chmura'),[0,1,9]);
+  assert.deepEqual(find('noc herbata'),[6]);
+  assert.deepEqual(find('jelen'),[4]);
+  assert.deepEqual(find('kosc'),[5,7]);
+  assert.deepEqual(find('qqq'),[]);
+});

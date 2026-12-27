@@ -409,6 +409,63 @@ fn shop_locker_say_plate(mask: int, chosen: int) -> void {
     shop_skin_say_name(shop_locker_plate_outfit(mask, chosen));
 }
 
+// Slow search (Osaka): PawLang has no strings to substring yet, so
+// search hints are token tags. The page maps typed words (Polish or
+// English, with or without diacritics) onto these tokens and also
+// matches names. Searching only hides cards: it never buys, equips,
+// stamps or changes a price, and an empty query shows everything.
+// Token: 0 cloud, 1 deer, 2 bone, 3 night, 4 nap, 5 sky, 6 tea,
+//        7 gold, 8 mint, 9 book, 10 antler, 11 beat.
+fn shop_search_tag_mask(i: int) -> int {
+    if (i == 0) { return 17; }   // cloud + nap
+    if (i == 1) { return 33; }   // cloud + sky
+    if (i == 2) { return 256; }  // mint
+    if (i == 3) { return 520; }  // night + book
+    if (i == 4) { return 2; }    // deer
+    if (i == 5) { return 132; }  // bone + gold
+    if (i == 6) { return 200; }  // night + tea + gold
+    if (i == 7) { return 4; }    // bone
+    if (i == 8) { return 1056; } // sky + antler
+    if (i == 9) { return 17; }   // cloud + nap
+    if (i == 10) { return 40; }  // night + sky
+    if (i == 11) { return 2056; } // night + beat
+    return 0;
+}
+
+// token -1 means empty query: every real skin matches.
+fn shop_search_match(i: int, token: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (token == -1) { return 1; }
+    if (token < 0 || token > 11) { return 0; }
+    let bit: int = 1;
+    let k: int = 0;
+    while (k < token) { bit = bit * 2; k = k + 1; }
+    if ((shop_search_tag_mask(i) / bit) % 2 == 1) { return 1; }
+    return 0;
+}
+
+fn shop_search_count(token: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) { n = n + shop_search_match(i, token); i = i + 1; }
+    return n;
+}
+
+fn shop_search_say_token(token: int) -> void {
+    if (token == 0) { say("cloud"); }
+    if (token == 1) { say("deer"); }
+    if (token == 2) { say("bone"); }
+    if (token == 3) { say("night"); }
+    if (token == 4) { say("nap"); }
+    if (token == 5) { say("sky"); }
+    if (token == 6) { say("tea"); }
+    if (token == 7) { say("gold"); }
+    if (token == 8) { say("mint"); }
+    if (token == 9) { say("book"); }
+    if (token == 10) { say("antler"); }
+    if (token == 11) { say("beat"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
