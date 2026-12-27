@@ -228,3 +228,12 @@ orchard-pruning-crew, night-bus-depot, hand-drawn-animation-studio,
 tidal-barrage-control-room, night-fish-auction, 406 total, 252 new era,
 154 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm batch 29 2026-12-27: Snake +6 new mechanics (hc-011299 to
+hc-011304, peatbank, iceharvest, fogsignal, woolcard, frisketpress,
+butterchurn), 11,304 total, 277 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 29: photo-conservation-lab,
+snow-shed-plough-crew, kelp-farm-harvest, automaton-repair-workshop,
+volcano-rim-station, seed-bank-vault, 406 total, 258 new era,
+148 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
