@@ -30,7 +30,9 @@ button.on{background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;box-shad
 <header><h1>Pawverse PawLang 3D</h1></header>
 <div class="sub">Every mode below is written in <b>PawLang</b> and compiled to
 <b>WebAssembly</b> for the web (pawc-wasm, no JS transpiling). All game logic
-stays 100% in the PawLang wasm core on its 32x24 grid; this page is a thin
+stays 100% in the PawLang wasm core on its 32x24 grid, pretty layer
+included (stdlib.paw: palette, particles, cloud shade, beeps);
+this page is a thin
 host that renders that framebuffer as a real <b>3D voxel scene</b> (Three.js,
 perspective camera, lighting, shadows). <a href="../">Pawverse lobby</a> ·
 <a href="https://github.com/antlerpaw/pawverse/tree/main/pawlang">.paw sources</a></div>
@@ -68,11 +70,27 @@ const stage=document.getElementById("stage");
 const preview=document.getElementById("preview"),pctx=preview.getContext("2d");
 const img=pctx.createImageData(FB_W,FB_H);
 function setPixel(x,y,color){if(x<0||x>=FB_W||y<0||y>=FB_H)return;fb[y*FB_W+x]=color&0xffffff;}
+let audioCtx=null;
+function beep(freq,ms){ // square wave; silent until a user gesture
+ try{
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended"){audioCtx.resume();return;}
+  const t=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type="square";osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0.0001,t);
+  gain.gain.exponentialRampToValueAtTime(0.08,t+0.005);
+  gain.gain.exponentialRampToValueAtTime(0.0001,t+ms/1000);
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start(t);osc.stop(t+ms/1000+0.02);
+ }catch(e){/* no audio means silence */}
+}
 const env={print_i32:v=>{logEl.textContent=v;},
  print_str:(ptr,len)=>{logEl.textContent=new TextDecoder().decode(new Uint8Array(memory.buffer,ptr,len));},
  fb_pixel:setPixel,
  fb_clear:color=>{bgColor=color&0xffffff;fb.fill(bgColor);},
- key_poll:()=>pendingKey,rand_below:n=>Math.floor(Math.random()*n)};
+ key_poll:()=>pendingKey,rand_below:n=>Math.floor(Math.random()*n),
+ beep,timer_now_s:()=>Math.floor(Date.now()/1000),
+ timer_ms:()=>Math.floor(performance.now())};
 // Cell color = center pixel of the 20px cell (cores fill 18x18 inset, so
 // the center is always the cell color, never the background gap).
 function sampleCell(gx,gy){return fb[(gy*CELL+10)*FB_W+(gx*CELL+10)];}

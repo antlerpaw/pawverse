@@ -56,13 +56,17 @@ test("wasm loading and controls are preserved exactly", () => {
 // a sane number of non-background cells would become voxels.
 async function sampledVoxels(name) {
   const fb = new Uint32Array(640 * 480);
-  let bg = 0, memory = null, state = 67;
+  let bg = 0, memory = null, state = 67, nowMs = 0;
+  const beeps = [];
   const env = {
     print_i32: () => {},
     print_str: () => {},
     fb_pixel: (x, y, c) => { if (x >= 0 && x < 640 && y >= 0 && y < 480) fb[y * 640 + x] = c & 0xffffff; },
     fb_clear: (c) => { bg = c & 0xffffff; fb.fill(bg); },
     key_poll: () => 0,
+    beep: (freq, ms) => beeps.push([freq, ms]),
+    timer_now_s: () => Math.floor(Date.UTC(2026, 11, 27, 11) / 1000),
+    timer_ms: () => nowMs,
     rand_below: (n) => { state = (state * 1103515245 + 12345) % 2147483648; return state % n; },
   };
   const { instance } = await WebAssembly.instantiate(

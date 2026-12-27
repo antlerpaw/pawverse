@@ -7,6 +7,8 @@ import assert from "node:assert";
 async function load(name, seed = 67) {
   const log = [];
   const pixels = new Map();
+  const beeps = [];
+  let nowMs = 0;
   let state = seed;
   let memory = null;
   const env = {
@@ -17,6 +19,9 @@ async function load(name, seed = 67) {
     fb_pixel: (x, y, color) => pixels.set(x + "," + y, color),
     fb_clear: () => pixels.clear(),
     key_poll: () => 0,
+    beep: (freq, ms) => beeps.push([freq, ms]),
+    timer_now_s: () => Math.floor(Date.UTC(2026, 11, 27, 11) / 1000),
+    timer_ms: () => nowMs,
     rand_below: (n) => {
       state = (state * 1103515245 + 12345) % 2147483648;
       return state % n;
@@ -25,7 +30,7 @@ async function load(name, seed = 67) {
   const { instance } = await WebAssembly.instantiate(
     readFileSync(new URL(`../pawlang/wasm/${name}.wasm`, import.meta.url)), { env });
   memory = instance.exports.memory;
-  return { ex: instance.exports, log, pixels };
+  return { ex: instance.exports, log, pixels, beeps, advanceMs: (ms) => { nowMs += ms; } };
 }
 
 test("pawlang sources and wasm builds exist for every mode", () => {
@@ -53,6 +58,24 @@ test("hybrid waits for first input, then moves and can restart", async () => {
   ex.frame(91, 7); // restart
   assert.equal(ex.is_started(), 0);
   assert.equal(ex.score(), 0);
+});
+
+test("hybrid pretty layer: decor, cloud shade, eat beep from PawLang", async () => {
+  const { ex, pixels, beeps, advanceMs } = await load("hybrid");
+  ex.main();
+  pixels.clear();
+  ex.frame(0, 0);
+  const colors = new Set(pixels.values());
+  assert.ok(colors.has(0xff55ff), "pal16 pink decor flowers/paw prints");
+  assert.ok(colors.has(1005106), "cloud shade cells drawn");
+  assert.ok(colors.size >= 6, "rich palette: " + colors.size);
+  // Drive right into the bone at (22,12): steps every 9 ticks.
+  beeps.length = 0;
+  ex.frame(0, 4);
+  for (let t = 1; t <= 60; t++) { advanceMs(16); ex.frame(t, 0); }
+  assert.ok(ex.score() >= 50, "bone eaten, score " + ex.score());
+  assert.ok(beeps.some(([f, ms]) => f === 1319 && ms === 60),
+    "apple beep from PawLang beep_event: " + JSON.stringify(beeps));
 });
 
 test("battle royale: move, shoot, build, zone shrinks", async () => {

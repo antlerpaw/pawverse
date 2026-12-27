@@ -29,8 +29,14 @@ the browser. No JavaScript game logic, no transpiling PawLang to JS.
   so direct binary emission from PawLang is not possible until a
   byte-string runtime exists.
 - `index.html` is a thin host only: framebuffer, keys, swipe, D-pad,
-  random, print, HUD text read from wasm exports. All rules live in
-  the `.paw` files.
+  random, print, a beep player, two clocks, HUD text read from wasm
+  exports. All rules live in the `.paw` files.
+- `stdlib.paw` is the PawLang scene stdlib vendored from
+  antlerpaw/pawlang (palette, shapes, tween/pulse, particles, beep
+  events, seeded RNG, cloud timer). Hybrid includes it for decor
+  flowers, corner paw prints, drifting cloud shade, gradient body,
+  pulsing bone, particle bursts and eat/death beeps; the other
+  modes adopt it next. Design: pawlang `docs/PRETTY-PAWLANG.md`.
 - The wasm backend has no arrays yet, so bodies, bots, loot and walls
   live in linear memory via `peek`/`poke`, stated in each source.
 
