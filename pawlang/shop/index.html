@@ -52,7 +52,7 @@ tylko przy udanym zakupie, a kupiona rzecz ląduje w szafce poniżej i da się z
 Ceny te same co zawsze, rotacja niczego nie ukrywa.</p><ol id="daily"></ol><p class="note" style="padding:0" id="daily-note" role="status" aria-live="polite"></p></section>
 <section class="stage" aria-label="Przymierzalnia"><h2>👀 Przymierzalnia</h2>
 <div class="stagebox"><div class="preview" aria-hidden="true"><div class="model" id="stage-model"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
-<div><h3 id="stage-name" style="margin:4px 0"></h3><p><span class="trybadge" id="stage-badge" role="status" aria-live="polite"></span></p><p id="stage-why" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-price" role="status" aria-live="polite" style="margin:4px 0;font-weight:800"></p><p id="stage-earn" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-pass" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-locker" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-equip" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-buy" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-wish" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-daily" role="status" aria-live="polite" style="margin:4px 0"></p>
+<div><h3 id="stage-name" style="margin:4px 0"></h3><p><span class="trybadge" id="stage-badge" role="status" aria-live="polite"></span></p><p id="stage-why" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-price" role="status" aria-live="polite" style="margin:4px 0;font-weight:800"></p><p id="stage-earn" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-pass" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-locker" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-equip" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-buy" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-wish" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-daily" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-sort" role="status" aria-live="polite" style="margin:4px 0"></p>
 <p class="note" style="padding:0">Przymiarka tylko pokazuje kolory na dużym modelu: nie kupuje,
 nie zakłada i nie zdejmuje monet. Założyć da się tylko to, co masz w szafce
 (PawLang <code>shop_preview_result</code> vs <code>shop_equip_result</code>).</p></div></div></section>
@@ -187,6 +187,17 @@ const dailyConfirm=i=>{const s=SKINS[i];
  if(s[1]==='pass')return '☀️ powolne potwierdzenie rotacji: dziś podświetlona, '+s[6]+', żadne PawCoins nie znikają, jutro dalej w katalogu';
  if(s[2]>coins)return '☀️ powolne potwierdzenie rotacji: dziś podświetlona, brakuje '+(s[2]-coins)+' PawCoins, cena ta sama i jutro nic nie znika, bez pośpiechu';
  return '☀️ powolne potwierdzenie rotacji: dziś podświetlona, cena ta sama '+s[2]+' PawCoins, stać cię bez pośpiechu, jutro dalej w katalogu';};
+
+// Mirror of PawLang shop_sort_confirm_state/position/cost: sort only
+// sets card order, prices/coins/locker unchanged, pass 0 not free.
+const sortConfirm=i=>{const s=SKINS[i];
+ const pos=1+SKINS.map((_,j)=>j).filter(j=>j!==i&&(sortKey(j)<sortKey(i)||(sortKey(j)===sortKey(i)&&j<i))).length;
+ const place='miejsce '+pos+'/12 w tej kolejności';
+ if((sortMode===1||sortMode===2)&&s[1]==='pass')return '🧭 powolne potwierdzenie sortu: '+place+', pass czeka na końcu, 0 nie znaczy za darmo ani najtaniej, ceny i szafka bez zmian';
+ if(sortMode===1)return '🧭 powolne potwierdzenie sortu: najtaniej najpierw, '+place+', sort tylko ustawia kolejność, cena dalej '+s[2]+' PawCoins, monety i szafka bez zmian';
+ if(sortMode===2)return '🧭 powolne potwierdzenie sortu: najdrożej najpierw, '+place+', sort tylko ustawia kolejność, cena dalej '+s[2]+' PawCoins, monety i szafka bez zmian';
+ if(sortMode===3)return '🧭 powolne potwierdzenie sortu: najrzadsze najpierw, '+place+', sort tylko ustawia kolejność, cena dalej '+(s[1]==='pass'?s[6]:s[2]+' PawCoins')+', monety i szafka bez zmian';
+ return '🧭 powolne potwierdzenie sortu: kolejność katalogu, '+place+', sort tylko ustawia kolejność, ceny, monety i szafka bez zmian';};
 function render(){
  document.getElementById('coins').textContent='🐾 '+coins+' PawCoins';
  const shown=SKINS.map((s,i)=>i).filter(i=>matchFilter(i)&&matchSearch(i)).sort((a,b)=>sortKey(a)-sortKey(b)||a-b);
@@ -208,7 +219,7 @@ function render(){
   const dis=isEq||pass||(!isOwned&&missing>0);
   return `<article class="card${FEATURED.has(i)?' featured':''}${preview===i?' selected':''}">${FEATURED.has(i)?'<span class="today">☀️ dziś w rotacji</span>':''}${preview===i?'<span class="trybadge">👀 przymierzasz powoli · '+tryBadge(i)+'</span><br>':''}<div class="preview" aria-hidden="true"><div class="model" style="--dress:${s[3]};--hair:${s[4]};--accent:${s[5]}"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
   <h2>${s[0]}</h2><span class="chip ${s[1]}">${s[1]}</span>
-  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div><div class="why">${priceBreak(i)}</div><div class="why">${coinEarn(i)}</div><div class="why">${passPath(i)}</div><div class="why">${lockerReturn(i)}</div><div class="why">${equipConfirm(i)}</div><div class="why">${buyConfirm(i)}</div><div class="why">${wishConfirm(i)}</div><div class="why">${dailyConfirm(i)}</div>
+  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div><div class="why">${priceBreak(i)}</div><div class="why">${coinEarn(i)}</div><div class="why">${passPath(i)}</div><div class="why">${lockerReturn(i)}</div><div class="why">${equipConfirm(i)}</div><div class="why">${buyConfirm(i)}</div><div class="why">${wishConfirm(i)}</div><div class="why">${dailyConfirm(i)}</div><div class="why">${sortConfirm(i)}</div>
   <button class="try" data-p="${i}" aria-pressed="${preview===i}">👀 Przymierz</button>
   <button class="try" data-w="${i}" aria-pressed="${wish.has(i)}">${wish.has(i)?'♥ na liście życzeń':'♡ pieczątka życzeń'}</button>
   <button data-i="${i}" ${dis?'disabled':''}>${label}</button>
@@ -248,6 +259,7 @@ function renderStage(){
  document.getElementById('stage-buy').textContent=buyConfirm(preview)+' · potwierdzenie tylko czyta, nie kupuje ani nie zdejmuje monet (PawLang shop_buy_confirm_state)';
  document.getElementById('stage-wish').textContent=wishConfirm(preview)+' · potwierdzenie tylko czyta, nie stawia pieczątki samo ani nie kupuje (PawLang shop_wish_confirm_state)';
  document.getElementById('stage-daily').textContent=dailyConfirm(preview)+' · potwierdzenie tylko czyta, rotacja nie ukrywa ani nie kupuje (PawLang shop_daily_confirm_state)';
+ document.getElementById('stage-sort').textContent=sortConfirm(preview)+' · potwierdzenie tylko czyta, sort nie kupuje ani nie zmienia ceny (PawLang shop_sort_confirm_state)';
 }
 function act(i){ preview=i;
  const s=SKINS[i],msg=document.getElementById('msg');

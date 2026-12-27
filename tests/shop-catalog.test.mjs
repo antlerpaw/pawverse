@@ -451,3 +451,26 @@ test('daily slow confirm: PawLang state/slot/price, only reads', () => {
   assert.deepEqual(feat.map(i=>feat.indexOf(i)),[0,1,2],'slots 0..2');
   assert.equal(price[7],150,'featured price unchanged');
 });
+
+test('sort slow confirm: PawLang state/position/cost, only reads', () => {
+  for (const fn of ['shop_sort_confirm_state',
+    'shop_sort_confirm_position','shop_sort_confirm_cost',
+    'shop_sort_say_confirm'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-sort"'), 'confirm visible on stage');
+  assert.ok(page.includes('powolne potwierdzenie sortu'));
+  assert.ok(page.includes('miejsce '), 'place among twelve shown');
+  assert.ok(page.includes('0 nie znaczy za darmo ani najtaniej'));
+  assert.ok(page.includes('sort nie kupuje ani nie zmienia ceny'));
+  // mirror: 0 invalid,1 catalog,2 cheapest,3 priciest,4 rarest,5 pass price
+  const st=(mode,i)=>i<0||i>11?0:(mode===1||mode===2)&&i>=10?5:
+    mode===1?2:mode===2?3:mode===3?4:1;
+  assert.deepEqual([st(0,0),st(1,7),st(2,6),st(3,10),st(1,10),st(2,11),st(1,99)],
+    [1,2,3,4,5,5,0]);
+  // cheapest order: 0,150,200,200,250,350,400,400,800,1200,pass,pass
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const key=i=>i>=10?100000:price[i];
+  const order=[...Array(12).keys()].sort((a,b)=>key(a)-key(b)||a-b);
+  assert.deepEqual(order,[0,7,1,2,9,8,3,4,5,6,10,11]);
+  assert.equal(order.indexOf(10)+1,11,'pass waits near end, not cheapest');
+});

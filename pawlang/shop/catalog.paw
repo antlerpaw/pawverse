@@ -834,6 +834,48 @@ fn shop_daily_say_confirm(state: int) -> void {
     if (state == 5) { say("not featured today, still in catalog, same price"); }
 }
 
+// Sort slow confirm (Osaka): sorting only sets the order of cards.
+// It never changes a price, coins, the locker or what is owned, and
+// a pass skin price 0 is not free and not cheapest: in price modes
+// pass skins wait at the end. Confirm note only reads.
+// State: 0 no such skin, 1 catalog order, 2 cheapest first,
+//        3 priciest first, 4 rarest first,
+//        5 pass in a price mode, last, not fake-cheapest.
+fn shop_sort_confirm_state(mode: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if ((mode == 1 || mode == 2) && shop_skin_pass(i) >= 0) { return 5; }
+    if (mode == 1) { return 2; }
+    if (mode == 2) { return 3; }
+    if (mode == 3) { return 4; }
+    return 1;
+}
+
+// Place 1..12 among all twelve in this order, ties catalog order.
+fn shop_sort_confirm_position(mode: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    let pos: int = 1;
+    let j: int = 0;
+    while (j < 12) {
+        if (j != i && shop_sort_before(j, i, mode) == 1) { pos = pos + 1; }
+        j = j + 1;
+    }
+    return pos;
+}
+
+// Sorting itself costs nothing and the price stays the same.
+fn shop_sort_confirm_cost(mode: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_sort_say_confirm(state: int) -> void {
+    if (state == 1) { say("catalog order, prices and locker unchanged"); }
+    if (state == 2) { say("cheapest first, order only, prices unchanged"); }
+    if (state == 3) { say("priciest first, order only, prices unchanged"); }
+    if (state == 4) { say("rarest first, order only, prices unchanged"); }
+    if (state == 5) { say("pass waits at end in price sort, 0 is not free"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
