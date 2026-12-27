@@ -196,13 +196,13 @@ fn decor() -> void {
         while (gx < 32) {
             let h: int = (gx * 61 + gy * 173 + gx * gy * 13) % 31;
             if (h == 0) {
-                draw_cell(gx, gy, mix_color(pal16(2), 274222, 1, 3));
+                draw_ground_cell(gx, gy, mix_color(pal16(2), 274222, 1, 3));
             }
             if (h == 5) {
-                draw_cell(gx, gy, mix_color(pal16(13), 274222, 1, 3));
+                draw_ground_cell(gx, gy, mix_color(pal16(13), 274222, 1, 3));
             }
             if (h == 11) {
-                draw_cell(gx, gy, mix_color(pal16(14), 274222, 2, 3));
+                draw_ground_cell(gx, gy, mix_color(pal16(14), 274222, 2, 3));
             }
             gx = gx + 1;
         }
@@ -220,10 +220,10 @@ fn draw(tick: int) -> void {
         let gx: int = 0;
         while (gx < 32) {
             if (cloud_shade(gx, gy) == 1) {
-                draw_cell(gx, gy, 1005106);
+                draw_ground_cell(gx, gy, 1005106);
             }
             if (paw_abs(gx - 16) > zone || paw_abs(gy - 12) > zone) {
-                draw_cell(gx, gy, mix_color(3018853, 8141549,
+                draw_ground_cell(gx, gy, mix_color(3018853, 8141549,
                                             pulse(tick + gx + gy, 60),
                                             510));
             }

@@ -138,7 +138,8 @@ test("snake pretty layer: meadow, cloud, gradient, eat beep, restart", async () 
   ex.frame(0, 0);
   const colors = new Set(pixels.values());
   assert.ok(colors.has(1005106), "cloud shade cells drawn");
-  assert.ok(colors.has(10741301), "lime gradient head");
+  assert.ok(colors.has(16777045), "yellow head, never green on green");
+  assert.ok(colors.has(16361684), "pink body");
   assert.ok(colors.size >= 6, "rich palette: " + colors.size);
   // Drive right into the fixed apple at (20,12): steps every 8 ticks.
   beeps.length = 0;
@@ -150,7 +151,7 @@ test("snake pretty layer: meadow, cloud, gradient, eat beep, restart", async () 
   ex.frame(41, 7); // restart
   assert.equal(ex.score(), 0);
   assert.equal(ex.is_started(), 0);
-  assert.equal(ex.get_length(), 3);
+  assert.equal(ex.get_length(), 6);
 });
 
 test("puppygirl pretty layer: ears, antlers, hearts, bone beep", async () => {

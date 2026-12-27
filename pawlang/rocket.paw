@@ -176,13 +176,13 @@ fn pitch() -> void {
     let line_c: int = mix_color(16777215, 142370, 2, 3);
     let x: int = 0;
     while (x < 32) {
-        draw_cell(x, 0, line_c);
-        draw_cell(x, 23, line_c);
+        draw_ground_cell(x, 0, line_c);
+        draw_ground_cell(x, 23, line_c);
         x = x + 1;
     }
     let y: int = 0;
     while (y < 24) {
-        draw_cell(15, y, line_c);
+        draw_ground_cell(15, y, line_c);
         y = y + 1;
     }
     let gy: int = 0;
@@ -193,7 +193,7 @@ fn pitch() -> void {
             let dy: int = gy - 11;
             let d2: int = dx * dx + dy * dy;
             if (d2 >= 13 && d2 <= 20) {
-                draw_cell(gx, gy, line_c);
+                draw_ground_cell(gx, gy, line_c);
             }
             gx = gx + 1;
         }
@@ -201,16 +201,16 @@ fn pitch() -> void {
     }
     y = 7;
     while (y <= 16) {
-        draw_cell(5, y, line_c);
-        draw_cell(26, y, line_c);
+        draw_ground_cell(5, y, line_c);
+        draw_ground_cell(26, y, line_c);
         y = y + 1;
     }
     x = 0;
     while (x <= 5) {
-        draw_cell(x, 7, line_c);
-        draw_cell(x, 16, line_c);
-        draw_cell(31 - x, 7, line_c);
-        draw_cell(31 - x, 16, line_c);
+        draw_ground_cell(x, 7, line_c);
+        draw_ground_cell(x, 16, line_c);
+        draw_ground_cell(31 - x, 7, line_c);
+        draw_ground_cell(31 - x, 16, line_c);
         x = x + 1;
     }
 }
@@ -233,7 +233,7 @@ fn draw(tick: int) -> void {
         let gx: int = 0;
         while (gx < 32) {
             if (cloud_shade(gx, gy) == 1) {
-                draw_cell(gx, gy, 1005106);
+                draw_ground_cell(gx, gy, 1005106);
             }
             gx = gx + 1;
         }

@@ -29,14 +29,14 @@ test("cell sampling reads the center pixel, background cells stay flat", () => {
     "sampleCell reads the cell center pixel");
   assert.ok(host.includes("bgColor=color&0xffffff;fb.fill(bgColor)"),
     "fb_clear tracks the background color");
-  assert.ok(host.includes("if(color===bgColor)"), "background cells get no voxel");
+  assert.ok(host.includes("if(color===bgColor||color===1005106)"), "background cells get no voxel");
   assert.ok(host.includes("if(color===prevCell[i])continue"),
     "only changed cells update their instance");
   assert.ok(host.includes("voxelHeight(color)"), "non-background cells extrude");
 });
 
 test("wasm loading and controls are preserved exactly", () => {
-  assert.ok(host.includes('fetch("wasm/"+name+".wasm?v=5")'), "loads committed wasm");
+  assert.ok(host.includes('fetch("wasm/"+name+".wasm?v=6")'), "loads committed wasm");
   assert.ok(host.includes("WebAssembly.instantiate"), "instantiates wasm");
   for (const m of ["snake", "puppygirl", "hybrid", "battle", "rocket"]) {
     assert.ok(host.includes(`data-app="${m}"`), m + " mode button");
@@ -89,7 +89,7 @@ test("every PawLang core yields a non-empty voxel scene via center sampling", as
   for (const m of ["snake", "puppygirl", "hybrid", "battle", "rocket"]) {
     const { voxels, colors } = await sampledVoxels(m);
     assert.ok(voxels >= 3, `${m}: ${voxels} voxel cells`);
-    assert.ok(voxels < 32 * 24, `${m}: background stays flat (${voxels}/768)`);
+    assert.ok(voxels < 220, `${m}: ground paint stays flat, board not filled (${voxels}/768)`);
     assert.ok(colors >= 2, `${m}: ${colors} distinct voxel colors`);
   }
 });

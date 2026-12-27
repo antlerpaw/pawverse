@@ -260,10 +260,10 @@ function syncVoxels(){
  let changed=false;activeVoxels=0;
  for(let gy=0;gy<ROWS;gy++)for(let gx=0;gx<COLS;gx++){
   const i=gy*COLS+gx,color=sampleCell(gx,gy);
-  if(color!==bgColor)activeVoxels++;
+  if(color!==bgColor&&color!==1005106)activeVoxels++; // cloud shade is ground, never a voxel
   if(color===prevCell[i])continue;
   prevCell[i]=color;changed=true;
-  if(color===bgColor){
+  if(color===bgColor||color===1005106){
    dummy.position.set(gx-(COLS-1)/2,-10,gy-(ROWS-1)/2);
    dummy.scale.set(0.001,0.001,0.001);
    dummy.rotation.set(0,0,0);dummy.updateMatrix();
@@ -313,7 +313,7 @@ document.getElementById("toggle2d").addEventListener("click",e=>{
 // --- Mode loading, keys, pad, swipe: exactly as before ---
 async function loadApp(name){appName=name;tick=0;pendingKey=0;prevCell.fill(-1);prevBg=-1;
  document.querySelectorAll("[data-app]").forEach(b=>b.classList.toggle("on",b.dataset.app===name));
- const res=await fetch("wasm/"+name+".wasm?v=5");
+ const res=await fetch("wasm/"+name+".wasm?v=6");
  const {instance}=await WebAssembly.instantiate(await res.arrayBuffer(),{env});
  memory=instance.exports.memory;current=instance.exports;current.main();}
 document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>loadApp(b.dataset.app)));
