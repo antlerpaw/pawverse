@@ -279,6 +279,34 @@ fn shop_filter_can_get(coins: int, mask: int, i: int) -> int {
     return 0;
 }
 
+// Shop sorting (Osaka): order only, never prices or ownership.
+// mode: 0 catalog, 1 cheapest first, 2 priciest first, 3 rarest first.
+// Pass skins have price 0 but are not "cheapest": they sort last in
+// price modes, so a slow shopper is not tricked by a fake 0.
+// Ties keep catalog order, so the grid never shuffles under a finger.
+fn shop_sort_key(i: int, mode: int) -> int {
+    if (i < 0 || i >= 12) { return 999999; }
+    if (mode == 1) {
+        if (shop_skin_pass(i) >= 0) { return 100000 + shop_skin_price(i); }
+        return shop_skin_price(i);
+    }
+    if (mode == 2) {
+        if (shop_skin_pass(i) >= 0) { return 100000; }
+        return 0 - shop_skin_price(i);
+    }
+    if (mode == 3) { return (0 - shop_skin_rarity(i)) * 100000 + shop_skin_price(i); }
+    return i;
+}
+
+fn shop_sort_before(a: int, b: int, mode: int) -> int {
+    let ka: int = shop_sort_key(a, mode);
+    let kb: int = shop_sort_key(b, mode);
+    if (ka < kb) { return 1; }
+    if (ka > kb) { return 0; }
+    if (a < b) { return 1; }
+    return 0;
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

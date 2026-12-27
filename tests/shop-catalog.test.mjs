@@ -130,3 +130,19 @@ test('shop filters: PawLang match/count/can-get, chips visible, honest count', (
   assert.deepEqual([0,1,2,3].map(k =>
     Array.from({length:12},(_,i)=>i).filter(i=>kindOf(i)===k).length), [9,1,1,1]);
 });
+
+test('shop sorting: PawLang key/before, pass not fake-cheapest, chips visible', () => {
+  for (const fn of ['shop_sort_key','shop_sort_before'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(paw.includes('100000 + shop_skin_price(i)'), 'pass sorts last by price');
+  assert.ok(page.includes('id="sorts"'), 'sort row visible, not only in paw');
+  for (const label of ['katalog','najtaniej','najdrożej','najrzadsze'])
+    assert.ok(page.includes(label), 'sort chip ' + label);
+  assert.ok(page.includes('sort tylko ustawia kolejność'), 'sort never changes prices');
+  // mirror check: cheapest first starts starter/pickaxe, pass last
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const key=i=>i>=10?100000+price[i]:price[i];
+  const order=[...Array(12).keys()].sort((a,b)=>key(a)-key(b)||a-b);
+  assert.deepEqual(order.slice(0,3),[0,7,1]);
+  assert.deepEqual(order.slice(-2),[10,11]);
+});
