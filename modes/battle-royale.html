@@ -197,10 +197,32 @@ body.building #aim,body.building #buttons #reload{display:none!important}
 #cross{font-size:20px}
 }
 @media(pointer:coarse){#compass{width:min(300px,36vw)}#squad{top:calc(112px + env(safe-area-inset-top))}#squad .mate{min-width:104px;font-size:11px}}
+/* Destroy UI like Fortnite: floating damage numbers, target HP bar, hitmarker */
+#dmgLayer{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.dmgnum{position:absolute;transform:translate(-50%,-50%);font-weight:1000;font-style:italic;font-size:30px;color:#fff;text-shadow:2px 2px 0 #000c,-1px -1px 0 #000c;animation:dmgpop .9s ease-out forwards;white-space:nowrap}
+.dmgnum.crit{color:#fde047;font-size:46px}.dmgnum.shield{color:#38bdf8}.dmgnum.elim{color:#f87171;font-size:42px}
+.dmgnum.mat{font-size:26px}.dmgnum.mat-wood{color:#fbbf24}.dmgnum.mat-brick{color:#fca5a5}.dmgnum.mat-metal{color:#cbd5e1}
+.dmgnum.big{font-size:40px;color:#fdba74}
+@keyframes dmgpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}18%{opacity:1;transform:translate(-50%,-70%) scale(1.25)}35%{transform:translate(-50%,-95%) scale(1)}100%{opacity:0;transform:translate(-50%,-230%) scale(.95)}}
+#hitmark{left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);font-size:30px;font-weight:1000;color:#fff;opacity:0;pointer-events:none;text-shadow:0 0 6px #000}
+#hitmark.show{animation:hitpop .22s ease-out}#hitmark.crit{color:#fde047;font-size:42px}
+@keyframes hitpop{0%{opacity:1;transform:translate(-50%,-50%) rotate(45deg) scale(1.5)}100%{opacity:0;transform:translate(-50%,-50%) rotate(45deg) scale(.9)}}
+#target{left:50%;top:59%;transform:translateX(-50%);width:min(340px,74vw);background:#101828c9;border:2px solid #ffffff66;border-radius:14px;padding:6px 10px 8px;pointer-events:none;display:none}
+#target.show{display:block}#target.shake{animation:tshake .18s}
+@keyframes tshake{25%{transform:translateX(calc(-50% - 4px))}75%{transform:translateX(calc(-50% + 4px))}}
+#target .trow{display:flex;justify-content:space-between;gap:8px;font-weight:1000;font-size:14px}
+#target .tbar{position:relative;height:12px;background:#000a;border-radius:99px;overflow:hidden;margin-top:4px;border:1px solid #ffffff55}
+#target .tghost{position:absolute;inset:0 auto 0 0;background:#fff;transition:width .55s ease .12s}
+#target .tfill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .12s}
+#target.low .tfill{background:linear-gradient(90deg,#dc2626,#f97316)}
+#target .tsegs{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 31px,#0009 31px 33px)}
+#mats span.pulse{animation:matpulse .35s}@keyframes matpulse{40%{transform:scale(1.28);border-color:#fde047}}
+.flymat{position:fixed;z-index:8;font-size:24px;pointer-events:none;text-shadow:0 2px 6px #000}
+@media(max-height:500px){#target{top:62%;width:min(300px,60vw)}.dmgnum{font-size:24px}.dmgnum.crit{font-size:36px}}
 </style></head><body>
 <div id="game"></div>
 <div class="hud" id="top"><button id="menu" aria-label="Menu" aria-haspopup="true">☰</button><div><div class="pill" id="alive" aria-label="alive / eliminations">👥20 ☠0</div><div class="pill" id="storm" style="margin-top:6px" aria-label="storm">⬇</div></div><canvas id="map" width="360" height="360"></canvas></div>
-<div id="compass" aria-hidden="true"><div id="compassStrip"></div><div id="compassMark">▼</div></div><div id="squad"></div><div class="hud" id="feed"></div><div class="hud" id="cross">+</div><div class="hud" id="banner"></div><div class="hud" id="dancelabel" hidden></div><div class="hud" id="prompt"></div>
+<div id="compass" aria-hidden="true"><div id="compassStrip"></div><div id="compassMark">▼</div></div><div id="squad"></div><div class="hud" id="feed"></div><div class="hud" id="cross">+</div><div id="dmgLayer"></div><div class="hud" id="hitmark">+</div><div class="hud" id="target"><div class="trow"><span id="tname"></span><span id="thp"></span></div><div class="tbar"><i class="tghost" id="tghost"></i><i class="tfill" id="tfill"></i><i class="tsegs"></i></div></div><div class="hud" id="banner"></div><div class="hud" id="dancelabel" hidden></div><div class="hud" id="prompt"></div>
 <div id="joy"><div id="knob"></div></div>
 <button id="weak" aria-label="weak point">◎</button><div id="row"><button id="edit"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38l3-11L34 6l8 8-21 21zM30 10l8 8"/></svg><span class="sr">edit</span></button><button id="repair"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 8a9 9 0 0 0-11 11L8 30l10 10 11-11a9 9 0 0 0 11-11l-8 8-7-2-2-7z"/></svg><span class="sr">repair</span></button><button id="pick"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14c10-8 22-8 32 0M24 10v18M18 42l6-14 6 14"/></svg><span class="sr">pick</span></button><button id="zip"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l40 14M24 17v10M15 42l9-15 9 15M18 34h12"/></svg><span class="sr">zip</span></button></div><div id="edit3x3" role="dialog" aria-label="3x3 edit"><h2>EDIT 3x3</h2><div id="editGrid"></div><div class="edit-actions"><button id="editReset" aria-label="reset">↺</button><button id="editDone" aria-label="done">✓</button></div></div>
 <div id="rotate"><div>🔄<h1>Obróć telefon</h1><p>Battle Royale Paw gra się w poziomie, jak Fortnite Mobile.</p><button id="fs">PEŁNY EKRAN + POZIOM</button></div></div>
@@ -212,7 +234,7 @@ body.building #aim,body.building #buttons #reload{display:none!important}
 <div class="hud" id="end"><div class="card"><h1 id="endTitle">VICTORY</h1><p id="endStats"></p><button onclick="location.reload()">PLAY AGAIN</button></div></div>
 <script>(function(){var strip=document.getElementById('compassStrip');if(!strip)return;var names={0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'};var h='';for(var d=-180;d<=540;d+=15){var n=((d%360)+360)%360;var x=(d+180)*2.2;h+=names[n]?'<span class="card" style="left:'+x+'px">'+names[n]+'</span>':(n%45===0?'<span style="left:'+x+'px">'+n+'</span>':'<span class="tick" style="left:'+x+'px"></span>')}strip.innerHTML=h;var c=document.getElementById('compass');strip.style.transform='translateX('+(c.clientWidth/2-180*2.2)+'px)'})();</script>
 <script src="../rig.js?v=1"></script><script src="../emotes.js?v=2"></script>
-<script type="module" src="battle-royale-3d.js?v=hudfn2"></script>
+<script type="module" src="battle-royale-3d.js?v=destroy2"></script>
 
 
 <div id="menusheet"><a href="../">←🐾 Pawverse</a><button id="emote" aria-label="Emote wheel"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="9" r="5"/><path d="M24 15v12M10 20l14-3 12 7M24 27l-8 14M24 27l10 10"/></svg><span class="sr">emote</span></button><button id="bugbtn" aria-haspopup="dialog" aria-label="Zgłoś błąd" title="Zgłoś błąd">🐛</button></div>

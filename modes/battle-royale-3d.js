@@ -784,20 +784,65 @@ function nearestHarvest(){let best=null,bs=1e9;
       if(score<bs){bs=score;best=h}}}
   return best}
 function rollWeak(h){weak={h,ang:Math.random()*Math.PI*2,y:1+Math.random()*2.2}}
+
+// Destroy UI like Fortnite: floating damage numbers projected from the hit,
+// target structure HP bar (ghost damage lag), hitmarker, mats fly to counter.
+const _demoDestroy=new URLSearchParams(location.search).get('demo')==='destroy';
+function screenPos(x,y,z){const v=V3(x,y,z).project(camera);return v.z>1?null:{x:(v.x*.5+.5)*innerWidth,y:(-v.y*.5+.5)*innerHeight}}
+function spawnDmgNum(text,x,y,z,cls=''){const layer=$('dmgLayer');if(!layer)return null;
+  const pt=screenPos(x,y,z);if(!pt)return null;
+  const el=document.createElement('div');el.className='dmgnum '+cls;el.textContent=text;
+  el.style.left=(pt.x+rand(-48,48))+'px';el.style.top=pt.y+'px';
+  if(_demoDestroy)el.style.animationDuration='2.6s';
+  layer.append(el);setTimeout(()=>el.remove(),_demoDestroy?2700:950);return el}
+function showHitmark(crit=false){const el=$('hitmark');if(!el)return;
+  el.className='hud show'+(crit?' crit':'');clearTimeout(el._t);
+  el._t=setTimeout(()=>el.className='hud',240)}
+let targetRef=null,targetUntil=0;
+function setTarget(ref,label,matKey){targetRef={ref,label,matKey};targetUntil=performance.now()+2600;renderTarget(true)}
+let _tLast=0,_tKey='';
+function renderTarget(shake=false){const el=$('target');if(!el)return;
+  const now=performance.now();if(!shake&&now-_tLast<150)return;_tLast=now;
+  let t=targetRef;
+  if(!t||performance.now()>targetUntil||t.ref.broken||t.ref.hp<=0){
+    const h=player.phase==='ground'?nearestHarvest():null;
+    t=h?{ref:h,label:h.label,matKey:h.mat}:null;targetRef=t}
+  if(!t){if(_tKey){_tKey='';el.className='hud'}return}
+  const hp=Math.max(0,Math.ceil(t.ref.hp)),max=t.ref.maxHp||hp,pct=max?hp/max*100:0;
+  const key=t.label+'|'+hp+'|'+max;if(!shake&&key===_tKey)return;_tKey=key;
+  el.className='hud show'+(pct<=30?' low':'')+(shake?' shake':'');
+  const m=BREAKABLE_MATS[t.matKey];
+  $('tname').textContent=(m?m.icon+' ':'')+t.label+(m?' · '+m.label:'');
+  $('thp').textContent=hp+' / '+max+' HP';
+  $('tfill').style.width=pct+'%';$('tghost').style.width=pct+'%'}
+function flyMat(matKey,gain,x,y,z){if(gain<=0)return;
+  const pt=screenPos(x,y,z),counter=document.querySelector('#mats span[data-mat="'+matKey+'"]');
+  setTimeout(()=>{const c=document.querySelector('#mats span[data-mat="'+matKey+'"]');
+    if(c){c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse')}},_demoDestroy?1500:600)
+  if(!pt||!counter||!counter.animate)return;
+  const r=counter.getBoundingClientRect(),el=document.createElement('div');
+  el.className='flymat';el.textContent=BREAKABLE_MATS[matKey].icon;
+  el.style.left=pt.x+'px';el.style.top=pt.y+'px';document.body.append(el);
+  el.animate([{transform:'translate(-50%,-50%) scale(1.3)',opacity:1},
+    {transform:'translate('+(r.left+r.width/2-pt.x)+'px,'+(r.top+r.height/2-pt.y)+'px) scale(.6)',opacity:.35}],
+    {duration:_demoDestroy?1600:650,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=()=>el.remove()}
 function damageBreakable(h,dmg,harvestIt=false,crit=false){
   if(h.broken||h.hp<=0)return 0;
   h.hp-=dmg;h.shake=1;spawnDebris(h,crit?16:9);
+  const hy=1.6+Math.min(h.r||0,4)*.55;
+  spawnDmgNum('-'+Math.round(dmg)+(crit?' ◎':''),h.x,hy,h.z,crit?'crit':'');
+  showHitmark(crit);setTarget(h,h.label,h.mat);
   let gain=0;
   if(harvestIt){gain=Math.min(MAT_CAP-player.mats[h.mat],h.yield*(crit?2:1));player.mats[h.mat]+=gain}
   if(h.hp<=0){
     breakObject(h);
     if(harvestIt){const bonus=Math.min(MAT_CAP-player.mats[h.mat],10);player.mats[h.mat]+=bonus;gain+=bonus}
-    banner('💥 +'+gain+' '+BREAKABLE_MATS[h.mat].icon,900);
+    spawnDmgNum('💥 ZNISZCZONY',h.x,hy+.7,h.z,'big');
+    banner('💥 '+h.label+' +'+gain+' '+BREAKABLE_MATS[h.mat].icon,900);
     if(weak.h===h)weak.h=null;
-  }else if(harvestIt){
-    banner((crit?'◎ ':'')+BREAKABLE_MATS[h.mat].icon+' +'+gain,550);
-    rollWeak(h);
-  }
+  }else if(harvestIt){rollWeak(h)}
+  if(harvestIt&&gain>0){spawnDmgNum('+'+gain+' '+BREAKABLE_MATS[h.mat].icon,h.x,hy+1.1,h.z,'mat mat-'+h.mat);
+    flyMat(h.mat,gain,h.x,hy,h.z)}
   return gain;
 }
 function harvest(crit=false){
@@ -927,7 +972,7 @@ function updateHUD(){
   const w=weapon();$('weapon').title=`${w.rarityName} ${w.name} · ${AMMO_TYPES[w.ammoType].label}`;$('weapon').innerHTML=player.reloading>0?'↻':`<span style="color:#${w.color.toString(16).padStart(6,'0')}">${w.ammo}</span><small>/ ${reserveOf(w)}</small>`;
   document.querySelector('#hp i').style.width=clamp(player.hp,0,100)+'%';
   document.querySelector('#shield i').style.width=clamp(player.shield,0,100)+'%';
-  if(typeof renderSlots==='function')renderSlots();$('stats').textContent=`❤${Math.ceil(player.hp)} 🛡${Math.ceil(player.shield)}${ZERO_BUILD?' +'+Math.ceil(player.overshield):''}${player.downed?' ⏳'+Math.ceil(player.bleed):''}`;document.body.classList.toggle('lowammo',w.ammo<w.mag&&w.reserve>0&&player.reloading<=0);document.body.classList.toggle('nearzip',!!nearZipline(player.pos)||!!zipRide);const me=$('mats');if(me){me.title='tap: material';me.onclick=()=>cycleMat();me.innerHTML=`<span class="${player.mat==='wood'?'on':''}" title="wood">🪵${player.mats.wood}</span><span class="${player.mat==='brick'?'on':''}" title="brick">🧱${player.mats.brick}</span><span class="${player.mat==='metal'?'on':''}" title="metal">🔩${player.mats.metal}</span>`;}}
+  if(typeof renderSlots==='function')renderSlots();$('stats').textContent=`❤${Math.ceil(player.hp)} 🛡${Math.ceil(player.shield)}${ZERO_BUILD?' +'+Math.ceil(player.overshield):''}${player.downed?' ⏳'+Math.ceil(player.bleed):''}`;document.body.classList.toggle('lowammo',w.ammo<w.mag&&w.reserve>0&&player.reloading<=0);document.body.classList.toggle('nearzip',!!nearZipline(player.pos)||!!zipRide);const me=$('mats');if(me){me.title='tap: material';me.onclick=()=>cycleMat();me.innerHTML=`<span data-mat="wood" class="${player.mat==='wood'?'on':''}" title="wood">🪵${player.mats.wood}</span><span data-mat="brick" class="${player.mat==='brick'?'on':''}" title="brick">🧱${player.mats.brick}</span><span data-mat="metal" class="${player.mat==='metal'?'on':''}" title="metal">🔩${player.mats.metal}</span>`;}}
 let eliminations=0,over=false;
 function showEnd(win,place){$('endTitle').textContent=win?'VICTORY ROYALE PAW!':'#'+place+' ELIMINATED';
   $('endStats').textContent=`${eliminations} eliminations · ${Math.round(elapsed)}s survived`;
@@ -1010,10 +1055,11 @@ function shoot(){
       if(dir.angleTo(to)<clamp(Math.atan2(Math.min(h.r||1,7),Math.max(d,1)),.05,.4)){hitBreak=h;hitBreakD=d}}
     if(hitBreak&&(!hitBuild||hitBreakD<Math.hypot(hitBuild.x-origin.x,hitBuild.z-origin.z))&&(!best||hitBreakD<origin.distanceTo(best.pos))){
       end=V3(hitBreak.x,origin.y,hitBreak.z);damageBreakable(hitBreak,w.dmg,false);
-      if(!hitBreak.broken)banner(hitBreak.label+' HP '+Math.ceil(hitBreak.hp)+'/'+hitBreak.maxHp,500);
     }
     else if(hitBuild){end=V3(hitBuild.x,origin.y,hitBuild.z);hitBuild.hp-=w.dmg;
-      if(hitBuild.hp<=0){scene.remove(hitBuild.mesh);builds.splice(builds.indexOf(hitBuild),1);banner('build broken!',600);collapseUnsupported()}}
+      spawnDmgNum('-'+w.dmg,hitBuild.x,2.4,hitBuild.z,'');showHitmark(false);
+      setTarget(hitBuild,hitBuild.mode+' · '+(BREAKABLE_MATS[hitBuild.mat]?.label||hitBuild.mat),hitBuild.mat);
+      if(hitBuild.hp<=0){spawnDmgNum('💥 ZNISZCZONY',hitBuild.x,3.1,hitBuild.z,'big');scene.remove(hitBuild.mesh);builds.splice(builds.indexOf(hitBuild),1);banner('build broken!',600);collapseUnsupported()}}
     else if(best){
       end=best.pos.clone().add(V3(rand(-.25,.25),rand(1.5,2.35),rand(-.25,.25)));
       const dist=origin.distanceTo(best.pos);
@@ -1021,10 +1067,11 @@ function shoot(){
       const dmg=Math.round(w.dmg*falloff);
       const absorbed=Math.min(best.shield,dmg);best.shield-=absorbed;best.hp-=dmg-absorbed;
       $('cross').classList.add('hit');setTimeout(()=>$('cross').classList.remove('hit'),90);
+      spawnDmgNum('-'+dmg,best.pos.x,2.9,best.pos.z,best.hp<=0?'elim':absorbed>=dmg?'shield':'');showHitmark(best.hp<=0);
       beep(980,.05);
       // Shot bots build cover and strafe harder.
       if(best.alive&&best.buildCd<=0){placeBuild(best.name,best.pos,Math.atan2(player.pos.x-best.pos.x,player.pos.z-best.pos.z),'wall');best.buildCd=6}
-      banner(best.hp<=0?'elimination!':'hit '+dmg,500);
+      if(best.hp<=0)banner('elimination!',700);
       if(best.hp<=0)eliminate(best);
     }
     tracer(origin.clone().add(V3(Math.cos(yaw)*.55,.05,-Math.sin(yaw)*.55)),end,w.color);
@@ -1397,7 +1444,7 @@ requestAnimationFrame(frame);
   sun.position.set(player.pos.x+45,70,player.pos.z+25);sun.target.position.copy(player.pos);sun.target.updateMatrixWorld();
   if(Math.floor(elapsed*4)!==Math.floor((elapsed-dt)*4)){updateHUD();drawMap();updatePrompt()}
   for(const b of builds)if(b.buildT<b.buildDur){b.buildT+=dt;const f=clamp(b.buildT/b.buildDur,0,1);b.hp=Math.max(b.hp,b.maxHp*(.25+.75*f));b.mesh.scale.y=.25+.75*f}
-  updateWeak();updateCompass();renderer.render(scene,camera);
+  updateWeak();renderTarget();updateCompass();renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight?70:58;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
@@ -1450,6 +1497,12 @@ if(new URLSearchParams(location.search).get('demo')==='mech'){
 // Test hooks (also useful for DAO playtests).
 // Material yard near Paw Plaza + ?demo=breakable playtest spot.
 crateProp(-114,-4,.4);barrelProp(-110.5,-6);rubbleProp(-107,-3.5);crateProp(-113,0,-.3);barrelProp(-108.5,-.5);
+if(_demoDestroy){
+  bus.visible=false;player.phase='ground';player.pos.set(-110.5,0,1.5);yaw=Math.PI;window.__demoCamDist=6.5;window.__demoCamH=2.6;
+  player.mats={wood:0,brick:0,metal:0};updateHUD();
+  banner('NISZCZENIE: liczby obrażeń + pasek HP + materiały',4000);
+  setTimeout(()=>{harvest();setTimeout(()=>harvest(true),650)},700);
+}
 if(new URLSearchParams(location.search).get('demo')==='breakable'){
   bus.visible=false;player.phase='ground';player.pos.set(-110.5,0,1.5);yaw=Math.PI;window.__demoCamDist=6.5;window.__demoCamH=2.6;
   player.mats={wood:0,brick:0,metal:0};

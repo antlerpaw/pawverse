@@ -41,8 +41,15 @@ Checked 2026-12-27. Sources:
   farm on the spot; material yard + `?demo=breakable` near Paw Plaza.
 - Pickaxe PICK/H = 50 dmg + yield, weak point ◎ tap = x2 dmg and yield,
   final-hit bonus +10, cap 500. Guns damage breakables, no mats.
-- Feedback: shake, debris particles in material color, banner with
-  Polish label + mat icon + object HP, prompt shows target/HP.
+- Feedback: shake, debris particles in material color, prompt shows
+  target/HP. Destroy UI (2026-12-27): floating damage numbers projected
+  from the hit (-50 pickaxe, -100 yellow crit on weak point, shield hits
+  blue, elim red), +N material popups in material color flying to the
+  HUD counter (counter pulses), hitmarker at crosshair (yellow on crit),
+  target HP bar under crosshair with name/material/HP, segmented fill,
+  white ghost bar lagging behind damage, red under 30% HP, shake per hit.
+  Same numbers/bar for gun damage to builds and breakables (no mats).
+  Playtest: ?demo=destroy auto-harvests at the material yard.
 - Broken objects lose mesh, colliders and platforms (no invisible walls).
 
 Gaps vs Fortnite: per-wall-piece destruction inside a building (we break
