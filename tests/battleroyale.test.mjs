@@ -63,3 +63,9 @@ test('BR POIs are Fortnite-size districts: streets, enterable buildings, interio
  assert.ok(js.includes('bigBuilding(bx,bz,ry,wall,roof'),'district buildings placed per POI');
  assert.ok(js.includes('Math.abs(player.pos.y-l.pos.y)<3.2'),'loot pickup respects floor height');
 });
+test('BR terrain rivers lakes mountains swim zipline',()=>{
+ for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'terrain2'])assert.ok(js.includes(k)||html.includes(k),k);
+ assert.ok(html.includes('id="zip"'),'ZIP button');
+ assert.ok((js.match(/name:'Zipline/g)||[]).length>=3,'3 ziplines');
+ assert.ok(js.includes('h=terrainHeight(pos.x,pos.z)'),'ground height uses terrain');
+});

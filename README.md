@@ -76,7 +76,10 @@ Bones versus the herd, 406 modes, new-era rewrites in progress.
 rarity (rifle, SMG, scatter, sniper; reload and swap), harvest wood,
 brick and metal with weak-point hits, build wall/ramp/floor with edit
 and reset, minimap, shrinking storm, bots that build and heal,
-kill feed, victory screen. Phone joystick, FIRE, AIM, BUILD, JUMP.
+kill feed, victory screen. Terrain: snow mountains you can climb,
+two rivers and three lakes you can swim (dolphin leap on JUMP),
+bridges, a waterfall and three ziplines from the peaks (Z / ZIP).
+Phone joystick, FIRE, AIM, BUILD, JUMP.
 
 ### Rocket Paw 3D
 `modes/rocket-paw.html`

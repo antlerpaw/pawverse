@@ -59,6 +59,57 @@ for(const river of RIVERS)for(let i=0;i<river.length-1;i++){const[x1,z1]=river[i
 window.__pawCoast={COAST,coastR,onLand,BIOMES:BIOMES.map(b=>b[0]),RIVERS:RIVERS.length};
 const water=new THREE.Mesh(new THREE.CircleGeometry(420,64),new THREE.MeshStandardMaterial({color:0x1597c9,roughness:.25,metalness:.05}));
 water.rotation.x=-Math.PI/2;water.position.y=-.45;scene.add(water);
+
+// ---- Terrain: mountains, rivers, lakes (woda, rzeki, gory) ----
+// Real heightfield logic: player/bots walk up mountains, wade and swim
+// rivers/lakes/ocean, cross bridges, ride ziplines down from the peaks.
+const MOUNTAINS=[
+ {x:-128,z:-122,r:34,h:26,name:'Góra Korone'},
+ {x:128,z:-112,r:32,h:24,name:'Szczyt Jelenia'},
+ {x:-126,z:124,r:34,h:22,name:'Góra Puppy'},
+ {x:132,z:132,r:28,h:20,name:'Wzgórze Osaki'}];
+const LAKES=[
+ {x:62,z:-104,r:19,name:'Jezioro Mgły'},
+ {x:-70,z:-6,r:16,name:'Jezioro Łapek'},
+ {x:96,z:84,r:14,name:'Jezioro Aurory'}];
+// Swim/terrain uses the island RIVERS above (3 rivers, visual width 5.2).
+const BRIDGES=[{x:6,z:-8,ry:0},{x:-14,z:58,ry:.3},{x:52,z:14,ry:-.6},{x:-74,z:10,ry:.4}];
+const WATER_Y=.14;
+function distSeg(px,pz,ax,az,bx,bz){const dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz||1;
+ const t=clamp(((px-ax)*dx+(pz-az)*dz)/L2,0,1);return Math.hypot(px-(ax+dx*t),pz-(az+dz*t))}
+function riverDist(x,z){let d=1e9;for(const R of RIVERS)for(let i=0;i<R.length-1;i++)
+ d=Math.min(d,distSeg(x,z,...R[i],...R[i+1])-2.6);return d}
+function inWater(x,z){return !onLand(x,z,-4)||riverDist(x,z)<0||LAKES.some(L=>Math.hypot(x-L.x,z-L.z)<L.r)}
+function terrainHeight(x,z){
+ let h=0;
+ for(const M of MOUNTAINS){const d=Math.hypot(x-M.x,z-M.z);
+  if(d<M.r)h=Math.max(h,M.h*Math.pow(1-d/M.r,1.55))}
+ for(const L of LAKES){const d=Math.hypot(x-L.x,z-L.z);
+  if(d<L.r)h=Math.min(h,-1.7*(1-(d/L.r)*(d/L.r)))}
+ const rd=riverDist(x,z);if(rd<3.5)h=Math.min(h,-1.55*(1-Math.max(rd,0)/3.5)-.15);
+ for(const B of BRIDGES){const dx=x-B.x,dz=z-B.z,c=Math.cos(-B.ry),sn=Math.sin(-B.ry);
+  const lx=dx*c-dz*sn,lz=dx*sn+dz*c;
+  if(Math.abs(lx)<9&&Math.abs(lz)<3.4)h=Math.max(h,.62)}
+ return h;
+}
+let swimming=false,zipRide=null;
+const ZIPLINES=[
+ {name:'Zipline Korone',a:[-118,25,-112],b:[-34,8,-34]},
+ {name:'Zipline Jelenia',a:[118,23,-102],b:[90,9,-56]},
+ {name:'Zipline Puppy',a:[-116,21,114],b:[-98,8,80]}];
+function nearZipline(pos){let best=null,bd=8;
+ for(const Z of ZIPLINES)for(const end of['a','b']){
+  const d=Math.hypot(pos.x-Z[end][0],pos.z-Z[end][2]);
+  if(d<bd){bd=d;best={Z,from:end,to:end==='a'?'b':'a'}}}
+ return best}
+function useZipline(){
+ if(player.phase!=='ground'||zipRide)return;
+ const n=nearZipline(player.pos);
+ if(!n)return banner('zipline: podejdź do słupa na górze',1100);
+ const A=V3(...n.Z[n.from]),B=V3(...n.Z[n.to]);
+ zipRide={Z:n.Z,A,B,t:0,len:A.distanceTo(B)};grounded=false;stopEmote();
+ banner('ZIPLINE! JUMP = zeskok',1400);beep(880,.2);feed('cwel zipline '+n.Z.name);
+}
 for(let i=0;i<44;i++){
   const a=i/44*Math.PI*2,r=rand(30,Math.max(40,coastR(a)-18)),h=ball(island,Math.cos(a)*r,-rand(2,4),Math.sin(a)*r,rand(7,15),i%2?0x65b957:0x4d9c48,1,.28,1);
   h.receiveShadow=true;
@@ -92,11 +143,11 @@ function tree(x,z,s=1){
 }
 for(let i=0;i<280;i++){
   const a=rand(0,Math.PI*2),r=rand(16,200),x=Math.cos(a)*r,z=Math.sin(a)*r;
-  if(!onLand(x,z,6)||Math.abs(x)<6||Math.abs(z)<6||nearPOISpot(x,z))continue;tree(x,z,rand(.75,1.45));
+  if(!onLand(x,z,6)||Math.abs(x)<6||Math.abs(z)<6||nearPOISpot(x,z)||inWater(x,z)||terrainHeight(x,z)>7)continue;const _t=tree(x,z,rand(.75,1.45));_t.position.y=terrainHeight(x,z);
 }
 for(let i=0;i<100;i++){
   const a=rand(0,Math.PI*2),r=rand(18,200),x=Math.cos(a)*r,z=Math.sin(a)*r;
-  if(!onLand(x,z,5)||nearPOISpot(x,z,-4))continue;
+  if(!onLand(x,z,5)||nearPOISpot(x,z,-4)||inWater(x,z))continue;
   const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(.7,1.8),0),mat(0x8b939e,1));
   rock.position.set(x,.55,z);rock.rotation.set(rand(0,3),rand(0,3),rand(0,3));rock.castShadow=rock.receiveShadow=true;island.add(rock);
   colliders.push({x,z,r:1.15});harvestables.push({x,z,hp:400,maxHp:400,mesh:rock,kind:'rock',mat:'brick',yield:6});
@@ -363,6 +414,56 @@ poi('Paw Plaza',0,-6,22,5,'#f472b6',(x,z)=>{cyl(island,x,.5,z,12,13,1,0xe7d4ff,3
 poi('Wulkan Puppy',-66,42,24,4,'#f97316',(x,z)=>{const v=new THREE.Mesh(new THREE.ConeGeometry(17,15,28),mat(0x57534e,.95));v.position.set(x,7.5,z);v.castShadow=v.receiveShadow=true;island.add(v);cyl(island,x,15.2,z,4.6,5.6,1,0xf97316,24);for(let i=0;i<7;i++){const a=i/7*Math.PI*2;box(island,x+Math.cos(a)*11,3.2,z+Math.sin(a)*11,2.2,6.5,2.2,0xea580c,a)}colliders.push({x,z,r:13})});
 poi('Stadion Tanks',-52,-44,24,4,'#84cc16',(x,z)=>{cyl(island,x,.45,z,16,17,.9,0x65a30d,36);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;box(island,x+Math.cos(a)*17,2.4,z+Math.sin(a)*17,7,4.8,2.4,i%2?0x365314:0x84cc16,-a)}for(const dx of[-8,8]){box(island,x+dx,1.2,z,6.5,1.6,3.4,0x4d7c0f);box(island,x+dx,2.6,z,3.4,1.4,2.8,0x365314);cyl(island,x+dx+(dx<0?4.4:-4.4),2.8,z,.28,.28,5.5,0x1a2e05,10).rotation.z=Math.PI/2;colliders.push({x:x+dx,z,r:3.6})}lamp(x-14,z-12,0xd9f99d);lamp(x+14,z+12,0xd9f99d)});
 window.__pawPoi=POIS.map(P=>[P.name,P.x,P.z]);
+// Terrain visuals: snow peaks, river ribbons, lakes, bridges, waterfall, ziplines.
+const waterMat=new THREE.MeshStandardMaterial({color:0x1fb6e8,roughness:.15,metalness:.05,transparent:true,opacity:.88});
+for(const M of MOUNTAINS){
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(M.r,M.h,26),mat(0x6b7a68,.95));
+ cone.position.set(M.x,M.h/2-1.2,M.z);cone.castShadow=cone.receiveShadow=true;island.add(cone);
+ const rock=new THREE.Mesh(new THREE.ConeGeometry(M.r*.62,M.h*.72,18),mat(0x7d8590,1));
+ rock.position.set(M.x+3,M.h*.36-1,M.z-2);rock.rotation.y=.6;rock.castShadow=true;island.add(rock);
+ const snow=new THREE.Mesh(new THREE.ConeGeometry(M.r*.34,M.h*.4,20),mat(0xffffff,.6));
+ snow.position.set(M.x,M.h*.8-1.2,M.z);snow.castShadow=true;island.add(snow);
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2,px=M.x+Math.cos(a)*M.r*.58,pz=M.z+Math.sin(a)*M.r*.58;
+  if(!inWater(px,pz)){const t=tree(px,pz,rand(.8,1.2));t.position.y=terrainHeight(px,pz)-.3}}
+ sign(M.x,M.z,M.name,'#bae6fd');
+}
+for(const L of LAKES){
+ const lake=new THREE.Mesh(new THREE.CircleGeometry(L.r,40),waterMat);
+ lake.rotation.x=-Math.PI/2;lake.position.set(L.x,WATER_Y,L.z);island.add(lake);
+ const sand=new THREE.Mesh(new THREE.RingGeometry(L.r-1.2,L.r+2.4,40),mat(0xe8d49a,1));
+ sand.rotation.x=-Math.PI/2;sand.position.set(L.x,.05,L.z);island.add(sand);
+ for(let i=0;i<10;i++){const a=i/10*Math.PI*2;
+  ball(island,L.x+Math.cos(a)*(L.r+1),.35,L.z+Math.sin(a)*(L.r+1),rand(.7,1.5),0x94a3b8)}
+ if(L.name!=='Jezioro Mgły')sign(L.x,L.z,L.name,'#67e8f9');
+}
+for(const B of BRIDGES){
+ const g=new THREE.Group();g.position.set(B.x,0,B.z);g.rotation.y=-B.ry;island.add(g);
+ box(g,0,.45,0,18,.35,6.4,0x9a6a3b);
+ for(let i=-4;i<=4;i++)box(g,i*2,.68,0,1.7,.14,6.2,0xb07a45);
+ for(const sz of[-3,3]){box(g,0,1.5,sz,18,.22,.22,0x7a4a2b);
+  for(let i=-4;i<=4;i++)box(g,i*2,1.05,sz,.2,1.1,.2,0x7a4a2b)}
+}
+// Waterfall off Gora Korone into Rzeka Szyszek + foam pool.
+const falls=box(island,-116,9,-104,4.5,19,.5,0x7dd3fc,.7);falls.material=waterMat;falls.rotation.z=.28;
+for(let i=0;i<7;i++)ball(island,-110+rand(-3,3),.4,-98+rand(-3,3),rand(.8,1.6),0xe0f7ff,1,.45,1);
+function tube(a,b,r,c){const A=V3(...a),B=V3(...b),d=B.clone().sub(A),len=d.length();
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,8),mat(c,.5));
+ m.position.copy(A).addScaledVector(d,.5);
+ m.quaternion.setFromUnitVectors(V3(0,1,0),d.normalize());m.castShadow=true;scene.add(m);return m}
+for(const Z of ZIPLINES){
+ for(const end of[Z.a,Z.b]){
+  const gy=terrainHeight(end[0],end[2]);
+  cyl(island,end[0],(gy+end[1])/2,end[2],.32,.45,Math.max(2,end[1]-gy),0x7a4a2b,10);
+  box(island,end[0],end[1]+.4,end[2],3.4,.5,.5,0xf59e0b);
+  ball(island,end[0],end[1],end[2],.55,0xec4899);
+  colliders.push({x:end[0],z:end[2],r:.8});
+ }
+ tube(Z.a,Z.b,.09,0x334155);
+ sign(Z.a[0],Z.a[2],Z.name,'#fde047');
+}
+const splash=new THREE.Mesh(new THREE.RingGeometry(1.1,1.7,28),
+ new THREE.MeshBasicMaterial({color:0xe0f7ff,transparent:true,opacity:.85,side:THREE.DoubleSide}));
+splash.rotation.x=-Math.PI/2;splash.visible=false;scene.add(splash);
 function nearestPOI(pos){let best=null,bd=1e9;for(const P of POIS){const d=Math.hypot(P.x-pos.x,P.z-pos.z);if(d<bd){bd=d;best=P}}return{poi:best,dist:bd}}
 let currentPOI='';
 
@@ -550,7 +651,7 @@ function repairBuild(){ // Fortnite: repair costs mats by damage share
   banner('repaired +'+Math.round(heal)+' HP (-'+spend+' '+b.mat+')',900);beep(440,.08);updateHUD();return b;
 }
 function groundHeight(pos){
-  let h=0;
+  let h=terrainHeight(pos.x,pos.z);
   for(const pf of platforms){
     if(pf.y>player.pos.y+1.6)continue; // do not snap up through floors
     const dx=pos.x-pf.x,dz=pos.z-pf.z,c=Math.cos(pf.ry),sn=Math.sin(pf.ry);
@@ -606,7 +707,7 @@ const keys={};let yaw=Math.PI,pitch=.16,aiming=false,firing=false,crouching=fals
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;const k=e.key.toLowerCase();
   if(e.code==='Space'){if(player.phase==='bus')drop();else firing=true;e.preventDefault()}
   if(k==='b')buildWall();if(k==='f')cycleBuild();if(k==='e')editBuild();if(k==='g')repairBuild();if(k==='h')harvest();if(k==='x')cycleMat();
-  if(k==='c')toggleCrouch();if(k==='v')toggleEmoteWheel();if(k==='q')swapWeapon();if(k==='r')reload();if(k==='1')setWeapon(0);if(k==='2')setWeapon(1)});
+  if(k==='c')toggleCrouch();if(k==='z')useZipline();if(k==='v')toggleEmoteWheel();if(k==='q')swapWeapon();if(k==='r')reload();if(k==='1')setWeapon(0);if(k==='2')setWeapon(1)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.code==='Space')firing=false});
 let drag=null;
 renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};if(e.pointerType==='mouse'&&e.button===0)firing=true});
@@ -634,7 +735,7 @@ hold('shoot',()=>firing=true,()=>firing=false);
 hold('aim',()=>aiming=true,()=>aiming=false);
 let turboBuild=null;hold('build',()=>{buildWall();turboBuild=setInterval(buildWall,180)},()=>clearInterval(turboBuild)); // turbo-build hold
 hold('mode',()=>cycleBuild());hold('mat',()=>cycleMat());hold('edit',()=>editBuild());hold('repair',()=>repairBuild());const _ed=$('editDone');if(_ed)_ed.onclick=closeEdit;const _er=$('editReset');if(_er)_er.onclick=resetEdit;const weakEl=$('weak');if(weakEl)weakEl.addEventListener('pointerdown',e=>{e.preventDefault();harvest(true)});hold('swap',()=>swapWeapon());const _eb=$('emote');if(_eb)_eb.addEventListener('pointerdown',e=>{e.preventDefault();toggleEmoteWheel()});let turboPick=null;hold('pick',()=>{harvest();turboPick=setInterval(()=>harvest(),320)},()=>clearInterval(turboPick));
-hold('jump',()=>jump());
+hold('jump',()=>jump());const _zip=$('zip');if(_zip)hold('zip',()=>useZipline());
 function toggleCrouch(){crouching=!crouching;$('crouch').classList.toggle('on',crouching);banner(crouching?'crouch':'stand',500)}
 hold('crouch',()=>toggleCrouch());hold('reload',()=>reload());
 hold('sprint',()=>{sprintLock=!sprintLock;$('sprint').classList.toggle('on',sprintLock);banner(sprintLock?'sprint on':'sprint off',500)});
@@ -651,6 +752,8 @@ addEventListener('pointerdown',()=>{if(matchMedia('(pointer:coarse)').matches)lo
 let vy=0,grounded=true;
 function jump(){stopEmote();
   if(player.phase==='bus')return drop();
+  if(zipRide){zipRide=null;vy=6.5;grounded=false;banner('zeskok z zipline!',700);return}
+  if(swimming&&player.alive){vy=9.2;grounded=false;swimming=false;beep(520,.12);return} // dolphin leap
   if(player.alive&&grounded){vy=8.8;grounded=false;
     // Mantle assist: jumping beside a build/house edge pops you up onto it.
     const near=builds.some(b=>Math.hypot(b.x-player.pos.x,b.z-player.pos.z)<4);
@@ -750,7 +853,7 @@ function shoot(){
 }
 
 function collide(pos,r=.75){
-  const d=Math.hypot(pos.x,pos.z),lim=coastR(Math.atan2(pos.z,pos.x))-4;if(d>lim){pos.x*=lim/d;pos.z*=lim/d}
+  const d=Math.hypot(pos.x,pos.z),lim=coastR(Math.atan2(pos.z,pos.x))+12;if(d>lim){pos.x*=lim/d;pos.z*=lim/d} // coast swim margin
   for(const c of[...colliders,...builds.filter(b=>b.mode==='wall')]){
     const dx=pos.x-c.x,dz=pos.z-c.z,dist=Math.hypot(dx,dz),min=c.r+r;
     if(dist>0&&dist<min){pos.x=c.x+dx/dist*min;pos.z=c.z+dz/dist*min}
@@ -809,7 +912,7 @@ function frame(now){
   const h=harvestables.find(x=>x.hp>0&&Math.hypot(x.x-player.pos.x,x.z-player.pos.z)<4.2);const sd=supplyDrops.find(d=>!d.opened&&d.landed&&Math.hypot(d.pos.x-player.pos.x,d.pos.z-player.pos.z)<7);
   const near=nearestPOI(player.pos);const poiName=near.dist<near.poi.r?near.poi.name:'';
   if(poiName&&poiName!==currentPOI){currentPOI=poiName;banner(poiName.toUpperCase(),1800);feed('entered '+poiName)}else if(!poiName)currentPOI='';
-  $('prompt').textContent=sd?'SUPPLY DROP - walk to open':l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('PICK harvest '+h.mat+' · tap ◎ weak x2'):'';
+  $('prompt').textContent=zipRide?'ZIPLINE - JUMP = zeskok':swimming?'🏊 PŁYWASZ - JUMP = wyskok z wody':nearZipline(player.pos)?'ZIPLINE - Z / przycisk ZIP':sd?'SUPPLY DROP - walk to open':l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('PICK harvest '+h.mat+' · tap ◎ weak x2'):'';
 }
 function drawMap(){
   const c=$('map'),x=c.getContext('2d'),S=c.width,k=S/462;
@@ -856,22 +959,35 @@ requestAnimationFrame(frame);
   let mz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y;
   const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
   const sprint=(keys.shift||sprintLock||ml>.92)&&!crouching&&!aiming;
-  const speed=!player.alive||player.phase==='bus'?0:player.phase==='fall'?16:(crouching?2.8:aiming?4.2:sprint?9.5:6.4);
+  swimming=player.alive&&player.phase==='ground'&&grounded&&!zipRide&&inWater(player.pos.x,player.pos.z)&&terrainHeight(player.pos.x,player.pos.z)<-.35;
+  const speed=!player.alive||player.phase==='bus'||zipRide?0:player.phase==='fall'?16:swimming?(sprint?6.9:4.7):(crouching?2.8:aiming?4.2:sprint?9.5:6.4);
   const forward=V3(Math.sin(yaw),0,Math.cos(yaw)),right=V3(-forward.z,0,forward.x) /* screen right, was inverted */;
   const move=forward.multiplyScalar(mz).add(right.multiplyScalar(mx));
   if(player.alive&&ml>.05){
     player.pos.addScaledVector(move,speed*dt);collide(player.pos);
     player.mesh.rotation.y=Math.atan2(move.x,move.z);
   }else if(aiming||firing)player.mesh.rotation.y=yaw;
-  if(player.phase==='fall'){
+  if(zipRide){
+    zipRide.t+=dt*17/zipRide.len;
+    const t=Math.min(1,zipRide.t);
+    player.pos.lerpVectors(zipRide.A,zipRide.B,t);
+    player.pos.y-=Math.sin(t*Math.PI)*2.2+1.6; // sag + hang below cable
+    const dir=zipRide.B.clone().sub(zipRide.A);
+    player.mesh.rotation.y=Math.atan2(dir.x,dir.z);
+    if(t>=1){player.pos.y=groundHeight(player.pos);zipRide=null;grounded=true;vy=0;banner('zipline: lądowanie!',900)}
+  }else if(player.phase==='fall'){
     vy=Math.max(vy-14*dt,-11); // glider sink, steerable
     player.pos.y+=vy*dt;
-    if(player.pos.y<=0){player.pos.y=0;player.phase='ground';grounded=true;vy=0;
+    const gh0=groundHeight(player.pos);
+    if(player.pos.y<=gh0){player.pos.y=gh0;player.phase='ground';grounded=true;vy=0;
       banner('LANDED! loot fast',1400);$('prompt').textContent='';feed('cwel landed');beep(520,.12)}
   }else if(!grounded||player.phase==='ground'){
     const gh=groundHeight(player.pos);
-    if(!grounded){player.pos.y+=vy*dt;vy-=24*dt;if(player.pos.y<=gh){player.pos.y=gh;vy=0;grounded=true}}
-    else player.pos.y+=(gh-player.pos.y)*Math.min(1,dt*14); // walk up ramps/floors
+    if(!grounded){player.pos.y+=vy*dt;vy-=24*dt;
+      if(player.pos.y<=gh){player.pos.y=gh;vy=0;grounded=true}}
+    else if(swimming){const wy=(!onLand(player.pos.x,player.pos.z,-4)?-.45:WATER_Y)-.95;
+      player.pos.y+=(wy+Math.sin(elapsed*3.2)*.14-player.pos.y)*Math.min(1,dt*6)}
+    else player.pos.y+=(gh-player.pos.y)*Math.min(1,dt*14); // walk up mountains/ramps/floors
   }
   player.mesh.position.copy(player.pos);if(!emoteId)player.mesh.scale.set(1,crouching?.68:1,1);glider.visible=player.phase==='fall';
   if(player.phase==='ground'&&ml>.05){trailPts.push(player.pos.clone().add(V3(0,.4,0)));if(trailPts.length>42)trailPts.shift();trailLine.geometry.setFromPoints(trailPts)}
@@ -883,6 +999,9 @@ requestAnimationFrame(frame);
     if(p.spin)player.mesh.rotation.y=emoteYaw+p.spin;
     if(elapsed-emoteStart>40)stopEmote();
   }else animateChar(player.mesh,elapsed,ml*speed,aiming||firing);
+  splash.visible=swimming;
+  if(swimming){splash.position.set(player.pos.x,(!onLand(player.pos.x,player.pos.z,-4)?-.4:WATER_Y+.06),player.pos.z);
+   const sc=1+Math.sin(elapsed*6)*.22;splash.scale.set(sc,sc,1)}
   if(firing)shoot();
 
   // Bots seek zone/loot, strafe in fights, shoot with readable tracers.
@@ -890,7 +1009,8 @@ requestAnimationFrame(frame);
     if(!b.alive)continue;
     b.buildCd-=dt;
     if(!b.landed){b.pos.y-=dt*7;b.mesh.position.copy(b.pos);
-      if(b.pos.y<=0){b.pos.y=0;b.landed=true}continue}
+      const bgh=terrainHeight(b.pos.x,b.pos.z);
+      if(b.pos.y<=bgh){b.pos.y=bgh;b.landed=true}continue}
     if(b.hp<35&&dpSafe(b)>26){b.heal+=dt;if(b.heal>2){b.hp=clamp(b.hp+25,0,100);b.heal=0}}
     const toPlayer=player.pos.clone().sub(b.pos);toPlayer.y=0;const dp=toPlayer.length();
     const outside=Math.hypot(b.pos.x,b.pos.z)>stormR*.92;
@@ -906,7 +1026,7 @@ requestAnimationFrame(frame);
       b.pos.addScaledVector(dir,b.speed*dt);collide(b.pos,.7);
       b.mesh.rotation.y=Math.atan2(dir.x,dir.z);
     }
-    b.mesh.position.copy(b.pos);animateChar(b.mesh,elapsed+b.phase,b.speed,dp<38);
+    b.pos.y=terrainHeight(b.pos.x,b.pos.z);b.mesh.position.copy(b.pos);animateChar(b.mesh,elapsed+b.phase,b.speed,dp<38);
     if(Math.hypot(b.pos.x,b.pos.z)>stormR){b.hp-=dt*7;if(b.hp<=0)eliminate(b,'storm')}
     b.cd-=dt;
     if(player.alive&&dp<38&&b.cd<=0){
@@ -987,5 +1107,15 @@ if(_demo==='poi'||_demo==='interior'){
   'poi-port':[112,88,Math.PI,'PORT KONTENERÓW'],'poi-jezioro':[62,-66,Math.PI,'JEZIORO MGŁY']};
  if(spots[d]){const [sx,sz,syaw,label]=spots[d];player.phase='ground';player.pos.set(sx,0,sz);yaw=syaw;
   bus.visible=false;banner(label,4000);updateHUD();}}
+const _terrainDemo=new URLSearchParams(location.search).get('demo');
+if(_terrainDemo==='terrain'){
+  player.phase='ground';player.pos.set(-70,-.8,-2);yaw=Math.PI;bus.visible=false;camera.position.set(-70,4.5,9);
+  banner('JEZIORO ŁAPEK - PŁYWANIE',3000);$('prompt').textContent='🏊 PŁYWASZ - JUMP = wyskok z wody';updateHUD();
+}
+if(_terrainDemo==='zipline'){
+  player.phase='ground';bus.visible=false;player.pos.set(ZIPLINES[0].a[0],0,ZIPLINES[0].a[2]);useZipline();
+  if(zipRide){zipRide.t=.22;camera.position.set(ZIPLINES[0].a[0]-8,26,ZIPLINES[0].a[2]-8)}yaw=Math.atan2(ZIPLINES[0].b[0]-ZIPLINES[0].a[0],ZIPLINES[0].b[2]-ZIPLINES[0].a[2]);
+  banner('ZIPLINE KORONE',3000);updateHUD();
+}
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape};
+window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide}};
