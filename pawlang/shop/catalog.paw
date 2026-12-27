@@ -169,10 +169,27 @@ fn shop_rarity_color(rarity: int) -> int {
     return 16777215;
 }
 
+
+// Applying a buy, pure: only result 0 changes anything. A locked,
+// pass-only, owned or unknown skin never takes coins and never
+// flips an owned bit, so the UI cannot silently eat PawCoins.
+fn shop_coins_after_buy(coins: int, mask: int, i: int) -> int {
+    if (shop_buy_result(coins, mask, i) != 0) { return coins; }
+    return coins - shop_skin_price(i);
+}
+
+fn shop_mask_after_buy(coins: int, mask: int, i: int) -> int {
+    if (shop_buy_result(coins, mask, i) != 0) { return mask; }
+    let bit: int = 1;
+    let k: int = 0;
+    while (k < i) { bit = bit * 2; k = k + 1; }
+    return mask + bit;
+}
+
 // Locker loadout (Osaka, after main got shared locker.js slots):
 // slot: 0 outfit, 1 pickaxe, 2 glider, 3 emote, 4 wrap, 5 trail,
 //       6 banner, 7 car, 8 build, 9 song, 10 style.
-// Catalog kinds map 1:1 onto slots 0..5; slots 6..10 have no catalog
+// Catalog kinds map 1:1 onto slots 0..3; slots 4..10 have no catalog
 // item yet and must show an honest empty "wkrotce / graj dalej" state,
 // never a fake equipped item. Equip rule: owned only, one per slot,
 // outfit always falls back to starter 0 so the model is never naked.
@@ -184,7 +201,7 @@ fn shop_locker_slot_of(i: int) -> int {
 }
 
 fn shop_locker_slot_has_item(slot: int) -> int {
-    if (slot >= 0 && slot <= 5) { return 1; }
+    if (slot >= 0 && slot <= 3) { return 1; }
     return 0;
 }
 
