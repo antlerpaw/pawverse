@@ -283,3 +283,10 @@ ice-rink-resurfacing, glacier-research-station,
 violin-maker-workshop, 406 total, 276 new era, 130 still old.
 Snake unchanged this slice: 11,334 total. Manifest hashes
 refreshed for changed files and the six new mode files added.
+
+Swarm batch 35 2026-12-28: Snake +6 new mechanics (hc-011335 to
+hc-011340, hugelmound, wickbed, seedtape, coldframe, olla,
+bokashi), 11,340 total, 313 new era per-mode files,
+11,027 still old. Puppygirl unchanged this batch: 406 total, 276 new
+era, 130 still old. Manifest hashes refreshed for changed files and
+the six new mode files added.
