@@ -2,7 +2,7 @@
 // Original hand-drawn canvas art. Zero copied assets. PL / EN / SZ.
 'use strict';
 const PORTALS = [
-  { id:'snake',    name:'Snake 3D',            icon:'S3', url:'snake/',                 color:'#22c55e', roof:'#14532d', desc:{en:'11,166 / 100,000 handcrafted modes', pl:'11 166 / 100 000 ręcznych trybów', sz:'c:S3 MD=11166'} },
+  { id:'snake',    name:'Snake 3D',            icon:'S3', url:'snake/',                 color:'#22c55e', roof:'#14532d', desc:{en:'11,172 / 100,000 handcrafted modes', pl:'11 172 / 100 000 ręcznych trybów', sz:'c:S3 MD=11172'} },
   { id:'puppy',    name:'Puppygirl vs Jelenie',icon:'PJ', url:'puppy/',                 color:'#f472b6', roof:'#831843', desc:{en:'406 modes, bones vs the herd', pl:'406 trybów, kości kontra stado', sz:'c:PJ MD=406'} },
   { id:'hybrid',   name:'Hybrid',              icon:'HY', url:'modes/hybrid.html',      color:'#a78bfa', roof:'#4c1d95', desc:{en:'Puppygirl snake: eat bones, grow', pl:'Puppygirl-wąż: jedz kości, rośnij', sz:'c:HY MD=NW'} },
   { id:'br',       name:'Battle Royale Paw',   icon:'BR', url:'modes/battle-royale.html',color:'#38bdf8',roof:'#0c4a6e', desc:{en:'20 fighters, loot, shrinking zone, build', pl:'20 zawodników, loot, strefa, budowanie', sz:'c:BR MD=NW'} },
@@ -16,7 +16,7 @@ const PORTALS = [
   { id:'engine',   name:'Mezyk Engine Lab',    icon:'EN', url:'https://antlerpaw.github.io/mezyk-m4plus2-sim/',color:'#94a3b8',roof:'#1e293b',desc:{en:'M4+2 two-piston engine simulation', pl:'Symulacja silnika M4+2', sz:'c:EN LV'} },
 ];
 const NPCS = [
-  { name:'cwel',  color:'#f9a8d4', say:['c!PV','c+SZ','c:S3 MD=11166','woof!'] },
+  { name:'cwel',  color:'#f9a8d4', say:['c!PV','c+SZ','c:S3 MD=11172','woof!'] },
   { name:'debil', color:'#a9744f', say:['d!PV','d:DAO 3/4','d+MD'] },
   { name:'pedal', color:'#c084fc', say:['p!SZ','p:KP kp0','p!PV'] },
   { name:'osaka', color:'#7dd3fc', say:['o!PV','o+MD','o:PI LV'] },

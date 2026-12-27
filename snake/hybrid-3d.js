@@ -22,8 +22,9 @@ export const HYBRID_KINDS={
   'hc-011149':'triangulate', 'hc-011150':'pintumbler', 'hc-011151':'typewriter', 'hc-011152':'elevator', 'hc-011153':'digbrush', 'hc-011154':'origami',
   'hc-011155':'pottery', 'hc-011156':'graft', 'hc-011157':'quench', 'hc-011158':'icecore', 'hc-011159':'seismograph', 'hc-011160':'turnstile',
   'hc-011161':'glassblow', 'hc-011162':'centrifuge', 'hc-011163':'bookbinder', 'hc-011164':'choir', 'hc-011165':'auction', 'hc-011166':'firebreak',
+  'hc-011167':'sheepdog', 'hc-011168':'avalanche', 'hc-011169':'pianotune', 'hc-011170':'roundabout', 'hc-011171':'tidalbore', 'hc-011172':'bonsai',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -3005,10 +3006,193 @@ export function createHybrid3D(THREE,scene,arena=21){
         events.push({type:'judge',label:'FRONT CROSSED THE WINDWARD LINE - WIND SHIFTS'})}};
     return st}
 
+  // ----- night swarm 2026-12-27 09:54: six more new mechanics -----
+  function buildSheepdog(){
+    const st=modernBase('sheepdog','Sheepdog Pen Herd','Come from behind, sheep flee into the pen');
+    add(box(18,0.3,18,0x2e7d32),0,0.15,0);
+    for(let i=-3;i<=3;i++)add(box(0.28,1.5,0.28,0x8d6e63),i*2.2,0.9,-7.6);
+    add(box(13.4,0.28,0.28,0x8d6e63),0,1.5,-7.6);
+    ringAt(0,-6.2,3.1,0xffd166);
+    const t=textSprite('PEN','#ffffff',1.7);t.position.set(0,2.4,-6.2);group.add(t);
+    const starts=[[-5,3],[4.5,5],[0,1]];
+    const sheep=starts.map(([x,z])=>{
+      const g=new THREE.Group();group.add(g);
+      add(sph(0.95,0xf5f5f5),0,1,0,g);add(sph(0.42,0x37474f),0.95,1.15,0,g);
+      add(cyl(0.12,0.12,0.8,0x37474f),-0.5,0.4,0.4,g);add(cyl(0.12,0.12,0.8,0x37474f),0.5,0.4,-0.4,g);
+      g.position.set(x,0,z);return{g,x,z,penned:false}});
+    let done=0,coolMsg=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      sheep.forEach(s=>{
+        if(!s.penned){
+          const dx=s.x-hw.x,dz=s.z-hw.z,d=Math.hypot(dx,dz);
+          if(d<3.4&&d>0.01){s.x+=dx/d*info.dt*3.1;s.z+=dz/d*info.dt*3.1}
+          s.x=clamp(s.x,-8.4,8.4);s.z=clamp(s.z,-8.4,8.4);
+          if(Math.hypot(s.x,s.z+6.2)<2.9){s.penned=true;
+            const n=sheep.filter(q=>q.penned).length;
+            events.push({type:'judge',label:'SHEEP PENNED '+n+'/3'});
+            if(n>=3&&st.cool<info.t){st.cool=info.t+8;done++;
+              award(st,events,3,'WHOLE FLOCK PENNED');
+              sheep.forEach((q,i)=>{q.penned=false;q.x=starts[i][0]*-1;q.z=starts[i][1]+1})}}}
+        s.g.position.set(s.x,Math.abs(Math.sin(info.t*6+s.x))*0.08,s.z);
+        s.g.rotation.y=Math.atan2(hw.x-s.x,hw.z-s.z)});
+      if(info.t>coolMsg){coolMsg=info.t+6;
+        const left=sheep.filter(q=>!q.penned).length;
+        if(left)events.push({type:'judge',label:left+' SHEEP OUT - APPROACH FROM THE SOUTH'})}};
+    return st}
+  function buildAvalanche(){
+    const st=modernBase('avalanche','Avalanche Probe Search','Probe, read the distance, dig exact');
+    add(box(17,0.5,17,0xeceff1),0,0.25,0);
+    const cells=[];
+    for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+      const x=-6+c*4,z=-6+r*4;
+      const ring=ringAt(x,z,1.7,0x4fc3f7);
+      add(cone(1,1.4,0xffffff),x,1,z);
+      cells.push({c,r,x,z,ring})}
+    const digT=textSprite('PROBE','#ffffff',1.6);digT.position.set(0,2.6,8.6);group.add(digT);
+    const spots=[[2,1],[0,3],[3,0],[1,2]];
+    let round=0,found=0,last=-1,lastDist=null;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const [bc,br]=spots[round%spots.length];
+      let on=-1;cells.forEach((cell,i)=>{if(near(hw,cell.x,cell.z,1.7))on=i});
+      cells.forEach((cell,i)=>cell.ring.material.emissiveIntensity=i===on?2.4:0.6);
+      if(on>=0&&on!==last){
+        const cell=cells[on],dist=Math.abs(cell.c-bc)+Math.abs(cell.r-br);
+        if(dist===0){found++;round++;lastDist=null;
+          events.push({type:'judge',label:'BEACON DUG OUT '+found+'/2'});
+          if(found>=2&&st.cool<info.t){st.cool=info.t+8;found=0;
+            award(st,events,3,'BOTH BEACONS RECOVERED')}}
+        else{
+          const trend=lastDist===null?'':dist<lastDist?' - WARMER':dist>lastDist?' - COLDER':' - SAME RING';
+          lastDist=dist;
+          events.push({type:'judge',label:'PROBE: DISTANCE '+dist+trend})}}
+      last=on};
+    return st}
+  function buildPianotune(){
+    const st=modernBase('pianotune','Piano Tuner Beat Null','Nudge sharp or flat, lock at silence');
+    add(box(13,1,5,0x212121),0,1,-4.5);
+    for(let i=0;i<9;i++)add(box(0.9,0.35,3.4,i%2?0x212121:0xfff8e1),-5.2+i*1.3,1.7,-4.5);
+    const string=add(cyl(0.07,0.07,11,0xffd166,{emissive:0xff8f00,emissiveIntensity:1.4}),0,2.8,-4.5);
+    string.rotation.z=Math.PI/2;
+    const beat=add(sph(0.75,0xef5350,{emissive:0xb71c1c,emissiveIntensity:1.6}),6.8,3,-4.5);
+    const pads=[[-5.5,'FLAT',-4,0x4fc3f7],[0,'LOCK',0,0x69f0ae],[5.5,'SHARP',4,0xf48fb1]].map(([x,name,amt,color])=>{
+      ringAt(x,4.5,1.9,color);
+      const t=textSprite(name,'#ffffff',1.6);t.position.set(x,2.1,4.5);group.add(t);
+      return{x,name,amt}});
+    const starts=[26,-34,18,-22];
+    let round=0,cents=starts[0],done=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      const rate=Math.abs(cents)/6;
+      beat.scale.setScalar(0.7+Math.abs(Math.sin(info.t*rate*3.14))*0.8);
+      beat.material.emissiveIntensity=Math.abs(cents)<=4?0.4:1.8;
+      string.position.y=2.8+Math.sin(info.t*(4+rate*6))*0.12;
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,4.5,1.9))on=i});
+      if(on>=0&&on!==last){
+        const p=pads[on];
+        if(p.amt!==0){cents+=p.amt;
+          events.push({type:'judge',label:p.name+' - BEATS '+(Math.abs(cents)<=4?'CRAWLING, LOCK IT':Math.abs(cents)<=12?'SLOWING':'RACING')})}
+        else if(Math.abs(cents)<=4){done++;round++;cents=starts[round%starts.length];
+          events.push({type:'judge',label:'BEATS DEAD - STRING TRUE '+done+'/2'});
+          if(done>=2&&st.cool<info.t){st.cool=info.t+8;done=0;
+            award(st,events,3,'PIANO TUNED TRUE')}}
+        else{cents+=cents>0?8:-8;
+          events.push({type:'judge',label:'LOCKED WHILE BEATS RACED - PIN SLIPS'})}}
+      last=on};
+    return st}
+  function buildRoundabout(){
+    const st=modernBase('roundabout','Roundabout Gap Yield','Yield, take the gap, exit north');
+    const ring=add(torus(5.4,1.5,0x455a64),0,0.35,0);ring.rotation.x=Math.PI/2;
+    add(cyl(3.4,3.4,0.7,0x2e7d32),0,0.5,0);
+    add(cone(1.1,2.6,0x1b5e20),0,2,0);
+    ringAt(0,7.8,1.9,0xffd166);ringAt(0,0,2,0x69f0ae);ringAt(0,-7.8,1.9,0x4fc3f7);
+    [['YIELD',7.8],['ISLAND',0],['EXIT',-7.8]].forEach(([name,z])=>{
+      const t=textSprite(name,'#ffffff',1.5);t.position.set(2.8,2,z);group.add(t)});
+    const cars=[0,2.2,4.2].map((a,i)=>{
+      const g=new THREE.Group();group.add(g);
+      add(box(2,0.8,1.1,[0xef5350,0xffd166,0x4fc3f7][i]),0,0.8,0,g);
+      add(box(1,0.7,1,0x263238),0,1.5,0,g);
+      return{g,a}});
+    let stage=0,done=0,lastStage=-1,armed=true;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      cars.forEach(car=>{car.a+=info.dt*0.85;
+        car.g.position.set(Math.cos(car.a)*5.4,0,Math.sin(car.a)*5.4);
+        car.g.rotation.y=-car.a});
+      const carNearEntry=cars.some(car=>Math.hypot(Math.cos(car.a)*5.4-0,Math.sin(car.a)*5.4-5.4)<3.2);
+      const atYield=near(hw,0,7.8,1.9),atIsland=near(hw,0,0,2),atExit=near(hw,0,-7.8,1.9);
+      if(atYield&&stage===0&&armed){armed=false;
+        events.push({type:'judge',label:carNearEntry?'CAR BEARING DOWN - HOLD AT YIELD':'GAP - GO FOR THE ISLAND'})}
+      if(!atYield)armed=true;
+      if(atIsland&&stage===0){
+        if(carNearEntry){stage=0;
+          events.push({type:'judge',label:'CUT A CAR OFF - BACK TO YIELD, TRAFFIC DENSER'});
+          cars.forEach(car=>car.a+=0.7)}
+        else{stage=1;events.push({type:'judge',label:'ON THE ISLAND - NOW EXIT NORTH'})}}
+      if(atExit&&stage===1){stage=0;done++;
+        events.push({type:'judge',label:'CLEAN CROSSING '+done+'/2'});
+        if(done>=2&&st.cool<info.t){st.cool=info.t+8;done=0;
+          award(st,events,3,'TWO GAPS JUDGED PERFECT')}}
+      else if(atExit&&stage===0&&lastStage!==2){
+        events.push({type:'judge',label:'EXIT WITHOUT THE ISLAND DOES NOT COUNT'})}
+      lastStage=atExit?2:stage};
+    return st}
+  function buildTidalbore(){
+    const st=modernBase('tidalbore','Tidal Bore Crest Ride','Stay on the moving crest band');
+    add(box(9,0.4,18,0x0277bd),0,0.2,0);
+    add(box(4,0.7,18,0x8d6e63),-6.5,0.35,0);add(box(4,0.7,18,0x8d6e63),6.5,0.35,0);
+    const crest=add(box(8.6,1.5,2.2,0x4fc3f7,{emissive:0x0288d1,emissiveIntensity:1.3}),0,1.1,-8);
+    const foam=add(box(8.6,0.5,0.7,0xffffff,{emissive:0x90caf9,emissiveIntensity:1}),0,2,-8);
+    let z=-8,ride=0,done=0,msg=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      z+=info.dt*2.1;if(z>9){z=-8;
+        events.push({type:'judge',label:'BORE RESETS AT THE MOUTH - CATCH IT AGAIN'})}
+      crest.position.z=z;foam.position.z=z-0.8;
+      crest.material.emissiveIntensity=1.1+Math.sin(info.t*7)*0.4;
+      const on=Math.abs(hw.z-z)<1.5&&Math.abs(hw.x)<4.4;
+      if(on){ride+=info.dt;
+        if(info.t>msg){msg=info.t+2;
+          events.push({type:'judge',label:'RIDING THE CREST '+ride.toFixed(1)+'/6 s'})}
+        if(ride>=6&&st.cool<info.t){st.cool=info.t+8;ride=0;done++;
+          award(st,events,3,'FULL BORE RIDDEN UPRIVER')}}
+      else if(ride>0.5&&info.t>msg){msg=info.t+3;
+        events.push({type:'judge',label:hw.z>z?'BEACHED AHEAD OF THE CREST':'LEFT IN SLACK WATER'})}};
+    return st}
+  function buildBonsai(){
+    const st=modernBase('bonsai','Bonsai Prune Window','Snip each tip inside its green window');
+    add(cyl(2.2,1.6,1.2,0x6d4c41),0,0.8,-2);
+    add(cyl(0.5,0.8,3.4,0x4e342e),0,2.6,-2);
+    const branches=[[-6,4.5,0.16],[-2,5.5,0.23],[2,5.5,0.19],[6,4.5,0.27]].map(([x,z,rate],i)=>{
+      const limb=add(cyl(0.16,0.26,4.6,0x4e342e),x/2,4.2,(z-2)/2);
+      limb.rotation.z=x>0?-0.9:0.9;limb.rotation.x=0.5;
+      const tip=add(sph(0.8,0x66bb6a,{emissive:0x2e7d32,emissiveIntensity:0.7}),x,3.4,z);
+      ringAt(x,z,1.7,0xffd166);
+      const t=textSprite('SNIP','#ffffff',1.3);t.position.set(x,2,z);group.add(t);
+      return{x,z,rate,tip,growth:i*0.18,shaped:false}});
+    let done=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      branches.forEach(b=>{if(!b.shaped)b.growth+=info.dt*b.rate;
+        const inWin=b.growth>=0.55&&b.growth<=0.85;
+        b.tip.scale.setScalar(b.shaped?1:0.55+b.growth*0.9);
+        b.tip.material.emissiveIntensity=b.shaped?1.6:inWin?2.4:0.6;
+        b.tip.material.color.set(b.shaped?0xa5d6a7:b.growth>0.85?0x8d6e63:0x66bb6a)});
+      let on=-1;branches.forEach((b,i)=>{if(near(hw,b.x,b.z,1.7))on=i});
+      if(on>=0&&on!==last){const b=branches[on];
+        if(b.shaped)events.push({type:'judge',label:'ALREADY SHAPED - LEAVE IT'});
+        else if(b.growth<0.55){b.growth=0;
+          events.push({type:'judge',label:'CUT A BUD - BRANCH SULKS, REGROWS'})}
+        else if(b.growth>0.85){b.growth=0.2;
+          events.push({type:'judge',label:'TOO WOODY - HARD CUTBACK, START AGAIN'})}
+        else{b.shaped=true;done++;
+          events.push({type:'judge',label:'BRANCH SET IN SHAPE '+done+'/4'});
+          if(done>=4&&st.cool<info.t){st.cool=info.t+8;done=0;
+            award(st,events,3,'BONSAI SHAPED TRUE');
+            branches.forEach((q,i)=>{q.shaped=false;q.growth=i*0.15})}}}
+      last=on};
+    return st}
+
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai};
   return{
     group,
     get state(){return state},

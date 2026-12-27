@@ -69,15 +69,15 @@ test('black engine replies with a legal move',()=>{
 
 test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
-    ['abacus','accordion','auction','audio','ballast','beam','bomb','bookbinder','breakout','bullet','calving','canallock','centrifuge',
+    ['abacus','accordion','auction','audio','avalanche','ballast','beam','bomb','bonsai','bookbinder','breakout','bullet','calving','canallock','centrifuge',
      'chess','choir','comet','constellation','crevasse','curlingsweep','current','deck','dice','digbrush','domeslit',
      'dyemix','elevator','escapement','falling','fallow','ferryhaul','firebreak','fireflyjar','floe','geargap','glassblow','graft','icecore','impossible','irrigation',
      'joker','kilncones','kite','ladderheights','loom','magnet','marionette','marketscale',
-     'mathkey','maze','mines','mistvents','origami','orrery','oven','perspective','pinball','pintumbler',
-     'pocket','pollinate','pong','portalboss','possess','pottery','pressure','quench','seeddrill','seismograph','semaphore','shadow',
+     'mathkey','maze','mines','mistvents','origami','orrery','oven','perspective','pianotune','pinball','pintumbler',
+     'pocket','pollinate','pong','portalboss','possess','pottery','pressure','quench','roundabout','seeddrill','seismograph','semaphore','shadow','sheepdog',
      'slingshot','sluice','smoker','sokoban','sonar','sorting','sourdoughfold','spotlight','stretch',
-     'switchyard','taiko','timeloop','tower','trebuchet','triangulate','tuganchor','turnstile','typewriter','vent','vine','windmill']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,136);
+     'switchyard','taiko','tidalbore','timeloop','tower','trebuchet','triangulate','tuganchor','turnstile','typewriter','vent','vine','windmill']);
+  assert.equal(Object.keys(HYBRID_KINDS).length,142);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -139,6 +139,13 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011164-snake-choir-chord-stack'),'choir');
   assert.equal(kindOf('hc-011165-snake-auction-bidding-war'),'auction');
   assert.equal(kindOf('hc-011166-snake-wildfire-firebreak-backburn'),'firebreak');
+  // night swarm 2026-12-27 09:54: six more new families, no variants
+  assert.equal(kindOf('hc-011167-snake-sheepdog-pen-herd'),'sheepdog');
+  assert.equal(kindOf('hc-011168-snake-avalanche-probe-search'),'avalanche');
+  assert.equal(kindOf('hc-011169-snake-piano-tuner-beat-null'),'pianotune');
+  assert.equal(kindOf('hc-011170-snake-roundabout-gap-yield'),'roundabout');
+  assert.equal(kindOf('hc-011171-snake-tidal-bore-crest-ride'),'tidalbore');
+  assert.equal(kindOf('hc-011172-snake-bonsai-prune-window'),'bonsai');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{
