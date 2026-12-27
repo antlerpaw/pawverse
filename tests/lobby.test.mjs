@@ -10,7 +10,7 @@ test('lobby per mode: BR Snake Puppy Hybrid Rocket Music Brick WoT',()=>{
 });
 test('option groups exclusive radio, Fill toggle solo-disabled',()=>{
  assert.ok(h.includes("['build','BUILD',['Build','Zero Build']]"));
- assert.ok(h.includes("['party','PARTY',['Solo','Squad']]"));
+ assert.ok(h.includes("['party','PARTY',['Solo','Duos','Trios','Squads']]"));
  assert.ok(h.includes('o[g]=v')); // picking unpicks group via single value
  assert.ok(h.includes('selectorHTML'));assert.ok(h.includes('selmenu')); // Fortnite dropdown rows, not chip wall
  assert.ok(!h.includes("classList.toggle('on')});\nconst q")); // old independent toggle gone

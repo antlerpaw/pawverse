@@ -1,6 +1,6 @@
 // Pawverse friends + party. People = PawAccounts usernames only.
 // Fortnite lobby parity: Solo shows ONLY the player on the podium.
-// Squad/Platoon shows invited party members, empty invite slots, and -
+// Duos/Trios/Squads/Platoon shows invited party members, empty invite slots, and -
 // only with Fill on - matchmaking fill players. Friends can be added,
 // accepted/declined, invited, joined and removed. State lives in the
 // shared `pawverse` localStorage blob under S.social.
@@ -35,14 +35,15 @@
   }
   // Party capacity from the mode's PARTY / TEAM SIZE option.
   function capacity(partyVal) {
-    if (partyVal === 'Squad' || partyVal === 'Platoon') return 4;
-    if (partyVal === '2v2') return 2;
-    if (partyVal === '3v3') return 3;
+    // Fortnite party sizes (fandom Lobby): Solo / Duos / Trios / Squads.
+    if (partyVal === 'Duos' || partyVal === 'Duo' || partyVal === '2v2') return 2;
+    if (partyVal === 'Trios' || partyVal === 'Trio' || partyVal === '3v3') return 3;
+    if (partyVal === 'Squads' || partyVal === 'Squad' || partyVal === 'Platoon' || partyVal === '4v4') return 4;
     return 1; // Solo, 1v1, anything else
   }
   function isSolo(partyVal) { return capacity(partyVal) === 1; }
   // Podium slots: [{id,kind,name,status,main,fill,empty}]
-  // Solo -> exactly one slot (self). Squad -> self + party + fill/empty.
+  // Solo -> exactly one slot (self). Duos/Trios/Squads -> self + party + fill/empty.
   function slots(s, partyVal, fill) {
     var cap = capacity(partyVal);
     var me = person(s, s.self);
@@ -115,7 +116,7 @@
     delete s.ready[id];
   }
   // Join a friend's party: they lead, we follow. Solo modes must be
-  // switched to Squad by the caller (Fortnite does the same).
+  // switched to Duos by the caller (Fortnite does the same).
   function joinParty(s, id) {
     if (!s.friends.includes(id)) return false;
     s.party = [id]; s.pendingParty = []; s.leader = id;

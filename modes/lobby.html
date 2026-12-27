@@ -253,24 +253,24 @@ const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7
 // its group. Fill is a lone toggle, only meaningful with a party.
 const MODES={
  br:{name:'BATTLE ROYALE PAW',icon:'🏝️',desc:'Drop, harvest wood/brick/metal, build, last paw standing.',url:o=>'battle-royale.html?build='+(o.build==='Zero Build'?0:1)+'&party='+o.party.toLowerCase()+'&fill='+(o.fill?1:0),
-  groups:[['build','BUILD',['Build','Zero Build']],['party','PARTY',['Solo','Squad']]],fill:true},
+  groups:[['build','BUILD',['Build','Zero Build']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
  snake:{name:'SNAKE 3D',icon:'🐍',desc:'11,220 handcrafted modes to discover.',url:o=>'../snake/?party='+o.party.toLowerCase()+'&speed='+o.speed.toLowerCase(),
-  groups:[['speed','SPEED',['Normal','Fast']],['party','PARTY',['Solo','Squad']]],fill:true},
+  groups:[['speed','SPEED',['Normal','Fast']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
  puppy:{name:'PUPPYGIRL VS JELENIE',icon:'🐶',desc:'406 modes, bones and deer.',url:o=>'../puppy/?party='+o.party.toLowerCase()+'&diff='+o.diff.toLowerCase(),
-  groups:[['diff','DIFFICULTY',['Normal','Hard']],['party','PARTY',['Solo','Squad']]],fill:true},
+  groups:[['diff','DIFFICULTY',['Normal','Hard']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
  hybrid:{name:'HYBRID PAW',icon:'🧬',desc:'Snake x puppygirl 3D.',url:o=>'hybrid.html?party='+o.party.toLowerCase()+'&speed='+o.speed.toLowerCase(),
-  groups:[['speed','SPEED',['Normal','Fast']],['party','PARTY',['Solo','Squad']]],fill:true},
+  groups:[['speed','SPEED',['Normal','Fast']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
  rocket:{name:'ROCKET PAW',icon:'🚗',desc:'Car soccer 3D, boost and flip.',url:o=>'rocket-paw.html?team='+encodeURIComponent(o.team)+'&fill='+(o.fill?1:0),
-  groups:[['team','TEAM SIZE',['1v1','2v2','3v3']]],fill:true},
+  groups:[['team','TEAM SIZE',['1v1','2v2','3v3','4v4']]],fill:true},
  music:{name:'PAW RHYTHM',icon:'🎵',desc:'Music district: Standard, Taiko, Catch, Mania.',url:o=>'https://antlerpaw.github.io/paw-rhythm/?mode='+o.style.toLowerCase()+'&party='+o.party.toLowerCase(),
-  groups:[['style','STYLE',['Standard','Taiko','Catch','Mania']],['party','PARTY',['Solo','Squad']]],fill:true},
+  groups:[['style','STYLE',['Standard','Taiko','Catch','Mania']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
  brick:{name:'PAWCRAFT / BRICK',icon:'🧱',desc:'Brick district: build, mine, survive.',url:o=>'https://antlerpaw.github.io/pawcraft/?mode='+o.style.toLowerCase()+'&party='+o.party.toLowerCase(),
-  groups:[['style','STYLE',['Survival','Creative']],['party','PARTY',['Solo','Squad']]],fill:true},
+  groups:[['style','STYLE',['Survival','Creative']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
  wot:{name:'PAW TANKS',icon:'🛡️',desc:'Tank district voted by DAO, in the workshop. Lobby open, battle soon.',url:null,soon:true,
-  groups:[['style','BATTLE',['Standard','Frontline']],['party','PARTY',['Solo','Platoon']]],fill:true}, bedwars:{name:'BEDWARS',icon:'🛏️',desc:'Protect the bed, bridge, break theirs.',url:o=>'https://antlerpaw.github.io/bedwars/?party='+o.party.toLowerCase(),groups:[['party','PARTY',['Solo','Squad']]],fill:true},
- skyblock:{name:'SKYBLOCK',icon:'☁️',desc:'Island, cobble generator, grind.',url:o=>'https://antlerpaw.github.io/skyblock/?party='+o.party.toLowerCase(),groups:[['style','ISLAND',['Classic','Ironpaw']],['party','PARTY',['Solo','Squad']]],fill:true},
- aura:{name:'AURA MONSTER',icon:'👁️',desc:'Climb, farm aura, beat Daniel.',url:o=>'https://antlerpaw.github.io/aura-monster/?party='+o.party.toLowerCase(),groups:[['style','RUN',['Classic','Daily']],['party','PARTY',['Solo','Squad']]],fill:true},
- pawlang:{name:'PAWLANG MODES',icon:'⌨️',desc:'Games in PawLang, compiled to WASM, 3D voxel arena.',url:o=>'../pawlang/?game='+o.style.toLowerCase(),groups:[['style','GAME',['Snake','Puppy','Hybrid','Battle','Rocket']],['party','PARTY',['Solo','Squad']]],fill:true},
+  groups:[['style','BATTLE',['Standard','Frontline']],['party','PARTY',['Solo','Duos','Trios','Platoon']]],fill:true}, bedwars:{name:'BEDWARS',icon:'🛏️',desc:'Protect the bed, bridge, break theirs.',url:o=>'https://antlerpaw.github.io/bedwars/?party='+o.party.toLowerCase(),groups:[['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
+ skyblock:{name:'SKYBLOCK',icon:'☁️',desc:'Island, cobble generator, grind.',url:o=>'https://antlerpaw.github.io/skyblock/?party='+o.party.toLowerCase(),groups:[['style','ISLAND',['Classic','Ironpaw']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
+ aura:{name:'AURA MONSTER',icon:'👁️',desc:'Climb, farm aura, beat Daniel.',url:o=>'https://antlerpaw.github.io/aura-monster/?party='+o.party.toLowerCase(),groups:[['style','RUN',['Classic','Daily']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
+ pawlang:{name:'PAWLANG MODES',icon:'⌨️',desc:'Games in PawLang, compiled to WASM, 3D voxel arena.',url:o=>'../pawlang/?game='+o.style.toLowerCase(),groups:[['style','GAME',['Snake','Puppy','Hybrid','Battle','Rocket']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
 };
 S.lobby=S.lobby||{};let modeId=new URLSearchParams(location.search).get('mode');
 if(!MODES[modeId])modeId=S.lobby.mode in MODES?S.lobby.mode:'br';
@@ -377,7 +377,7 @@ function friendRow(id,actions){const f=PawSocial.person(SOC,id);const inParty=SO
 function friendsPanel(){
  const o=opts(modeId),pv=partyOf(o),cap=PawSocial.capacity(pv);
  const partySec=cap===1
-  ?`<p class="small" style="max-width:820px;margin:auto">Solo: only you on the podium. Invite a friend and the lobby switches to Squad, like Fortnite.</p>`
+  ?`<p class="small" style="max-width:820px;margin:auto">Solo: only you on the podium. Invite a friend and the lobby switches to Duos, like Fortnite. Party sizes: Solo, Duos, Trios, Squads.</p>`
   :`<p class="small" style="max-width:820px;margin:auto">Party ${1+SOC.party.length}/${cap} · leader ${PawSocial.person(SOC,SOC.leader).name} · ${o.fill?'Fill on: empty slots matchmake':'No Fill: invited only'}</p>`
    +SOC.party.map(id=>friendRow(id,`<span class="small">${SOC.ready[id]?'Ready ✓':'Not Ready'}</span>${SOC.leader===SOC.self?`<button class="danger" onclick="kickParty('${id}')">KICK</button>`:''}`)).join('')
    +SOC.pendingParty.map(id=>friendRow(id,`<button class="ghost" onclick="cancelInvite('${id}')">CANCEL INVITE</button>`)).join('')
@@ -505,7 +505,7 @@ document.getElementById('chatform').onsubmit=e=>{e.preventDefault();const v=chat
  setTimeout(()=>{chatlog.innerHTML+='<div><b>party</b> ready check</div>';chatlog.scrollTop=999},700)};
 const qp=new URLSearchParams(location.search);const q=qp.get('tab');
 if(qp.get('party')){const o=opts(modeId);const m=MODES[modeId];const g=m.groups.find(([k])=>k==='party');
- if(g){const v=g[2].find(x=>x.toLowerCase()===qp.get('party').toLowerCase());if(v)o.party=v}}
+ if(g){const q=qp.get('party').toLowerCase(),alias={duo:'duos',trio:'trios',squad:'squads'}[q]||q;const v=g[2].find(x=>x.toLowerCase()===alias);if(v)o.party=v}}
 render();renderMode();if(q&&PANELS[q])show(q);
 </script><script type="module">import('../shop.js').then(m=>{window.PawShop=m;const t=new URLSearchParams(location.search).get('tab');if(t==='pass')show('pass')}).catch(()=>{});
 // Live 3D skin preview (original procedural puppygirl, Three.js vendored).
