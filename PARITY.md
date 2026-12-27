@@ -147,3 +147,12 @@ soap-boiling-yard, brick-kiln-clamp, blacksmith-forge-bellows,
 millstone-dressing, winter-apiary-check, 406 total, 198 new era,
 208 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm 2026-12-27 20:36: Snake +6 new mechanics (hc-011245 to
+hc-011250, drystone, breastwheel, fullingstocks, icehouse,
+ciderpress, staddlestones), 11,250 total, 223 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 20: orchard-pruning-ladder,
+ice-ferry-crossing, tannery-pit-rounds, winter-trades-finale,
+night-post-sorting-hall, puppet-backstage-strings, 406 total, 204 new era,
+202 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
