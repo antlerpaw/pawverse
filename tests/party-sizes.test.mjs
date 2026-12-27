@@ -17,7 +17,7 @@ test('invite cap per size',()=>{
  assert.equal(P.invite(s,'bob','Trios'),'pending');
 });
 test('all lobby modes offer party sizes',()=>{
- assert.equal((h.match(/\['Solo','Duos','Trios','Squads'\]/g)||[]).length,10);
+ assert.equal((h.match(/\['Solo','Duos','Trios','Squads'\]/g)||[]).length,11) // +pawlans;
  assert.ok(h.includes("['Solo','Duos','Trios','Platoon']"));
  assert.ok(h.includes("['1v1','2v2','3v3','4v4']"));
  assert.ok(h.includes("duo:'duos'")); // ?party=duo alias

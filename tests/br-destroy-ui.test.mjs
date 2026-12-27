@@ -18,5 +18,5 @@ test('destroy UI wired: harvest gun build bot all show numbers',()=>{
   assert.ok(js.includes("spawnDmgNum('-'+w.dmg,hitBuild.x"),'build dmg');
   assert.ok(js.includes("spawnDmgNum('-'+dmg,best.pos.x"),'bot dmg');
   assert.ok(js.includes("demo')==='destroy'")||js.includes("_demoDestroy=new"),'demo destroy');
-  assert.ok(html.includes('destroy2'),'cache bust');
+  assert.ok(html.includes('battle-royale-3d.js?v='),'cache bust');
 });

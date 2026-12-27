@@ -600,9 +600,9 @@ const _lo=window.PawLocker?PawLocker.colors():{};const _load=window.PawLocker?Pa
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,_hex(_lo.trail,0xec4899),1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
 player.mesh.position.copy(player.pos); // crouching declared later (mobile HUD), no TDZ here
 // Cosmetics in-scene: wrap recolors blaster, pickaxe on back, trail ribbon.
-try{const _gun=player.mesh.userData.parts.gun;_gun.children.forEach(m=>{if(m.material)m.material=mat(_hex(_lo.wrap,0xec4899))});
+try{const _gun=player.mesh.userData.parts.gun;_gun.children.forEach(m=>{if(m.material)m.material=mat(_hex(_load.wrap?_load.wrap.color:_lo.wrap,0xec4899))});
 const _pick=new THREE.Group();_pick.position.set(-.2,.1,-.5);_pick.rotation.z=.7;player.mesh.userData.parts.bones.chest.add(_pick);
-cyl(_pick,0,0,0,.05,.05,1.5,_hex(_lo.banner,0xf59e0b),8);box(_pick,0,.8,0,1.1,.16,.16,_hex(_lo.trail,0x38bdf8));
+cyl(_pick,0,0,0,.05,.05,1.5,_hex(_lo.banner,0xf59e0b),8);box(_pick,0,.8,0,1.1,.16,.16,_hex(_load.pickaxe?_load.pickaxe.color:_lo.trail,0x38bdf8));
 ball(_pick,0,.8,0,.22,_hex(_lo.accent,0xec4899));}catch(e){}
 const trailPts=[];const trailLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:_hex(_lo.trail,0xec4899)}));scene.add(trailLine);
 const botNames=['debil','pedał','osaka','jelen','łapa','chmura','kintsugi','aura','paw','szyszka','mgła','błysk','sarna','rogacz','śnieżka','piorun','kotka','lisica','wydra'];
