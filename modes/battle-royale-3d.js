@@ -167,48 +167,21 @@ let currentPOI='';
 
 // Original procedural character: puppygirl for player, deer rivals for bots.
 function character(kind,dress,hair){
-  const g=new THREE.Group(),parts={};
-  parts.legL=box(g,-.28,.72,0,.38,1.45,.42,0x26324a);parts.legR=box(g,.28,.72,0,.38,1.45,.42,0x26324a);
-  parts.legL.geometry.translate(0,-.55,0);parts.legR.geometry.translate(0,-.55,0);
-  parts.legL.position.y=1.28;parts.legR.position.y=1.28;
-  box(g,0,1.82,0,1.05,1.15,.62,dress); // torso / dress
-  const skirt=cyl(g,0,1.28,0,.72,.48,.55,dress,12);
-  parts.armL=box(g,-.72,2.05,0,.32,1.25,.36,0xffd9b3);parts.armR=box(g,.72,2.05,0,.32,1.25,.36,0xffd9b3);
-  parts.armL.geometry.translate(0,-.48,0);parts.armR.geometry.translate(0,-.48,0);
-  parts.armL.position.y=2.35;parts.armR.position.y=2.35;
-  ball(g,0,2.92,0,.55,0xffd9b3);
-  ball(g,0,3.22,-.08,.58,hair,1,.72,1); // hair cap
-  if(kind==='puppy'){
-    const e1=box(g,-.38,3.62,0,.28,.72,.16,hair);e1.rotation.z=.25;
-    const e2=box(g,.38,3.62,0,.28,.72,.16,hair);e2.rotation.z=-.25;
-    ball(g,-.48,3.45,.18,.2,0xec4899);ball(g,.48,3.45,.18,.2,0xec4899);
-    // Face on +z so front/emote camera reads as a face, not back of head.
-    ball(g,-.2,2.98,.5,.075,0x1f2937);ball(g,.2,2.98,.5,.075,0x1f2937);
-    ball(g,0,2.8,.55,.11,0x1f2937,1.25,.8,.7);
-    ball(g,-.36,2.76,.44,.11,0xf9a8d4);ball(g,.36,2.76,.44,.11,0xf9a8d4);
-    ball(g,-.16,2.42,.36,.13,0xfde047);ball(g,.16,2.42,.36,.13,0xfde047); // bow
-    const tail=cyl(g,0,1.45,-.62,.09,.16,1.15,hair,8);tail.rotation.x=1.05;parts.tail=tail;
-    cyl(g,0,2.48,.05,.38,.38,.16,0xec4899,16).rotation.x=Math.PI/2;
-  }else{
-    for(const s of[-1,1]){
-      const a=cyl(g,s*.35,3.85,0,.05,.08,1.15,0xe8d8b0,6);a.rotation.z=s*-.42;
-      const b=cyl(g,s*.62,4.15,0,.04,.06,.75,0xe8d8b0,6);b.rotation.z=s*.55;
-      const ear=box(g,s*.58,3.32,0,.42,.18,.14,0xa9744f);ear.rotation.z=s*.35;
-    }
-    ball(g,0,2.78,.52,.18,0x8a5638,1,.75,.7);
-  }
-  // Paw blaster in right hand.
-  const gun=new THREE.Group();gun.position.set(.72,1.72,.42);g.add(gun);
+  // zrigowany model PawRig: kości/stawy, broń w kości wristR
+  const rig=window.PawRig.create(THREE,{kind:kind==='puppy'?'puppygirl':'deer',
+    dress,hair,skin:0xffd9b3,accent:0xec4899,scale:.92});
+  const g=rig.group,parts=rig.parts;
+  const gun=new THREE.Group();gun.position.set(0,-.12,.18);gun.rotation.x=.15;
+  rig.bones.wristR.add(gun);
   box(gun,0,0,.25,.22,.28,1.05,0x273449);box(gun,0,.2,.55,.16,.16,.55,0xec4899);
   cyl(gun,0,0,.88,.09,.09,.32,0xffd166,10).rotation.x=Math.PI/2;
-  parts.gun=gun;g.userData.parts=parts;scene.add(g);return g;
+  parts.gun=gun;parts.rig=rig;g.userData.parts=parts;scene.add(g);return g;
 }
 function animateChar(g,t,speed,aiming=false){
-  const p=g.userData.parts,s=Math.sin(t*10)*clamp(speed/7,0,1)*.75;
-  p.legL.rotation.x=s;p.legR.rotation.x=-s;p.armL.rotation.x=-s*.8;
-  p.armR.rotation.x=aiming?-1.35:s*.8;
-  if(p.tail)p.tail.rotation.z=Math.sin(t*7)*.35;
-  g.position.y+=Math.abs(Math.sin(t*10))*.035*clamp(speed/7,0,1);
+  const p=g.userData.parts,amt=clamp(speed/7,0,1);
+  const bob=amt>.04?PawRig.walk(p.bones,t,amt):PawRig.idle(p.bones,t,g.position.x);
+  if(aiming)PawRig.aim(p.bones);
+  g.position.y+=bob*.35*amt;
 }
 
 // Fortnite emotes: V / 💃 = wheel, model dances + music, move/fire/jump cancels.
@@ -236,7 +209,7 @@ const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,_hex(_lo.trail,0xec4899),
 player.mesh.position.copy(player.pos);if(!emoteId)player.mesh.scale.set(1,crouching?.68:1,1);
 // Cosmetics in-scene: wrap recolors blaster, pickaxe on back, trail ribbon.
 try{const _gun=player.mesh.userData.parts.gun;_gun.children.forEach(m=>{if(m.material)m.material=mat(_hex(_lo.wrap,0xec4899))});
-const _pick=new THREE.Group();_pick.position.set(-.55,2.1,-.45);_pick.rotation.z=.7;player.mesh.add(_pick);
+const _pick=new THREE.Group();_pick.position.set(-.2,.1,-.5);_pick.rotation.z=.7;player.mesh.userData.parts.bones.chest.add(_pick);
 cyl(_pick,0,0,0,.05,.05,1.5,_hex(_lo.banner,0xf59e0b),8);box(_pick,0,.8,0,1.1,.16,.16,_hex(_lo.trail,0x38bdf8));
 ball(_pick,0,.8,0,.22,_hex(_lo.accent,0xec4899));}catch(e){}
 const trailPts=[];const trailLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:_hex(_lo.trail,0xec4899)}));scene.add(trailLine);

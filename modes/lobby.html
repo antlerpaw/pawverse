@@ -509,7 +509,7 @@ const qp=new URLSearchParams(location.search);const q=qp.get('tab');
 if(qp.get('party')){const o=opts(modeId);const m=MODES[modeId];const g=m.groups.find(([k])=>k==='party');
  if(g){const q=qp.get('party').toLowerCase(),alias={duo:'duos',trio:'trios',squad:'squads'}[q]||q;const v=g[2].find(x=>x.toLowerCase()===alias);if(v)o.party=v}}
 render();renderMode();if(q&&PANELS[q])show(q);
-</script><script type="module">import('../shop.js').then(m=>{window.PawShop=m;const t=new URLSearchParams(location.search).get('tab');if(t==='pass')show('pass')}).catch(()=>{});
+</script><script src="../rig.js?v=1"></script><script type="module">import('../shop.js').then(m=>{window.PawShop=m;const t=new URLSearchParams(location.search).get('tab');if(t==='pass')show('pass')}).catch(()=>{});
 // Live 3D skin preview (original procedural puppygirl, Three.js vendored).
 import * as THREE from '../snake/vendor/three.module.js';
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
@@ -517,24 +517,14 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(320,340);
 const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(42,320/340,.1,50);camera.position.set(0,2.2,7.2);camera.lookAt(0,1.7,0);
 scene.add(new THREE.HemisphereLight(0xffffff,0x312e81,2.4));
 const sun=new THREE.DirectionalLight(0xfff2cc,3);sun.position.set(3,6,5);scene.add(sun);
-const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.65});
-const dressM=M(0xec4899),hairM=M(0x7c2d12),skinM=M(0xffd9b3),darkM=M(0x26324a),goldM=M(0xffd166);
-const g=new THREE.Group();scene.add(g);
-function box(x,y,z,sx,sy,sz,m,rz=0){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.rotation.z=rz;g.add(o);return o}
-function ball(x,y,z,r,m,sy=1){const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),m);o.position.set(x,y,z);o.scale.y=sy;g.add(o);return o}
-box(-.28,.62,0,.38,1.25,.42,darkM);box(.28,.62,0,.38,1.25,.42,darkM);
-const skirt=new THREE.Mesh(new THREE.CylinderGeometry(.48,.82,.72,16),dressM);skirt.position.y=1.32;g.add(skirt);
-box(0,1.95,0,1.05,1.05,.62,dressM);
-const armL=box(-.72,1.95,0,.32,1.2,.36,skinM,.18),armR=box(.72,1.95,0,.32,1.2,.36,skinM,-.18);
-ball(0,2.92,0,.56,skinM);ball(0,3.2,-.08,.59,hairM,.72);
-// Floppy dog ears (not cat): long, hanging down beside head.
-box(-.58,2.95,0,.3,1.05,.16,hairM,.22);box(.58,2.95,0,.3,1.05,.16,hairM,-.22);
-ball(-.2,2.95,.52,.07,darkM);ball(.2,2.95,.52,.07,darkM);
-ball(0,2.76,.55,.16,M(0xffffff),.72);ball(0,2.82,.68,.09,darkM,.7);
-const collar=new THREE.Mesh(new THREE.TorusGeometry(.36,.09,10,24),M(0xff2e88));collar.position.set(0,2.48,.08);collar.rotation.x=Math.PI/2.25;g.add(collar);
-ball(0,2.28,.48,.17,goldM); // bone tag
-const tail=new THREE.Mesh(new THREE.CylinderGeometry(.08,.15,1.1,8),hairM);tail.position.set(.55,1.35,-.55);tail.rotation.z=-.8;g.add(tail);
-const podium=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.55,.22,28),M(0xfacc15));podium.position.y=-.12;scene.add(podium);
+// zrigowany model podglądu skina (PawRig: kości/stawy)
+// Floppy dog ears (not cat) na kościach earL/earR w rig.js
+const rig=window.PawRig.create(THREE,{kind:'puppygirl',dress:0xec4899,hair:0x7c2d12,skin:0xffd9b3,accent:0xec4899,scale:.88});
+const g=rig.group;scene.add(g);
+const dressM=rig.materials.dress,hairM=rig.materials.hair;
+const podium=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.55,.22,28),
+ new THREE.MeshStandardMaterial({color:0xfacc15,roughness:.6}));
+podium.position.y=-.12;scene.add(podium);
 window.__skin3d={set(dress,hair){dressM.color.set(dress);hairM.color.set(hair)}};
 try{const S2=JSON.parse(localStorage.getItem('pawverse')||'{}');if(S2.skin)dressM.color.set(S2.skin);if(S2.hair)hairM.color.set(S2.hair)}catch(e){}
 function frame(t){
@@ -548,15 +538,13 @@ function frame(t){
  const _d=window.__pawDance;
  if(_d&&_d.id&&window.PawEmotes){const p=PawEmotes.pose(_d.id,performance.now()/1000-_d.start);
   g.rotation.y=p.spin?Math.sin(p.spin)*.9:Math.sin(t*.0007)*.4;g.position.y=p.bob*.55;g.rotation.z=p.lean;
-  g.scale.set(1,p.squash,1);
-  armL.rotation.x=p.armL.x;armL.rotation.z=p.armL.z;armR.rotation.x=p.armR.x;armR.rotation.z=p.armR.z;
-  tail.rotation.z=-.8+p.tail*.5;}
- else{g.rotation.y=Math.sin(t*.0007)*.85;g.position.y=Math.abs(Math.sin(t*.003))*.09;g.rotation.z=0;g.scale.set(1,1,1);
-  armL.rotation.x=Math.sin(t*.004)*.35;armR.rotation.x=-Math.sin(t*.004)*.35;tail.rotation.x=Math.sin(t*.006)*.4;}
+  PawRig.dance(rig.bones,p);}
+ else{g.rotation.y=Math.sin(t*.0007)*.85;g.rotation.z=0;
+  g.position.y=PawRig.walk(rig.bones,t*.001,.55);}
  renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
-</script><script src="../emotes.js?v=1"></script><script>
+</script><script src="../emotes.js?v=2"></script><script>
 // Fortnite emotes in lobby: wheel (B / EMOTE), podium models dance,
 // party joins in synced, shop 3D preview model dances via __pawDance.
 window.__pawDance={id:null,start:0};

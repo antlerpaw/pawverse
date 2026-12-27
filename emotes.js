@@ -72,12 +72,25 @@ function pose(id,t){
    p.armR={x:-1.1-throwK*1.7,z:-.3-throwK*.9}; p.armL={x:-.8,z:1.2};
    p.head.z=s(ph*.5)*.2; p.head.x=-throwK*.25; p.legL=s(ph*.5)*.3; p.legR=-s(ph*.5)*.3; break;
  }
+ // stawy rig: łokcie/kolana/kręgosłup/szyja/nadgarstki/kostki/uszy
+ p.elbowL=-.35-Math.max(0,s(ph))*.95; p.elbowR=-.35-Math.max(0,-s(ph))*.95;
+ if(e.pattern==='wave')p.elbowR=-.25+s(ph*2)*.65;
+ if(e.pattern==='kiss')p.elbowR=-2.15+throwK*1.9;
+ if(e.pattern==='dj')p.elbowR=-.5-Math.abs(s(ph*2))*1.1;
+ p.wristL=s(ph*2)*.7; p.wristR=-s(ph*2)*.7;
+ p.kneeL=.15+Math.max(0,-c(ph))*1.05; p.kneeR=.15+Math.max(0,c(ph))*1.05;
+ if(e.pattern==='dodge'){p.kneeL=.3+Math.abs(d)*.9;p.kneeR=.3+Math.abs(d)*.9;}
+ p.ankleL=-p.legL*.55; p.ankleR=-p.legR*.55;
+ p.spineYaw=s(ph)*.28; p.hipsYaw=-s(ph)*.16;
+ p.spineX=p.lean*.4+Math.abs(s(ph))*.12; p.chestX=-p.spineX*.6;
+ p.earL=c(ph)*.55; p.earR=-c(ph)*.55;
  return p;
 }
 // apply to a 3D character parts bag {armL,armR,legL,legR,head,tail}
 // returns {bob,spin,squash} for the group transform (caller owns baseY/yaw)
 function apply3D(parts,p){
  if(!parts)return p;
+ if(parts.bones&&typeof PawRig!=='undefined'){PawRig.dance(parts.bones,p);return p;}
  if(parts.armL){parts.armL.rotation.x=p.armL.x;parts.armL.rotation.z=p.armL.z;}
  if(parts.armR){parts.armR.rotation.x=p.armR.x;parts.armR.rotation.z=p.armR.z;}
  if(parts.legL)parts.legL.rotation.x=p.legL;

@@ -1,0 +1,61 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawRig - zrigowane modele Pawverse</title>
+<style>body{margin:0;font-family:system-ui;background:linear-gradient(#38bdf8,#bae6fd 55%,#4ade80);color:#1e1b4b}
+h1{margin:0;padding:14px 16px 4px;font-size:26px}p{margin:0 16px 8px;font-weight:700}
+#stage{height:72dvh}canvas{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px}
+button{border:0;border-radius:999px;padding:12px 18px;font:900 15px system-ui;background:#ec4899;color:#fff;cursor:pointer}
+button.on{background:#facc15;color:#422006}</style></head><body>
+<h1>🦴 PawRig</h1><p>kości: hips spine chest neck head ears · shoulder elbow wrist · hip knee ankle · ogon x3</p>
+<div id="stage"></div>
+<div class="row" id="btns"></div>
+<script src="../rig.js?v=1"></script><script src="../emotes.js?v=2"></script>
+<script type="module">
+import * as THREE from '../snake/vendor/three.module.js';
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.append(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(46,1,.1,80);camera.position.set(0,4.2,19);camera.lookAt(0,2.1,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x166534,2.5));
+const sun=new THREE.DirectionalLight(0xfff2cc,3);sun.position.set(6,10,7);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(11,40),
+ new THREE.MeshStandardMaterial({color:0x58a94c,roughness:1}));
+ground.rotation.x=-Math.PI/2;scene.add(ground);
+const defs=[['cwel','puppygirl',0xf472b6,0x7c2d12],['debil','deer',0x92400e,0x451a03],
+ ['pedał','novelist',0x7e22ce,0x1e1b4b],['osaka','mofumofu',0x38bdf8,0xe0f2fe]];
+const chars=defs.map(([name,kind,dress,hair],i)=>{
+ const rig=PawRig.create(THREE,{kind,dress,hair,skin:0xffd9b3,accent:0xec4899});
+ rig.group.position.set(-4.8+i*3.2,0,0);scene.add(rig.group);
+ const pod=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.7,.22,28),
+  new THREE.MeshStandardMaterial({color:0xfacc15,roughness:.6}));
+ pod.position.set(-4.8+i*3.2,-.11,0);scene.add(pod);
+ return{name,rig,phase:i*.9};});
+let mode=new URLSearchParams(location.search).get('mode')||'tail-wag';
+const btns=document.getElementById('btns');
+[['walk','🚶 chód'],['idle','🧍 idle'],...PawEmotes.EMOTES.map(e=>[e.id,e.icon+' '+e.name])]
+ .forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;
+  b.className=id===mode?'on':'';b.onclick=()=>{mode=id;
+   btns.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+   if(id!=='walk'&&id!=='idle')PawEmotes.play(id,{force:true});};
+  btns.append(b);});
+if(mode!=='walk'&&mode!=='idle')PawEmotes.play(mode,{force:true});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;
+ renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w<h?58:46;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+const t0=performance.now()/1000;
+(function frame(){requestAnimationFrame(frame);
+ const t=performance.now()/1000-t0;
+ for(const c of chars){
+  if(mode==='walk'){c.rig.group.position.y=PawRig.walk(c.rig.bones,t+c.phase,1);
+   c.rig.group.rotation.y=Math.sin(t*.5+c.phase)*.5;}
+  else if(mode==='idle'){c.rig.group.position.y=PawRig.idle(c.rig.bones,t,c.phase);
+   c.rig.group.rotation.y=Math.sin(t*.4+c.phase)*.4;}
+  else{const p=PawEmotes.pose(mode,t);
+   PawRig.dance(c.rig.bones,p);
+   c.rig.group.position.y=p.bob*.7;
+   c.rig.group.rotation.y=p.spin?Math.sin(p.spin)*.8:Math.sin(t*.6+c.phase)*.35;}
+ }
+ renderer.render(scene,camera);})();
+</script></body></html>

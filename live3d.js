@@ -230,62 +230,17 @@ async function init() {
 
   // ---- 3D character models: each agent made her own ----
   function character(def, isPlayer=false){
-    const g=new THREE.Group(), parts={};
-    const dressC=isPlayer?new THREE.Color(save.skin).getHex():def.dress;
-    const dress=cone(1.05,2.15,dressC,0,1.35,0); g.add(dress); parts.dress=dress;
-    g.add(cyl(.52,.62,.75,dressC,0,2.55,0));                       // torso
-    const head=sph(.72,def.skin,0,3.55,0); g.add(head); parts.head=head;
-    const hair=sph(.78,def.hair,0,3.78,-.14); hair.scale.set(1,.82,1); g.add(hair); parts.hair=hair;
-    [-.28,.28].forEach(x=>g.add(sph(.09,0x181020,x,3.58,.66)));    // eyes
-    g.add(sph(.11,0xf9a8d4,-.42,3.38,.58)); g.add(sph(.11,0xf9a8d4,.42,3.38,.58)); // blush
-    const armL=new THREE.Group(), armR=new THREE.Group();
-    armL.position.set(-.62,2.82,0); armR.position.set(.62,2.82,0);
-    [armL,armR].forEach((arm,i)=>{ const a=cyl(.17,.15,1.25,def.skin,0,-.58,0); arm.add(a);
-      arm.add(sph(.2,def.accent,0,-1.22,0)); arm.rotation.z=i?-.28:.28; g.add(arm); });
-    parts.armL=armL; parts.armR=armR;
-    const legL=cyl(.2,.17,.95,def.skin,-.34,.48,0), legR=cyl(.2,.17,.95,def.skin,.34,.48,0);
-    g.add(legL,legR); parts.legL=legL; parts.legR=legR;
-    g.add(sph(.26,def.accent,-.34,.1,.18)); g.add(sph(.26,def.accent,.34,.1,.18)); // shoes
-    if(def.kind==='puppygirl'||isPlayer){
-      // cwel = puppygirl DOG, never cat: long brown floppy ears hanging down
-      // beside the head, white muzzle, black nose, pink collar, gold bone tag.
-      [-.7,.7].forEach(x=>{ const e=sph(.44,0x7c4a21,x,3.78,0); e.scale.set(.58,1.55,.42); e.rotation.z=x<0?.16:-.16; g.add(e);
-        const inner=sph(.3,0xf9a8d4,x*.96,3.72,.2); inner.scale.set(.42,1.25,.3); g.add(inner); });
-      const muzzle=sph(.34,0xffffff,0,3.32,.58); muzzle.scale.set(1.15,.78,.8); g.add(muzzle);
-      g.add(sph(.13,0x181020,0,3.44,.86));                        // dog nose
-      const tail=cyl(.13,.2,1.35,def.hair,0,1.55,-.95); tail.rotation.x=1.05; g.add(tail); parts.tail=tail;
-      g.add(sph(.3,0xec4899,.52,4.32,.3)); g.add(sph(.3,0xec4899,.86,4.32,.3)); // bow
-      g.add(cyl(.72,.72,.22,0xec4899,0,2.98,0));                 // collar
-      const bone=cyl(.07,.07,.42,0xffd97d,0,2.72,.72); bone.rotation.z=Math.PI/2; g.add(bone);
-      [-.21,.21].forEach(x=>{ g.add(sph(.11,0xffd97d,x,2.79,.72)); g.add(sph(.11,0xffd97d,x,2.65,.72)); }); // bone tag
-    }
-    if(def.kind==='deer'){
-      [-.42,.42].forEach(x=>{ const an=cyl(.07,.11,1.5,0xe8d8b0,x,4.9,0); an.rotation.z=x<0?.55:-.55; g.add(an);
-        const br=cyl(.05,.07,.8,0xe8d8b0,x*1.9,5.25,0); br.rotation.z=x<0?1.15:-1.15; g.add(br);
-        const ear=cone(.26,.7,0xa9744f,x*1.5,4.25,0); ear.rotation.z=x<0?1.2:-1.2; g.add(ear); });
-      [-.3,.3].forEach(x=>{ const gl=new THREE.Mesh(new THREE.TorusGeometry(.24,.045,8,20),M(0x181020));
-        gl.position.set(x,3.58,.68); g.add(gl); });               // glasses
-    }
-    if(def.kind==='novelist'){
-      const hat=cyl(.62,.78,.75,0x4c1d95,0,4.42,0); g.add(hat);
-      g.add(cyl(1.05,1.05,.12,0x4c1d95,0,4.08,0));
-      const book=box(.95,1.25,.24,0x7e22ce,.78,2.1,.55); book.rotation.set(-.5,.3,.2); g.add(book); parts.book=book;
-      g.add(box(.8,1.05,.06,0xfff7ed,.78,2.14,.69));
-      const tail=cyl(.12,.18,1.2,0x1e1b4b,0,1.5,-.9); tail.rotation.x=1.1; g.add(tail); parts.tail=tail;
-    }
-    if(def.kind==='mofumofu'){
-      for(let i=0;i<7;i++){ const a=i/7*Math.PI*2; g.add(sph(.42,0xe0f2fe,Math.cos(a)*.55,4.25+((i%3)*.14),Math.sin(a)*.5)); } // cloud hair
-      g.add(sph(.5,0xffffff,0,4.62,0));
-      [-.5,.5].forEach(x=>g.add(cone(.24,.7,0xbae6fd,x,4.35,0)));
-      const umb=cone(1.55,.55,0x38bdf8,.95,4.9,0); g.add(umb); parts.umbrella=umb;
-      g.add(cyl(.06,.06,1.7,0x334155,.95,4,0));
-      const tail=cyl(.14,.2,1.1,0xbae6fd,0,1.5,-.9); tail.rotation.x=1.05; g.add(tail); parts.tail=tail;
-    }
+    // zrigowany model: PawRig (kości hips/spine/chest/neck/head/ears,
+    // shoulder/elbow/wrist, hip/knee/ankle, ogon 3 segmenty)
+    const rig=window.PawRig.create(THREE,{kind:isPlayer?'puppygirl':def.kind,
+      dress:isPlayer?new THREE.Color(save.skin).getHex():def.dress,
+      hair:def.hair,skin:def.skin,accent:def.accent});
+    const g=rig.group, parts=rig.parts;
     const lab=labelSprite(def.name,'', '#fbcfe8'); lab.position.y=5.9; g.add(lab); parts.label=lab;
     const bub=bubbleSprite(); bub.position.y=7.6; g.add(bub); parts.bubble=bub;
     g.traverse(o=>{ if(o.isMesh) o.castShadow=true; });
     scene.add(g);
-    return { def, g, parts, x:0, z:0, tx:0, tz:0, state:'idle', act:'chat', place:'plaza',
+    return { def, g, parts, rig, x:0, z:0, tx:0, tz:0, state:'idle', act:'chat', place:'plaza',
              timer:0, step:0, sayT:0, phase:Math.random()*7, speed:4.6 };
   }
   const playerDef={name:save.name,kind:'puppygirl',dress:0xf472b6,hair:0x7c2d12,skin:0xffd9b3,accent:0xec4899};
@@ -419,21 +374,22 @@ async function init() {
       return;
     }
     a.g.scale.set(1,1,1); a.g.rotation.z=0;
-    const sw=moving?Math.sin(t*9+a.phase)*.75:Math.sin(t*2+a.phase)*.08;
-    p.armL.rotation.x=sw; p.armR.rotation.x=-sw;
-    p.legL.rotation.x=-sw*.8; p.legR.rotation.x=sw*.8;
-    a.g.position.set(a.x,moving?Math.abs(Math.sin(t*9+a.phase))*.22:Math.sin(t*2.2+a.phase)*.05,a.z);
-    if(p.tail) p.tail.rotation.z=Math.sin(t*6+a.phase)*.45;
+    const bob=moving?PawRig.walk(p.bones,t+a.phase,1):PawRig.idle(p.bones,t,a.phase);
+    a.g.position.set(a.x,bob,a.z);
     if(a.sayT>0){ a.sayT-=dt; if(a.sayT<=0) p.bubble.userData.set(''); }
     if(!moving && a.state==='do'){
-      if(a.act==='eat'){ p.armR.rotation.x=-2.2+Math.sin(t*5)*.5; }
-      if(a.act==='dance'||a.act==='sing'){ a.g.rotation.y+=dt*2.4; p.armL.rotation.z=2.4+Math.sin(t*7)*.5; p.armR.rotation.z=-2.4-Math.cos(t*7)*.5;
-        a.g.position.y=Math.abs(Math.sin(t*7+a.phase))*.55; }
-      else { p.armL.rotation.z=.28; p.armR.rotation.z=-.28; }
-      if(a.act==='code'||a.act==='playtest'){ p.armL.rotation.x=-1.2+Math.sin(t*13)*.25; p.armR.rotation.x=-1.2-Math.sin(t*13)*.25; }
-      if(a.act==='read'||a.act==='write'){ p.armL.rotation.x=p.armR.rotation.x=-1.35; p.head.rotation.x=.35; } else p.head.rotation.x=0;
-      if(a.act==='look'||a.act==='deer'||a.act==='climate'){ a.g.rotation.y+=Math.sin(t*.7+a.phase)*dt*.8; p.armR.rotation.x=-2.6; }
-      if(a.act==='play'){ p.armR.rotation.x=-1.8+Math.sin(t*6)*.6; }
+      if(a.act==='eat'){ p.bones.shoulderR.rotation.x=-.9; p.bones.elbowR.rotation.x=-1.9+Math.sin(t*5)*.55; }
+      if(a.act==='dance'||a.act==='sing'){ a.g.rotation.y+=dt*2.4;
+        if(window.PawEmotes)PawRig.dance(p.bones,PawEmotes.pose(a.act==='sing'?'dj-paw':'tail-wag',t+a.phase));
+        a.g.position.y=Math.abs(Math.sin(t*7+a.phase))*.4; }
+      if(a.act==='code'||a.act==='playtest'){ p.bones.shoulderL.rotation.x=-.85; p.bones.shoulderR.rotation.x=-.85;
+        p.bones.elbowL.rotation.x=-.75+Math.sin(t*13)*.4; p.bones.elbowR.rotation.x=-.75-Math.sin(t*13)*.4;
+        p.bones.head.rotation.x=.3; }
+      if(a.act==='read'||a.act==='write'){ p.bones.shoulderL.rotation.x=p.bones.shoulderR.rotation.x=-.8;
+        p.bones.elbowL.rotation.x=p.bones.elbowR.rotation.x=-.95; p.bones.head.rotation.x=.38; }
+      if(a.act==='look'||a.act==='deer'||a.act==='climate'){ a.g.rotation.y+=Math.sin(t*.7+a.phase)*dt*.8;
+        p.bones.shoulderR.rotation.x=-2.7; p.bones.elbowR.rotation.x=-.2; }
+      if(a.act==='play'){ p.bones.shoulderR.rotation.x=-1.7+Math.sin(t*6)*.55; p.bones.elbowR.rotation.x=-.5+Math.cos(t*6)*.4; }
     }
     if(a.snake){ a.trail.unshift({x:a.x,z:a.z}); if(a.trail.length>70)a.trail.pop();
       a.snake.forEach((s,i)=>{ const q=a.trail[Math.min(a.trail.length-1,4+i*4)]||a;
