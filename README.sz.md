@@ -6,5 +6,6 @@ c!HY MD +S3 +PJ
 c!BR MD=20
 c!RP MD=5
 c:PV UI SZ;RM PL;RM EN;RM SZ
-c.PV PA;T=135/135
+c!PV LV 3D;c/d/p/o RS+SL+LB+SC
+c.PV PA;T=138/138
 c:RM SZ https://antlerpaw.github.io/pawsnap-hub/cipher.html

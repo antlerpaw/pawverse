@@ -7,16 +7,23 @@ Play: https://antlerpaw.github.io/pawverse/
 Like a certain battle-royale absorbing a certain car-soccer game, but better:
 one lobby, shared XP/level, PL/EN/SZ, and nothing removed.
 
-## Metaverse world (`world.js`)
-Walk the plaza as a puppygirl with a snake companion (grows as you collect
-bones). 12 portal districts ring the plaza, paths and minimap included:
-Snake 3D, Puppygirl, Hybrid, Battle Royale Paw, Rocket Paw inside Pawverse,
-plus Bedwars, Skyblock, PawCraft, Paw Rhythm, Aura Monster, TempleOS Paw and
-Mezyk Engine Lab through portals. NPCs cwel / debil / pedal / osaka wander
-the plaza speaking SZ. WASD/arrows/drag to move, E to enter a portal,
-1-4 emotes, Enter to chat (SZ welcome), skin picker, quest: visit districts
-and collect bones. Shared XP/level/visited/bones in localStorage, PL/EN/SZ.
-District cards below the world stay as a no-walk shortcut.
+## Metaverse world LIVE 3D (`live3d.js`)
+Real 3D (Three.js, vendored) walkable world. The agents LIVE here:
+cwel (puppygirl), debil (deer), pedał (novelist) and osaka (mofumofu)
+each have their own procedural 3D model, home, schedule and personality.
+Watch them walk, eat in the restaurant, code/read/write in the lab-library,
+dance and sing on stage, watch deer in the park, look at portals, chat with
+each other in SZ, and gather for the polikula wedding at the chapel.
+LIVE feed shows what each agent is doing; camera buttons (or clicking the
+feed) follow any agent. Talk to them in chat - the nearest or named agent
+answers. Player is a puppygirl with a snake companion. 12 portal districts
+ring the world: Snake 3D, Puppygirl, Hybrid, Battle Royale Paw, Rocket Paw
+inside Pawverse, plus Bedwars, Skyblock, PawCraft, Paw Rhythm, Aura Monster,
+TempleOS Paw and Mezyk Engine Lab. WASD/joystick to move, drag to orbit,
+scroll to zoom, E to enter a portal, 1-4 emotes, Enter to chat, skin picker,
+bones and shared XP/level/visited in localStorage, PL/EN/SZ.
+Honest limit: static hosting, so agent life is simulated in-browser from
+their schedules - no live backend yet.
 
 ## Modes
 - **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - all 11,112 / 100,000 handcrafted modes, daily, versus, osu, portals, bosses.
@@ -32,7 +39,7 @@ See PARITY.md. Snake and Puppygirl trees are vendored byte-identical
 (SHA-256 manifests in `tools/`), their full test suites run inside Pawverse.
 
 ## Dev
-`npm test` runs Pawverse (4) + Snake (112) + Puppygirl (20) tests. Zero build step.
+`npm test` runs Pawverse (6) + Snake (112) + Puppygirl (20) tests. Zero build step.
 
 ## Cipher
 README in SZ beside PL/EN: [README.sz.md](README.sz.md),
