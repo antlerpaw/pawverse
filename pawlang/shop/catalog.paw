@@ -1071,6 +1071,62 @@ fn shop_locker_say_summary(state: int) -> void {
     if (state == 2) { say("whole catalog owned, no rush, summary only reads"); }
 }
 
+// Coins summary slow confirm (Osaka): one calm line by the coin
+// purse: how many coin things you can afford now, and the next
+// dearer price still ahead. Summary only reads: it never buys,
+// equips, stamps, hides or moves coins, and coins never expire.
+// Pass things have no coin price and never count here.
+// State: 0 nothing affordable yet, play slowly,
+//        1 some coin things affordable now, no rush,
+//        2 every coin thing owned, pass stays separate.
+fn shop_coins_summary_affordable_count(coins: int, mask: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        if (shop_owned(mask, i) == 0 && shop_skin_pass(i) < 0 && coins >= shop_skin_price(i)) { n = n + 1; }
+        i = i + 1;
+    }
+    return n;
+}
+
+// Cheapest un-owned coin price still above the purse, 0 if none.
+fn shop_coins_summary_next_price(coins: int, mask: int) -> int {
+    let best: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        if (shop_owned(mask, i) == 0 && shop_skin_pass(i) < 0 && shop_skin_price(i) > coins) {
+            if (best == 0 || shop_skin_price(i) < best) { best = shop_skin_price(i); }
+        }
+        i = i + 1;
+    }
+    return best;
+}
+
+// Coins still missing for that next price, 0 when there is none.
+fn shop_coins_summary_next_missing(coins: int, mask: int) -> int {
+    let next: int = shop_coins_summary_next_price(coins, mask);
+    if (next == 0) { return 0; }
+    return next - coins;
+}
+
+fn shop_coins_summary_state(coins: int, mask: int) -> int {
+    if (shop_coins_summary_affordable_count(coins, mask) > 0) { return 1; }
+    if (shop_coins_summary_next_price(coins, mask) == 0) { return 2; }
+    return 0;
+}
+
+// Reading the coins summary itself costs nothing.
+fn shop_coins_summary_cost(coins: int) -> int {
+    if (coins < 0) { return 0; }
+    return 0;
+}
+
+fn shop_coins_say_summary(state: int) -> void {
+    if (state == 0) { say("nothing affordable yet, play slowly, summary only reads"); }
+    if (state == 1) { say("some coin things affordable, no rush, summary only reads"); }
+    if (state == 2) { say("every coin thing owned, pass separate, summary only reads"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

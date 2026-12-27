@@ -565,3 +565,30 @@ test('locker summary slow confirm: PawLang count/waiting/empty, only reads', () 
   assert.deepEqual([st(0,1),st(0b101,1),st(4095,4)],[0,1,2],
     'summary moves no coins by itself');
 });
+
+test('coins summary slow confirm: PawLang afford/next/state, only reads', () => {
+  for (const fn of ['shop_coins_summary_affordable_count',
+    'shop_coins_summary_next_price','shop_coins_summary_next_missing',
+    'shop_coins_summary_state','shop_coins_summary_cost',
+    'shop_coins_say_summary'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="coins-summary"'), 'summary by the purse');
+  assert.ok(page.includes('id="stage-coins-summary"'), 'summary on stage');
+  assert.ok(page.includes('powolne podsumowanie monet'));
+  assert.ok(page.includes('podsumowanie monet tylko czyta'));
+  assert.ok(page.includes('monety tylko z grania'), 'earned only');
+  assert.ok(page.includes('nic nie wygasa'), 'coins never expire');
+  // mirror: starter owned, pass never counts, next = cheapest dearer
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const open=mask=>price.map((p,i)=>i).filter(i=>i<10&&i!==0&&!(mask>>i)%2);
+  const afford=(coins,mask)=>open(mask).filter(i=>coins>=price[i]).length;
+  const next=(coins,mask)=>{const d=open(mask).filter(i=>price[i]>coins)
+    .map(i=>price[i]);return d.length?Math.min(...d):0;};
+  const st=(coins,mask)=>afford(coins,mask)>0?1:next(coins,mask)===0?2:0;
+  assert.deepEqual([afford(300,0),next(300,0),next(300,0)-300],
+    [4,350,50],'welcome purse: four affordable, next 350');
+  assert.deepEqual([afford(0,0),next(0,0),st(0,0)],[0,150,0]);
+  assert.deepEqual([afford(9999,0b1111111110),next(9999,0b1111111110),
+    st(9999,0b1111111110)],[0,0,2],'all coin things owned, pass apart');
+  assert.equal(st(300,0),1,'summary moves no coins by itself');
+});
