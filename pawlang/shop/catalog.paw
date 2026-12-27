@@ -564,6 +564,36 @@ fn shop_tryon_say_state(state: int) -> void {
     if (state == 5) { say("pass tier 10, preview is free"); }
 }
 
+// Price slow breakdown (Osaka): every card and the stage show the
+// whole sum before any tap: what you have, the price, and what is
+// left after -- or honestly that nothing is taken. No hidden fee,
+// no discount timer, PawCoins only from playing.
+// State: 0 no such skin, 1 yours, 0 to pay, 2 pass, no coins at all,
+//        3 affordable, after = coins - price, 4 missing, nothing taken.
+// Breakdown only reads: never buys, equips, stamps or moves coins.
+fn shop_price_breakdown_state(i: int, coins: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 2; }
+    if (shop_missing_coins(coins, i) > 0) { return 4; }
+    return 3;
+}
+
+fn shop_price_breakdown_after(i: int, coins: int, mask: int) -> int {
+    return shop_coins_after_buy(coins, mask, i);
+}
+
+fn shop_price_breakdown_missing(i: int, coins: int) -> int {
+    return shop_missing_coins(coins, i);
+}
+
+fn shop_price_say_state(state: int) -> void {
+    if (state == 1) { say("yours, nothing to pay"); }
+    if (state == 2) { say("pass tier 10, no PawCoins"); }
+    if (state == 3) { say("have, price, left after, no hurry"); }
+    if (state == 4) { say("missing PawCoins, nothing taken"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

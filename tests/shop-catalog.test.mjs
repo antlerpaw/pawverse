@@ -287,3 +287,25 @@ test('try-on slow badge: PawLang state/missing, badge only reads', () => {
     st(10,9999,new Set([0]),0),st(99,300,new Set(),-1)],[1,2,3,4,5,0]);
   assert.equal(Math.max(0,price[3]-300),100);
 });
+
+test('price slow breakdown: PawLang state/after/missing, only reads', () => {
+  for (const fn of ['shop_price_breakdown_state','shop_price_breakdown_after',
+    'shop_price_breakdown_missing','shop_price_say_state'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-price"'), 'breakdown visible on stage');
+  assert.ok(page.includes('powolny rozkład ceny'), 'breakdown names itself');
+  assert.ok(page.includes('po kupnie zostanie'), 'after sum shown');
+  assert.ok(page.includes('nic nie schodzi'), 'locked/pass take nothing');
+  assert.ok(page.includes('rozkład tylko czyta, nie kupuje'));
+  // mirror: 0 invalid,1 owned,2 pass,3 affordable,4 missing
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const st=(i,coins,owned)=>i<0||i>11?0:owned.has(i)?1:i>=10?2:
+    price[i]>coins?4:3;
+  const after=(i,coins,owned)=>st(i,coins,owned)===3?coins-price[i]:coins;
+  assert.deepEqual([st(0,300,new Set([0])),st(10,300,new Set([0])),
+    st(1,300,new Set([0])),st(3,300,new Set([0])),st(99,300,new Set())],
+    [1,2,3,4,0]);
+  assert.deepEqual([after(1,300,new Set([0])),after(3,300,new Set([0])),
+    after(10,300,new Set([0])),after(0,300,new Set([0]))],[100,300,300,300]);
+  assert.equal(Math.max(0,price[3]-300),100);
+});
