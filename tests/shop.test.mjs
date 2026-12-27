@@ -83,3 +83,17 @@ test('detailed pass menu: pages, bonus, auto-claim like Fortnite fandom',async()
  const lobby=read('modes/lobby.html');
  for(const k of['PAGE ','BONUS REWARDS','AUTO-CLAIM','more rewards','to unlock page','QUEST + VICTORY REWARDS','claimBonus','toggleAutoClaim'])assert.ok(lobby.includes(k),k);
 });
+
+test('music pass deep link: ?pass=music opens Music Pass, claimed song GRAJ to Paw Rhythm',()=>{
+ const lobby=read('modes/lobby.html');
+ assert.ok(lobby.includes("q.get('pass')"),'reads ?pass=');
+ assert.ok(lobby.includes('m.PASSES.some(x=>x.id===pass)'),'validates pass id');
+ assert.ok(lobby.includes('S.passTab=pass'),'opens requested pass');
+ assert.ok(lobby.includes("show('pass')"),'shows passes panel');
+ assert.ok(lobby.includes('pr.song&&pgot'),'GRAJ only for claimed songs');
+ assert.ok(lobby.includes('GRAJ W PAW RHYTHM'));
+ assert.ok(lobby.includes('../../paw-rhythm/?ui=select&song=${pr.song}'),'deep link ?song=');
+ const music=PASSES.find(p=>p.id==='music');
+ assert.deepEqual([...music.free,...music.premium].filter(r=>r.song).map(r=>r.song),
+  ['paw-night','mofumofu-rave','aurora-anthem']);
+});
