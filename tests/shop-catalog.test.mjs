@@ -407,3 +407,26 @@ test('buy slow confirm: PawLang state/after/missing, only reads', () => {
   assert.equal(300-price[1],100,'after exact price');
   assert.equal(price[3]-300,100,'missing honest');
 });
+
+test('wish slow confirm: PawLang state/count_after/cost, only reads', () => {
+  for (const fn of ['shop_wish_confirm_state',
+    'shop_wish_confirm_count_after','shop_wish_confirm_cost',
+    'shop_wish_say_confirm'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-wish"'), 'confirm visible on stage');
+  assert.ok(page.includes('powolne potwierdzenie pieczątki'));
+  assert.ok(page.includes('pieczątka tylko marzy'), 'stamp only dreams');
+  assert.ok(page.includes('zdjęcie też za darmo'), 'unstamp free');
+  assert.ok(page.includes('potwierdzenie tylko czyta, nie stawia pieczątki samo'));
+  // mirror: 0 invalid,1 owned,2 stamped,3 unstamped,4 pass unstamped
+  const st=(i,wish,owned)=>i<0||i>11?0:owned.has(i)?1:
+    wish.has(i)?2:i>=10?4:3;
+  assert.deepEqual([st(0,new Set(),new Set([0])),
+    st(1,new Set([1]),new Set([0])),st(1,new Set(),new Set([0])),
+    st(10,new Set(),new Set([0])),st(99,new Set(),new Set())],
+    [1,2,3,4,0]);
+  const after=(wish,i)=>{const w=new Set(wish);
+    w.has(i)?w.delete(i):w.add(i);return w.size;};
+  assert.deepEqual([after(new Set(),1),after(new Set([1]),1),
+    after(new Set([1,3]),3)],[1,0,1]);
+});

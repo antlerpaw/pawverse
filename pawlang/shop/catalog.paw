@@ -761,6 +761,41 @@ fn shop_buy_say_confirm(state: int) -> void {
     if (state == 4) { say("missing PawCoins, nothing taken, preview free"); }
 }
 
+// Wish slow confirm (Osaka): a stamp only dreams. Stamping and
+// unstamping are both free, never buy, equip or move coins; owned
+// needs no stamp, pass stamp still takes no coins. Confirm note
+// only reads: it never stamps anything by itself.
+// State: 0 no such skin, 1 yours, no stamp needed,
+//        2 stamped now, tap removes free,
+//        3 not stamped, tap stamps free,
+//        4 pass not stamped, tap stamps free.
+fn shop_wish_confirm_state(i: int, wish: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_wish_has(wish, i) == 1) { return 2; }
+    if (shop_skin_pass(i) >= 0) { return 4; }
+    return 3;
+}
+
+// Stamps after a tap; unchanged off catalog.
+fn shop_wish_confirm_count_after(i: int, wish: int) -> int {
+    if (i < 0 || i >= 12) { return shop_wish_count(wish); }
+    return shop_wish_count(shop_wish_toggle(wish, i));
+}
+
+// A stamp costs nothing, ever: 0 coins.
+fn shop_wish_confirm_cost(i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_wish_say_confirm(state: int) -> void {
+    if (state == 1) { say("yours already, no stamp needed"); }
+    if (state == 2) { say("stamped, tap removes free, coins unchanged"); }
+    if (state == 3) { say("tap stamps free, stamp only dreams"); }
+    if (state == 4) { say("pass stamp free, no PawCoins taken"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
