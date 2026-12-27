@@ -28,11 +28,13 @@ their schedules - no live backend yet.
 ## Modes
 - **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - all 11,112 / 100,000 handcrafted modes, daily, versus, osu, portals, bosses.
 - **Puppygirl vs Jelenie** (`puppy/`, [README](puppy/README.md) · [PL](puppy/README.pl.md) · [SZ](puppy/README.sz.md)) - all 406 modes, bones vs the herd.
-- **Hybrid** (`modes/hybrid.html`) - puppygirl snake: eat bones, grow, dodge deer.
+- **Hybrid 3D** (`modes/hybrid.html`) - 3D puppygirl snake: eat bones, grow, dodge deer, waits for first input.
 - **Battle Royale Paw** (`modes/battle-royale.html`) - 20 fighters, loot, shrinking zone, build walls (B), shoot (Space), last paw standing.
-- **Rocket Paw** (`modes/rocket-paw.html`) - car soccer vs deer AI, boost, first to 5.
+- **Rocket Paw 3D** (`modes/rocket-paw.html`) - 3D car soccer vs deer AI, boost pads, jump and flip, first to 5 or best score in 2:00.
 
-Original assets only, hand-drawn canvas, zero copied Fortnite/Rocket League art, names or code.
+Every Pawverse game is 3D: Snake 3D, Puppygirl, Hybrid 3D, Battle Royale Paw 3D, Rocket Paw 3D, and the PawLang modes rendered as a 3D voxel arena with logic in PawLang WebAssembly.
+
+Original assets only, procedural 3D, zero copied Fortnite/Rocket League art, names or code.
 
 ## Parity
 See PARITY.md. Snake and Puppygirl trees are vendored byte-identical

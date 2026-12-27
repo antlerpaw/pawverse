@@ -1,2 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RocketPaw - Pawverse</title><style>body{margin:0;background:#111;color:#fff;font-family:system-ui}header{height:90px;display:flex;gap:16px;align-items:center;padding:0 18px;box-sizing:border-box}a{color:#f9a8d4}#hud{font-weight:700}</style></head>
-<body data-mode="rp"><header><a href="../">Pawverse lobby</a><b>RocketPaw</b><span id="hud"></span></header><canvas id="cv"></canvas><script src="engine.js"></script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Rocket Paw 3D - Pawverse</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1440;font-family:system-ui,sans-serif;color:#fff;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+.hud{position:fixed;z-index:5;text-shadow:0 2px 8px #0009}
+#top{top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.pill{background:#101828b8;border:2px solid #ffffff55;border-radius:999px;padding:7px 12px;font-weight:900;backdrop-filter:blur(6px);white-space:nowrap}
+#top a{color:#fff;text-decoration:none;pointer-events:auto}
+#restart{pointer-events:auto;cursor:pointer;font:inherit;color:#fff}
+#score{font-size:17px}
+#score .you{color:#f9a8d4}#score .deer{color:#fbbf24}#clock{color:#bae6fd;font-size:13px;margin-left:6px}
+#banner{left:50%;top:20%;transform:translateX(-50%);font-size:clamp(30px,9vw,68px);font-weight:1000;text-align:center;pointer-events:none;white-space:nowrap}
+#sub{left:50%;top:calc(20% + clamp(42px,11vw,84px));transform:translateX(-50%);width:94vw;font-size:15px;font-weight:800;text-align:center;pointer-events:none}
+#joy{position:fixed;z-index:6;left:16px;bottom:calc(92px + env(safe-area-inset-bottom));width:108px;height:108px;border-radius:50%;background:#ffffff1f;border:2px solid #ffffff77;touch-action:none}
+#knob{position:absolute;left:33px;top:33px;width:42px;height:42px;border-radius:50%;background:#ffffffe6;box-shadow:0 4px 14px #0008}
+#joy span{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:11px;font-weight:900;text-shadow:0 2px 6px #000}
+#buttons{position:fixed;z-index:6;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;gap:10px}
+#buttons button{border:2px solid #ffffff88;color:#fff;font-weight:1000;border-radius:50%;width:66px;height:66px;background:#ec4899dd;box-shadow:0 5px 16px #0007;touch-action:none;font-size:13px}
+#buttons button:active{transform:scale(.93)}
+#btn-jump{background:#0284c7dd}
+#boostwrap{left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(220px,42vw);background:#101828b8;border:2px solid #ffffff55;border-radius:999px;padding:6px 10px;font-weight:1000;font-size:12px;text-align:center;pointer-events:none}
+#boostbar{height:12px;background:#0009;border-radius:99px;overflow:hidden;margin-top:3px}
+#boostbar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#f59e0b,#fde68a);transition:width .1s}
+#help{left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12px;font-weight:800;background:#10182899;padding:5px 10px;border-radius:99px;white-space:nowrap;pointer-events:none}
+@media(max-width:640px){#help{display:none}.pill{padding:6px 9px;font-size:13px}#score{font-size:15px}}
+</style></head><body>
+<div id="game"></div>
+<div class="hud" id="top"><a class="pill" href="../">&#8592; Pawverse</a><div class="pill" id="score"><span class="you">YOU 0</span> - <span class="deer">0 DEER</span><span id="clock">2:00</span></div><button class="pill" id="restart" type="button">Restart</button></div>
+<div class="hud" id="banner"></div><div class="hud" id="sub"></div>
+<div id="joy"><div id="knob"></div><span>DRIVE</span></div>
+<div id="buttons"><button id="btn-jump" type="button">JUMP</button><button id="btn-boost" type="button">BOOST</button></div>
+<div class="hud" id="boostwrap">BOOST<div id="boostbar"><i id="boostfill"></i></div></div>
+<div class="hud" id="help">WASD / arrows drive - Space boost - Shift jump (double Shift = flip) - R restart - first to 5 or best score in 2:00</div>
+<script type="module" src="rocket-3d.js"></script>
+</body></html>

@@ -17,6 +17,7 @@ test('hybrid does not instant-lose on a phone',()=>{
   assert.ok(e.includes('Tap / R = restart'));
   // Reverse input cannot fold the snake into its own tail.
   assert.ok(e.includes('x===-hy.dir.x&&y===-hy.dir.y'));
-  // Cache-bust so phones drop the instant-lose build.
-  assert.ok(read('modes/hybrid.html').includes('engine.js?v=2'));
+  // Hybrid is real 3D now and no longer loads the 2D engine.
+  assert.ok(read('modes/hybrid.html').includes('hybrid-3d.js'));
+  assert.ok(!read('modes/hybrid.html').includes('engine.js'));
 });

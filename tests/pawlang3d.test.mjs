@@ -1,0 +1,91 @@
+// PawLang modes page 3D host: the wasm cores stay untouched, the host
+// renders their 32x24 framebuffer grid as a Three.js voxel scene.
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import assert from "node:assert";
+
+const host = readFileSync(new URL("../pawlang/index.html", import.meta.url), "utf8");
+
+test("host renders the framebuffer as a real Three.js 3D scene", () => {
+  assert.ok(host.includes('"three":"../snake/vendor/three.module.js"'),
+    "three.js from the vendored copy, no CDN");
+  assert.ok(host.includes('import * as THREE from "three"'));
+  assert.ok(host.includes("new THREE.WebGLRenderer"), "WebGL renderer");
+  assert.ok(host.includes("new THREE.PerspectiveCamera"), "perspective camera");
+  assert.ok(host.includes("new THREE.InstancedMesh"), "instanced voxel cubes");
+  assert.ok(host.includes("COLS*ROWS"), "one instance per 32x24 cell");
+  assert.ok(host.includes("DirectionalLight") && host.includes("HemisphereLight"),
+    "scene lighting");
+  assert.ok(host.includes("castShadow") && host.includes("receiveShadow"),
+    "shadows for depth");
+  assert.ok(host.includes("ground"), "ground tiles under the voxels");
+  assert.ok(host.includes("renderer.render(scene,camera)"), "renders every frame");
+});
+
+test("cell sampling reads the center pixel, background cells stay flat", () => {
+  assert.ok(host.includes("const FB_W=640,FB_H=480,COLS=32,ROWS=24,CELL=20"),
+    "640x480 framebuffer, 32x24 grid, 20px cells");
+  assert.ok(host.includes("fb[(gy*CELL+10)*FB_W+(gx*CELL+10)]"),
+    "sampleCell reads the cell center pixel");
+  assert.ok(host.includes("bgColor=color&0xffffff;fb.fill(bgColor)"),
+    "fb_clear tracks the background color");
+  assert.ok(host.includes("if(color===bgColor)"), "background cells get no voxel");
+  assert.ok(host.includes("if(color===prevCell[i])continue"),
+    "only changed cells update their instance");
+  assert.ok(host.includes("voxelHeight(color)"), "non-background cells extrude");
+});
+
+test("wasm loading and controls are preserved exactly", () => {
+  assert.ok(host.includes('fetch("wasm/"+name+".wasm")'), "loads committed wasm");
+  assert.ok(host.includes("WebAssembly.instantiate"), "instantiates wasm");
+  for (const m of ["snake", "puppygirl", "hybrid", "battle", "rocket"]) {
+    assert.ok(host.includes(`data-app="${m}"`), m + " mode button");
+  }
+  assert.ok(host.includes("ArrowUp:1") && host.includes("Space:5") &&
+    host.includes("KeyB:6") && host.includes("KeyR:7"), "key map intact");
+  assert.ok(host.includes('querySelectorAll("#pad button")'), "D-pad intact");
+  assert.ok(host.includes("touchstart") && host.includes("touchend"),
+    "swipe intact");
+  assert.ok(host.includes("hudText()"), "HUD intact");
+  assert.ok(host.includes('get("mode")'), "?mode= deep link intact");
+  assert.ok(host.includes("toggle2d"), "small 2D preview toggle");
+});
+
+// The sampling contract against the real cores: run each wasm, take the
+// framebuffer it drew, sample cell centers like the host does, and check
+// a sane number of non-background cells would become voxels.
+async function sampledVoxels(name) {
+  const fb = new Uint32Array(640 * 480);
+  let bg = 0, memory = null, state = 67;
+  const env = {
+    print_i32: () => {},
+    print_str: () => {},
+    fb_pixel: (x, y, c) => { if (x >= 0 && x < 640 && y >= 0 && y < 480) fb[y * 640 + x] = c & 0xffffff; },
+    fb_clear: (c) => { bg = c & 0xffffff; fb.fill(bg); },
+    key_poll: () => 0,
+    rand_below: (n) => { state = (state * 1103515245 + 12345) % 2147483648; return state % n; },
+  };
+  const { instance } = await WebAssembly.instantiate(
+    readFileSync(new URL(`../pawlang/wasm/${name}.wasm`, import.meta.url)), { env });
+  memory = instance.exports.memory;
+  const ex = instance.exports;
+  ex.main();
+  ex.frame(0, 4); // a first move so waiting cores start
+  for (let t = 1; t <= 30; t++) ex.frame(t, 0);
+  let voxels = 0;
+  const colors = new Set();
+  for (let gy = 0; gy < 24; gy++) for (let gx = 0; gx < 32; gx++) {
+    const c = fb[(gy * 20 + 10) * 640 + (gx * 20 + 10)];
+    if (c !== bg) { voxels++; colors.add(c); }
+  }
+  return { voxels, colors: colors.size, bg };
+}
+
+test("every PawLang core yields a non-empty voxel scene via center sampling", async () => {
+  for (const m of ["snake", "puppygirl", "hybrid", "battle", "rocket"]) {
+    const { voxels, colors } = await sampledVoxels(m);
+    assert.ok(voxels >= 3, `${m}: ${voxels} voxel cells`);
+    assert.ok(voxels < 32 * 24, `${m}: background stays flat (${voxels}/768)`);
+    assert.ok(colors >= 2, `${m}: ${colors} distinct voxel colors`);
+  }
+});
