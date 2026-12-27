@@ -46,8 +46,9 @@ export const HYBRID_KINDS={
   'hc-011293':'fretsawpierce', 'hc-011294':'chainmeasure', 'hc-011295':'diviningfork', 'hc-011296':'skateedges', 'hc-011297':'hopcure', 'hc-011298':'candledippairs',
   'hc-011299':'peatbank', 'hc-011300':'iceharvest', 'hc-011301':'fogsignal', 'hc-011302':'woolcard', 'hc-011303':'frisketpress', 'hc-011304':'butterchurn',
   'hc-011305':'etchbite', 'hc-011306':'spawnrun', 'hc-011307':'shearing', 'hc-011308':'quillvoice', 'hc-011309':'pouncecartoon', 'hc-011310':'windpump',
+  'hc-011311':'oilpress', 'hc-011312':'tomatostring', 'hc-011313':'slatesplit', 'hc-011314':'potatoridge', 'hc-011315':'bellmethod', 'hc-011316':'grindstone',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98, 'hc-011173':1.04, 'hc-011174':0.96, 'hc-011175':1, 'hc-011176':1.08, 'hc-011177':1.12, 'hc-011178':0.94, 'hc-011179':1.02, 'hc-011180':0.96, 'hc-011181':0.98, 'hc-011182':0.94, 'hc-011183':1.06, 'hc-011184':1, 'hc-011185':0.98, 'hc-011186':1, 'hc-011187':1.04, 'hc-011188':1.08, 'hc-011189':0.96, 'hc-011190':1.02, 'hc-011191':0.96, 'hc-011192':1.04, 'hc-011193':0.94, 'hc-011194':1.0, 'hc-011195':1.08, 'hc-011196':1.02, 'hc-011197':0.98, 'hc-011198':0.94, 'hc-011199':1.0, 'hc-011200':0.96, 'hc-011201':1.06, 'hc-011202':1.02, 'hc-011203':0.98, 'hc-011204':1.04, 'hc-011205':0.96, 'hc-011206':1.1, 'hc-011207':1.0, 'hc-011208':0.94, 'hc-011209':0.98, 'hc-011210':1.04, 'hc-011211':0.96, 'hc-011212':1.02, 'hc-011213':0.94, 'hc-011214':1.06, 'hc-011215':0.98, 'hc-011216':1.04, 'hc-011217':1.0, 'hc-011218':0.94, 'hc-011219':1.08, 'hc-011220':0.96, 'hc-011221':1.0, 'hc-011222':0.96, 'hc-011223':0.98, 'hc-011224':1.02, 'hc-011225':0.94, 'hc-011226':0.96, 'hc-011227':0.98, 'hc-011228':0.94, 'hc-011229':1.0, 'hc-011230':1.06, 'hc-011231':0.96, 'hc-011232':1.02, 'hc-011233':0.98, 'hc-011234':1.0, 'hc-011235':1.02, 'hc-011236':1.04, 'hc-011237':1.06, 'hc-011238':0.96, 'hc-011239':0.98, 'hc-011240':1.0, 'hc-011241':0.94, 'hc-011242':0.96, 'hc-011243':1.02, 'hc-011244':0.98, 'hc-011245':0.96, 'hc-011246':1.0, 'hc-011247':1.04, 'hc-011248':0.94, 'hc-011249':0.98, 'hc-011250':0.92, 'hc-011251':0.96, 'hc-011252':0.94, 'hc-011253':0.92, 'hc-011254':1.02, 'hc-011255':0.98, 'hc-011256':1.0, 'hc-011257':1.0, 'hc-011258':1.04, 'hc-011259':1.06, 'hc-011260':1.02, 'hc-011261':1.08, 'hc-011262':1.0, 'hc-011263':1.02, 'hc-011264':0.98, 'hc-011265':1.06, 'hc-011266':1.0, 'hc-011267':1.04, 'hc-011268':0.96, 'hc-011269':1.04, 'hc-011270':0.98, 'hc-011271':1.0, 'hc-011272':1.06, 'hc-011273':0.96, 'hc-011274':1.02, 'hc-011275':1.0, 'hc-011276':1.04, 'hc-011277':0.98, 'hc-011278':1.02, 'hc-011279':0.96, 'hc-011280':1.06, 'hc-011281':0.98, 'hc-011282':1.02, 'hc-011283':1.04, 'hc-011284':1.08, 'hc-011285':0.96, 'hc-011286':1.0, 'hc-011287':0.98, 'hc-011288':1.02, 'hc-011289':1.04, 'hc-011290':1.0, 'hc-011291':0.96, 'hc-011292':1.06, 'hc-011293':1.0, 'hc-011294':0.98, 'hc-011295':1.02, 'hc-011296':1.08, 'hc-011297':0.96, 'hc-011298':1.04, 'hc-011299':1.0, 'hc-011300':0.98, 'hc-011301':1.04, 'hc-011302':0.96, 'hc-011303':1.0, 'hc-011304':1.06, 'hc-011305':1.0, 'hc-011306':0.98, 'hc-011307':1.04, 'hc-011308':0.96, 'hc-011309':1.02, 'hc-011310':1.06};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98, 'hc-011173':1.04, 'hc-011174':0.96, 'hc-011175':1, 'hc-011176':1.08, 'hc-011177':1.12, 'hc-011178':0.94, 'hc-011179':1.02, 'hc-011180':0.96, 'hc-011181':0.98, 'hc-011182':0.94, 'hc-011183':1.06, 'hc-011184':1, 'hc-011185':0.98, 'hc-011186':1, 'hc-011187':1.04, 'hc-011188':1.08, 'hc-011189':0.96, 'hc-011190':1.02, 'hc-011191':0.96, 'hc-011192':1.04, 'hc-011193':0.94, 'hc-011194':1.0, 'hc-011195':1.08, 'hc-011196':1.02, 'hc-011197':0.98, 'hc-011198':0.94, 'hc-011199':1.0, 'hc-011200':0.96, 'hc-011201':1.06, 'hc-011202':1.02, 'hc-011203':0.98, 'hc-011204':1.04, 'hc-011205':0.96, 'hc-011206':1.1, 'hc-011207':1.0, 'hc-011208':0.94, 'hc-011209':0.98, 'hc-011210':1.04, 'hc-011211':0.96, 'hc-011212':1.02, 'hc-011213':0.94, 'hc-011214':1.06, 'hc-011215':0.98, 'hc-011216':1.04, 'hc-011217':1.0, 'hc-011218':0.94, 'hc-011219':1.08, 'hc-011220':0.96, 'hc-011221':1.0, 'hc-011222':0.96, 'hc-011223':0.98, 'hc-011224':1.02, 'hc-011225':0.94, 'hc-011226':0.96, 'hc-011227':0.98, 'hc-011228':0.94, 'hc-011229':1.0, 'hc-011230':1.06, 'hc-011231':0.96, 'hc-011232':1.02, 'hc-011233':0.98, 'hc-011234':1.0, 'hc-011235':1.02, 'hc-011236':1.04, 'hc-011237':1.06, 'hc-011238':0.96, 'hc-011239':0.98, 'hc-011240':1.0, 'hc-011241':0.94, 'hc-011242':0.96, 'hc-011243':1.02, 'hc-011244':0.98, 'hc-011245':0.96, 'hc-011246':1.0, 'hc-011247':1.04, 'hc-011248':0.94, 'hc-011249':0.98, 'hc-011250':0.92, 'hc-011251':0.96, 'hc-011252':0.94, 'hc-011253':0.92, 'hc-011254':1.02, 'hc-011255':0.98, 'hc-011256':1.0, 'hc-011257':1.0, 'hc-011258':1.04, 'hc-011259':1.06, 'hc-011260':1.02, 'hc-011261':1.08, 'hc-011262':1.0, 'hc-011263':1.02, 'hc-011264':0.98, 'hc-011265':1.06, 'hc-011266':1.0, 'hc-011267':1.04, 'hc-011268':0.96, 'hc-011269':1.04, 'hc-011270':0.98, 'hc-011271':1.0, 'hc-011272':1.06, 'hc-011273':0.96, 'hc-011274':1.02, 'hc-011275':1.0, 'hc-011276':1.04, 'hc-011277':0.98, 'hc-011278':1.02, 'hc-011279':0.96, 'hc-011280':1.06, 'hc-011281':0.98, 'hc-011282':1.02, 'hc-011283':1.04, 'hc-011284':1.08, 'hc-011285':0.96, 'hc-011286':1.0, 'hc-011287':0.98, 'hc-011288':1.02, 'hc-011289':1.04, 'hc-011290':1.0, 'hc-011291':0.96, 'hc-011292':1.06, 'hc-011293':1.0, 'hc-011294':0.98, 'hc-011295':1.02, 'hc-011296':1.08, 'hc-011297':0.96, 'hc-011298':1.04, 'hc-011299':1.0, 'hc-011300':0.98, 'hc-011301':1.04, 'hc-011302':0.96, 'hc-011303':1.0, 'hc-011304':1.06, 'hc-011305':1.0, 'hc-011306':0.98, 'hc-011307':1.04, 'hc-011308':0.96, 'hc-011309':1.02, 'hc-011310':1.06, 'hc-011311':1.02, 'hc-011312':0.96, 'hc-011313':1.0, 'hc-011314':1.06, 'hc-011315':0.98, 'hc-011316':1.04};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -7880,12 +7881,205 @@ export function createHybrid3D(THREE,scene,arena=21){
       last=on};
     return st}
 
+  function buildOilpress(){
+    const st=modernBase('oilpress','Snake Linseed Oil Press','Crush the seed, warm the meal once or twice, press it, settle the oil clear.');
+    add(box(17,0.3,17,0x232b1c),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x8d6e63,{emissive:0xffd54f,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<5;i++) add(cyl(0.32,0.32,3.6,0xffd54f),-5+i*2.5,4.6,-4.2);
+    const pads=["CRUSH", "HEAT", "PRESS", "SETTLE"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0xffd54f);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let meal=0,heat=0,pressed=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.14+heat*0.08;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'BOTTLES '+done+'/'+want()+' MEAL '+meal+' HEAT '+heat+'/2 '+(pressed?'PRESSED, SETTLE IT':'UNPRESSED')+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){if(pressed)events.push({type:'judge',label:'PRESS FULL - SETTLE FIRST'});
+          else{meal=Math.min(4,meal+1);events.push({type:'judge',label:'SEED CRUSHED TO MEAL '+meal})}}
+        else if(on===1){heat++;if(heat>2){meal=0;heat=0;pressed=false;events.push({type:'judge',label:'THIRD HEAT SCORCHES THE MEAL'})}
+          else events.push({type:'judge',label:'MEAL WARMED '+heat+'/2'})}
+        else if(on===2){if(meal>=2&&heat>=1&&!pressed){pressed=true;events.push({type:'judge',label:'CAKE PRESSED, OIL RUNS CLOUDY'})}
+          else events.push({type:'judge',label:'PRESS REFUSED - MEAL '+meal+'/2 HEAT '+heat+'/1'})}
+        else if(pressed){meal=0;heat=0;pressed=false;done++;
+          events.push({type:'judge',label:'OIL SETTLED CLEAR '+done+'/'+want()});
+          if(done>=want()){round++;done=0;
+            events.push({type:'judge',label:'OILPRESS TRUE, ROUND '+round+'/2'});
+            if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'OILPRESS TRUE')}}}}
+        else events.push({type:'judge',label:'NOTHING TO SETTLE YET'})
+      }
+      last=on};
+    return st}
+
+  function buildTomatostring(){
+    const st=modernBase('tomatostring','Snake Tomato String Twist','Plant the cordon, twine it up the string, twist as it grows, pick the ripe truss.');
+    add(box(17,0.3,17,0x232b1c),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x2e7d32,{emissive:0xff8a65,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<5;i++) add(cyl(0.32,0.32,3.6,0xff8a65),-5+i*2.5,4.6,-4.2);
+    const pads=["PLANT", "TWINE", "TWIST", "PICK"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0xff8a65);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let planted=false,twined=false,twists=0,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.14+twists*0.07;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'TRUSSES '+done+'/'+want()+' '+(planted?('TWISTS '+twists+'/3 '+(twined?'ON THE STRING':'NO TWINE')):'PLANT A CORDON')+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){if(planted)events.push({type:'judge',label:'CORDON ALREADY PLANTED'});
+          else{planted=true;twined=false;twists=0;events.push({type:'judge',label:'CORDON PLANTED - TIE THE STRING'})}}
+        else if(on===1){if(!planted)events.push({type:'judge',label:'NOTHING TO TIE'});
+          else{twined=true;events.push({type:'judge',label:'TWINE TIED TO THE WIRE'})}}
+        else if(on===2){if(!twined)events.push({type:'judge',label:'NO STRING TO TWIST ROUND'});
+          else{twists++;if(twists>3){planted=false;twined=false;twists=0;events.push({type:'judge',label:'FOURTH TWIST SNAPS THE STEM'})}
+            else events.push({type:'judge',label:'STEM TWISTED '+twists+'/3'})}}
+        else if(planted&&twists===3){planted=false;twined=false;twists=0;done++;
+          events.push({type:'judge',label:'RIPE TRUSS PICKED '+done+'/'+want()});
+          if(done>=want()){round++;done=0;
+            events.push({type:'judge',label:'TOMATOSTRING TRUE, ROUND '+round+'/2'});
+            if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'TOMATOSTRING TRUE')}}}}
+        else events.push({type:'judge',label:'PICK REFUSED - TWISTS '+twists+'/3'})
+      }
+      last=on};
+    return st}
+
+  function buildSlatesplit(){
+    const st=modernBase('slatesplit','Snake Slate Quarry Split','Drive two wedges, tap the grain, split the block, dress the slate true.');
+    add(box(17,0.3,17,0x232b1c),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x455a64,{emissive:0xb0bec5,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<5;i++) add(cyl(0.32,0.32,3.6,0xb0bec5),-5+i*2.5,4.6,-4.2);
+    const pads=["WEDGE", "TAP", "SPLIT", "DRESS"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0xb0bec5);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let wedges=0,taps=0,split=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.14+taps*0.08;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'SLATES '+done+'/'+want()+' WEDGES '+wedges+'/2 TAPS '+taps+'/2 '+(split?'SPLIT, DRESS IT':'UNSPLIT')+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){if(split)events.push({type:'judge',label:'BLOCK ALREADY SPLIT'});
+          else{wedges=Math.min(2,wedges+1);events.push({type:'judge',label:'WEDGE DRIVEN ON THE GRAIN '+wedges+'/2'})}}
+        else if(on===1){taps++;if(taps>2){wedges=0;taps=0;split=false;events.push({type:'judge',label:'THIRD TAP SHATTERS THE BLOCK'})}
+          else events.push({type:'judge',label:'GRAIN TAPPED '+taps+'/2'})}
+        else if(on===2){if(wedges>=2&&taps>=1&&!split){split=true;events.push({type:'judge',label:'BLOCK SPLITS ALONG THE GRAIN'})}
+          else events.push({type:'judge',label:'SPLIT REFUSED - WEDGES '+wedges+'/2 TAPS '+taps+'/1'})}
+        else if(split){wedges=0;taps=0;split=false;done++;
+          events.push({type:'judge',label:'SLATE DRESSED TRUE '+done+'/'+want()});
+          if(done>=want()){round++;done=0;
+            events.push({type:'judge',label:'SLATESPLIT TRUE, ROUND '+round+'/2'});
+            if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'SLATESPLIT TRUE')}}}}
+        else events.push({type:'judge',label:'NOTHING TO DRESS YET'})
+      }
+      last=on};
+    return st}
+
+  function buildPotatoridge(){
+    const st=modernBase('potatoridge','Snake Potato Ridge Lift','Plant the sets, earth up twice, wait for the haulms, lift the ridge clean.');
+    add(box(17,0.3,17,0x232b1c),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x6d4c41,{emissive:0xa1887f,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<5;i++) add(cyl(0.32,0.32,3.6,0xa1887f),-5+i*2.5,4.6,-4.2);
+    const pads=["PLANT", "EARTH", "HAULM", "LIFT"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0xa1887f);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let planted=false,earth=0,haulm=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.14+earth*0.07;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'Ridges '.toUpperCase()+done+'/'+want()+' '+(planted?('EARTHED '+earth+'/2 '+(haulm?'HAULMS DOWN':'HAULMS GREEN')):'PLANT THE SETS')+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){if(planted)events.push({type:'judge',label:'ROW ALREADY PLANTED'});
+          else{planted=true;earth=0;haulm=false;events.push({type:'judge',label:'SETS PLANTED IN THE RIDGE'})}}
+        else if(on===1){if(!planted)events.push({type:'judge',label:'NO ROW TO EARTH UP'});
+          else{earth++;if(earth>2){planted=false;earth=0;haulm=false;events.push({type:'judge',label:'THIRD EARTHING BURIES THE SHOOTS'})}
+            else events.push({type:'judge',label:'RIDGE EARTHED UP '+earth+'/2'})}}
+        else if(on===2){if(planted&&earth>=2){haulm=true;events.push({type:'judge',label:'HAULMS DIE BACK, SKINS SET'})}
+          else events.push({type:'judge',label:'HAULMS STILL GREEN - EARTHED '+earth+'/2'})}
+        else if(planted&&haulm){planted=false;earth=0;haulm=false;done++;
+          events.push({type:'judge',label:'RIDGE LIFTED CLEAN '+done+'/'+want()});
+          if(done>=want()){round++;done=0;
+            events.push({type:'judge',label:'POTATORIDGE TRUE, ROUND '+round+'/2'});
+            if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'POTATORIDGE TRUE')}}}}
+        else if(planted){planted=false;earth=0;events.push({type:'judge',label:'LIFTED GREEN - TUBERS WASTED'})}
+        else events.push({type:'judge',label:'NOTHING TO LIFT'})
+      }
+      last=on};
+    return st}
+
+  function buildBellmethod(){
+    const st=modernBase('bellmethod','Snake Bell Ringing Method','Hunt, dodge, place, in that order every lead, then ring rounds clean.');
+    add(box(17,0.3,17,0x232b1c),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x5d4037,{emissive:0xffe082,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<5;i++) add(cyl(0.32,0.32,3.6,0xffe082),-5+i*2.5,4.6,-4.2);
+    const pads=["HUNT", "DODGE", "PLACE", "ROUNDS"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0xffe082);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let step=0,leads=0,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const names=['HUNT','DODGE','PLACE'];
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.14+leads*0.07;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'METHODS '+done+'/'+want()+' LEADS '+leads+'/3 NEXT '+(leads>=3?'ROUNDS':names[step])+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on<3){if(leads>=3)events.push({type:'judge',label:'METHOD COMPLETE - RING ROUNDS'});
+          else if(on===step){step++;events.push({type:'judge',label:names[on]+' RUNG TRUE'});
+            if(step>=3){step=0;leads++;events.push({type:'judge',label:'LEAD CLEAN '+leads+'/3'})}}
+          else{step=0;events.push({type:'judge',label:'METHOD BROKEN - WANTED '+names[step]+', LEAD RESTARTS'})}}
+        else if(leads>=3){leads=0;step=0;done++;
+          events.push({type:'judge',label:'ROUNDS STRUCK CLEAN '+done+'/'+want()});
+          if(done>=want()){round++;done=0;
+            events.push({type:'judge',label:'BELLMETHOD TRUE, ROUND '+round+'/2'});
+            if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'BELLMETHOD TRUE')}}}}
+        else events.push({type:'judge',label:'ROUNDS REFUSED - LEADS '+leads+'/3'})
+      }
+      last=on};
+    return st}
+
+  function buildGrindstone(){
+    const st=modernBase('grindstone','Snake Grindstone Treadle Edge','Wet the stone, treadle it up to speed, grind twice, strop the edge keen.');
+    add(box(17,0.3,17,0x232b1c),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x616161,{emissive:0x90caf9,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<5;i++) add(cyl(0.32,0.32,3.6,0x90caf9),-5+i*2.5,4.6,-4.2);
+    const pads=["WET", "TREADLE", "GRIND", "STROP"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x90caf9);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let wet=false,speed=0,grinds=0,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.14+speed*0.06;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'EDGES '+done+'/'+want()+' '+(wet?'STONE WET':'STONE DRY')+' SPEED '+speed+'/3 GRINDS '+grinds+'/2 ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){wet=true;events.push({type:'judge',label:'TROUGH FILLED, STONE WET'})}
+        else if(on===1){speed++;if(speed>3){speed=0;grinds=0;events.push({type:'judge',label:'FOURTH TREADLE THROWS THE BLADE'})}
+          else events.push({type:'judge',label:'STONE TREADLED TO SPEED '+speed+'/3'})}
+        else if(on===2){if(wet&&speed>=2){grinds=Math.min(2,grinds+1);speed--;events.push({type:'judge',label:'EDGE GROUND '+grinds+'/2'})}
+          else events.push({type:'judge',label:'GRIND REFUSED - '+(wet?'SPEED '+speed+'/2':'DRY STONE BURNS TEMPER')})}
+        else if(grinds>=2){wet=false;speed=0;grinds=0;done++;
+          events.push({type:'judge',label:'EDGE STROPPED KEEN '+done+'/'+want()});
+          if(done>=want()){round++;done=0;
+            events.push({type:'judge',label:'GRINDSTONE TRUE, ROUND '+round+'/2'});
+            if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'GRINDSTONE TRUE')}}}}
+        else events.push({type:'judge',label:'STROP REFUSED - GRINDS '+grinds+'/2'})
+      }
+      last=on};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
 
 
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail,dominotopple:buildDominotopple,ikebana:buildIkebana,clepsydra:buildClepsydra,pressedflower:buildPressedflower,divingbell:buildDivingbell,dreamcatcher:buildDreamcatcher,docking:buildDocking,gelbands:buildGelbands,pcrcycle:buildPcrcycle,packetttl:buildPacketttl,planetarium:buildPlanetarium,ropebridge:buildRopebridge,calligraphy:buildCalligraphy, headway:buildHeadway, changering:buildChangering, lifostack:buildLifostack, morsekey:buildMorsekey, tacking:buildTacking, foucault:buildFoucault, braille:buildBraille, knitting:buildKnitting, organstops:buildOrganstops, greenwave:buildGreenwave, harmonics:buildHarmonics, astrolabe:buildAstrolabe, mycelium:buildMycelium, brewery:buildBrewery, falconry:buildFalconry, resurfacer:buildResurfacer, goko:buildGoko, fresnel:buildFresnel, lockstitch:buildLockstitch, hiveframe:buildHiveframe, funicular:buildFunicular, darkroom:buildDarkroom, cablestay:buildCablestay, espresso:buildEspresso, canopyflare:buildCanopyflare, turbineyaw:buildTurbineyaw, pushback:buildPushback, coxswain:buildCoxswain, firstlayer:buildFirstlayer, archerywind:buildArcherywind, deadreckon:buildDeadreckon, zdrag:buildZdrag, siphonhead:buildSiphonhead, seedstrat:buildSeedstrat, affinage:buildAffinage, tidegauge:buildTidegauge, annealing:buildAnnealing, lunardistance:buildLunardistance, reefing:buildReefing, marbling:buildMarbling, electroplate:buildElectroplate, compostheat:buildCompostheat, chocolatetemper:buildChocolatetemper, aquaponics:buildAquaponics, solderreflow:buildSolderreflow, snowmaking:buildSnowmaking, silkreeling:buildSilkreeling, bellfounding:buildBellfounding, fishweir:buildFishweir, seedvaultgerm:buildSeedvaultgerm, frescogiornata:buildFrescogiornata, ropewalklay:buildRopewalklay, reedthatching:buildReedthatching,drystone:buildDrystone, breastwheel:buildBreastwheel, fullingstocks:buildFullingstocks, icehouse:buildIcehouse, ciderpress:buildCiderpress, staddlestones:buildStaddlestones,hurdleweave:buildHurdleweave, saltpan:buildSaltpan, dovecote:buildDovecote, sawpit:buildSawpit, kipperhang:buildKipperhang, warrenmound:buildWarrenmound, parchmentherse:buildParchmentherse, besombind:buildBesombind, wheeltyre:buildWheeltyre, netmend:buildNetmend, rushlight:buildRushlight, saddlestitch:buildSaddlestitch, cooperadze:buildCooperadze, flaxretting:buildFlaxretting, charcoalclamp:buildCharcoalclamp, thatchspar:buildThatchspar, limekiln:buildLimekiln, millfurrow:buildMillfurrow, tinsolder:buildTinsolder, lastpeg:buildLastpeg, watergild:buildWatergild, boltrope:buildBoltrope, horncomb:buildHorncomb, willowsoak:buildWillowsoak, pewtermould:buildPewtermould, fletcher:buildFletcher, oakumdrive:buildOakumdrive, quernstone:buildQuernstone, maltfloor:buildMaltfloor, teaselnap:buildTeaselnap, pigmentstop:buildPigmentstop, madderdips:buildMadderdips, gearmesh:buildGearmesh, reheatwindow:buildReheatwindow, backsplice:buildBacksplice, saggarstack:buildSaggarstack, blackwork:buildBlackwork, balancepans:buildBalancepans, windveer:buildWindveer, canalpaddles:buildCanalpaddles, barkliquor:buildBarkliquor, drydockpump:buildDrydockpump, fretsawpierce:buildFretsawpierce, chainmeasure:buildChainmeasure, diviningfork:buildDiviningfork, skateedges:buildSkateedges, hopcure:buildHopcure, candledippairs:buildCandledippairs, peatbank:buildPeatbank, iceharvest:buildIceharvest, fogsignal:buildFogsignal, woolcard:buildWoolcard, frisketpress:buildFrisketpress, butterchurn:buildButterchurn, etchbite:buildEtchbite, spawnrun:buildSpawnrun, shearing:buildShearing, quillvoice:buildQuillvoice, pouncecartoon:buildPouncecartoon, windpump:buildWindpump};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail,dominotopple:buildDominotopple,ikebana:buildIkebana,clepsydra:buildClepsydra,pressedflower:buildPressedflower,divingbell:buildDivingbell,dreamcatcher:buildDreamcatcher,docking:buildDocking,gelbands:buildGelbands,pcrcycle:buildPcrcycle,packetttl:buildPacketttl,planetarium:buildPlanetarium,ropebridge:buildRopebridge,calligraphy:buildCalligraphy, headway:buildHeadway, changering:buildChangering, lifostack:buildLifostack, morsekey:buildMorsekey, tacking:buildTacking, foucault:buildFoucault, braille:buildBraille, knitting:buildKnitting, organstops:buildOrganstops, greenwave:buildGreenwave, harmonics:buildHarmonics, astrolabe:buildAstrolabe, mycelium:buildMycelium, brewery:buildBrewery, falconry:buildFalconry, resurfacer:buildResurfacer, goko:buildGoko, fresnel:buildFresnel, lockstitch:buildLockstitch, hiveframe:buildHiveframe, funicular:buildFunicular, darkroom:buildDarkroom, cablestay:buildCablestay, espresso:buildEspresso, canopyflare:buildCanopyflare, turbineyaw:buildTurbineyaw, pushback:buildPushback, coxswain:buildCoxswain, firstlayer:buildFirstlayer, archerywind:buildArcherywind, deadreckon:buildDeadreckon, zdrag:buildZdrag, siphonhead:buildSiphonhead, seedstrat:buildSeedstrat, affinage:buildAffinage, tidegauge:buildTidegauge, annealing:buildAnnealing, lunardistance:buildLunardistance, reefing:buildReefing, marbling:buildMarbling, electroplate:buildElectroplate, compostheat:buildCompostheat, chocolatetemper:buildChocolatetemper, aquaponics:buildAquaponics, solderreflow:buildSolderreflow, snowmaking:buildSnowmaking, silkreeling:buildSilkreeling, bellfounding:buildBellfounding, fishweir:buildFishweir, seedvaultgerm:buildSeedvaultgerm, frescogiornata:buildFrescogiornata, ropewalklay:buildRopewalklay, reedthatching:buildReedthatching,drystone:buildDrystone, breastwheel:buildBreastwheel, fullingstocks:buildFullingstocks, icehouse:buildIcehouse, ciderpress:buildCiderpress, staddlestones:buildStaddlestones,hurdleweave:buildHurdleweave, saltpan:buildSaltpan, dovecote:buildDovecote, sawpit:buildSawpit, kipperhang:buildKipperhang, warrenmound:buildWarrenmound, parchmentherse:buildParchmentherse, besombind:buildBesombind, wheeltyre:buildWheeltyre, netmend:buildNetmend, rushlight:buildRushlight, saddlestitch:buildSaddlestitch, cooperadze:buildCooperadze, flaxretting:buildFlaxretting, charcoalclamp:buildCharcoalclamp, thatchspar:buildThatchspar, limekiln:buildLimekiln, millfurrow:buildMillfurrow, tinsolder:buildTinsolder, lastpeg:buildLastpeg, watergild:buildWatergild, boltrope:buildBoltrope, horncomb:buildHorncomb, willowsoak:buildWillowsoak, pewtermould:buildPewtermould, fletcher:buildFletcher, oakumdrive:buildOakumdrive, quernstone:buildQuernstone, maltfloor:buildMaltfloor, teaselnap:buildTeaselnap, pigmentstop:buildPigmentstop, madderdips:buildMadderdips, gearmesh:buildGearmesh, reheatwindow:buildReheatwindow, backsplice:buildBacksplice, saggarstack:buildSaggarstack, blackwork:buildBlackwork, balancepans:buildBalancepans, windveer:buildWindveer, canalpaddles:buildCanalpaddles, barkliquor:buildBarkliquor, drydockpump:buildDrydockpump, fretsawpierce:buildFretsawpierce, chainmeasure:buildChainmeasure, diviningfork:buildDiviningfork, skateedges:buildSkateedges, hopcure:buildHopcure, candledippairs:buildCandledippairs, peatbank:buildPeatbank, iceharvest:buildIceharvest, fogsignal:buildFogsignal, woolcard:buildWoolcard, frisketpress:buildFrisketpress, butterchurn:buildButterchurn, etchbite:buildEtchbite, spawnrun:buildSpawnrun, shearing:buildShearing, quillvoice:buildQuillvoice, pouncecartoon:buildPouncecartoon, windpump:buildWindpump, oilpress:buildOilpress, tomatostring:buildTomatostring, slatesplit:buildSlatesplit, potatoridge:buildPotatoridge, bellmethod:buildBellmethod, grindstone:buildGrindstone};
   return{
     group,
     get state(){return state},

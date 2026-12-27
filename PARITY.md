@@ -246,3 +246,12 @@ dining-car-service, coral-reef-nursery, turbine-blade-repair,
 winter-observatory-dome, sourdough-bakery-dawn, 406 total, 264 new era,
 142 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm batch 31 2026-12-27: Snake +6 new mechanics (hc-011311 to
+hc-011316, oilpress, tomatostring, slatesplit, potatoridge,
+bellmethod, grindstone), 11,316 total, 289 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 31: ice-ferry-dawn-crossing,
+palm-house-mist, watchmaker-bench, winter-apiary-round,
+salt-pan-sunrise-harvest, bookshop-cat-loft, 406 total, 270 new era,
+136 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
