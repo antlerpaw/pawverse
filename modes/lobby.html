@@ -92,6 +92,39 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 .disc-side h3{margin:0 0 8px;font-style:italic}.optgroup{margin:13px 0}.optgroup>span{display:block;font-size:12px;font-weight:1000;letter-spacing:1px;opacity:.75;margin-bottom:6px}
 @media(max-width:760px){.disc-hero{grid-template-columns:1fr}.disc-preview{min-height:230px}.disc-grid{grid-template-columns:repeat(2,1fr);gap:10px}.tile .art{height:92px}.tile b{font-size:14px}}
 #paw-locker-badge{top:64px!important;bottom:auto!important;left:auto!important;right:8px!important}
+/* Fortnite 2026: option dropdown rows, Discover shelves */
+#mode{left:22px;right:auto;bottom:22px;width:min(330px,88vw)}
+#mode .panel{background:linear-gradient(165deg,#0b1226e8,#1e1b4bd9);border:2px solid #fff2}
+.selwrap{position:relative;margin-top:8px}
+.selbtn{width:100%;display:flex;align-items:center;gap:10px;border:2px solid #fff4;background:#ffffff1c;color:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-weight:1000;cursor:pointer;text-align:left}
+.selbtn small{font-size:10px;letter-spacing:1.4px;opacity:.7;font-weight:1000}
+.selbtn b{flex:1;font-style:italic;font-size:17px}
+.selbtn .chev{transition:transform .15s}.selwrap.open .chev{transform:rotate(180deg)}
+.selbtn:disabled{opacity:.4;cursor:not-allowed}
+.selmenu{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:9;background:#0b1226f5;border:2px solid #fde047;border-radius:14px;padding:6px;box-shadow:0 18px 44px #000a;display:none}
+.selwrap.open .selmenu{display:block}
+.selmenu button{width:100%;display:flex;justify-content:space-between;border:0;background:transparent;color:#fff;font:inherit;font-weight:900;font-style:italic;padding:11px 12px;border-radius:9px;cursor:pointer;text-align:left}
+.selmenu button:hover{background:#ffffff22}.selmenu button.on{background:#fde047;color:#422006}
+#change{width:100%;display:flex;align-items:center;gap:10px;margin-top:12px;border:2px solid #fff3;background:#0b122680;color:#fff;border-radius:12px;padding:7px 12px 7px 7px;font:inherit;font-weight:1000;cursor:pointer;text-align:left}
+#change .thumb{width:64px;height:40px;border-radius:8px;overflow:hidden;flex:0 0 auto}#change .thumb svg{width:100%;height:100%}
+#change span{flex:1}#change small{display:block;color:#fde047;font-size:10px;letter-spacing:1.4px}
+.shelf{max-width:1180px;margin:20px auto 0}.shelf h3{margin:0 0 10px;font-style:italic;letter-spacing:.6px;font-size:20px}
+.shelf-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.shelf-row::-webkit-scrollbar{display:none}
+.shelf-row .tile{flex:0 0 min(320px,74vw);scroll-snap-align:start}
+.shelf-row .tile .art{height:auto;aspect-ratio:16/9}
+.disc-search{max-width:1180px;margin:0 auto 14px;display:flex;gap:10px}
+.disc-search input{flex:1;border:2px solid #fff3;background:#0b1226cc;color:#fff;border-radius:99px;padding:12px 18px;font:inherit;font-weight:800}
+@media(max-width:760px){
+ #mode{left:10px;right:10px;bottom:10px;width:auto}
+ #mode h2{font-size:19px}.selbtn{padding:8px 12px}.selbtn b{font-size:15px}
+ #party{bottom:44%}#level{top:64px}
+ #ready{font-size:26px;padding:13px}
+ .disc-hero{grid-template-columns:1fr}.disc-preview{min-height:210px}
+ .shelf-row .tile{flex-basis:72vw}
+ #paw-locker-badge{top:62px!important;right:6px!important;transform:scale(.85);transform-origin:top right}
+}
+
 </style></head><body class="pv-lobby">
 <div id="scene">
 <svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -126,7 +159,7 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 <section id="mode"><div class="panel">
 <h2 id="modename">BATTLE ROYALE PAW</h2><p class="sub" id="modesub">Build - Solo - Fill</p>
 <div class="chips" id="chips"><button class="on">Build</button><button>Zero Build</button><button class="on">Solo</button><button>Squad</button><button class="on">Fill</button></div>
-<button id="change">CHANGE MODE ›</button>
+<button id="change"><span class="thumb" id="changethumb"></span><span><small>CHANGE MODE</small><b id="changename"></b></span><b>›</b></button>
 </div><button id="ready">READY!</button></section>
 
 <section id="panel" hidden><div id="panelbody"></div></section>
@@ -164,21 +197,22 @@ if(!MODES[modeId])modeId=S.lobby.mode in MODES?S.lobby.mode:'br';
 function opts(id){const m=MODES[id];S.lobby[id]=S.lobby[id]||{};const o=S.lobby[id];
  for(const [g,,vals] of m.groups)if(!vals.includes(o[g]))o[g]=vals[0];
  if(o.fill===undefined)o.fill=true;return o}
+
+function selectorHTML(g,label,vals,val,disabled){
+ return `<div class="selwrap" data-sel="${g}"><button class="selbtn" ${disabled?'disabled':''} aria-haspopup="listbox" onclick="toggleSel(this)"><small>${label}</small><b>${val}</b><span class="chev">▾</span></button><div class="selmenu" role="radiogroup" aria-label="${label}">${vals.map(v=>`<button role="radio" aria-checked="${v===val}" class="${v===val?'on':''}" onclick="setOpt('${g}','${v}')">${v}<span>${v===val?'✓':''}</span></button>`).join('')}</div></div>`}
+window.toggleSel=btn=>{const w=btn.parentElement,was=w.classList.contains('open');document.querySelectorAll('.selwrap.open').forEach(x=>x.classList.remove('open'));if(!was)w.classList.add('open')};
+document.addEventListener('click',e=>{if(!e.target.closest('.selwrap'))document.querySelectorAll('.selwrap.open').forEach(x=>x.classList.remove('open'))});
+function fillSelector(o){const solo=partyOf(o)==='Solo'||partyOf(o)==='1v1';
+ return selectorHTML('fill','MATCHMAKING',['Fill','No Fill'],o.fill&&!solo?'Fill':'No Fill',solo)}
 function partyOf(o){return o.party||o.team||'Solo'}
 function renderMode(){const m=MODES[modeId],o=opts(modeId);S.lobby.mode=modeId;
  modename.textContent=m.icon+' '+m.name;
  const fillOn=m.fill&&o.fill&&partyOf(o)!=='Solo'&&partyOf(o)!=='1v1';
  modesub.textContent=[...m.groups.map(([g])=>o[g]),...(m.fill?[fillOn?'Fill':'No Fill']:[])].join(' - ');
- const chips=document.getElementById('chips');chips.innerHTML='';
- for(const [g,label,vals] of m.groups){const s=document.createElement('span');s.className='grp';s.textContent=label;chips.append(s);
-  for(const v of vals){const b=document.createElement('button');b.textContent=v;b.dataset.group=g;b.dataset.value=v;
-   b.className=o[g]===v?'on':'';b.setAttribute('aria-pressed',o[g]===v);
-   b.onclick=()=>{o[g]=v;renderMode()};chips.append(b)}}
- if(m.fill){const s=document.createElement('span');s.className='grp';s.textContent='MATCHMAKING';chips.append(s);
-  const b=document.createElement('button');b.textContent='Fill';b.id='fillbtn';
-  const solo=partyOf(o)==='Solo'||partyOf(o)==='1v1';
-  b.className=fillOn?'on':'';b.disabled=solo;b.title=solo?'Fill needs Squad / team play':'Fill empty party slots';
-  b.setAttribute('aria-pressed',fillOn);b.onclick=()=>{o.fill=!o.fill;renderMode()};chips.append(b)}
+ const chips=document.getElementById('chips');
+ chips.innerHTML=m.groups.map(([g,label,vals])=>selectorHTML(g,label,vals,o[g])).join('')+(m.fill?fillSelector(o):'');
+ document.getElementById('changethumb').innerHTML=tileArt(modeId);
+ document.getElementById('changename').textContent=m.name;
  const ready=document.getElementById('ready');
  ready.disabled=!!m.soon;ready.textContent=m.soon?'SOON 🛡️':'READY!';
  document.querySelectorAll('#homebar a').forEach(a=>a.classList.toggle('on',a.dataset.mode===modeId));
@@ -201,9 +235,9 @@ code:'<rect x="55" y="35" width="290" height="190" rx="22" fill="#020617"/><g fo
 tank:'<path d="M0 222 H400 V260 H0Z" fill="#3f3f46"/><rect x="85" y="155" width="205" height="58" rx="24" fill="#4d7c0f"/><rect x="145" y="105" width="105" height="58" rx="22" fill="#365314"/><rect x="245" y="122" width="125" height="20" rx="10" fill="#27272a"/><g fill="#18181b"><circle cx="120" cy="222" r="25"/><circle cx="175" cy="222" r="25"/><circle cx="230" cy="222" r="25"/><circle cx="280" cy="222" r="25"/></g><circle cx="200" cy="92" r="24" fill="#ec4899"/><path d="M184 78 C172 82 172 102 180 108 M216 78 C228 82 228 102 220 108" stroke="#7c4a21" stroke-width="9" fill="none"/>'
 }[art]||'';
  return `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${m.name} original tile art"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="260" fill="url(#g${id})"/>${scene}</svg>`}
-function optChips(id){const m=MODES[id],o=opts(id);return m.groups.map(([g,label,vals])=>`<div class="optgroup"><span>${label}</span><div class="chips" role="radiogroup" aria-label="${label}">${vals.map(v=>`<button role="radio" aria-checked="${o[g]===v}" class="${o[g]===v?'on':''}" onclick="setOpt('${g}','${v}')">${v}</button>`).join('')}</div></div>`).join('')+(m.fill?`<div class="optgroup"><span>MATCHMAKING</span><div class="chips"><button class="${o.fill&&partyOf(o)!=='Solo'&&partyOf(o)!=='1v1'?'on':''}" ${partyOf(o)==='Solo'||partyOf(o)==='1v1'?'disabled':''} onclick="setFill()">Fill</button></div></div>`:'')}
-window.setOpt=(g,v)=>{opts(modeId)[g]=v;renderMode();show('discover')};
-window.setFill=()=>{const o=opts(modeId);o.fill=!o.fill;renderMode();show('discover')};
+function optChips(id){const m=MODES[id],o=opts(id);return m.groups.map(([g,label,vals])=>selectorHTML(g,label,vals,o[g])).join('')+(m.fill?fillSelector(o):'')}
+window.setOpt=(g,v)=>{const o=opts(modeId);if(g==='fill')o.fill=v==='Fill';else o[g]=v;renderMode();if(!document.getElementById('panel').hidden)show('discover')};
+window.filterTiles=q=>{q=q.toLowerCase();document.querySelectorAll('.shelf .tile').forEach(t=>t.style.display=t.textContent.toLowerCase().includes(q)?'':'none')};
 window.pickMode=(id,play)=>{modeId=id;renderMode();show(play?'play':'discover')};
 window.readyMode=()=>{const m=MODES[modeId];if(m.url)location.href=m.url(opts(modeId))};
 function char(kind,main){
@@ -236,7 +270,12 @@ function render(){const xp=S.xp||0,lv=1+Math.floor(xp/200);
  xptext.textContent=(200-xp%200)+' XP to LVL '+(lv+1);party();save()}
 function cards(list,btn){return '<div class="grid">'+list.map(i=>`<div class="card"><div class="art" style="background:${i[3]}">${i[2]}</div><h3>${i[1]}</h3>${btn(i)}</div>`).join('')+'</div>'}
 const PANELS={
- discover:()=>{const m=MODES[modeId],[tag,players]=ART[modeId];return `<h2>DISCOVER</h2><div class="disc-hero"><div class="disc-preview">${tileArt(modeId)}<div class="cap"><span class="rarity">${tag}</span><h3>${m.name}</h3><p>${m.desc}</p><button class="disc-play" onclick="pickMode('${modeId}',1)">PLAY IN LOBBY</button></div></div><aside class="disc-side"><h3>${m.name}</h3><p class="small">${m.desc}</p><p class="small">👥 ${players} · cosmetics, passes, XP and coins supported</p>${optChips(modeId)}<button class="disc-play" ${m.soon?'disabled':''} onclick="readyMode()">${m.soon?'SOON':'READY!'}</button></aside></div><div class="disc-grid">${Object.entries(MODES).map(([id,x])=>`<button class="tile ${id===modeId?'sel':''}" onclick="pickMode('${id}',0)" aria-pressed="${id===modeId}"><span class="tag">${ART[id][0]}</span><span class="players">${ART[id][1]}</span><div class="art">${tileArt(id)}</div><div class="meta"><b>${x.name}</b><span class="small">${x.desc}</span></div></button>`).join('')}</div>`},
+ discover:()=>{const m=MODES[modeId],[tag,players]=ART[modeId];
+  const tile=id=>{const x=MODES[id];return `<button class="tile ${id===modeId?'sel':''}" onclick="pickMode('${id}',0)" aria-pressed="${id===modeId}"><span class="tag">${ART[id][0]}</span><span class="players">${ART[id][1]}</span><div class="art">${tileArt(id)}</div><div class="meta"><b>${x.name}</b><span class="small">${x.desc}</span></div></button>`};
+  const shelf=(title,ids)=>`<div class="shelf"><h3>${title}</h3><div class="shelf-row">${ids.map(tile).join('')}</div></div>`;
+  return `<h2>DISCOVER</h2><div class="disc-search"><input id="discq" type="search" placeholder="Search modes" aria-label="Search modes" oninput="filterTiles(this.value)"></div><div class="disc-hero"><div class="disc-preview">${tileArt(modeId)}<div class="cap"><span class="rarity">${tag}</span><h3>${m.name}</h3><p>${m.desc}</p><button class="disc-play" onclick="pickMode('${modeId}',1)">PLAY IN LOBBY</button></div></div><aside class="disc-side"><h3>${m.name}</h3><p class="small">${m.desc}</p><p class="small">👥 ${players} · cosmetics, passes, XP and coins supported</p>${optChips(modeId)}<button class="disc-play" ${m.soon?'disabled':''} onclick="readyMode()">${m.soon?'SOON':'READY!'}</button></aside></div>`
+  +shelf('BY PAWVERSE',['br','snake','puppy','rocket','hybrid'])
+  +shelf('DISTRICTS',['music','brick','bedwars','skyblock','aura','pawlang','wot'])},
  season:()=>PANELS.pass(),
  shop:()=>{const sel=ITEMS.find(i=>i[0]===S.selectedShop)||shop[0];const left=Math.max(0,86400-Math.floor(Date.now()/1000)%86400);const timer=String(Math.floor(left/3600)).padStart(2,'0')+':'+String(Math.floor(left%3600/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
   const card=(i,big)=>`<button class="skin3d-card ${sel[0]===i[0]?'sel':''}" onclick="selectSkin('${i[0]}')" style="background:linear-gradient(160deg,${i[3]},#0b1226 135%)"><div class="art">${i[2]}</div><span class="rarity">${i[5]}</span><h3>${i[1]}</h3><div class="price">🪙 ${i[4]} PawCoins ${S.owned.includes(i[0])?'· OWNED':''}</div></button>`;
