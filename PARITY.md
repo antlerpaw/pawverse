@@ -6,7 +6,7 @@ Sources at absorption:
 
 Proof: `tools/snake-manifest.json` + `tools/puppy-manifest.json` (SHA-256 per
 file), verified by `tests/pawverse.test.mjs`. Counts preserved: Snake
-11,196/100,000 handcrafted modes, Puppygirl 406 modes. Tests: Pawverse 32/32,
+11,202/100,000 handcrafted modes, Puppygirl 406 modes. Tests: Pawverse 32/32,
 Snake 114/114, Puppygirl 21/21, all inside this repo.
 
 Old standalone games are retired only after this proof: their Pages become
@@ -84,5 +84,11 @@ files added.
 Night swarm 2026-12-27 13:16: Snake +6 new mechanics (hc-011191 to
 hc-011196, calligraphy, headway, changering, lifostack, morsekey,
 tacking), 11,196 total, 169 new era per-mode files, 11,027 still old.
+Manifest hashes refreshed for changed Snake files and the six new mode
+files added.
+
+Hourly swarm 2026-12-27 14:13: Snake +6 new mechanics (hc-011197 to
+hc-011202, foucault, braille, knitting, organstops, greenwave,
+harmonics), 11,202 total, 175 new era per-mode files, 11,027 still old.
 Manifest hashes refreshed for changed Snake files and the six new mode
 files added.

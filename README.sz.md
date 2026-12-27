@@ -1,6 +1,6 @@
 c:PV LV https://antlerpaw.github.io/pawverse/
 c!PV +S3 +PJ +MD
-c!S3 MD=11196/100000 https://antlerpaw.github.io/pawverse/snake/
+c!S3 MD=11202/100000 https://antlerpaw.github.io/pawverse/snake/
 c!PJ MD=406 https://antlerpaw.github.io/pawverse/puppy/
 c!HY MD +S3 +PJ
 c!BR MD=20

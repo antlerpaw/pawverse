@@ -27,8 +27,9 @@ export const HYBRID_KINDS={
   'hc-011179':'dominotopple', 'hc-011180':'ikebana', 'hc-011181':'clepsydra', 'hc-011182':'pressedflower', 'hc-011183':'divingbell', 'hc-011184':'dreamcatcher',
   'hc-011185':'docking', 'hc-011186':'gelbands', 'hc-011187':'pcrcycle', 'hc-011188':'packetttl', 'hc-011189':'planetarium', 'hc-011190':'ropebridge',
   'hc-011191':'calligraphy', 'hc-011192':'headway', 'hc-011193':'changering', 'hc-011194':'lifostack', 'hc-011195':'morsekey', 'hc-011196':'tacking',
+  'hc-011197':'foucault', 'hc-011198':'braille', 'hc-011199':'knitting', 'hc-011200':'organstops', 'hc-011201':'greenwave', 'hc-011202':'harmonics',
 };
-export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98, 'hc-011173':1.04, 'hc-011174':0.96, 'hc-011175':1, 'hc-011176':1.08, 'hc-011177':1.12, 'hc-011178':0.94, 'hc-011179':1.02, 'hc-011180':0.96, 'hc-011181':0.98, 'hc-011182':0.94, 'hc-011183':1.06, 'hc-011184':1, 'hc-011185':0.98, 'hc-011186':1, 'hc-011187':1.04, 'hc-011188':1.08, 'hc-011189':0.96, 'hc-011190':1.02, 'hc-011191':0.96, 'hc-011192':1.04, 'hc-011193':0.94, 'hc-011194':1.0, 'hc-011195':1.08, 'hc-011196':1.02};
+export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98, 'hc-011173':1.04, 'hc-011174':0.96, 'hc-011175':1, 'hc-011176':1.08, 'hc-011177':1.12, 'hc-011178':0.94, 'hc-011179':1.02, 'hc-011180':0.96, 'hc-011181':0.98, 'hc-011182':0.94, 'hc-011183':1.06, 'hc-011184':1, 'hc-011185':0.98, 'hc-011186':1, 'hc-011187':1.04, 'hc-011188':1.08, 'hc-011189':0.96, 'hc-011190':1.02, 'hc-011191':0.96, 'hc-011192':1.04, 'hc-011193':0.94, 'hc-011194':1.0, 'hc-011195':1.08, 'hc-011196':1.02, 'hc-011197':0.98, 'hc-011198':0.94, 'hc-011199':1.0, 'hc-011200':0.96, 'hc-011201':1.06, 'hc-011202':1.02};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
 export const kindOf=mode=>HYBRID_KINDS[String(mode||'').slice(0,9)]||null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -4095,10 +4096,235 @@ export function createHybrid3D(THREE,scene,arena=21){
       last=on};
     return st}
 
+  // ----- hourly swarm 2026-12-27 14:13: six more new mechanics -----
+  function buildFoucault(){
+    const st=modernBase('foucault','Foucault Pendulum Pegs','Precess the plane, knock pegs at full swing');
+    add(cyl(8,8.4,0.35,0x37474f,{emissive:0x263238,emissiveIntensity:0.5}),0,0.18,0);
+    add(torus(6.6,0.12,0xffd166,{emissive:0xff8f00,emissiveIntensity:0.8}),0,0.5,0).rotation.x=Math.PI/2;
+    add(cyl(0.14,0.14,7.5,0xd7ccc8),0,7.6,0);
+    const bob=add(sph(0.85,0xffd166,{emissive:0xff8f00,emissiveIntensity:0.9}),0,2,0);
+    const rod=add(cyl(0.05,0.05,6.4,0xeceff1),0,5,0);
+    const pegs=[];
+    for(let i=0;i<8;i++){const a=i*Math.PI/4;
+      const p=add(cone(0.42,1.7,0x69f0ae,{emissive:0x2e7d32,emissiveIntensity:0.7}),Math.cos(a)*6.6,1.2,Math.sin(a)*6.6);
+      pegs.push({a,mesh:p,down:false})}
+    const pads=[[-4.5,'PUSH',0x69f0ae],[4.5,'HOLD',0x4fc3f7]].map(([x,name,c])=>{
+      ringAt(x,7.6,1.7,c);const t=textSprite(name,'#ffffff',1.25);t.position.set(x,2,7.6);group.add(t);return{x}});
+    let theta=0.3,rate=0.07,target=0,knocked=0,msg=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      theta=(theta+rate*info.dt)%(Math.PI*2);
+      const swing=Math.sin(info.t*1.9),r=swing*6.4;
+      bob.position.set(Math.cos(theta)*r,2.1+Math.abs(swing)*0.7,Math.sin(theta)*r);
+      rod.position.set(bob.position.x/2,5.6,bob.position.z/2);
+      rod.rotation.z=Math.cos(theta)*swing*0.55;rod.rotation.x=-Math.sin(theta)*swing*0.55;
+      pegs.forEach((p,i)=>{p.mesh.rotation.z=p.down?1.35:0;
+        p.mesh.material.emissiveIntensity=i===target?2.2:0.6});
+      const tp=pegs[target];
+      let d=Math.abs(((theta-tp.a)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI);
+      d=Math.min(d,Math.abs(d-Math.PI));
+      if(d<0.14&&Math.abs(swing)>0.92&&!tp.down){tp.down=true;knocked++;msg=0;
+        events.push({type:'judge',label:'PEG '+(target+1)+' KNOCKED '+knocked+'/4'});
+        target=(target+1)%8;
+        if(knocked>=4){knocked=0;pegs.forEach(p=>p.down=false);
+          if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'EARTH TURNED TRUE')}}}
+      if(info.t>msg){msg=info.t+6;
+        events.push({type:'judge',label:'PLANE TO PEG '+(target+1)+' RATE '+(rate>0.2?'PUSHED':rate<0.03?'HELD':'DRIFTING')})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,7.6,1.7))on=i});
+      if(on>=0&&on!==last){rate=on===0?0.34:0.012;msg=0;
+        events.push({type:'judge',label:on===0?'PRECESSION PUSHED':'PRECESSION HELD'})}
+      last=on};
+    return st}
+  function buildBraille(){
+    const st=modernBase('braille','Braille Cell Read','Read the six dots, stand on the letter');
+    add(box(17,0.3,17,0x263238),0,0.15,0);
+    add(box(6.5,0.5,9,0xf5eeda),0,0.45,-2.5);
+    const dots=[];
+    for(let c=0;c<2;c++)for(let r=0;r<3;r++){
+      const d=add(sph(0.95,0x90a4ae,{emissive:0x546e7a,emissiveIntensity:0.4}),-1.6+c*3.2,1.1,-5.6+r*3.1);
+      dots.push(d)}
+    // dot order: left col top..bottom (1,2,3), right col top..bottom (4,5,6)
+    const LETTERS={A:[1,0,0,0,0,0],B:[1,1,0,0,0,0],C:[1,0,0,1,0,0],D:[1,0,0,1,1,0],
+      E:[1,0,0,0,1,0],F:[1,1,0,1,0,0],G:[1,1,0,1,1,0],H:[1,1,0,0,1,0],
+      K:[1,0,1,0,0,0],L:[1,1,1,0,0,0],M:[1,0,1,1,0,0],P:[1,1,1,1,0,0],R:[1,1,1,0,1,0]};
+    const rounds=[['C','G','D'],['P','F','R'],['K','A','M']];
+    const pads=[-5,0,5].map(x=>{ringAt(x,6.2,1.9,0xffd166);
+      const t=textSprite('?','#ffffff',1.6);t.position.set(x,2.2,6.2);group.add(t);return{x,t}});
+    let round=0,msg=0,last=-1,shown=-1;
+    const answer=()=>rounds[round%3][0];
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      if(shown!==round){shown=round;
+        LETTERS[answer()].forEach((v,i)=>{dots[i].scale.setScalar(v?1.25:0.55);
+          dots[i].position.y=v?1.5:0.75;
+          dots[i].material.emissive.setHex(v?0xffd166:0x546e7a);
+          dots[i].material.emissiveIntensity=v?1.6:0.3});
+        const order=[...rounds[round%3]].sort((a,b)=>(a.charCodeAt(0)*7+round)%3-(b.charCodeAt(0)*7+round)%3);
+        pads.forEach((p,i)=>{p.letter=order[i];
+          const t=textSprite(order[i],'#ffffff',1.6);t.position.set(p.x,2.2,6.2);group.add(t);p.t.visible=false;p.t=t})}
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'READ THE CELL - LEFT COLUMN THEN RIGHT, CELL '+(round+1)+'/3'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6.2,1.9))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(pads[on].letter===answer()){round++;
+          events.push({type:'judge',label:'CELL READ TRUE '+round+'/3'});
+          if(round>=3){round=0;shown=-1;
+            if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'READ BY TOUCH')}}}
+        else events.push({type:'judge',label:'ONE DOT OFF - FEEL AGAIN'})}
+      last=on};
+    return st}
+  function buildKnitting(){
+    const st=modernBase('knitting','Knitting Stitch Pattern','Knit and purl the chart, turn the work');
+    add(box(17,0.3,17,0x4a2c3a),0,0.15,0);
+    const cells=[];
+    for(let i=0;i<8;i++){const c=add(box(1.7,0.5,1.7,0x8d6e63,{emissive:0x4e342e,emissiveIntensity:0.5}),-6.1+i*1.75,0.6,-3.5);
+      const t=textSprite('?','#ffffff',1.1);t.position.set(-6.1+i*1.75,2,-3.5);group.add(t);
+      cells.push({mesh:c,t})}
+    const fabric=[];
+    for(let i=0;i<8;i++)fabric.push(add(sph(0.62,0xec407a,{emissive:0xad1457,emissiveIntensity:0.5}),-6.1+i*1.75,0.8,0.5));
+    const yarn=add(sph(1.1,0xec407a,{emissive:0xad1457,emissiveIntensity:0.7}),6.8,1.2,3.5);
+    const pads=[[-4,'KNIT',0x69f0ae],[4,'PURL',0xffa726]].map(([x,name,c])=>{
+      ringAt(x,6.2,2,c);const t=textSprite(name,'#ffffff',1.35);t.position.set(x,2,6.2);group.add(t);return{x}});
+    const chart=['K','K','P','K','P','P','K','P'];
+    let row=0,idx=0,msg=0,last=-1,shown=-1;
+    const want=()=>row===0?chart[idx]:(chart[7-idx]==='K'?'P':'K');
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      yarn.rotation.y=info.t*0.8;
+      if(shown!==row){shown=row;
+        cells.forEach((c,i)=>{const ch=row===0?chart[i]:chart[7-i];
+          const t=textSprite(ch,'#ffffff',1.15);t.position.set(-6.1+i*1.75,2,-3.5);group.add(t);
+          c.t.visible=false;c.t=t})}
+      cells.forEach((c,i)=>c.mesh.material.emissiveIntensity=i===idx?2:0.5);
+      fabric.forEach((f,i)=>{f.scale.set(1,i<idx?1.25:0.45,1);
+        f.position.y=i<idx?1.05:0.65});
+      if(info.t>msg){msg=info.t+6;
+        events.push({type:'judge',label:'ROW '+(row+1)+(row?' TURNED - READ BACK, FACES SWAP':'')+' STITCH '+(idx+1)+'/8 NEXT '+(row===0?chart[idx]:chart[7-idx])})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6.2,2))on=i});
+      if(on>=0&&on!==last){msg=0;const stitch=on===0?'K':'P';
+        if(stitch===want()){idx++;
+          events.push({type:'judge',label:'STITCH '+idx+'/8 WORKED'});
+          if(idx>=8){idx=0;row++;
+            events.push({type:'judge',label:'ROW DONE - TURN THE WORK'});
+            if(row>=2){row=0;shown=-1;
+              if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'TWO ROWS CLEAN')}}}}
+        else{idx=0;events.push({type:'judge',label:'DROPPED STITCH - UNRAVEL THE ROW'})}}
+      last=on};
+    return st}
+  function buildOrganstops(){
+    const st=modernBase('organstops','Organ Stop Registration','Draw exactly the asked stops, then play');
+    add(box(17,0.3,17,0x3e2723),0,0.15,0);
+    const names=['PRINCIPAL','FLUTE','STRING','TRUMPET'];
+    const colors=[0xffd166,0x4fc3f7,0x69f0ae,0xec407a];
+    const pipes=names.map((name,i)=>{const x=-6+i*4;
+      const pipe=add(cyl(0.75,0.95,4.5+i*0.7,colors[i],{emissive:colors[i],emissiveIntensity:0.35}),x,3,-5.5);
+      const knob=add(sph(0.62,colors[i],{emissive:colors[i],emissiveIntensity:0.5}),x,1.1,1.5);
+      ringAt(x,1.5,1.55,colors[i]);
+      const t=textSprite(name,'#ffffff',1.05);t.position.set(x,2.6,1.5);group.add(t);
+      return{x,pipe,knob}});
+    ringAt(0,6.4,2,0xfff8e1);
+    const pt=textSprite('PLAY','#ffffff',1.4);pt.position.set(0,2,6.4);group.add(pt);
+    const regs=[[0,1],[3],[0,2,3]];
+    let drawn=[false,false,false,false],round=0,msg=0,last=-1;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      pipes.forEach((p,i)=>{p.knob.position.y=drawn[i]?1.75:1.1;
+        p.knob.material.emissiveIntensity=drawn[i]?2.2:0.5;
+        p.pipe.material.emissiveIntensity=drawn[i]?1.5+Math.sin(info.t*6+i)*0.4:0.3});
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'REGISTRATION: '+regs[round%3].map(i=>names[i]).join(' + ')+' THEN PLAY'})}
+      let on=-1;pipes.forEach((p,i)=>{if(near(hw,p.x,1.5,1.55))on=i});
+      if(near(hw,0,6.4,2))on=4;
+      if(on>=0&&on!==last){msg=0;
+        if(on<4){drawn[on]=!drawn[on];
+          events.push({type:'judge',label:names[on]+(drawn[on]?' DRAWN':' PUSHED IN')})}
+        else{const want=regs[round%3];
+          const exact=drawn.every((v,i)=>v===want.includes(i));
+          if(exact){round++;drawn=[false,false,false,false];
+            events.push({type:'judge',label:'REGISTRATION TRUE '+round+'/3'});
+            if(round>=3){round=0;
+              if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'FULL ORGAN')}}}
+          else{const missing=want.filter(i=>!drawn[i]).length;
+            const extra=drawn.filter((v,i)=>v&&!want.includes(i)).length;
+            events.push({type:'judge',label:'MUDDY - '+missing+' MISSING, '+extra+' EXTRA'})}}}
+      last=on};
+    return st}
+  function buildGreenwave(){
+    const st=modernBase('greenwave','Green Wave Traffic','Offset signals 2 and 3, catch every green');
+    add(box(17,0.3,17,0x263238),0,0.15,0);
+    add(box(15,0.22,3.4,0x37474f),0,0.4,-2);
+    for(let i=0;i<7;i++)add(box(1.2,0.1,0.28,0xfff8e1),-6.6+i*2.2,0.56,-2);
+    const lightX=[-5,0,5];
+    const lamps=lightX.map((x,i)=>{
+      add(cyl(0.14,0.14,3.6,0x90a4ae),x,2.2,-4.6);
+      add(box(0.95,2.3,0.7,0x212121),x,4.4,-4.6);
+      const cols=[0xef5350,0xffa726,0x69f0ae];
+      const bulbs=cols.map((c,j)=>add(sph(0.3,c,{emissive:c,emissiveIntensity:0.25}),x,5.15-j*0.75,-4.15));
+      const t=textSprite('L'+(i+1),'#ffffff',1.15);t.position.set(x,6.3,-4.6);group.add(t);
+      return bulbs});
+    const car=new THREE.Group();group.add(car);
+    add(box(2.4,0.75,1.3,0xec407a,{emissive:0xad1457,emissiveIntensity:0.6}),0,0.75,0,car);
+    add(box(1.3,0.65,1.15,0xfce4ec),-0.1,1.4,0,car);
+    const pads=[[0,'SHIFT 2'],[5,'SHIFT 3']].map(([x,name])=>{
+      ringAt(x,5.8,1.9,0x69f0ae);const t=textSprite(name,'#ffffff',1.2);t.position.set(x,2,5.8);group.add(t);return{x}});
+    const PERIOD=8,GREEN=4.4;
+    let offsets=[0,2,5],carX=-8.5,speed=2.1,runs=0,msg=0,last=-1,stopped=0;
+    const phase=(i,t)=>((t+offsets[i])%PERIOD+PERIOD)%PERIOD;
+    const isGreen=(i,t)=>phase(i,t)<GREEN;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      lamps.forEach((bulbs,i)=>{const ph=phase(i,info.t);
+        const lit=ph<GREEN?2:ph<GREEN+0.8?1:0;
+        bulbs.forEach((b,j)=>b.material.emissiveIntensity=j===lit?2.6:0.2)});
+      let blocked=false;
+      lightX.forEach((x,i)=>{if(Math.abs(carX-(x-1.7))<0.35&&!isGreen(i,info.t))blocked=true});
+      if(blocked){if(stopped===0){msg=0;
+          events.push({type:'judge',label:'RED LIGHT - WAVE BROKEN, SHIFT THE OFFSETS'})}
+        stopped+=info.dt;
+        if(stopped>2.2){stopped=0;carX=-8.5}}
+      else{stopped=0;carX+=speed*info.dt;
+        if(carX>8.6){carX=-8.5;runs++;speed=runs%2?2.9:2.1;msg=0;
+          events.push({type:'judge',label:'GREEN WAVE RUN '+runs+'/2 NO STOPS'});
+          if(runs>=2){runs=0;
+            if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'GREEN WAVE MASTER')}}}}
+      car.position.set(carX,0.55,-2);
+      if(info.t>msg){msg=info.t+6;
+        events.push({type:'judge',label:'OFFSETS L2 '+offsets[1]+' L3 '+offsets[2]+' SPEED '+(speed>2.5?'FAST':'SLOW')+' ARRIVE ON GREEN'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,5.8,1.9))on=i});
+      if(on>=0&&on!==last){offsets[on+1]=(offsets[on+1]+1)%PERIOD;msg=0;
+        events.push({type:'judge',label:'LIGHT '+(on+2)+' OFFSET NOW '+offsets[on+1]})}
+      last=on};
+    return st}
+  function buildHarmonics(){
+    const st=modernBase('harmonics','Harmonic Overtone Stack','Touch the node, ring the asked overtone');
+    add(box(17,0.3,17,0x2a1f33),0,0.15,0);
+    add(box(1,2.6,1.6,0x6d4c41),-7,1.6,-2);add(box(1,2.6,1.6,0x6d4c41),7,1.6,-2);
+    const string=add(cyl(0.06,0.06,14,0xffd166,{emissive:0xff8f00,emissiveIntensity:1.1}),0,2.9,-2);
+    string.rotation.z=Math.PI/2;
+    const nodes=[{frac:'1/2',name:'OCTAVE',x:0},{frac:'1/3',name:'FIFTH',x:-7+14/3},
+      {frac:'1/4',name:'DBL OCT',x:-3.5},{frac:'1/5',name:'THIRD',x:-7+14/5}];
+    nodes.forEach(nd=>{ringAt(nd.x,2.8,1.55,0xffd166);
+      add(sph(0.34,0xfff8e1,{emissive:0xffd166,emissiveIntensity:1.4}),nd.x,2.9,-2);
+      const t=textSprite(nd.frac+' '+nd.name,'#ffffff',1.05);t.position.set(nd.x,2,2.8);group.add(t)});
+    const seqs=[[0,1,2],[3,1,0]];
+    let round=0,idx=0,msg=0,last=-1,ring=0;
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      ring=Math.max(0,ring-info.dt);
+      string.position.y=2.9+Math.sin(info.t*(ring>0?46:7))*(ring>0?0.16:0.03);
+      string.material.emissiveIntensity=ring>0?2.4:1;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'RING '+seqs[round%2].map(i=>nodes[i].name).join(' THEN ')+' - NEXT '+nodes[seqs[round%2][idx]].name})}
+      let on=-1;nodes.forEach((nd,i)=>{if(near(hw,nd.x,2.8,1.55))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===seqs[round%2][idx]){idx++;ring=1.2;
+          events.push({type:'judge',label:nodes[on].name+' RINGING '+idx+'/3'});
+          if(idx>=3){idx=0;round++;
+            events.push({type:'judge',label:'OVERTONE STACK CLEAN '+round+'/2'});
+            if(round>=2){round=0;
+              if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'HARMONICS TRUE')}}}}
+        else{idx=0;events.push({type:'judge',label:'WRONG NODE - STRING BUZZES DEAD'})}}
+      last=on};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail,dominotopple:buildDominotopple,ikebana:buildIkebana,clepsydra:buildClepsydra,pressedflower:buildPressedflower,divingbell:buildDivingbell,dreamcatcher:buildDreamcatcher,docking:buildDocking,gelbands:buildGelbands,pcrcycle:buildPcrcycle,packetttl:buildPacketttl,planetarium:buildPlanetarium,ropebridge:buildRopebridge,calligraphy:buildCalligraphy, headway:buildHeadway, changering:buildChangering, lifostack:buildLifostack, morsekey:buildMorsekey, tacking:buildTacking};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail,dominotopple:buildDominotopple,ikebana:buildIkebana,clepsydra:buildClepsydra,pressedflower:buildPressedflower,divingbell:buildDivingbell,dreamcatcher:buildDreamcatcher,docking:buildDocking,gelbands:buildGelbands,pcrcycle:buildPcrcycle,packetttl:buildPacketttl,planetarium:buildPlanetarium,ropebridge:buildRopebridge,calligraphy:buildCalligraphy, headway:buildHeadway, changering:buildChangering, lifostack:buildLifostack, morsekey:buildMorsekey, tacking:buildTacking, foucault:buildFoucault, braille:buildBraille, knitting:buildKnitting, organstops:buildOrganstops, greenwave:buildGreenwave, harmonics:buildHarmonics};
   return{
     group,
     get state(){return state},
