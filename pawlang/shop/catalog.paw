@@ -503,6 +503,39 @@ fn shop_empty_say_reason(reason: int) -> void {
     if (reason == 5) { say("catalog empty"); }
 }
 
+// Daily-featured slow note (Osaka): the rotation only highlights,
+// it never hides the catalog, changes a price or rushes anyone.
+// The note says honestly where each featured thing stands for you,
+// and tomorrow's trio is visible too, so nothing "disappears".
+// State: 0 no such featured slot, 1 already yours, 2 affordable now,
+//        3 missing PawCoins, 4 pass tier 10 only.
+fn shop_daily_note_state(day: int, slot: int, coins: int, mask: int) -> int {
+    if (slot < 0 || slot > 2) { return 0; }
+    let i: int = shop_daily_skin(day, slot);
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 4; }
+    if (shop_missing_coins(coins, i) > 0) { return 3; }
+    return 2;
+}
+
+fn shop_daily_note_missing(day: int, slot: int, coins: int) -> int {
+    if (slot < 0 || slot > 2) { return 0; }
+    return shop_missing_coins(coins, shop_daily_skin(day, slot));
+}
+
+// Tomorrow is not a secret and not a threat: same catalog, same
+// prices, only the highlight moves one slow step.
+fn shop_daily_tomorrow_skin(day: int, slot: int) -> int {
+    return shop_daily_skin(day + 1, slot);
+}
+
+fn shop_daily_say_state(state: int) -> void {
+    if (state == 1) { say("already yours"); }
+    if (state == 2) { say("affordable, no hurry"); }
+    if (state == 3) { say("missing PawCoins, play slowly"); }
+    if (state == 4) { say("pass tier 10"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

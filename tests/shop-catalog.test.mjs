@@ -239,3 +239,32 @@ test('empty-state slow guide: PawLang reason/action, buttons recover', () => {
   const action=r=>({1:1,2:2,3:3,4:4,5:5}[r]||0);
   assert.deepEqual([0,1,2,3,4,5].map(action),[0,1,2,3,4,5]);
 });
+
+test('daily-featured slow note: PawLang state/missing/tomorrow, no FOMO', () => {
+  for (const fn of ['shop_daily_note_state','shop_daily_note_missing',
+    'shop_daily_tomorrow_skin','shop_daily_say_state'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="daily-note"'), 'note visible, not only in paw');
+  assert.ok(page.includes('powolna notatka dnia'), 'note names itself');
+  assert.ok(page.includes('nic jutro nie znika'), 'no FOMO, catalog stays');
+  assert.ok(page.includes('jutro podświetlą się'), 'tomorrow trio visible');
+  assert.ok(page.includes('bez pośpiechu'), 'affordable state is calm');
+  // mirror: daily(day,slot)=(day%12+slot*7)%12, prices/pass from catalog
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const daily=(d,k)=>(((d%12)+12)%12+k*7)%12;
+  const state=(d,k,coins,owned)=>k<0||k>2?0:owned.has(daily(d,k))?1:
+    daily(d,k)>=10?4:price[daily(d,k)]>coins?3:2;
+  const missing=(d,k,coins)=>k<0||k>2||daily(d,k)>=10?0:
+    Math.max(0,price[daily(d,k)]-coins);
+  // day 0 trio = 0,7,2 (starter owned, pickaxe 150, mint 200)
+  assert.deepEqual([0,1,2].map(k=>daily(0,k)),[0,7,2]);
+  assert.deepEqual([0,1,2].map(k=>state(0,k,300,new Set([0]))),[1,2,2]);
+  assert.deepEqual([0,1,2].map(k=>state(0,k,100,new Set([0]))),[1,3,3]);
+  assert.deepEqual([0,1,2].map(k=>missing(0,k,100)),[0,50,100]);
+  // day 10 trio hits a pass skin; invalid slots are honest 0
+  assert.ok([0,1,2].some(k=>state(10,k,9999,new Set([0]))===4));
+  assert.equal(state(0,3,300,new Set([0])),0);
+  assert.equal(missing(0,-1,0),0);
+  // tomorrow is just the next slow step, never a repeat of today trio
+  assert.deepEqual([0,1,2].map(k=>daily(1,k)),[1,8,3]);
+});

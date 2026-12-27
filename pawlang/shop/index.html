@@ -49,7 +49,7 @@ tylko przy udanym zakupie, a kupiona rzecz ląduje w szafce poniżej i da się z
 <section class="daily" aria-label="Dzisiejsza rotacja"><h2>☀️ Dzisiejsza rotacja</h2>
 <p class="note" style="padding:0">Trzy wyróżnione rzeczy na dziś, liczone w PawLang
 (<code>shop_daily_skin</code>): co dzień inna kolejność, bez powtórek i bez pustych slotów.
-Ceny te same co zawsze, rotacja niczego nie ukrywa.</p><ol id="daily"></ol></section>
+Ceny te same co zawsze, rotacja niczego nie ukrywa.</p><ol id="daily"></ol><p class="note" style="padding:0" id="daily-note" role="status" aria-live="polite"></p></section>
 <section class="stage" aria-label="Przymierzalnia"><h2>👀 Przymierzalnia</h2>
 <div class="stagebox"><div class="preview" aria-hidden="true"><div class="model" id="stage-model"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
 <div><h3 id="stage-name" style="margin:4px 0"></h3><p id="stage-why" role="status" aria-live="polite" style="margin:4px 0"></p>
@@ -155,8 +155,14 @@ function render(){
  document.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{preview=+b.dataset.p;render();});
  renderStage();
  renderSlots();
+ // Mirror of PawLang shop_daily_note_state / shop_daily_note_missing /
+ // shop_daily_tomorrow_skin: rotation only highlights, never hides,
+ // never changes price, never rushes. Tomorrow is visible too.
+ const dailyState=i=>owned.has(i)?'twój ✓':SKINS[i][1]==='pass'?'🔒 '+SKINS[i][6]:coins>=SKINS[i][2]?'stać cię, bez pośpiechu':'brakuje '+(SKINS[i][2]-coins)+' 🐾, graj powoli';
  document.getElementById('daily').innerHTML=[0,1,2].map(k=>{const i=dailySkin(k);
-  return `<li>☀️ ${SKINS[i][0]} · ${SKINS[i][1]==='pass'?SKINS[i][6]:SKINS[i][2]+' 🐾'}</li>`}).join('');
+  return `<li>☀️ ${SKINS[i][0]} · ${SKINS[i][1]==='pass'?SKINS[i][6]:SKINS[i][2]+' 🐾'} · ${dailyState(i)}</li>`}).join('');
+ const tomorrow=[0,1,2].map(k=>SKINS[((((DAY+1)%12)+12)%12+k*7)%12][0]).join(' · ');
+ document.getElementById('daily-note').textContent='☁️ powolna notatka dnia: rotacja tylko podświetla, ceny te same, cały katalog dalej tu jest i nic jutro nie znika. jutro podświetlą się: '+tomorrow+' (PawLang shop_daily_note_state / shop_daily_tomorrow_skin)';
 }
 function renderStage(){
  const s=SKINS[preview],m=document.getElementById('stage-model');
