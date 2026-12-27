@@ -769,10 +769,10 @@ function damageBreakable(h,dmg,harvestIt=false,crit=false){
   if(h.hp<=0){
     breakObject(h);
     if(harvestIt){const bonus=Math.min(MAT_CAP-player.mats[h.mat],10);player.mats[h.mat]+=bonus;gain+=bonus}
-    banner('💥 '+h.label+' zniszczony! +'+gain+' '+BREAKABLE_MATS[h.mat].icon+' '+BREAKABLE_MATS[h.mat].label,1100);
+    banner('💥 +'+gain+' '+BREAKABLE_MATS[h.mat].icon,900);
     if(weak.h===h)weak.h=null;
   }else if(harvestIt){
-    banner((crit?'◎ SŁABY PUNKT ':'')+BREAKABLE_MATS[h.mat].icon+' +'+gain+' '+BREAKABLE_MATS[h.mat].label+' · '+h.label+' HP '+Math.ceil(h.hp)+'/'+h.maxHp,650);
+    banner((crit?'◎ ':'')+BREAKABLE_MATS[h.mat].icon+' +'+gain,550);
     rollWeak(h);
   }
   return gain;
@@ -842,7 +842,7 @@ hold('sprint',()=>{sprintLock=!sprintLock;$('sprint').classList.toggle('on',spri
 // Build piece bar + weapon slots, tap like Fortnite Mobile inventory.
 function setPiece(p){buildMode=p;$('mode').title=p;document.querySelectorAll('#pieces button').forEach(b=>b.classList.toggle('on',b.dataset.piece===p));banner('build: '+p,500)}
 document.querySelectorAll('#pieces button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();setPiece(b.dataset.piece)}));
-function renderSlots(){$('slots').innerHTML=player.weapons.map((w,i)=>`<button data-slot="${i}" class="${i===player.wi?'on':''}" style="color:#${w.color.toString(16).padStart(6,'0')}">${i+1} ${w.name}<small>${w.ammo}/${w.reserve}</small></button>`).join('')+(player.weapons.length<2?'<button disabled>2<small>empty</small></button>':'');
+function renderSlots(){$('slots').innerHTML=player.weapons.map((w,i)=>`<button data-slot="${i}" class="${i===player.wi?'on':''}" title="${w.rarityName} ${w.name}" aria-label="${w.rarityName} ${w.name}" style="color:#${w.color.toString(16).padStart(6,'0')}">${i+1}<small>${w.ammo}/${w.reserve}</small></button>`).join('')+(player.weapons.length<2?'<button disabled title="empty">2<small>—</small></button>':'');
  document.querySelectorAll('#slots button[data-slot]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();setWeapon(+b.dataset.slot)}))}
 // Landscape only gameplay: fullscreen + orientation lock on user gesture.
 async function lockLandscape(){try{await document.documentElement.requestFullscreen()}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}}
@@ -869,17 +869,18 @@ addEventListener('keydown',e=>{if(e.key==='Shift')keys.shift=true;if(e.key.toLow
 function banner(text,ms=1600){$('banner').textContent=text;clearTimeout(banner.t);banner.t=setTimeout(()=>$('banner').textContent='',ms)}
 function feed(text){
   const d=document.createElement('div');d.textContent=text;$('feed').prepend(d);
-  while($('feed').children.length>4)$('feed').lastChild.remove();
+  while($('feed').children.length>3)$('feed').lastChild.remove();
   setTimeout(()=>d.remove(),5200);
 }
 function aliveCount(){return bots.filter(b=>b.alive).length+(player.alive?1:0)}
 function updateHUD(){
-  $('alive').textContent=`${aliveCount()} alive · ${eliminations} elim`;
-  $('storm').textContent=player.phase==='bus'?'TAP JUMP TO DROP':`storm ph${stormPhase+1} ${Math.round(stormR)}m · ${stormShrinking?'SHRINKING':Math.max(0,Math.ceil(stormTimer))+'s'} · ${stormDps()}dps`;
-  const w=weapon();$('weapon').innerHTML=`<span style="color:#${w.color.toString(16).padStart(6,'0')}">${w.rarityName} ${w.name}</span><small>${player.reloading>0?'reloading':w.ammo+' / '+w.reserve} · ${buildMode} ${player.mat} -10${_load.wrap?' · '+_load.wrap.name:''}${_load.pickaxe?' · ⛏ '+_load.pickaxe.name:''}</small>`;
+  $('alive').textContent=`👥${aliveCount()} ☠${eliminations}`;
+  $('storm').textContent=player.phase==='bus'?'⬇':`⛈${stormShrinking?'↓':''} ${Math.max(0,Math.ceil(stormTimer))}s`;
+  $('storm').title=`storm phase ${stormPhase+1}, ${Math.round(stormR)}m, ${stormDps()} dps`;
+  const w=weapon();$('weapon').title=`${w.rarityName} ${w.name}`;$('weapon').innerHTML=player.reloading>0?'↻':`<span style="color:#${w.color.toString(16).padStart(6,'0')}">${w.ammo}</span><small>/ ${w.reserve}</small>`;
   document.querySelector('#hp i').style.width=clamp(player.hp,0,100)+'%';
   document.querySelector('#shield i').style.width=clamp(player.shield,0,100)+'%';
-  if(typeof renderSlots==='function')renderSlots();$('stats').textContent=`HP ${Math.ceil(player.hp)} · shield ${Math.ceil(player.shield)}${ZERO_BUILD?' · overshield '+Math.ceil(player.overshield):''}${player.downed?' · DOWNED '+Math.ceil(player.bleed)+'s':''}`;const me=$('mats');if(me)me.innerHTML=`<span class="${player.mat==='wood'?'on':''}">🪵 ${player.mats.wood}</span><span class="${player.mat==='brick'?'on':''}">🧱 ${player.mats.brick}</span><span class="${player.mat==='metal'?'on':''}">🔩 ${player.mats.metal}</span><small>cap 500 · piece 10 · edit 3x3 free · repair by damage</small>`;
+  if(typeof renderSlots==='function')renderSlots();$('stats').textContent=`❤${Math.ceil(player.hp)} 🛡${Math.ceil(player.shield)}${ZERO_BUILD?' +'+Math.ceil(player.overshield):''}${player.downed?' ⏳'+Math.ceil(player.bleed):''}`;const me=$('mats');if(me)me.innerHTML=`<span class="${player.mat==='wood'?'on':''}" title="wood">🪵${player.mats.wood}</span><span class="${player.mat==='brick'?'on':''}" title="brick">🧱${player.mats.brick}</span><span class="${player.mat==='metal'?'on':''}" title="metal">🔩${player.mats.metal}</span>`;
 }
 let eliminations=0,over=false;
 function showEnd(win,place){$('endTitle').textContent=win?'VICTORY ROYALE PAW!':'#'+place+' ELIMINATED';
@@ -1046,7 +1047,7 @@ function updateSupplyDrops(dt){
 }
 let last=performance.now(),elapsed=0;
 const _emq=new URLSearchParams(location.search).get('emote');if(_emq)setTimeout(()=>{player.phase='ground';player.pos.set(0,0,10);yaw=0;camera.position.set(0,5.8,19);window.pawverseDance(_emq)},800);
-banner((_load.glider?_load.glider.name.toUpperCase():'PAW BALLOON')+'! tap JUMP to drop',3000);feed('20 fighters on the balloon');$('prompt').textContent='JUMP = drop · steer while gliding';updateHUD();
+banner((_load.glider?_load.glider.name.toUpperCase():'PAW BALLOON')+'! tap JUMP to drop',3000);feed('20 fighters on the balloon');$('prompt').textContent='⬆ ⬇';updateHUD();
 function frame(now){
   function updatePrompt(){
   if(player.phase!=='ground')return;
@@ -1054,7 +1055,8 @@ function frame(now){
   const h=nearestHarvest();const sd=supplyDrops.find(d=>!d.opened&&d.landed&&Math.hypot(d.pos.x-player.pos.x,d.pos.z-player.pos.z)<7);
   const near=nearestPOI(player.pos);const poiName=near.dist<near.poi.r?near.poi.name:'';
   if(poiName&&poiName!==currentPOI){currentPOI=poiName;banner(poiName.toUpperCase(),1800);feed('entered '+poiName)}else if(!poiName)currentPOI='';
-  $('prompt').textContent=driving?'DRIVING '+Math.round(Math.abs(driving.speed))+' · fuel '+Math.round(driving.fuel)+' · E exit':vehicles.some(v=>Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<5)?'E / tap: drive paw-car':bots.some(b=>b.teammate&&b.downed)?'revive teammate: stand close':bots.some(b=>b.rebootCard)?'REBOOT CARD held: blue van at POI':zipRide?'ZIPLINE - JUMP = zeskok':swimming?'🏊 PŁYWASZ - JUMP = wyskok z wody':nearZipline(player.pos)?'ZIPLINE - Z / przycisk ZIP':sd?'SUPPLY DROP - walk to open':l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('⛏ PICK: '+h.label+' → '+BREAKABLE_MATS[h.mat].icon+' '+BREAKABLE_MATS[h.mat].label+' · HP '+Math.ceil(h.hp)+'/'+h.maxHp+' · ◎ weak x2'):'';
+  $('prompt').textContent=driving?'🚗 '+Math.round(Math.abs(driving.speed))+' ⛽'+Math.round(driving.fuel):vehicles.some(v=>Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<5)?'🚗 E':bots.some(b=>b.teammate&&b.downed)?'➕':bots.some(b=>b.rebootCard)?'🪪→🚐':zipRide?'🪂 ⬆':swimming?'🏊 ⬆':nearZipline(player.pos)?'🪂 Z':sd?'🎈':l?(l.kind==='weapon'?'🔫':l.kind==='chest'?'🧰':l.kind==='shield'?'🛡':l.kind==='med'?'❤':l.kind==='ammo'?'•':'🪵'):h?('⛏ '+BREAKABLE_MATS[h.mat].icon+' '+Math.ceil(h.hp)+'/'+h.maxHp+' ◎×2'):'';
+  $('prompt').style.display=$('prompt').textContent?'':'none';
 }
 // Detailed map like Fortnite: zoomed minimap around player, full map with
 // grid coordinates, roads between POIs, building footprints, biome tints,
@@ -1133,7 +1135,7 @@ function drawMap(){
     const near=Math.hypot(P.x-player.pos.x,P.z-player.pos.z)<95;
     x.fillStyle=P.color;x.beginPath();x.arc(px,py,big?10:10,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2.5;x.stroke();
     x.font=(big?12:13)+'px system-ui';x.fillText(POI_ICON[P.name]||'🐾',px,py+(big?4:5));
-    if(big||near){const label=P.name.toUpperCase();x.font='900 '+(big?10.5:11)+'px system-ui';const ly=py+((big&&pi2%2)?24:-(big?30:30));
+    if(big){const label=P.name.toUpperCase();x.font='900 '+(big?10.5:11)+'px system-ui';const ly=py+((big&&pi2%2)?24:-(big?30:30));
       const w=x.measureText(label).width+12;x.fillStyle='#101828d9';
       x.beginPath();x.roundRect(px-w/2,ly,w,big?17:18,8);x.fill();
       x.strokeStyle=P.color;x.lineWidth=1.6;x.stroke();x.fillStyle='#fff';x.fillText(label,px,ly+(big?12.5:13))}});
@@ -1145,9 +1147,9 @@ function drawMap(){
   x.fillStyle='#fff';x.strokeStyle='#ec4899';x.lineWidth=3;x.beginPath();
   x.moveTo(13,0);x.lineTo(-9,-8);x.lineTo(-4,0);x.lineTo(-9,8);x.closePath();x.fill();x.stroke();x.restore();
   // compass + scale + storm timer chip
-  x.fillStyle='#101828d9';x.beginPath();x.roundRect(S/2-52,8,104,26,13);x.fill();
+  x.fillStyle='#101828d9';x.beginPath();x.roundRect(S/2-34,8,68,26,13);x.fill();
   x.fillStyle='#fff';x.font='900 14px system-ui';x.textAlign='center';
-  x.fillText('🧭 N · '+(big?'FULL MAP':'MINIMAP'),S/2,26);
+  x.fillText('🧭 N',S/2,26);
   x.fillStyle='#101828d9';x.beginPath();x.roundRect(8,S-34,150,26,13);x.fill();
   x.fillStyle='#e9d5ff';x.textAlign='left';
   x.fillText('⛈️ '+Math.round(stormR)+'m · '+Math.max(0,Math.ceil(stormTimer))+'s',16,S-16);

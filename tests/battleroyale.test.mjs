@@ -64,14 +64,14 @@ test('BR POIs are Fortnite-size districts: streets, enterable buildings, interio
  assert.ok(js.includes('Math.abs(player.pos.y-l.pos.y)<3.2'),'loot pickup respects floor height');
 });
 test('BR terrain rivers lakes mountains swim zipline',()=>{
- for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'breakable2'])assert.ok(js.includes(k)||html.includes(k),k);
+ for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'hudtext1'])assert.ok(js.includes(k)||html.includes(k),k);
  assert.ok(html.includes('id="zip"'),'ZIP button');
  assert.ok((js.match(/name:'Zipline/g)||[]).length>=3,'3 ziplines');
  assert.ok(js.includes('h=terrainHeight(pos.x,pos.z)'),'ground height uses terrain');
 });
 test('detailed minimap + full map like Fortnite',()=>{
  const js=fs.readFileSync(new URL('../modes/battle-royale-3d.js',import.meta.url),'utf8');
- for(const k of['POI_ICON','MAP_ROADS','ABCDEFGH','FULL MAP','MINIMAP','next circle','building blocks','bus route','view cone','50m','Kopalnia Soli'])assert.ok(js.includes(k),k);
+ for(const k of['POI_ICON','MAP_ROADS','ABCDEFGH','next circle','building blocks','bus route','view cone','50m','Kopalnia Soli'])assert.ok(js.includes(k),k);
 });
 test('BR Solne Zrodla suburb district salt pools',()=>{
  for(const k of['Solne Źródła','salt spring','poi-solne','SOLNE ŹRÓDŁA'])assert.ok(js.includes(k),k);
@@ -96,3 +96,11 @@ test('BR breakable world: wood brick metal from buildings furniture props',()=>{
  for(const k of['Check before you build','fortnite.fandom.com','HARVESTING.md','FORTNITE-POI-CHAPTERS.md'])assert.ok(idx.includes(k),k);
 });
 test('gamepad HUD icon buttons no emoji text labels',()=>{const html2=fs.readFileSync(new URL('../modes/battle-royale.html',import.meta.url),'utf8');for(const id of['aim','shoot','build','jump','crouch','reload','sprint'])assert.match(html2,new RegExp('id="'+id+'"><svg'));assert.ok(!html2.includes('<small>FIRE</small>'));assert.ok(!html2.includes('🧱<small>BUILD</small>'))});
+
+test('BR HUD icons and numbers, no text wall',()=>{
+ for(const x of ['👥20 ☠0','aria-label="Zgłoś błąd"','←🐾','#help{display:none}'])assert.ok(html.includes(x),x);
+ assert.ok(html.includes('title="Zgłoś błąd">🐛</button>'),'bug button icon only');
+ assert.ok(!html.includes('← Pawverse</a>'),'back link icon only');
+ for(const x of ['👥${aliveCount()} ☠${eliminations}','❤${Math.ceil(player.hp)}','title="${w.rarityName} ${w.name}"','🧭 N'])assert.ok(js.includes(x),x);
+ for(const x of ['alive ·','TAP JUMP TO DROP','cap 500 · piece 10','FULL MAP','MINIMAP','PICK: '])assert.ok(!js.includes(x),'gone: '+x);
+});
