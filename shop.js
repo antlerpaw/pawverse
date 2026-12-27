@@ -26,8 +26,8 @@ export const PASSES=[
   free:[R('banner','Paw Island Banner'),R('coins','50 PawCoins',{coins:50}),R('emote','Bone Wave Emote'),R('trail','Storm Trail'),R('coins','150 PawCoins',{coins:150}),R('pickaxe','Wooden Paw Pickaxe'),R('banner','Victory Banner'),R('emote','Deer Dodge Emote'),R('trail','Aurora Trail'),R('coins','300 PawCoins',{coins:300})],
   premium:[R('skin-style','Aurora Hood'),R('glider','Paw Balloon Glider'),R('emote','Crown Pup Emote'),R('wrap','Storm Wrap'),R('coins','250 PawCoins',{coins:250}),R('pickaxe','Crystal Paw Pickaxe'),R('banner','Champion Banner'),R('trail','Champion Trail'),R('emote','Victory Howl'),R('skin','Aurora Paw skin',{skin:'aurora'})]},
  {id:'music',icon:'🎵',name:'Music Pass',xpSource:'Paw Rhythm clears, full combo, grades',skin:'neonbeat',
-  free:[R('banner','Beat Banner'),R('coins','50 PawCoins',{coins:50}),R('emote','Head Bob Emote'),R('trail','Note Trail'),R('song','Paw Night Song'),R('skin-style','Neon Headphones'),R('banner','Combo Banner'),R('emote','Air Drum Emote'),R('trail','Rainbow Beat Trail'),R('coins','300 PawCoins',{coins:300})],
-  premium:[R('skin-style','Laser Visor'),R('song','Mofumofu Rave Song'),R('emote','DJ Paw Emote'),R('wrap','Equalizer Wrap'),R('coins','250 PawCoins',{coins:250}),R('trail','Bass Drop Trail'),R('banner','SS Banner'),R('emote','Encore Emote'),R('song','Aurora Anthem'),R('skin','Neon Beat skin',{skin:'neonbeat'})]},
+  free:[R('banner','Beat Banner'),R('coins','50 PawCoins',{coins:50}),R('emote','Head Bob Emote'),R('trail','Note Trail'),R('song','Paw Night Song',{song:'paw-night'}),R('skin-style','Neon Headphones'),R('banner','Combo Banner'),R('emote','Air Drum Emote'),R('trail','Rainbow Beat Trail'),R('coins','300 PawCoins',{coins:300})],
+  premium:[R('skin-style','Laser Visor'),R('song','Mofumofu Rave Song',{song:'mofumofu-rave'}),R('emote','DJ Paw Emote'),R('wrap','Equalizer Wrap'),R('coins','250 PawCoins',{coins:250}),R('trail','Bass Drop Trail'),R('banner','SS Banner'),R('emote','Encore Emote'),R('song','Aurora Anthem',{song:'aurora-anthem'}),R('skin','Neon Beat skin',{skin:'neonbeat'})]},
  {id:'brick',icon:'🧱',name:'Brick Pass',xpSource:'PawCraft building, mining, crafting',skin:'brickbuilder',
   free:[R('banner','Brick Banner'),R('coins','50 PawCoins',{coins:50}),R('emote','Stack Emote'),R('trail','Brick Trail'),R('build','Paw House Blueprint'),R('skin-style','Builder Cap'),R('banner','Castle Banner'),R('emote','Hammer Time Emote'),R('build','Deer Tower Blueprint'),R('coins','300 PawCoins',{coins:300})],
   premium:[R('skin-style','Golden Hard Hat'),R('build','Kintsugi Castle Blueprint'),R('emote','Crane Lift Emote'),R('wrap','Brick Wrap'),R('coins','250 PawCoins',{coins:250}),R('trail','Stud Trail'),R('banner','Master Builder Banner'),R('build','Sky Paw Blueprint'),R('emote','Blueprint Reveal'),R('skin','Brick Builder skin',{skin:'brickbuilder'})]},
@@ -140,7 +140,8 @@ export function initShopUI(){
      const f=st.claimedFree.includes(tier),pm=st.claimedPremium.includes(tier),unlocked=cur>=tier;
      return `<div class="tier-row"><b>Tier ${tier}</b><button data-claim="free:${tier}" ${f||!unlocked?'disabled':''}>${f?'Claimed ✓':'Free: '+fr.name}</button><button data-claim="premium:${tier}" ${pm||!unlocked||!st.premium?'disabled':''}>${pm?'Claimed ✓':'Premium: '+pr.name}</button></div>`;
     }).join('')+
-    (save.cosmetics.length?`<div class="shop-note">Owned pass cosmetics: ${save.cosmetics.join(' · ')}</div>`:'');
+    (save.cosmetics.length?`<div class="shop-note">Owned pass cosmetics: ${save.cosmetics.join(' · ')}</div>`:'')+
+    (p.id==='music'?`<div class="shop-note">🎵 Claimed songs unlock in <a href="../paw-rhythm/" style="color:#f9a8d4">Paw Rhythm</a> song select (same device). Playing Paw Rhythm earns Music Pass XP.</div>`:'');
    const bp=document.getElementById('buy-pass');
    if(bp)bp.onclick=()=>{if(buyPass(save,p.id).ok)store(save);render();};
    panel.querySelectorAll('[data-pass]').forEach(b=>b.onclick=()=>{passId=b.dataset.pass;render();});

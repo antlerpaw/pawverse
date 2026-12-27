@@ -51,3 +51,20 @@ test('multi-pass: 6 passes, mode xp, per-pass premium+skin rewards',()=>{
  assert.ok(read('modes/lobby.html').includes('Six mode passes'));
  assert.ok(read('modes/engine.js').includes('modeXp'));
 });
+
+test('all passes: claim every tier free+premium, equip every skin, songs link Paw Rhythm',()=>{
+ const s=ensureShop({xp:0,coins:100000});
+ for(const p of PASSES){addModeXp(s,p.id,1800);assert.equal(passTier(s,p.id),10,p.id);
+  assert.ok(buyPass(s,p.id).ok,p.id);
+  for(let tier=1;tier<=10;tier++){assert.ok(claimTier(s,tier,'free',p.id).ok,p.id+' free '+tier);
+   assert.ok(claimTier(s,tier,'premium',p.id).ok,p.id+' premium '+tier);}
+  assert.ok(s.owned.includes(p.skin),p.id);assert.ok(equipSkin(s,p.skin).ok,p.id);
+  assert.equal(s.equipped,p.skin);}
+ assert.equal(s.cosmetics.length,120);
+ const songs=PASSES.find(p=>p.id==='music');
+ assert.deepEqual([...songs.free,...songs.premium].filter(r=>r.song).map(r=>r.song),
+  ['paw-night','mofumofu-rave','aurora-anthem']);
+ for(const n of ['Paw Night Song','Mofumofu Rave Song','Aurora Anthem'])
+  assert.ok(s.cosmetics.includes('music:'+n),n); // Paw Rhythm reads these
+ assert.ok(read('shop.js').includes('../paw-rhythm/'));
+});
