@@ -276,3 +276,10 @@ espalier), 11,334 total, 307 new era per-mode files,
 11,027 still old. Puppygirl unchanged this batch: 406 total, 270 new
 era, 136 still old. Manifest hashes refreshed for changed files and
 the six new mode files added.
+
+Swarm batch 34b 2026-12-28: Puppygirl rewrite batch 32:
+signal-box-night, cider-press-orchard, lighthouse-fog-watch,
+ice-rink-resurfacing, glacier-research-station,
+violin-maker-workshop, 406 total, 276 new era, 130 still old.
+Snake unchanged this slice: 11,334 total. Manifest hashes
+refreshed for changed files and the six new mode files added.
