@@ -247,11 +247,17 @@ async function init() {
     g.add(legL,legR); parts.legL=legL; parts.legR=legR;
     g.add(sph(.26,def.accent,-.34,.1,.18)); g.add(sph(.26,def.accent,.34,.1,.18)); // shoes
     if(def.kind==='puppygirl'||isPlayer){
-      [-.45,.45].forEach(x=>{ const e=cone(.3,.95,def.hair,x,4.55,0); e.rotation.z=x<0?.35:-.35; g.add(e);
-        g.add(cone(.16,.55,0xf9a8d4,x,4.5,.12)); });
+      // cwel = puppygirl DOG, never cat: long brown floppy ears hanging down
+      // beside the head, white muzzle, black nose, pink collar, gold bone tag.
+      [-.7,.7].forEach(x=>{ const e=sph(.44,0x7c4a21,x,3.78,0); e.scale.set(.58,1.55,.42); e.rotation.z=x<0?.16:-.16; g.add(e);
+        const inner=sph(.3,0xf9a8d4,x*.96,3.72,.2); inner.scale.set(.42,1.25,.3); g.add(inner); });
+      const muzzle=sph(.34,0xffffff,0,3.32,.58); muzzle.scale.set(1.15,.78,.8); g.add(muzzle);
+      g.add(sph(.13,0x181020,0,3.44,.86));                        // dog nose
       const tail=cyl(.13,.2,1.35,def.hair,0,1.55,-.95); tail.rotation.x=1.05; g.add(tail); parts.tail=tail;
       g.add(sph(.3,0xec4899,.52,4.32,.3)); g.add(sph(.3,0xec4899,.86,4.32,.3)); // bow
       g.add(cyl(.72,.72,.22,0xec4899,0,2.98,0));                 // collar
+      const bone=cyl(.07,.07,.42,0xffd97d,0,2.72,.72); bone.rotation.z=Math.PI/2; g.add(bone);
+      [-.21,.21].forEach(x=>{ g.add(sph(.11,0xffd97d,x,2.79,.72)); g.add(sph(.11,0xffd97d,x,2.65,.72)); }); // bone tag
     }
     if(def.kind==='deer'){
       [-.42,.42].forEach(x=>{ const an=cyl(.07,.11,1.5,0xe8d8b0,x,4.9,0); an.rotation.z=x<0?.55:-.55; g.add(an);
@@ -266,7 +272,6 @@ async function init() {
       const book=box(.95,1.25,.24,0x7e22ce,.78,2.1,.55); book.rotation.set(-.5,.3,.2); g.add(book); parts.book=book;
       g.add(box(.8,1.05,.06,0xfff7ed,.78,2.14,.69));
       const tail=cyl(.12,.18,1.2,0x1e1b4b,0,1.5,-.9); tail.rotation.x=1.1; g.add(tail); parts.tail=tail;
-      [-.45,.45].forEach(x=>g.add(cone(.26,.8,0x1e1b4b,x,4.5,-.1))); // cat ears under hat brim
     }
     if(def.kind==='mofumofu'){
       for(let i=0;i<7;i++){ const a=i/7*Math.PI*2; g.add(sph(.42,0xe0f2fe,Math.cos(a)*.55,4.25+((i%3)*.14),Math.sin(a)*.5)); } // cloud hair
