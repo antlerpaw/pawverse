@@ -40,3 +40,7 @@ test('BR huge island handmade POIs salt mine minimap names loot',()=>{
  assert.ok(js.includes('for(const P of POIS)for(let i=0;i<P.chests;i++)'),'POI chests');
  assert.ok(html.includes('width="360"'),'big minimap');
 });
+test('BR Fortnite Mobile landscape HUD',()=>{
+ for(const id of['id="rotate"','Obróć telefon','id="crouch"','id="reload"','id="sprint"','id="slots"','id="pieces"','data-piece="roof"','orientation:portrait'])assert.ok(html.includes(id),id);
+ for(const k of['toggleCrouch','sprintLock','renderSlots','setPiece','lockLandscape',"screen.orientation.lock('landscape')",'crouching?2.8'])assert.ok(js.includes(k),k);
+});

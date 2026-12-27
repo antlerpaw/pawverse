@@ -228,7 +228,7 @@ const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0
 const weapon=()=>player.weapons[player.wi];
 const _lo=window.PawLocker?PawLocker.colors():{};const _load=window.PawLocker?PawLocker.loadout():{};
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,_hex(_lo.trail,0xec4899),1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
-player.mesh.position.copy(player.pos);
+player.mesh.position.copy(player.pos);if(!emoteId)player.mesh.scale.set(1,crouching?.68:1,1);
 // Cosmetics in-scene: wrap recolors blaster, pickaxe on back, trail ribbon.
 try{const _gun=player.mesh.userData.parts.gun;_gun.children.forEach(m=>{if(m.material)m.material=mat(_hex(_lo.wrap,0xec4899))});
 const _pick=new THREE.Group();_pick.position.set(-.55,2.1,-.45);_pick.rotation.z=.7;player.mesh.add(_pick);
@@ -289,7 +289,7 @@ const MATS={wood:{hp:150,color:0xa9744f,build:.9,label:'WOOD'},brick:{hp:400,col
 const MAT_CAP=500,BUILD_COST=10;
 function cycleMat(){const k=Object.keys(MATS);player.mat=k[(k.indexOf(player.mat)+1)%3];banner('material '+player.mat+' '+player.mats[player.mat],700);updateHUD()}
 const BUILD_MODES=['wall','ramp','floor','roof'];
-function cycleBuild(){buildMode=BUILD_MODES[(BUILD_MODES.indexOf(buildMode)+1)%BUILD_MODES.length];$('mode').textContent=buildMode.toUpperCase();banner('build: '+buildMode,600)}
+function cycleBuild(){const p=BUILD_MODES[(BUILD_MODES.indexOf(buildMode)+1)%BUILD_MODES.length];if(typeof setPiece==='function')setPiece(p);else{buildMode=p;$('mode').textContent=p.toUpperCase()}}
 const GRID=5.2,LEVEL=3.42;
 const snapGrid=v=>Math.round(v/GRID)*GRID;
 function buildKey(x,y,z,mode){return [Math.round(x/GRID),Math.round(y/LEVEL),Math.round(z/GRID),mode].join(':')}
@@ -416,11 +416,11 @@ function beep(freq=.0,dur=.08,type='sine'){try{audioCtx=audioCtx||new(window.Aud
   o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
 
 // Input: WASD + drag camera; phone joystick up = forward, buttons fire/build/jump/aim.
-const keys={};let yaw=Math.PI,pitch=.16,aiming=false,firing=false;
+const keys={};let yaw=Math.PI,pitch=.16,aiming=false,firing=false,crouching=false,sprintLock=false; // Fortnite Mobile HUD state
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;const k=e.key.toLowerCase();
   if(e.code==='Space'){if(player.phase==='bus')drop();else firing=true;e.preventDefault()}
   if(k==='b')buildWall();if(k==='f')cycleBuild();if(k==='e')editBuild();if(k==='g')repairBuild();if(k==='h')harvest();if(k==='x')cycleMat();
-  if(k==='v')toggleEmoteWheel();if(k==='q')swapWeapon();if(k==='r')reload();if(k==='1')setWeapon(0);if(k==='2')setWeapon(1)});
+  if(k==='c')toggleCrouch();if(k==='v')toggleEmoteWheel();if(k==='q')swapWeapon();if(k==='r')reload();if(k==='1')setWeapon(0);if(k==='2')setWeapon(1)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.code==='Space')firing=false});
 let drag=null;
 renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};if(e.pointerType==='mouse'&&e.button===0)firing=true});
@@ -449,6 +449,18 @@ hold('aim',()=>aiming=true,()=>aiming=false);
 let turboBuild=null;hold('build',()=>{buildWall();turboBuild=setInterval(buildWall,180)},()=>clearInterval(turboBuild)); // turbo-build hold
 hold('mode',()=>cycleBuild());hold('mat',()=>cycleMat());hold('edit',()=>editBuild());hold('repair',()=>repairBuild());const _ed=$('editDone');if(_ed)_ed.onclick=closeEdit;const _er=$('editReset');if(_er)_er.onclick=resetEdit;const weakEl=$('weak');if(weakEl)weakEl.addEventListener('pointerdown',e=>{e.preventDefault();harvest(true)});hold('swap',()=>swapWeapon());const _eb=$('emote');if(_eb)_eb.addEventListener('pointerdown',e=>{e.preventDefault();toggleEmoteWheel()});let turboPick=null;hold('pick',()=>{harvest();turboPick=setInterval(()=>harvest(),320)},()=>clearInterval(turboPick));
 hold('jump',()=>jump());
+function toggleCrouch(){crouching=!crouching;$('crouch').classList.toggle('on',crouching);banner(crouching?'crouch':'stand',500)}
+hold('crouch',()=>toggleCrouch());hold('reload',()=>reload());
+hold('sprint',()=>{sprintLock=!sprintLock;$('sprint').classList.toggle('on',sprintLock);banner(sprintLock?'sprint on':'sprint off',500)});
+// Build piece bar + weapon slots, tap like Fortnite Mobile inventory.
+function setPiece(p){buildMode=p;$('mode').textContent=p.toUpperCase();document.querySelectorAll('#pieces button').forEach(b=>b.classList.toggle('on',b.dataset.piece===p));banner('build: '+p,500)}
+document.querySelectorAll('#pieces button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();setPiece(b.dataset.piece)}));
+function renderSlots(){$('slots').innerHTML=player.weapons.map((w,i)=>`<button data-slot="${i}" class="${i===player.wi?'on':''}" style="color:#${w.color.toString(16).padStart(6,'0')}">${i+1} ${w.name}<small>${w.ammo}/${w.reserve}</small></button>`).join('')+(player.weapons.length<2?'<button disabled>2<small>empty</small></button>':'');
+ document.querySelectorAll('#slots button[data-slot]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();setWeapon(+b.dataset.slot)}))}
+// Landscape only gameplay: fullscreen + orientation lock on user gesture.
+async function lockLandscape(){try{await document.documentElement.requestFullscreen()}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}}
+const _fs=$('fs');if(_fs)_fs.addEventListener('click',lockLandscape);
+addEventListener('pointerdown',()=>{if(matchMedia('(pointer:coarse)').matches)lockLandscape()},{once:true});
 
 let vy=0,grounded=true;
 function jump(){stopEmote();
@@ -478,7 +490,7 @@ function updateHUD(){
   const w=weapon();$('weapon').innerHTML=`<span style="color:#${w.color.toString(16).padStart(6,'0')}">${w.rarityName} ${w.name}</span><small>${player.reloading>0?'reloading':w.ammo+' / '+w.reserve} · ${buildMode} ${player.mat} -10${_load.wrap?' · '+_load.wrap.name:''}${_load.pickaxe?' · ⛏ '+_load.pickaxe.name:''}</small>`;
   document.querySelector('#hp i').style.width=clamp(player.hp,0,100)+'%';
   document.querySelector('#shield i').style.width=clamp(player.shield,0,100)+'%';
-  $('stats').textContent=`HP ${Math.ceil(player.hp)} · shield ${Math.ceil(player.shield)}`;const me=$('mats');if(me)me.innerHTML=`<span class="${player.mat==='wood'?'on':''}">🪵 ${player.mats.wood}</span><span class="${player.mat==='brick'?'on':''}">🧱 ${player.mats.brick}</span><span class="${player.mat==='metal'?'on':''}">🔩 ${player.mats.metal}</span><small>cap 500 · piece 10 · edit 3x3 free · repair by damage</small>`;
+  if(typeof renderSlots==='function')renderSlots();$('stats').textContent=`HP ${Math.ceil(player.hp)} · shield ${Math.ceil(player.shield)}`;const me=$('mats');if(me)me.innerHTML=`<span class="${player.mat==='wood'?'on':''}">🪵 ${player.mats.wood}</span><span class="${player.mat==='brick'?'on':''}">🧱 ${player.mats.brick}</span><span class="${player.mat==='metal'?'on':''}">🔩 ${player.mats.metal}</span><small>cap 500 · piece 10 · edit 3x3 free · repair by damage</small>`;
 }
 let eliminations=0,over=false;
 function showEnd(win,place){$('endTitle').textContent=win?'VICTORY ROYALE PAW!':'#'+place+' ELIMINATED';
@@ -636,7 +648,7 @@ requestAnimationFrame(frame);
     player.pos.x+=dt*9;player.pos.z+=dt*9;
     if(player.pos.x>118){player.pos.x=-118;player.pos.z=-118}
     bus.position.copy(player.pos).add(V3(0,2,0));bus.rotation.y=Math.PI/4;
-    player.mesh.position.copy(player.pos);player.mesh.rotation.y=yaw;
+    player.mesh.position.copy(player.pos);if(!emoteId)player.mesh.scale.set(1,crouching?.68:1,1);player.mesh.rotation.y=yaw;
   }
   // Storm phases.
   stormTimer-=dt;
@@ -649,8 +661,8 @@ requestAnimationFrame(frame);
   let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;
   let mz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y;
   const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
-  const sprint=keys.shift||ml>.92;
-  const speed=!player.alive||player.phase==='bus'?0:player.phase==='fall'?16:(aiming?4.2:sprint?9.5:6.4);
+  const sprint=(keys.shift||sprintLock||ml>.92)&&!crouching&&!aiming;
+  const speed=!player.alive||player.phase==='bus'?0:player.phase==='fall'?16:(crouching?2.8:aiming?4.2:sprint?9.5:6.4);
   const forward=V3(Math.sin(yaw),0,Math.cos(yaw)),right=V3(-forward.z,0,forward.x) /* screen right, was inverted */;
   const move=forward.multiplyScalar(mz).add(right.multiplyScalar(mx));
   if(player.alive&&ml>.05){
@@ -667,7 +679,7 @@ requestAnimationFrame(frame);
     if(!grounded){player.pos.y+=vy*dt;vy-=24*dt;if(player.pos.y<=gh){player.pos.y=gh;vy=0;grounded=true}}
     else player.pos.y+=(gh-player.pos.y)*Math.min(1,dt*14); // walk up ramps/floors
   }
-  player.mesh.position.copy(player.pos);glider.visible=player.phase==='fall';
+  player.mesh.position.copy(player.pos);if(!emoteId)player.mesh.scale.set(1,crouching?.68:1,1);glider.visible=player.phase==='fall';
   if(player.phase==='ground'&&ml>.05){trailPts.push(player.pos.clone().add(V3(0,.4,0)));if(trailPts.length>42)trailPts.shift();trailLine.geometry.setFromPoints(trailPts)}
   if(ml>.05||firing||aiming)stopEmote();
   if(emoteId&&window.PawEmotes&&player.phase==='ground'&&player.alive){
@@ -758,4 +770,4 @@ if(new URLSearchParams(location.search).get('demo')==='br'){
   const sd=spawnSupplyDrop(-104,-52);sd.pos.y=11;sd.mesh.position.copy(sd.pos);bus.visible=false;banner('KOPALNIA SOLI',3000);$('prompt').textContent='BUILD hold=turbo · PICK hold=harvest';updateHUD();
 }
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy};
+window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape};
