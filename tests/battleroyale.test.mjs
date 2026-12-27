@@ -7,3 +7,12 @@ test('BR building wall ramp floor edit + ground height',()=>{for(const k of["'wa
 test('BR harvest, minimap, killfeed, victory, end screen',()=>{for(const k of['harvestables','drawMap','VICTORY ROYALE PAW','showEnd','eliminated'])assert.ok(js.includes(k),k);
   for(const id of['id="map"','id="weapon"','id="mode"','id="swap"','id="pick"','id="end"'])assert.ok(html.includes(id),id)});
 test('BR bots build cover, heal, no fake far elims',()=>{assert.ok(js.includes("placeBuild(best.name"));assert.ok(js.includes('b.heal'));assert.ok(!js.includes('occasionally eliminate each other far away'))});
+
+test('BR FN parity mats weak build lobby shop pass',()=>{
+ for(const k of['MAT_CAP=500','BUILD_COST=10','hp:150','hp:400','hp:600','weak point','cycleMat','edit reset (free)','mat:\'metal\'','mat:\'brick\''])assert.ok(js.includes(k),k);
+ for(const id of['id="mats"','id="weak"','id="mat"'])assert.ok(html.includes(id),id);
+ const lobby=fs.readFileSync(new URL('../modes/lobby.html',import.meta.url),'utf8');
+ for(const k of['ITEM SHOP','BATTLE PASS','LOCKER','QUESTS','no real money','100 tiers'])assert.ok(lobby.includes(k),k);
+ const spec=fs.readFileSync(new URL('../docs/FORTNITE-PARITY.md',import.meta.url),'utf8');
+ for(const k of['Weak point','cap 500','80,000 XP','Gap list'])assert.ok(spec.includes(k),k);
+});

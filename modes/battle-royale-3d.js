@@ -71,7 +71,7 @@ function tree(x,z,s=1){
   const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);island.add(g);
   cyl(g,0,1.8,0,.32,.48,3.6,0x7a4a2b);
   ball(g,0,4.7,0,2.2,0x2f8f46);ball(g,-1.3,3.9,.3,1.5,0x3da653);ball(g,1.25,4,-.25,1.55,0x27803f);
-  colliders.push({x,z,r:.75*s});harvestables.push({x,z,hp:4,mesh:g,kind:'tree',wood:14});return g;
+  colliders.push({x,z,r:.75*s});harvestables.push({x,z,hp:450,maxHp:450,mesh:g,kind:'tree',mat:'wood',yield:7});return g;
 }
 for(let i=0;i<85;i++){
   const a=rand(0,Math.PI*2),r=rand(13,84),x=Math.cos(a)*r,z=Math.sin(a)*r;
@@ -81,8 +81,18 @@ for(let i=0;i<34;i++){
   const a=rand(0,Math.PI*2),r=rand(15,84),x=Math.cos(a)*r,z=Math.sin(a)*r;
   const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(.7,1.8),0),mat(0x8b939e,1));
   rock.position.set(x,.55,z);rock.rotation.set(rand(0,3),rand(0,3),rand(0,3));rock.castShadow=rock.receiveShadow=true;island.add(rock);
-  colliders.push({x,z,r:1.15});harvestables.push({x,z,hp:3,mesh:rock,kind:'rock',wood:8});
+  colliders.push({x,z,r:1.15});harvestables.push({x,z,hp:400,maxHp:400,mesh:rock,kind:'rock',mat:'brick',yield:6});
 }
+// Metal: original paw-cars + containers (harvest metal).
+function metalProp(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
+ box(g,0,.75,0,4.4,1.1,2,0x38bdf8);box(g,-.3,1.55,0,2.2,.8,1.8,0x1e3a5f);
+ for(const sx of[-1.5,1.5])for(const sz of[-1,1]){const w=cyl(g,sx,.42,sz,.42,.42,.25,0x111827,12);w.rotation.x=Math.PI/2}
+ colliders.push({x,z,r:2.2});harvestables.push({x,z,hp:500,maxHp:500,mesh:g,kind:'car',mat:'metal',yield:5});}
+[[-18,38,.4],[20,40,-.3],[-42,-38,1],[44,-42,.2],[8,-34,.9],[-8,64,-.6]].forEach(a=>metalProp(...a));
+function container(x,z,ry,c){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;island.add(g);
+ box(g,0,1.5,0,7,3,2.6,c);for(let i=-3;i<=3;i++)box(g,i,1.5,1.34,.18,2.8,.08,0x334155);
+ colliders.push({x,z,r:3});harvestables.push({x,z,hp:600,maxHp:600,mesh:g,kind:'container',mat:'metal',yield:5});}
+container(-58,34,.5,0x0ea5e9);container(58,38,-.4,0xf97316);container(38,-58,.1,0x22c55e);
 // Paw tower landmark.
 const tower=new THREE.Group();tower.position.set(0,0,48);island.add(tower);
 cyl(tower,0,7,0,3.2,4.2,14,0x8b5cf6,8);cyl(tower,0,15,0,4.8,3.4,2.4,0xec4899,8);
@@ -136,7 +146,7 @@ const WEAPONS={
  sniper:{name:'Long Paw',dmg:78,rate:1.5,mag:5,reload:2.2,spread:.004,pellets:1,range:150,color:0xa855f7}};
 const RARITY=[['Common',0x9ca3af,1],['Rare',0x38bdf8,1.15],['Epic',0xa855f7,1.3],['Legendary',0xf59e0b,1.5]];
 function makeWeapon(type,rarity=0){const w=WEAPONS[type];return{type,...w,rarity,rarityName:RARITY[rarity][0],color:RARITY[rarity][1],dmg:Math.round(w.dmg*RARITY[rarity][2]),ammo:w.mag,reserve:type==='sniper'?15:120}}
-const player={mesh:character('puppy',0xec4899,0x7c2d12),pos:V3(-52,44,-52),velY:0,hp:100,shield:0,wood:30,alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
+const player={mesh:character('puppy',0xec4899,0x7c2d12),pos:V3(-52,44,-52),velY:0,hp:100,shield:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
 const weapon=()=>player.weapons[player.wi];
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,0xec4899,1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
 player.mesh.position.copy(player.pos);
@@ -189,29 +199,32 @@ bus.position.copy(player.pos).add(V3(0,2,0));
 
 // Built cover: wall / ramp / floor pieces with HP, edit refunds half.
 const builds=[];let buildMode='wall';
+const MATS={wood:{hp:150,color:0xa9744f,build:.9,label:'WOOD'},brick:{hp:400,color:0xb91c1c,build:2.2,label:'BRICK'},metal:{hp:600,color:0x64748b,build:4,label:'METAL'}};
+const MAT_CAP=500,BUILD_COST=10;
+function cycleMat(){const k=Object.keys(MATS);player.mat=k[(k.indexOf(player.mat)+1)%3];banner('material '+player.mat+' '+player.mats[player.mat],700);updateHUD()}
 const BUILD_MODES=['wall','ramp','floor'];
 function cycleBuild(){buildMode=BUILD_MODES[(BUILD_MODES.indexOf(buildMode)+1)%3];$('mode').textContent=buildMode.toUpperCase();banner('build: '+buildMode,600)}
-function placeBuild(owner,pos,yawv,mode){
+function placeBuild(owner,pos,yawv,mode,matName='wood'){const M=MATS[matName];
   const f=V3(Math.sin(yawv),0,Math.cos(yawv));
   const p=pos.clone().addScaledVector(f,3.4);p.y=pos.y;
   let mesh;
-  if(mode==='wall'){mesh=box(scene,p.x,p.y+1.7,p.z,5.2,3.4,.45,0xa9744f,-yawv);
+  if(mode==='wall'){mesh=box(scene,p.x,p.y+1.7,p.z,5.2,3.4,.45,M.color,-yawv);
     for(let i=-2;i<=2;i++)box(mesh,i*.95,0,.28,.16,3.15,.12,0x7a4a2b);}
-  else if(mode==='floor'){mesh=box(scene,p.x,p.y+.18,p.z,5.2,.36,5.2,0xc08a52,-yawv);}
-  else{mesh=box(scene,p.x,p.y+1.55,p.z,5.2,.35,6.4,0xb07a45,-yawv);mesh.rotation.x=.48;
+  else if(mode==='floor'){mesh=box(scene,p.x,p.y+.18,p.z,5.2,.36,5.2,M.color,-yawv);}
+  else{mesh=box(scene,p.x,p.y+1.55,p.z,5.2,.35,6.4,M.color,-yawv);mesh.rotation.x=.48;
     for(let i=-2;i<=2;i++)box(mesh,i*.95,.22,0,.16,.14,6.2,0x7a4a2b);}
-  const b={mesh,x:p.x,z:p.z,y:p.y,r:mode==='wall'?2.2:.4,hp:140,mode,yaw:yawv,owner};
+  const b={mesh,x:p.x,z:p.z,y:p.y,r:mode==='wall'?2.2:.4,hp:M.hp*.25,maxHp:M.hp,buildT:0,buildDur:M.build,mat:matName,edited:false,mode,yaw:yawv,owner};mesh.scale.y=.25;
   builds.push(b);return b;
 }
 function buildWall(){
   if(!player.alive||player.phase!=='ground')return;
-  if(player.wood<10)return banner('need wood - harvest!',900);
-  player.wood-=10;placeBuild('cwel',player.pos,yaw,buildMode);beep(180,.07,'square');updateHUD();
+  if(player.mats[player.mat]<BUILD_COST)return banner('need '+player.mat+' - harvest!',900);
+  player.mats[player.mat]-=BUILD_COST;placeBuild('cwel',player.pos,yaw,buildMode,player.mat);beep(180,.07,'square');updateHUD();
 }
-function editBuild(){ // remove nearest own piece, refund half
-  let best=null,bd=7;
+function editBuild(){ // free edit/reset: window opening in nearest own piece, no refund, no cost
+  let best=null,bd=8;
   for(const b of builds)if(b.owner==='cwel'){const d=Math.hypot(b.x-player.pos.x,b.z-player.pos.z);if(d<bd){bd=d;best=b}}
-  if(best){scene.remove(best.mesh);builds.splice(builds.indexOf(best),1);player.wood+=5;banner('edited +5 wood',600);updateHUD()}
+  if(best){best.edited=!best.edited;best.mesh.scale.x=best.edited?.45:1;banner(best.edited?'edit: window (free)':'edit reset (free)',700);beep(520,.06);updateHUD()}
 }
 function groundHeight(pos){
   let h=0;
@@ -226,15 +239,31 @@ function groundHeight(pos){
   }
   return h;
 }
-function harvest(){
+let weak={h:null,ang:0,y:2};
+function nearestHarvest(){let best=null,bd=5;for(const h of harvestables)if(h.hp>0){const d=Math.hypot(h.x-player.pos.x,h.z-player.pos.z);if(d<bd){bd=d;best=h}}return best}
+function rollWeak(h){weak={h,ang:Math.random()*Math.PI*2,y:1+Math.random()*2.2}}
+function harvest(crit=false){
   if(player.phase!=='ground')return;
-  let best=null,bd=4.2;
-  for(const h of harvestables)if(h.hp>0){const d=Math.hypot(h.x-player.pos.x,h.z-player.pos.z);if(d<bd){bd=d;best=h}}
-  if(!best)return banner('no tree/rock near',650);
-  best.hp--;player.wood+=best.wood;best.mesh.rotation.z+=.04;beep(120,.08,'square');
-  banner('+'+best.wood+' wood',550);
-  if(best.hp<=0){best.mesh.visible=false;player.wood+=10;banner('harvested +10 bonus',800)}
-  updateHUD();
+  const best=crit&&weak.h&&weak.h.hp>0?weak.h:nearestHarvest();
+  if(!best)return banner('near tree/rock/car',650);
+  const dmg=crit?100:50; // pickaxe 50 world, weak point x2
+  best.hp-=dmg;
+  const gain=Math.min(MAT_CAP-player.mats[best.mat],best.yield*(crit?2:1));
+  player.mats[best.mat]+=gain;best.mesh.rotation.z+=.03;beep(crit?880:120,.08,'square');
+  banner((crit?'WEAK POINT ':'')+'+'+gain+' '+best.mat,650);
+  if(best.hp<=0){best.mesh.visible=false;const bonus=Math.min(MAT_CAP-player.mats[best.mat],10);player.mats[best.mat]+=bonus;banner('harvested +'+bonus+' '+best.mat+' bonus',900);weak.h=null}
+  else rollWeak(best);
+  xp(crit?2:1);updateHUD();
+}
+function updateWeak(){
+  const el=$('weak');if(!el)return;
+  const h=player.phase==='ground'?nearestHarvest():null;
+  if(!h){el.style.display='none';weak.h=null;return}
+  if(weak.h!==h)rollWeak(h);
+  const v=V3(h.x+Math.cos(weak.ang)*1.1,weak.y,h.z+Math.sin(weak.ang)*1.1).project(camera);
+  if(v.z>1){el.style.display='none';return}
+  el.style.display='grid';el.style.left=((v.x*.5+.5)*innerWidth)+'px';el.style.top=((-v.y*.5+.5)*innerHeight)+'px';
+  el.textContent='◎';
 }
 let audioCtx=null;
 function beep(freq=.0,dur=.08,type='sine'){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
@@ -246,7 +275,7 @@ function beep(freq=.0,dur=.08,type='sine'){try{audioCtx=audioCtx||new(window.Aud
 const keys={};let yaw=Math.PI,pitch=.16,aiming=false,firing=false;
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;const k=e.key.toLowerCase();
   if(e.code==='Space'){if(player.phase==='bus')drop();else firing=true;e.preventDefault()}
-  if(k==='b')buildWall();if(k==='f')cycleBuild();if(k==='e')editBuild();if(k==='h')harvest();
+  if(k==='b')buildWall();if(k==='f')cycleBuild();if(k==='e')editBuild();if(k==='h')harvest();if(k==='x')cycleMat();
   if(k==='q')swapWeapon();if(k==='r')reload();if(k==='1')setWeapon(0);if(k==='2')setWeapon(1)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.code==='Space')firing=false});
 let drag=null;
@@ -274,7 +303,7 @@ function hold(id,on,off){const el=$(id);el.addEventListener('pointerdown',e=>{e.
 hold('shoot',()=>firing=true,()=>firing=false);
 hold('aim',()=>aiming=true,()=>aiming=false);
 hold('build',()=>buildWall());
-hold('mode',()=>cycleBuild());hold('swap',()=>swapWeapon());hold('pick',()=>harvest());
+hold('mode',()=>cycleBuild());hold('mat',()=>cycleMat());const weakEl=$('weak');if(weakEl)weakEl.addEventListener('pointerdown',e=>{e.preventDefault();harvest(true)});hold('swap',()=>swapWeapon());hold('pick',()=>harvest());
 hold('jump',()=>jump());
 
 let vy=0,grounded=true;
@@ -302,10 +331,10 @@ function aliveCount(){return bots.filter(b=>b.alive).length+(player.alive?1:0)}
 function updateHUD(){
   $('alive').textContent=`${aliveCount()} alive · ${eliminations} elim`;
   $('storm').textContent=player.phase==='bus'?'TAP JUMP TO DROP':`storm ${Math.round(stormR)}m · ${Math.max(0,Math.ceil(stormTimer))}s`;
-  const w=weapon();$('weapon').innerHTML=`<span style="color:#${w.color.toString(16).padStart(6,'0')}">${w.rarityName} ${w.name}</span><small>${player.reloading>0?'reloading':w.ammo+' / '+w.reserve} · wood ${player.wood} · ${buildMode}</small>`;
+  const w=weapon();$('weapon').innerHTML=`<span style="color:#${w.color.toString(16).padStart(6,'0')}">${w.rarityName} ${w.name}</span><small>${player.reloading>0?'reloading':w.ammo+' / '+w.reserve} · ${buildMode} ${player.mat} -10</small>`;
   document.querySelector('#hp i').style.width=clamp(player.hp,0,100)+'%';
   document.querySelector('#shield i').style.width=clamp(player.shield,0,100)+'%';
-  $('stats').textContent=`HP ${Math.ceil(player.hp)} · shield ${Math.ceil(player.shield)}`;
+  $('stats').textContent=`HP ${Math.ceil(player.hp)} · shield ${Math.ceil(player.shield)}`;const me=$('mats');if(me)me.innerHTML=`<span class="${player.mat==='wood'?'on':''}">🪵 ${player.mats.wood}</span><span class="${player.mat==='brick'?'on':''}">🧱 ${player.mats.brick}</span><span class="${player.mat==='metal'?'on':''}">🔩 ${player.mats.metal}</span><small>cap 500 · piece 10 · edit free</small>`;
 }
 let eliminations=0,over=false;
 function showEnd(win,place){$('endTitle').textContent=win?'VICTORY ROYALE PAW!':'#'+place+' ELIMINATED';
@@ -399,7 +428,7 @@ function frame(now){
   if(player.phase!=='ground')return;
   const l=loot.find(x=>!x.taken&&Math.hypot(x.pos.x-player.pos.x,x.pos.z-player.pos.z)<4);
   const h=harvestables.find(x=>x.hp>0&&Math.hypot(x.x-player.pos.x,x.z-player.pos.z)<4.2);
-  $('prompt').textContent=l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?'PICK = harvest +wood':'';
+  $('prompt').textContent=l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('PICK harvest '+h.mat+' · tap ◎ weak x2'):'';
 }
 function drawMap(){
   const c=$('map'),x=c.getContext('2d'),S=c.width,k=S/210;
@@ -499,14 +528,14 @@ requestAnimationFrame(frame);
     if(l.taken)continue;l.mesh.rotation.y+=dt*1.4;
     if(player.alive&&Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z)<2.1){
       l.taken=true;l.mesh.visible=false;
-      if(l.kind==='chest'){weapon().reserve+=60;player.wood+=45;player.shield=clamp(player.shield+35,0,100);
+      if(l.kind==='chest'){weapon().reserve+=60;player.mats.wood=Math.min(500,player.mats.wood+30);player.mats.brick=Math.min(500,player.mats.brick+20);player.mats.metal=Math.min(500,player.mats.metal+10);player.shield=clamp(player.shield+35,0,100);
         const types=['smg','scatter','sniper','rifle'];giveWeapon(makeWeapon(types[Math.floor(Math.random()*4)],1+Math.floor(Math.random()*3)));
-        banner('chest: weapon + ammo + wood + shield',1500)}
+        banner('chest: weapon + mats + shield',1500)}
       if(l.kind==='ammo'){weapon().reserve+=40;banner('+40 ammo',700)}
       if(l.kind==='weapon'){giveWeapon(l.weapon);banner(l.weapon.rarityName+' '+l.weapon.name+'!',1200)}
       if(l.kind==='shield'){player.shield=clamp(player.shield+40,0,100);banner('+40 shield',700)}
       if(l.kind==='med'){player.hp=clamp(player.hp+40,0,100);banner('+40 HP',700)}
-      if(l.kind==='wood'){player.wood+=50;banner('+50 wood',700)}
+      if(l.kind==='wood'){player.mats.wood=Math.min(500,player.mats.wood+50);banner('+50 wood',700)}
       xp(2);updateHUD();
     }
   }
@@ -519,9 +548,10 @@ requestAnimationFrame(frame);
   camera.position.lerp(camPos,.18);camera.lookAt(camTarget.clone().add(V3(Math.sin(yaw)*8,0,Math.cos(yaw)*8)));
   sun.position.set(player.pos.x+45,70,player.pos.z+25);sun.target.position.copy(player.pos);sun.target.updateMatrixWorld();
   if(Math.floor(elapsed*4)!==Math.floor((elapsed-dt)*4)){updateHUD();drawMap();updatePrompt()}
-  renderer.render(scene,camera);
+  for(const b of builds)if(b.buildT<b.buildDur){b.buildT+=dt;const f=clamp(b.buildT/b.buildDur,0,1);b.hp=Math.max(b.hp,b.maxHp*(.25+.75*f));b.mesh.scale.y=.25+.75*f}
+  updateWeak();renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight?70:58;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,harvestables,shoot,buildWall,cycleBuild,editBuild,harvest,drop,swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get yaw(){return yaw},set yaw(v){yaw=v},joy};
+window.__br3d={player,bots,loot,builds,harvestables,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get yaw(){return yaw},set yaw(v){yaw=v},joy};

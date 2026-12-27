@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pawverse Lobby - Shop - Battle Pass</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;color:#fff;background:linear-gradient(160deg,#1a0b2e,#14532d);min-height:100dvh}
+header{display:flex;gap:8px;align-items:center;padding:12px;flex-wrap:wrap}h1{margin:0;font-size:26px}.pill{background:#101828cc;border:2px solid #fff5;border-radius:99px;padding:6px 11px;font-weight:900}
+nav{display:flex;gap:7px;padding:0 12px;overflow-x:auto}nav button{flex:0 0 auto}
+button{border:2px solid #fff7;background:#ec4899;color:#fff;border-radius:99px;padding:10px 16px;font-weight:1000;cursor:pointer}button.on{background:#fde047;color:#422006}button:disabled{opacity:.45}
+main{padding:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
+.card{background:#101828b8;border:2px solid #fff4;border-radius:20px;padding:14px}.card h3{margin:6px 0}.art{font-size:44px;text-align:center;padding:14px;border-radius:16px;background:linear-gradient(140deg,#7c3aed,#ec4899)}
+#stage{text-align:center;padding:18px;background:radial-gradient(circle at 50% 85%,#f9a8d488,transparent 42%),#10182888;border-radius:24px}
+#pup{font-size:96px;filter:drop-shadow(0 14px 12px #0008)}#play{font-size:22px;padding:15px 42px}
+.bar{height:14px;background:#0008;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#4ade80}
+.tiers{display:flex;gap:7px;overflow-x:auto;padding:8px 0}.tier{min-width:76px;text-align:center;background:#101828b8;border:2px solid #fff4;border-radius:16px;padding:9px}.tier.got{border-color:#4ade80}.tier.lock{opacity:.55}
+a{color:#fff}.small{opacity:.88;font-size:13px}
+</style></head><body>
+<header><a class="pill" href="../">← Pawverse</a><h1>🐾 Lobby</h1><span class="pill" id="lvl"></span><span class="pill" id="coins"></span></header>
+<nav><button data-tab="play" class="on">PLAY</button><button data-tab="locker">LOCKER</button><button data-tab="shop">ITEM SHOP</button><button data-tab="pass">BATTLE PASS</button><button data-tab="quests">QUESTS</button></nav>
+<main>
+<section id="tab-play"><div id="stage"><div id="pup">🐶</div><h2>cwel</h2><div class="bar"><i id="xpfill"></i></div><p id="xptext" class="small"></p>
+<p><button id="play" onclick="location.href='battle-royale.html'">▶ PLAY BATTLE ROYALE</button></p>
+<div class="grid"><div class="card"><h3>Battle Royale Paw</h3><p class="small">20 fighters, harvest wood/brick/metal, build, storm.</p></div>
+<div class="card"><h3>Zero Build Paw</h3><p class="small">TODO DAO slice: no building, overshield.</p></div>
+<div class="card"><h3>Snake 3D</h3><p class="small">11,208 handcrafted modes.</p><a href="../snake/">play</a></div>
+<div class="card"><h3>Rocket Paw</h3><p class="small">Car soccer 3D.</p><a href="rocket-paw.html">play</a></div></div></div></section>
+<section id="tab-locker" hidden><h2>Locker</h2><div class="grid" id="locker"></div></section>
+<section id="tab-shop" hidden><h2>Item Shop <span class="small" id="rotate"></span></h2><p class="small">Cosmetic only. Paw Coins earned in game, no real money, no lootboxes.</p><div class="grid" id="shop"></div></section>
+<section id="tab-pass" hidden><h2>Battle Pass - free track</h2><p class="small">100 tiers, 200 Pawverse XP per tier (Fortnite parity spec: 80,000 XP/level, docs/FORTNITE-PARITY.md). Reward every 5 tiers.</p><div class="tiers" id="tiers"></div></section>
+<section id="tab-quests" hidden><h2>Quests</h2><div class="grid" id="quests"></div></section>
+</main>
+<script>
+const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins??300;S.owned=S.owned||['pink'];S.equipped=S.equipped||'pink';S.claimed=S.claimed||[];
+const save=()=>localStorage.setItem('pawverse',JSON.stringify(S));
+const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0],['mint','Mint Puppy','🐕','#34d399',200],['gold','Gold Deer','🦌','#f59e0b',500],['void','Void Osaka','🐱','#7c3aed',800],['bone','Bone Pickaxe','🦴','#e7e5e4',150],['antler','Antler Glider','🪽','#38bdf8',350],['kintsugi','Kintsugi Wrap','🏺','#d97706',400],['aura','Aura Emote','✨','#a855f7',250]];
+const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7+a[0].length*13)%9)-((day*7+b[0].length*13)%9)).slice(0,6);
+function render(){const xp=S.xp||0,lv=1+Math.floor(xp/200);
+lvl.textContent='LV '+lv;coins.textContent='🪙 '+S.coins+' Paw Coins';xpfill.style.width=(xp%200)/2+'%';xptext.textContent=xp+' XP · '+(200-xp%200)+' XP to tier '+(lv+1);
+pup.style.background='';pup.textContent=(ITEMS.find(i=>i[0]===S.equipped)||ITEMS[0])[2];
+locker.innerHTML=ITEMS.filter(i=>S.owned.includes(i[0])).map(i=>`<div class="card"><div class="art" style="background:${i[3]}">${i[2]}</div><h3>${i[1]}</h3><button onclick="equip('${i[0]}')">${S.equipped===i[0]?'EQUIPPED':'EQUIP'}</button></div>`).join('');
+shopEl();pass();questsEl();save()}
+function shopEl(){rotate.textContent='· rotates daily · day '+day;
+document.getElementById('shop').innerHTML=shop.map(i=>`<div class="card"><div class="art" style="background:${i[3]}">${i[2]}</div><h3>${i[1]}</h3><p>🪙 ${i[4]}</p><button ${S.owned.includes(i[0])||S.coins<i[4]?'disabled':''} onclick="buy('${i[0]}')">${S.owned.includes(i[0])?'OWNED':'BUY'}</button></div>`).join('')}
+function pass(){const lv=1+Math.floor((S.xp||0)/200);tiers.innerHTML=Array.from({length:100},(_,n)=>n+1).map(t=>{
+const reward=t%5===0;const got=S.claimed.includes(t);const can=reward&&t<=lv&&!got;
+return `<div class="tier ${got?'got':t>lv?'lock':''}"><b>${t}</b><div>${reward?'🎁':'·'}</div>${can?`<button onclick="claim(${t})">CLAIM</button>`:got?'✓':reward?'free':'XP'}</div>`}).join('')}
+function questsEl(){quests.innerHTML=[['Harvest 100 mats','+50 XP'],['Weak point x10','+50 XP'],['Top 5 in BR','+100 XP'],['Build 20 pieces','+50 XP']].map(q=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]} · tracked in BR soon</p></div>`).join('')}
+window.equip=id=>{S.equipped=id;render()};window.buy=id=>{const i=ITEMS.find(x=>x[0]===id);if(S.coins>=i[4]&&!S.owned.includes(id)){S.coins-=i[4];S.owned.push(id)}render()};
+window.claim=t=>{S.claimed.push(t);S.coins+=50;render()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+['play','locker','shop','pass','quests'].forEach(t=>document.getElementById('tab-'+t).hidden=t!==b.dataset.tab)});
+render();
+</script></body></html>
