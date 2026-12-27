@@ -1284,6 +1284,17 @@ fn shop_all_say_summary(state: int) -> void {
     if (state == 2) { say("nothing ready yet, play slowly, nothing expires, summary only reads"); }
 }
 
+// Collection progress bar: owned share of the whole 12, whole
+// percent, remaining count. Bar only reads, never buys or rushes.
+fn shop_all_summary_owned_percent(mask: int) -> int {
+    return shop_all_summary_owned_count(mask) * 100 / 12;
+}
+
+fn shop_all_summary_remaining_count(mask: int) -> int {
+    if (shop_all_summary_owned_count(mask) >= 12) { return 0; }
+    return 12 - shop_all_summary_owned_count(mask);
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

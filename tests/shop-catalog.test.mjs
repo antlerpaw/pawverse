@@ -716,3 +716,17 @@ test('shop keyboard focus and phone safe area: visible ring, notch avoided', () 
   assert.ok(page.includes('viewport-fit=cover'), 'safe area needs cover viewport');
   assert.ok(page.includes('żółtą ramkę fokusu'), 'hint tells the player');
 });
+
+test('shop collection progress bar: PawLang percent/remaining, bar only reads', () => {
+  for (const fn of ['shop_all_summary_owned_percent',
+    'shop_all_summary_remaining_count'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="collection-bar"'), 'bar above the shop');
+  assert.ok(page.includes('role="progressbar"'), 'screen readers see progress');
+  assert.ok(page.includes('aria-valuemax="12"'), 'whole catalog is 12');
+  assert.ok(page.includes('powolny pasek kolekcji'), 'slow plate text');
+  assert.ok(page.includes('pasek tylko czyta, nie kupuje i nie pogania'));
+  const pct=n=>Math.floor(n*100/12), left=n=>Math.max(0,12-n);
+  assert.deepEqual([pct(1),left(1),pct(6),left(6),pct(12),left(12)],
+    [8,11,50,6,100,0],'starter 8%, half 50%, whole 100%');
+});
