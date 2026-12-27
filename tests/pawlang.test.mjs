@@ -92,7 +92,7 @@ test("battle royale: move, shoot, build, zone shrinks", async () => {
   ex.frame(3, 6);
   assert.equal(ex.get_wood(), wood0 - 10);
   const zone0 = ex.get_zone();
-  for (let t = 10; t <= 4010; t += 10) ex.frame(t, 0);
+  for (let t = 10; t <= 410; t += 10) ex.frame(t, 0);
   assert.ok(ex.get_zone() < zone0, "zone shrank");
   assert.ok(pixels.size > 500, "battle drawn: " + pixels.size);
 });
@@ -118,11 +118,105 @@ test("snake and puppygirl cores run from pawlang wasm", async () => {
   snake.ex.main();
   const sx = snake.ex.get_head_x();
   snake.ex.frame(0, 0);
+  assert.equal(snake.ex.get_head_x(), sx, "snake waits for first input");
+  assert.equal(snake.ex.is_started(), 0);
+  snake.ex.frame(8, 4); // right, tick 8 steps
   assert.equal(snake.ex.get_head_x(), sx + 1);
+  assert.equal(snake.ex.is_started(), 1);
   const pup = await load("puppygirl");
   pup.ex.main();
   const px = pup.ex.get_pup_x();
   pup.ex.frame(1, 4);
   assert.equal(pup.ex.get_pup_x(), px + 1);
   assert.equal(pup.ex.get_lives(), 3);
+});
+
+test("snake pretty layer: meadow, cloud, gradient, eat beep, restart", async () => {
+  const { ex, pixels, beeps, advanceMs } = await load("snake");
+  ex.main();
+  pixels.clear();
+  ex.frame(0, 0);
+  const colors = new Set(pixels.values());
+  assert.ok(colors.has(1005106), "cloud shade cells drawn");
+  assert.ok(colors.has(10741301), "lime gradient head");
+  assert.ok(colors.size >= 6, "rich palette: " + colors.size);
+  // Drive right into the fixed apple at (20,12): steps every 8 ticks.
+  beeps.length = 0;
+  ex.frame(0, 4);
+  for (let t = 1; t <= 40; t++) { advanceMs(16); ex.frame(t, 0); }
+  assert.ok(ex.score() >= 1, "apple eaten, score " + ex.score());
+  assert.ok(beeps.some(([f, ms]) => f === 1319 && ms === 60),
+    "apple beep from PawLang beep_event: " + JSON.stringify(beeps));
+  ex.frame(41, 7); // restart
+  assert.equal(ex.score(), 0);
+  assert.equal(ex.is_started(), 0);
+  assert.equal(ex.get_length(), 3);
+});
+
+test("puppygirl pretty layer: ears, antlers, hearts, bone beep", async () => {
+  const { ex, pixels, beeps } = await load("puppygirl");
+  ex.main();
+  pixels.clear();
+  ex.frame(1, 0);
+  const colors = new Set(pixels.values());
+  assert.ok(colors.has(1005106), "cloud shade cells drawn");
+  assert.ok(colors.has(12458077), "puppy ears");
+  assert.ok(colors.has(16639626), "deer antlers");
+  assert.ok(colors.size >= 7, "rich palette: " + colors.size);
+  // Walk to the fixed bone at (16,6) from (4,12), deer is slower.
+  beeps.length = 0;
+  let t = 2;
+  for (let i = 0; i < 12; i++) ex.frame(t++, 4);
+  for (let i = 0; i < 6; i++) ex.frame(t++, 1);
+  assert.ok(ex.score() >= 1, "bone eaten, score " + ex.score());
+  assert.ok(beeps.some(([f, ms]) => f === 1319 && ms === 60),
+    "bone beep from PawLang beep_event: " + JSON.stringify(beeps));
+  ex.frame(t, 7); // restart
+  assert.equal(ex.score(), 0);
+  assert.equal(ex.get_lives(), 3);
+});
+
+test("battle pretty layer: storm, island decor, hp bar, shoot beep", async () => {
+  const { ex, pixels, beeps, advanceMs } = await load("battle");
+  ex.main();
+  pixels.clear();
+  ex.frame(1, 0);
+  const colors = new Set(pixels.values());
+  assert.ok(colors.size >= 8, "rich palette: " + colors.size);
+  assert.ok(colors.has(16361684), "pink player / loot / hp bar");
+  beeps.length = 0;
+  advanceMs(1000);
+  ex.frame(2, 5); // shoot
+  assert.ok(beeps.some(([f, ms]) => f === 660 && ms === 40),
+    "shoot beep from PawLang beep_event: " + JSON.stringify(beeps));
+  advanceMs(1000);
+  ex.frame(3, 6); // build
+  assert.ok(beeps.some(([f, ms]) => f === 880 && ms === 70),
+    "build beep from PawLang beep_event: " + JSON.stringify(beeps));
+});
+
+test("rocket pretty layer: pitch, pads refill boost, boost beep", async () => {
+  const { ex, pixels, beeps, advanceMs } = await load("rocket");
+  ex.main();
+  pixels.clear();
+  ex.frame(1, 0);
+  const colors = new Set(pixels.values());
+  assert.ok(colors.has(1005106), "cloud shade over the pitch");
+  assert.ok(colors.has(16639626), "deer antlers");
+  assert.ok(colors.has(16622767), "car cabin");
+  assert.ok(colors.size >= 8, "rich palette: " + colors.size);
+  // Drive from (6,12) onto the boost pad at (8,6).
+  const boost0 = ex.get_boost();
+  let t = 2;
+  ex.frame(t++, 4); ex.frame(t++, 4);
+  for (let i = 0; i < 6; i++) ex.frame(t++, 1);
+  assert.equal(ex.get_car_x(), 8);
+  assert.equal(ex.get_car_y(), 6);
+  assert.ok(ex.get_boost() >= boost0 + 30,
+    "pad refilled boost: " + boost0 + " -> " + ex.get_boost());
+  beeps.length = 0;
+  advanceMs(1000);
+  ex.frame(t, 5); // boost
+  assert.ok(beeps.some(([f, ms]) => f === 660 && ms === 40),
+    "boost beep from PawLang beep_event: " + JSON.stringify(beeps));
 });

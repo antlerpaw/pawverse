@@ -31,7 +31,8 @@ button.on{background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;box-shad
 <div class="sub">Every mode below is written in <b>PawLang</b> and compiled to
 <b>WebAssembly</b> for the web (pawc-wasm, no JS transpiling). All game logic
 stays 100% in the PawLang wasm core on its 32x24 grid, pretty layer
-included (stdlib.paw: palette, particles, cloud shade, beeps);
+included in all five modes (stdlib.paw: palette, decor, cloud shade,
+particles, beeps);
 this page is a thin
 host that renders that framebuffer as a real <b>3D voxel scene</b> (Three.js,
 perspective camera, lighting, shadows). <a href="../">Pawverse lobby</a> ·
@@ -312,7 +313,7 @@ document.getElementById("toggle2d").addEventListener("click",e=>{
 // --- Mode loading, keys, pad, swipe: exactly as before ---
 async function loadApp(name){appName=name;tick=0;pendingKey=0;prevCell.fill(-1);prevBg=-1;
  document.querySelectorAll("[data-app]").forEach(b=>b.classList.toggle("on",b.dataset.app===name));
- const res=await fetch("wasm/"+name+".wasm");
+ const res=await fetch("wasm/"+name+".wasm?v=5");
  const {instance}=await WebAssembly.instantiate(await res.arrayBuffer(),{env});
  memory=instance.exports.memory;current=instance.exports;current.main();}
 document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>loadApp(b.dataset.app)));
@@ -325,8 +326,8 @@ stage.addEventListener("touchend",e=>{if(!ts)return;const dx=e.changedTouches[0]
  if(Math.max(Math.abs(dx),Math.abs(dy))<12)pendingKey=5;
  else if(Math.abs(dx)>Math.abs(dy))pendingKey=dx>0?4:3;else pendingKey=dy>0?2:1;ts=null;},{passive:true});
 function hudText(){const e=current;if(!e)return"";
- if(appName==="snake")return `SNAKE score=${e.score()} len=${e.get_length()} ${e.is_alive()?"":"DEAD - R restart"}`;
- if(appName==="puppygirl")return `PUPPYGIRL score=${e.score()} lives=${e.get_lives()}`;
+ if(appName==="snake")return `SNAKE score=${e.score()} len=${e.get_length()} ${e.is_alive()?(e.is_started()?"":"swipe/D-pad/WASD to start"):"DEAD - RESTART"}`;
+ if(appName==="puppygirl")return `PUPPYGIRL score=${e.score()} lives=${e.get_lives()} ${e.get_lives()>0?"":"GAME OVER - RESTART"}`;
  if(appName==="hybrid")return `HYBRID score=${e.score()} len=${e.get_length()} deer=${e.get_deer_n()} ${e.is_alive()?(e.is_started()?"":"swipe/D-pad/WASD to start"):"DEAD - RESTART"}`;
  if(appName==="battle")return `BR hp=${e.get_hp()} ammo=${e.get_ammo()} wood=${e.get_wood()} alive=${e.get_alive()} zone=${e.get_zone()} score=${e.score()} ${e.is_alive()?"":"ELIMINATED"}`;
  return `ROCKET PAW ${e.get_me()}:${e.get_foe()} boost=${e.get_boost()} score=${e.score()} ${e.is_over()?"FULL TIME - RESTART":""}`;}

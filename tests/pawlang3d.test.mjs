@@ -36,7 +36,7 @@ test("cell sampling reads the center pixel, background cells stay flat", () => {
 });
 
 test("wasm loading and controls are preserved exactly", () => {
-  assert.ok(host.includes('fetch("wasm/"+name+".wasm")'), "loads committed wasm");
+  assert.ok(host.includes('fetch("wasm/"+name+".wasm?v=5")'), "loads committed wasm");
   assert.ok(host.includes("WebAssembly.instantiate"), "instantiates wasm");
   for (const m of ["snake", "puppygirl", "hybrid", "battle", "rocket"]) {
     assert.ok(host.includes(`data-app="${m}"`), m + " mode button");

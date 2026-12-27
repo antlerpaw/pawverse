@@ -3,6 +3,14 @@
 // zero copied assets. Grid 32x24, integer physics in cells.
 // Keys: 1 up, 2 down, 3 left, 4 right, 5 boost, 6 restart.
 // First to 5 goals. Deer AI guards the right goal.
+// Pretty layer from the PawLang scene stdlib (stdlib.paw, vendored
+// from antlerpaw/pawlang): painted pitch lines and center circle,
+// pulsing goals, boost pads, fading ball trail, car cabin/wheels
+// and deer antlers as hand-placed cells, drifting cloud shade,
+// goal confetti bursts and beep events. Ball trail lives in linear
+// memory at 4096 (x) and 4352 (y), inside the stdlib game-data
+// region, clear of particles at 24576.
+include "stdlib.paw";
 
 let car_x: int = 6;
 let car_y: int = 12;
@@ -18,20 +26,36 @@ let foe: int = 0;
 let score_val: int = 0;
 let started: int = 0;
 let over: int = 0;
+let pad0: int = 0;
+let pad1: int = 0;
+let pad2: int = 0;
+let pad3: int = 0;
 
-fn abs_i(v: int) -> int {
-    if (v < 0) { return 0 - v; }
-    return v;
-}
-fn clamp_i(v: int, lo: int, hi: int) -> int {
-    if (v < lo) { return lo; }
-    if (v > hi) { return hi; }
-    return v;
-}
 fn sign_i(v: int) -> int {
     if (v > 0) { return 1; }
     if (v < 0) { return -1; }
     return 0;
+}
+
+fn trail_x(i: int) -> int { return peek(4096 + i * 4); }
+fn trail_y(i: int) -> int { return peek(4352 + i * 4); }
+fn trail_push() -> void {
+    let i: int = 5;
+    while (i > 0) {
+        poke(4096 + i * 4, trail_x(i - 1));
+        poke(4352 + i * 4, trail_y(i - 1));
+        i = i - 1;
+    }
+    poke(4096, ball_x);
+    poke(4352, ball_y);
+}
+fn trail_clear() -> void {
+    let i: int = 0;
+    while (i < 6) {
+        poke(4096 + i * 4, ball_x);
+        poke(4352 + i * 4, ball_y);
+        i = i + 1;
+    }
 }
 
 fn reset_kickoff() -> void {
@@ -43,6 +67,7 @@ fn reset_kickoff() -> void {
     ball_y = 12;
     ball_vx = 1;
     ball_vy = 0;
+    trail_clear();
 }
 
 fn init() -> void {
@@ -52,6 +77,12 @@ fn init() -> void {
     score_val = 0;
     started = 0;
     over = 0;
+    pad0 = 0;
+    pad1 = 0;
+    pad2 = 0;
+    pad3 = 0;
+    rng_seed(warsaw_today() + timer_ms() + 41);
+    cloud_init(41);
     reset_kickoff();
 }
 
@@ -59,30 +90,68 @@ fn hit_ball(from_x: int, from_y: int, power: int) -> void {
     ball_vx = sign_i(ball_x - from_x) * power;
     if (ball_vx == 0) { ball_vx = power; }
     ball_vy = sign_i(ball_y - from_y);
+    beep_event(7);
+    burst(ball_x * 20 + 10, ball_y * 20 + 10, pal16(15), 8);
+}
+
+fn pads_tick() -> void {
+    if (pad0 > 0) { pad0 = pad0 - 1; }
+    if (pad1 > 0) { pad1 = pad1 - 1; }
+    if (pad2 > 0) { pad2 = pad2 - 1; }
+    if (pad3 > 0) { pad3 = pad3 - 1; }
+    // Driving over a live pad refills boost, then it cools down.
+    if (car_x == 8 && car_y == 6 && pad0 == 0) {
+        boost = paw_clamp(boost + 30, 0, 100);
+        pad0 = 40;
+        beep_event(8);
+        burst(car_x * 20 + 10, car_y * 20 + 10, pal16(14), 14);
+    }
+    if (car_x == 8 && car_y == 17 && pad1 == 0) {
+        boost = paw_clamp(boost + 30, 0, 100);
+        pad1 = 40;
+        beep_event(8);
+        burst(car_x * 20 + 10, car_y * 20 + 10, pal16(14), 14);
+    }
+    if (car_x == 23 && car_y == 6 && pad2 == 0) {
+        boost = paw_clamp(boost + 30, 0, 100);
+        pad2 = 40;
+        beep_event(8);
+        burst(car_x * 20 + 10, car_y * 20 + 10, pal16(14), 14);
+    }
+    if (car_x == 23 && car_y == 17 && pad3 == 0) {
+        boost = paw_clamp(boost + 30, 0, 100);
+        pad3 = 40;
+        beep_event(8);
+        burst(car_x * 20 + 10, car_y * 20 + 10, pal16(14), 14);
+    }
 }
 
 fn step() -> void {
     if (started == 0 || over == 1) { return; }
-    boost = clamp_i(boost + 1, 0, 100);
+    boost = paw_clamp(boost + 1, 0, 100);
+    pads_tick();
     // Deer AI chases a point right of the ball.
     if (ai_x < ball_x + 2) { ai_x = ai_x + 1; }
     if (ai_x > ball_x + 2) { ai_x = ai_x - 1; }
     if (ai_y < ball_y) { ai_y = ai_y + 1; }
     if (ai_y > ball_y) { ai_y = ai_y - 1; }
-    ai_x = clamp_i(ai_x, 2, 29);
-    ai_y = clamp_i(ai_y, 1, 22);
-    if (abs_i(car_x - ball_x) <= 1 && abs_i(car_y - ball_y) <= 1) {
+    ai_x = paw_clamp(ai_x, 2, 29);
+    ai_y = paw_clamp(ai_y, 1, 22);
+    if (paw_abs(car_x - ball_x) <= 1 && paw_abs(car_y - ball_y) <= 1) {
         hit_ball(car_x, car_y, 1);
     }
-    if (abs_i(ai_x - ball_x) <= 1 && abs_i(ai_y - ball_y) <= 1) {
+    if (paw_abs(ai_x - ball_x) <= 1 && paw_abs(ai_y - ball_y) <= 1) {
         hit_ball(ai_x, ai_y, 1);
     }
+    trail_push();
     ball_x = ball_x + ball_vx;
     ball_y = ball_y + ball_vy;
     if (ball_y < 1) { ball_y = 1; ball_vy = 1; }
     if (ball_y > 22) { ball_y = 22; ball_vy = -1; }
     if (ball_x <= 0 && ball_y >= 9 && ball_y <= 14) {
         foe = foe + 1;
+        beep_event(6);
+        burst(20, ball_y * 20 + 10, pal16(12), 24);
         if (foe >= 5) { over = 1; }
         reset_kickoff();
         return;
@@ -90,6 +159,9 @@ fn step() -> void {
     if (ball_x >= 31 && ball_y >= 9 && ball_y <= 14) {
         me = me + 1;
         score_val = score_val + 100;
+        beep_event(5);
+        burst(620, ball_y * 20 + 10, pal16(13), 28);
+        burst(620, ball_y * 20 + 10, pal16(14), 18);
         if (me >= 5) { over = 1; }
         reset_kickoff();
         return;
@@ -98,53 +170,137 @@ fn step() -> void {
     if (ball_x > 30) { ball_x = 30; ball_vx = -1; }
 }
 
-fn cell(gx: int, gy: int, color: int) -> void {
-    let yy: int = 0;
-    while (yy < 18) {
-        let xx: int = 0;
-        while (xx < 18) {
-            fb_pixel(gx * 20 + 1 + xx, gy * 20 + 1 + yy, color);
-            xx = xx + 1;
+fn pitch() -> void {
+    // Painted lines in muted mint (dark enough to stay low voxels): touchlines, halfway line, center
+    // circle and both penalty boxes, all hand-placed cells.
+    let line_c: int = mix_color(16777215, 142370, 2, 3);
+    let x: int = 0;
+    while (x < 32) {
+        draw_cell(x, 0, line_c);
+        draw_cell(x, 23, line_c);
+        x = x + 1;
+    }
+    let y: int = 0;
+    while (y < 24) {
+        draw_cell(15, y, line_c);
+        y = y + 1;
+    }
+    let gy: int = 0;
+    while (gy < 24) {
+        let gx: int = 0;
+        while (gx < 32) {
+            let dx: int = gx - 15;
+            let dy: int = gy - 11;
+            let d2: int = dx * dx + dy * dy;
+            if (d2 >= 13 && d2 <= 20) {
+                draw_cell(gx, gy, line_c);
+            }
+            gx = gx + 1;
         }
-        yy = yy + 1;
+        gy = gy + 1;
+    }
+    y = 7;
+    while (y <= 16) {
+        draw_cell(5, y, line_c);
+        draw_cell(26, y, line_c);
+        y = y + 1;
+    }
+    x = 0;
+    while (x <= 5) {
+        draw_cell(x, 7, line_c);
+        draw_cell(x, 16, line_c);
+        draw_cell(31 - x, 7, line_c);
+        draw_cell(31 - x, 16, line_c);
+        x = x + 1;
     }
 }
 
-fn draw() -> void {
-    fb_clear(2575661);
+fn draw_pad(gx: int, gy: int, cooldown: int, tick: int) -> void {
+    if (cooldown > 0) {
+        draw_cell(gx, gy, mix_color(16436245, 142370, 2, 3));
+    } else {
+        draw_cell(gx, gy, mix_color(16436245, 16777215,
+                                    pulse(tick + gx, 44), 510));
+    }
+}
+
+fn draw(tick: int) -> void {
+    fb_clear(142370);
+    pitch();
+    // Drifting cloud shade over the stadium pitch.
+    let gy: int = 0;
+    while (gy < 24) {
+        let gx: int = 0;
+        while (gx < 32) {
+            if (cloud_shade(gx, gy) == 1) {
+                draw_cell(gx, gy, 1005106);
+            }
+            gx = gx + 1;
+        }
+        gy = gy + 1;
+    }
+    draw_pad(8, 6, pad0, tick);
+    draw_pad(8, 17, pad1, tick);
+    draw_pad(23, 6, pad2, tick);
+    draw_pad(23, 17, pad3, tick);
+    // Goals pulse: pink home mouth, blue away mouth, white posts.
     let y: int = 9;
     while (y <= 14) {
-        cell(0, y, 16361684);
-        cell(31, y, 3718648);
+        draw_cell(0, y, mix_color(16361684, 15485081,
+                                  pulse(tick + y * 9, 48), 255));
+        draw_cell(31, y, mix_color(3718648, 2450411,
+                                   pulse(tick + y * 9, 48), 255));
         y = y + 1;
     }
-    let x: int = 0;
-    while (x < 32) {
-        cell(x, 0, 16777215);
-        cell(x, 23, 16777215);
-        x = x + 1;
+    draw_cell(0, 8, pal16(15));
+    draw_cell(0, 15, pal16(15));
+    draw_cell(31, 8, pal16(15));
+    draw_cell(31, 15, pal16(15));
+    // Fading ball trail, oldest faintest.
+    let i: int = 5;
+    while (i >= 0) {
+        draw_cell(trail_x(i), trail_y(i),
+                  mix_color(11006928, 142370, i, 6));
+        i = i - 1;
     }
-    cell(ai_x, ai_y, 11105359);
-    cell(car_x, car_y, 15485081);
-    cell(ball_x, ball_y, 16777215);
+    // Deer car: brown body, tan antlers, cream muzzle.
+    draw_cell(ai_x - 1, ai_y - 1, 16639626);
+    draw_cell(ai_x + 1, ai_y - 1, 16639626);
+    draw_cell(ai_x, ai_y + 1, mix_color(11105359, 16777215, 1, 2));
+    draw_cell(ai_x, ai_y, 11105359);
+    // Player car: pink body, pale cabin, dark wheels.
+    draw_cell(car_x, car_y - 1, 16622767);
+    draw_cell(car_x - 1, car_y + 1, 5722958);
+    draw_cell(car_x + 1, car_y + 1, 5722958);
+    draw_cell(car_x, car_y, 15485081);
+    // Ball pulses white/yellow on top of everything.
+    let ball_c: int = pal16(15);
+    if (pulse(tick, 36) > 190) { ball_c = pal16(14); }
+    draw_cell(ball_x, ball_y, ball_c);
+    particles_draw();
 }
 
 fn frame(tick: int, key: int) -> int {
     if (key == 6 || key == 7) { init(); }
     if (over == 0 && key >= 1 && key <= 5) { started = 1; }
-    if (key == 1) { car_y = clamp_i(car_y - 1, 1, 22); }
-    if (key == 2) { car_y = clamp_i(car_y + 1, 1, 22); }
-    if (key == 3) { car_x = clamp_i(car_x - 1, 1, 30); }
-    if (key == 4) { car_x = clamp_i(car_x + 1, 1, 30); }
+    if (key == 1) { car_y = paw_clamp(car_y - 1, 1, 22); }
+    if (key == 2) { car_y = paw_clamp(car_y + 1, 1, 22); }
+    if (key == 3) { car_x = paw_clamp(car_x - 1, 1, 30); }
+    if (key == 4) { car_x = paw_clamp(car_x + 1, 1, 30); }
     if (key == 5 && boost >= 10) {
         boost = boost - 10;
-        car_x = clamp_i(car_x + 2, 1, 30);
-        if (abs_i(car_x - ball_x) <= 1 && abs_i(car_y - ball_y) <= 1) {
+        beep_event(7);
+        burst(car_x * 20, car_y * 20 + 10, pal16(14), 12);
+        car_x = paw_clamp(car_x + 2, 1, 30);
+        if (paw_abs(car_x - ball_x) <= 1 &&
+            paw_abs(car_y - ball_y) <= 1) {
             hit_ball(car_x, car_y, 2);
         }
     }
+    pads_tick();
     if (tick % 7 == 0) { step(); }
-    draw();
+    cloud_set_ms(9000 + tick * 16);
+    draw(tick);
     return score_val;
 }
 
@@ -153,11 +309,13 @@ fn get_me() -> int { return me; }
 fn get_foe() -> int { return foe; }
 fn get_boost() -> int { return boost; }
 fn get_ball_x() -> int { return ball_x; }
+fn get_car_x() -> int { return car_x; }
+fn get_car_y() -> int { return car_y; }
 fn is_over() -> int { return over; }
 
 fn main() -> int {
     init();
     say("Rocket Paw, PawLang wasm");
-    draw();
+    draw(0);
     return score_val;
 }

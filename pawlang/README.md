@@ -33,10 +33,16 @@ the browser. No JavaScript game logic, no transpiling PawLang to JS.
   exports. All rules live in the `.paw` files.
 - `stdlib.paw` is the PawLang scene stdlib vendored from
   antlerpaw/pawlang (palette, shapes, tween/pulse, particles, beep
-  events, seeded RNG, cloud timer). Hybrid includes it for decor
-  flowers, corner paw prints, drifting cloud shade, gradient body,
-  pulsing bone, particle bursts and eat/death beeps; the other
-  modes adopt it next. Design: pawlang `docs/PRETTY-PAWLANG.md`.
+  events, seeded RNG, cloud timer). All five modes include it:
+  Hybrid and Snake get meadow flowers, corner paw prints, drifting
+  cloud shade, gradient bodies and pulsing pickups; Puppygirl adds
+  puppy ears, deer antlers and pulsing life hearts; Battle Royale
+  gets island decor, dark storm cells outside the zone, pulsing
+  loot, wounded bots shading red and an hp bar; Rocket Paw gets
+  painted pitch lines, a center circle, pulsing goals, boost pads
+  and a fading ball trail. Particle bursts and beep events fire on
+  eats, hits, pickups, goals and deaths in every mode. Design:
+  pawlang `docs/PRETTY-PAWLANG.md`.
 - The wasm backend has no arrays yet, so bodies, bots, loot and walls
   live in linear memory via `peek`/`poke`, stated in each source.
 
@@ -58,6 +64,6 @@ node --test tests/pawlang.test.mjs
   Snake 3D catalog (11,112 modes), Puppygirl catalog (406 modes) and
   the 3D Pawverse world still run from their existing builds; porting
   every mode to PawLang is staged work, per-mode, with parity tests.
-- Hybrid waits for the first input, so a phone player cannot lose
-  instantly before moving.
+- Hybrid and Snake wait for the first input, so a phone player
+  cannot lose instantly before moving. Restart works in every mode.
 - Original assets only, hand-drawn cells, zero copied game art.
