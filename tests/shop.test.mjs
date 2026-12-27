@@ -68,3 +68,18 @@ test('all passes: claim every tier free+premium, equip every skin, songs link Pa
   assert.ok(s.cosmetics.includes('music:'+n),n); // Paw Rhythm reads these
  assert.ok(read('shop.js').includes('../paw-rhythm/'));
 });
+
+test('detailed pass menu: pages, bonus, auto-claim like Fortnite fandom',async()=>{
+ const {PASS_PAGES,BONUS_REWARDS,claimedCount,pageUnlocked,bonusUnlocked,claimBonus,setAutoClaim,autoClaimPass}=await import('../shop.js');
+ assert.equal(PASS_PAGES.length,5);assert.deepEqual(PASS_PAGES.map(p=>p.tiers),[[1,2],[3,4],[5,6],[7,8],[9,10]]);
+ for(const p of PASSES)assert.equal(BONUS_REWARDS[p.id].length,3,p.id);
+ const s=ensureShop({xp:0,coins:2000});addModeXp(s,'br',900);buyPass(s,'br');
+ assert.equal(pageUnlocked(s,1,'br'),true);assert.equal(pageUnlocked(s,5,'br'),false);
+ setAutoClaim(s,'br',true);assert.ok(autoClaimPass(s,'br')>=8);assert.ok(claimedCount(s,'br')>=8);
+ assert.equal(claimBonus(s,1,'br').why,'claim-all');
+ addModeXp(s,'br',2000);autoClaimPass(s,'br');assert.equal(claimedCount(s,'br'),20);
+ assert.equal(bonusUnlocked(s,'br'),true);assert.ok(claimBonus(s,1,'br').ok);
+ assert.equal(claimBonus(s,1,'br').why,'claimed');
+ const lobby=read('modes/lobby.html');
+ for(const k of['PAGE ','BONUS REWARDS','AUTO-CLAIM','more rewards','to unlock page','QUEST + VICTORY REWARDS','claimBonus','toggleAutoClaim'])assert.ok(lobby.includes(k),k);
+});

@@ -194,6 +194,22 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 .tier-row .rw.got{border-color:#4ade80}.tier-row .rw.lock{opacity:.55}
 .tier-row button{border:0;background:#fde047;color:#422006;border-radius:99px;padding:8px 14px;font-weight:1000;cursor:pointer;margin-top:6px}
 .tier-row button:disabled{opacity:.45}
+.pass-hero{max-width:1180px;margin:auto;border-radius:28px 28px 28px 8px;padding:22px;background:linear-gradient(120deg,#1d4ed8,#7c3aed 55%,#ec4899);display:grid;grid-template-columns:1fr auto;gap:16px;box-shadow:0 24px 60px #0009}
+.pass-hero h3{font-size:clamp(28px,5vw,52px);font-style:italic;margin:2px 0;line-height:.95}
+.pass-lvl{width:104px;height:104px;border-radius:50%;background:#0b1226;border:6px solid #fde047;display:grid;place-items:center;text-align:center;font-weight:1000}
+.pass-lvl b{font-size:30px;display:block;line-height:1}.pass-lvl span{font-size:12px;line-height:1.15}
+.pass-page{max-width:1180px;margin:18px auto 0;background:#101a33cc;border:2px solid #fff3;border-radius:22px;padding:14px}
+.pass-page.locked{opacity:.72}
+.pass-page h3{margin:0;font-style:italic;letter-spacing:.04em}
+.pass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.rw-tile{border-radius:16px;padding:12px;border:2px solid #fff4;background:linear-gradient(165deg,var(--rc,#334155),#0b1226 78%);min-height:128px;display:flex;flex-direction:column;gap:4px}
+.rw-tile.got{border-color:#4ade80}.rw-tile.lock{filter:grayscale(.55);opacity:.72}
+.rw-tile .ic{font-size:34px}.rw-tile b{line-height:1.1}.rw-tile button{margin-top:auto;border:0;background:#fde047;color:#422006;border-radius:99px;padding:9px 12px;font-weight:1000;cursor:pointer}
+.rw-tile button:disabled{opacity:.5}.rw-kind{font-size:11px;letter-spacing:.12em;opacity:.85;font-weight:900}
+.pass-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pass-tools button{border:2px solid #fff4;background:#ffffff18;color:#fff;border-radius:99px;padding:9px 14px;font-weight:1000;cursor:pointer}
+.pass-tools button.on{background:#4ade80;color:#052e16}
+@media(max-width:640px){.pass-hero{grid-template-columns:1fr}.pass-lvl{width:82px;height:82px}.pass-grid{grid-template-columns:repeat(2,1fr)}}
 .fav{position:absolute;bottom:9px;right:9px;z-index:3;background:#0b1226cc;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:19px;cursor:pointer}
 .profile-hero{max-width:1180px;margin:0 auto 14px;border-radius:28px 28px 28px 8px;padding:22px;background:linear-gradient(120deg,#ec4899,#7c3aed 55%,#0ea5e9);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .profile-hero h3{margin:0;font-size:clamp(26px,5vw,44px);font-style:italic}
@@ -545,13 +561,24 @@ const PANELS={
   return '<h2>LOCKER</h2><div class="zerg-tools"><input type="search" placeholder="Search cosmetics..." aria-label="Search cosmetics" oninput="lockerFilter(this.value)"><button class="cat" onclick="randomLoadout()">🎲 RANDOMIZE</button>'+[1,2,3].map(n=>`<button class="cat" onclick="preset(${n})">PRESET ${n}${(S.presets||{})[n]?' ✓':''}</button>`).join('')+'</div><p class="small" style="max-width:1100px;margin:auto">Loadout applies in every Pawverse game and district.</p><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">LOADOUT SLOTS</h3><div class="slotgrid">'+slots.map(k=>{const mine=cos.filter(c=>window.PawLocker&&PawLocker.parseCos(c).kind===k);return `<div class="card"><h3>${k.toUpperCase()}</h3><p class="small">${lo[k]?lo[k].split(':').slice(1).join(':'):'empty'}</p>${mine.map(c=>`<button onclick="equipCos('${c.replace(/'/g,"")}')">${lo[k]===c?'EQUIPPED':'EQUIP'} ${c.split(':').slice(1).join(':')}</button>`).join(' ')||'<span class="small">earn in passes</span>'}</div>`}).join('')+'</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">OUTFITS</h3>'+cards(ITEMS.filter(i=>S.owned.includes(i[0])),i=>`<button onclick="equip('${i[0]}')">${S.equipped===i[0]?'EQUIPPED':'EQUIP'}</button>`)},
  pass:()=>{const PS=window.PawShop;if(!PS)return '<h2>PASSES</h2><p class="small">Loading passes...</p>';
   PS.ensureShop(S);const pid=S.passTab||'br',p=PS.passById(pid),st=S.passes[p.id],cur=PS.passTier(S,p.id),into=PS.passXp(S,p.id)%PS.TIER_XP;
-  const rw=(r,tier,track)=>{const got=(track==='premium'?st.claimedPremium:st.claimedFree).includes(tier),un=cur>=tier&&(track==='free'||st.premium);
-   return `<div class="rw ${got?'got':un?'':'lock'}"><span class="rarity">${track.toUpperCase()}</span> <b>${r.name}</b><br><button ${un&&!got?'':'disabled'} onclick="claimPass(${tier},'${track}')">${got?'CLAIMED ✓':un?'CLAIM':track==='premium'&&!st.premium?'🔒 PREMIUM':'🔒 TIER '+tier}</button></div>`};
+  const claimed=PS.claimedCount(S,p.id),skin=PS.skinById(p.skin);
+  const ICON={skin:'👗','skin-style':'✨',emote:'💃',trail:'🌈',banner:'🚩',wrap:'🎁',pickaxe:'⛏️',glider:'🎈',coins:'🪙',song:'🎵',build:'🧱',car:'🚗',style:'⭐'};
+  const RC={skin:'#b45309','skin-style':'#7e22ce',emote:'#be185d',glider:'#0369a1',song:'#6d28d9',build:'#65a30d',car:'#ea580c',coins:'#a16207'};
+  const tile=(r,tier,track)=>{const got=(track==='premium'?st.claimedPremium:st.claimedFree).includes(tier),un=cur>=tier&&(track==='free'||st.premium);
+   return `<div class="rw-tile ${got?'got':un?'':'lock'}" style="--rc:${RC[r.kind]||'#334155'}"><span class="rw-kind">${track.toUpperCase()} · LEVEL ${tier}</span><span class="ic">${ICON[r.kind]||'🎁'}</span><b>${r.name}</b><span class="small">${r.kind.replace('-',' ')}</span><button ${un&&!got?'':'disabled'} onclick="claimPass(${tier},'${track}')">${got?'CLAIMED ✓':un?'CLAIM':track==='premium'&&!st.premium?'🔒 PREMIUM':'🔒 LEVEL '+tier}</button></div>`};
+  const pages=PS.PASS_PAGES.map(pg=>{const un=PS.pageUnlocked(S,pg.page,p.id);
+   const gotN=pg.tiers.reduce((a,t)=>a+(st.claimedFree.includes(t)?1:0)+(st.claimedPremium.includes(t)?1:0),0);
+   const need=Math.max(0,pg.claimReq-claimed);
+   return `<section class="pass-page ${un?'':'locked'}"><h3>PAGE ${pg.page} <span class="rarity">${gotN} / 4 CLAIMED</span></h3>${un?'':`<p class="small">🔒 Claim <b>${need} more rewards</b> or reach <b>Level ${pg.levelReq}</b> to unlock page!</p>`}<div class="pass-grid">${pg.tiers.map(t=>tile(p.free[t-1],t,'free')+tile(p.premium[t-1],t,'premium')).join('')}</div></section>`}).join('');
+  const bonusUn=PS.bonusUnlocked(S,p.id);
+  const bonus=`<section class="pass-page ${bonusUn?'':'locked'}"><h3>BONUS REWARDS <span class="rarity">${(st.claimedBonus||[]).length} / 3 CLAIMED</span></h3>${bonusUn?'':`<p class="small">🔒 Claim <b>${20-claimed} more rewards</b> (all Battle Pass rewards) to unlock Bonus Rewards - Super Styles!</p>`}<div class="pass-grid">${PS.BONUS_REWARDS[p.id].map((r,i)=>{const got=(st.claimedBonus||[]).includes(i+1);return `<div class="rw-tile ${got?'got':bonusUn?'':'lock'}" style="--rc:#b45309"><span class="rw-kind">BONUS · SUPER STYLE</span><span class="ic">${ICON[r.kind]||'⭐'}</span><b>${r.name}</b><span class="small">${r.kind}</span><button ${bonusUn&&!got?'':'disabled'} onclick="claimBonus(${i+1})">${got?'CLAIMED ✓':bonusUn?'CLAIM':'🔒 BONUS'}</button></div>`}).join('')}</div></section>`;
   return `<h2>PASSES</h2><p class="small" style="max-width:1180px;margin:auto">Six mode passes like Fortnite BR / Music / Brick. Free + premium with earned Paw Coins, no real money. Rewards equip in every game.</p>
   <div class="pass-tabs">${PS.PASSES.map(x=>`<button class="${x.id===pid?'on':''}" onclick="passTab('${x.id}')">${x.icon} ${x.name.replace(' Pass','')}</button>`).join('')}</div>
-  <div class="season-hero"><span class="rarity">${p.icon} ${p.name.toUpperCase()} · TIER ${cur}/10</span><h3>${p.name}</h3><p>XP: ${p.xpSource} · ${into}/${PS.TIER_XP} XP to next tier</p><div class="divbar"><i style="width:${into/PS.TIER_XP*100}%"></i></div>
-  <button class="disc-play" onclick="claimAllPass()">CLAIM ALL</button> ${st.premium?'<b>PREMIUM ACTIVE ✓</b>':`<button class="disc-play" ${S.coins<PS.PASS_PRICE?'disabled':''} onclick="buyPass()">UNLOCK PREMIUM - ${PS.PASS_PRICE} 🪙</button>`}</div>
-  ${p.free.map((fr,i)=>`<div class="tier-row"><b>TIER ${i+1}</b>${rw(fr,i+1,'free')}${rw(p.premium[i],i+1,'premium')}</div>`).join('')}`},
+  <div class="pass-hero"><div><span class="rarity">${p.icon} SEASON PAW · ${p.name.toUpperCase()}</span><h3>${skin.name}</h3><p>TIER ${cur} · Level ${cur} · ${claimed} / 20 rewards claimed · XP: ${p.xpSource}</p><p class="small">${into}/${PS.TIER_XP} XP to Level ${Math.min(10,cur+1)} · season rewards equip in every Pawverse game</p><div class="divbar"><i style="width:${into/PS.TIER_XP*100}%"></i></div>
+  <div class="pass-tools">${st.premium?'<b>PREMIUM ACTIVE ✓</b>':`<button class="disc-play" ${S.coins<PS.PASS_PRICE?'disabled':''} onclick="buyPass()">UNLOCK PREMIUM - ${PS.PASS_PRICE} 🪙</button>`}<button onclick="claimAllPass()">CLAIM ALL</button><button class="${st.autoClaim?'on':''}" onclick="toggleAutoClaim()">AUTO-CLAIM ${st.autoClaim?'ON ✓':'OFF'}</button><button onclick="show('quests')">QUEST REWARDS</button><button onclick="show('compete')">VICTORY REWARDS</button></div></div>
+  <div class="pass-lvl"><span>LEVEL<b>${cur}</b>/ 10</span></div></div>
+  ${pages}${bonus}
+  <section class="pass-page"><h3>QUEST + VICTORY REWARDS</h3><p class="small">Daily / weekly / season quests feed pass XP in every mode. Victory Royale and Top 5 finishes grant bonus XP toward the next level. Cosmetic only, earned coins, no real money, no lootboxes.</p></section>`},
  crew:()=>{const month=new Date().toISOString().slice(0,7);const claimed=(S.crew||{}).month===month;
   return `<h2>PAW CREW</h2><div class="season-hero"><span class="rarity">CREW · FREE · NO REAL MONEY</span><h3>PAW CREW<br>${month}</h3><p>Monthly crew pack, earned in game: 500 PawCoins, crew banner and trail. Cosmetic only, no subscription, no real dollars - Jan said no.</p><button class="disc-play" ${claimed?'disabled':''} onclick="claimCrew()">${claimed?'CLAIMED ✓ THIS MONTH':'CLAIM CREW PACK'}</button></div><div class="grid" style="margin-top:14px">${[['🪙','500 PawCoins','Spend in SHOP and PASSES'],['🚩','Crew Banner','Equip in LOCKER, shows in every game'],['✨','Crew Trail','Equip in LOCKER, follows your skin'],['🎟️','All Passes','Crew members grind BR, Music, Brick, Snake, Puppy, Rocket passes']].map(x=>`<div class="card"><div class="art">${x[0]}</div><h3>${x[1]}</h3><p class="small">${x[2]}</p></div>`).join('')}</div>`},
  quests:()=>{const st=S.stats||{};const qs=[['harvest','Harvest 100 mats',Math.min(100,st.harvest||0),100,50],['weak','Weak point x10',Math.min(10,st.weak||0),10,50],['top5','Top 5 in BR',st.top5?1:0,1,100],['build','Build 20 pieces',Math.min(20,st.build||0),20,50],['snake','Play Snake modes',Math.min(5,st.snake||0),5,50],['music','Clear a Music song',st.music?1:0,1,50]];
@@ -585,6 +612,8 @@ window.passTab=id=>{S.passTab=id;save();show('pass')};
 window.claimPass=(tier,track)=>{if(window.PawShop){PawShop.claimTier(S,tier,track,S.passTab||'br');save();render();show('pass')}};
 window.claimAllPass=()=>{if(window.PawShop){for(let t=1;t<=10;t++){try{PawShop.claimTier(S,t,'free',S.passTab||'br')}catch{}try{PawShop.claimTier(S,t,'premium',S.passTab||'br')}catch{}}save();render();show('pass')}};
 window.buyPass=()=>{if(window.PawShop){PawShop.buyPass(S,S.passTab||'br');save();render();show('pass')}};
+window.claimBonus=n=>{if(window.PawShop){PawShop.claimBonus(S,n,S.passTab||'br');save();render();show('pass')}};
+window.toggleAutoClaim=()=>{if(window.PawShop){const id=S.passTab||'br';PawShop.ensureShop(S);PawShop.setAutoClaim(S,id,!S.passes[id].autoClaim);PawShop.autoClaimPass(S,id);save();render();show('pass')}};
 window.buyBundle=()=>{const ids=['mint','bone','aura'];if(ids.every(id=>S.owned.includes(id)))return;if(S.coins>=450){S.coins-=450;ids.forEach(id=>{if(!S.owned.includes(id))S.owned.push(id)})}render();show('shop')};
 window.shopFilter=(el,f)=>{document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===el));document.querySelectorAll('.skin3d-card').forEach(c=>c.style.display=f==='All'||c.textContent.includes(f)?'':'none')};
 window.refundLast=()=>{const b=S.lastBuy;if(b&&Date.now()-b.at<864e5&&S.owned.includes(b.id)){S.owned=S.owned.filter(x=>x!==b.id);S.coins+=b.price;S.lastBuy=null;render();show('shop')}else alert('No refundable purchase in last 24h')};
@@ -621,7 +650,7 @@ if(qp.get('party')){const o=opts(modeId);const m=MODES[modeId];const g=m.groups.
  if(g){const q=qp.get('party').toLowerCase(),alias={duo:'duos',trio:'trios',squad:'squads'}[q]||q;const v=g[2].find(x=>x.toLowerCase()===alias);if(v)o.party=v}}
 render();renderMode();initSheet();if(q&&PANELS[q])show(q);
 const NEWS=[['SEASON PAW','Snake 11,220 modes. Lobby, shop, passes live.'],['DISCOVER','Swipe down: homebar, shelves, island codes PAW-BR.'],['PASSES','Six passes, claim all, rewards in every game.'],['BR MAP','18 POI districts, interiors, rivers, mountains.']];let ni=0;setInterval(()=>{ni=(ni+1)%NEWS.length;const n=document.querySelector('#news');if(n){n.querySelector('b').textContent=NEWS[ni][0];n.querySelector('p').textContent=NEWS[ni][1]}},5000);document.querySelector('#news')?.addEventListener('click',()=>show('season'));
-</script><script src="../rig.js?v=1"></script><script type="module">import('../shop.js').then(m=>{window.PawShop=m;const t=new URLSearchParams(location.search).get('tab');if(t==='pass')show('pass')}).catch(()=>{});
+</script><script src="../rig.js?v=1"></script><script type="module">import('../shop.js').then(m=>{window.PawShop=m;const q=new URLSearchParams(location.search),t=q.get('tab');if(q.get('demo')==='pass'){m.ensureShop(S);S.coins=900;m.addModeXp(S,'br',900);m.buyPass(S,'br');[1,2,3].forEach(x=>{m.claimTier(S,x,'free','br');m.claimTier(S,x,'premium','br')});save()}if(t==='pass')show('pass')}).catch(()=>{});
 // Live 3D skin preview (original procedural puppygirl, Three.js vendored).
 import * as THREE from '../snake/vendor/three.module.js';
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});

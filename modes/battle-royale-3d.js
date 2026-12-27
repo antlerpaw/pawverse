@@ -914,29 +914,108 @@ function frame(now){
   if(poiName&&poiName!==currentPOI){currentPOI=poiName;banner(poiName.toUpperCase(),1800);feed('entered '+poiName)}else if(!poiName)currentPOI='';
   $('prompt').textContent=zipRide?'ZIPLINE - JUMP = zeskok':swimming?'🏊 PŁYWASZ - JUMP = wyskok z wody':nearZipline(player.pos)?'ZIPLINE - Z / przycisk ZIP':sd?'SUPPLY DROP - walk to open':l?(l.kind==='weapon'?l.weapon.rarityName+' '+l.weapon.name+' - walk over':l.kind+' - walk over'):h?('PICK harvest '+h.mat+' · tap ◎ weak x2'):'';
 }
+// Detailed map like Fortnite: zoomed minimap around player, full map with
+// grid coordinates, roads between POIs, building footprints, biome tints,
+// rivers, storm + next circle shading, bus route, chest/supply markers,
+// POI icons + name pills, compass. Original paw island data only.
+const POI_ICON={'Kopalnia Soli':'🧂','Łapkowe Miasto':'🏙️','Różowa Wieża':'🗼','Port Kontenerów':'⚓','Farma Kości':'🦴','Las Szyszek':'🌲','Jezioro Mgły':'🌫️','Zamek Kintsugi':'🏰','Stacja Balonowa':'🎈','Plaża Muszelek':'🐚','Wzgórze Jeleni':'🦌','Rynek Paw':'🛍️','Elektrownia Aura':'⚡','Lodowa Grota':'❄️','Świątynia Kości':'⛩️','Paw Plaza':'🐾','Wulkan Puppy':'🌋','Stadion Tanks':'🏟️'};
+const MAP_ROADS=[[0,15],[15,1],[1,11],[11,3],[3,12],[15,5],[5,0],[15,7],[7,2],[2,9],[15,10],[10,4],[4,13],[15,6],[6,8],[8,14],[15,16],[16,17],[1,7],[11,16]];
 function drawMap(){
-  const c=$('map'),x=c.getContext('2d'),S=c.width,k=S/462;
-  x.clearRect(0,0,S,S);x.fillStyle='#1597c9';x.fillRect(0,0,S,S);
-  const coastPath=sc=>{x.beginPath();COAST_PTS.forEach(([px,pz],i)=>i?x.lineTo(S/2+px*sc*k,S/2+pz*sc*k):x.moveTo(S/2+px*sc*k,S/2+pz*sc*k));x.closePath()};
-  x.fillStyle='#e8d49a';coastPath(1.09);x.fill();x.fillStyle='#2f7d3a';coastPath(1);x.fill();
-  coastPath(1);x.save();x.clip();for(const[,bx,bz,rx,rz,c]of BIOMES){x.fillStyle='#'+c.toString(16).padStart(6,'0');x.beginPath();x.ellipse(S/2+bx*k,S/2+bz*k,rx*k,rz*k,0,0,7);x.fill()}
-  x.strokeStyle='#2ea8dd';x.lineWidth=3;for(const river of RIVERS){x.beginPath();river.forEach(([px,pz],i)=>i?x.lineTo(S/2+px*k,S/2+pz*k):x.moveTo(S/2+px*k,S/2+pz*k));x.stroke()}
-  x.strokeStyle='#d8bf8366';x.lineWidth=3;x.beginPath();x.moveTo(S/2,S/2-ISLAND_R*k);x.lineTo(S/2,S/2+ISLAND_R*k);x.moveTo(S/2-ISLAND_R*k,S/2);x.lineTo(S/2+ISLAND_R*k,S/2);x.stroke();
-  x.font='900 11px system-ui';x.textAlign='center';
-  for(const P of POIS){const px=S/2+P.x*k,py=S/2+P.z*k;x.fillStyle=P.color;x.beginPath();x.arc(px,py,Math.max(5,P.r*k),0,7);x.globalAlpha=.35;x.fill();x.globalAlpha=1;x.beginPath();x.arc(px,py,5,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
-   x.fillStyle='#fff';x.strokeStyle='#101828';x.lineWidth=3;const label=P.name.replace('Kopalnia Soli','KOPALNIA SOLI');x.strokeText(label,px,py-9);x.fillText(label,px,py-9)}
-  x.strokeStyle='#c084fc';x.lineWidth=4;x.beginPath();x.arc(S/2,S/2,stormR*k,0,7);x.stroke();
-  x.fillStyle='#fde047';
-  for(const l of loot)if(!l.taken&&l.kind==='chest')x.fillRect(S/2+l.pos.x*k-3,S/2+l.pos.z*k-3,6,6);
-  x.fillStyle='#38bdf8';for(const d of supplyDrops)if(!d.opened){x.beginPath();x.arc(S/2+d.pos.x*k,S/2+d.pos.z*k,7,0,7);x.fill();x.strokeStyle='#fde047';x.stroke()}
-  x.fillStyle='#fff';x.beginPath();x.arc(S/2+player.pos.x*k,S/2+player.pos.z*k,6,0,7);x.fill();
-  x.strokeStyle='#ec4899';x.lineWidth=4;x.beginPath();x.moveTo(S/2+player.pos.x*k,S/2+player.pos.z*k);
-  x.lineTo(S/2+(player.pos.x+Math.sin(yaw)*12)*k,S/2+(player.pos.z+Math.cos(yaw)*12)*k);x.stroke();
+  const c=$('map'),x=c.getContext('2d'),S=c.width,big=c.classList.contains('big');
+  // minimap zooms to ~150m around player like Fortnite; big map = whole island
+  const view=big?500:170,k=S/view,cx=big?0:player.pos.x,cz=big?0:player.pos.z;
+  const X=wx=>S/2+(wx-cx)*k,Y=wz=>S/2+(wz-cz)*k;
+  x.clearRect(0,0,S,S);
+  const sea=x.createLinearGradient(0,0,0,S);sea.addColorStop(0,'#1fb6d9');sea.addColorStop(1,'#0b6ea8');
+  x.fillStyle=sea;x.fillRect(0,0,S,S);
+  x.strokeStyle='#ffffff22';x.lineWidth=1;
+  for(let i=0;i<7;i++){x.beginPath();x.moveTo(0,(i*57+((elapsed*9)%57)));x.lineTo(S,(i*57+((elapsed*9)%57))-24);x.stroke()}
+  const coastPath=sc=>{x.beginPath();COAST_PTS.forEach(([px,pz],i)=>i?x.lineTo(X(px*sc),Y(pz*sc)):x.moveTo(X(px*sc),Y(pz*sc)));x.closePath()};
+  x.fillStyle='#ecd9a0';coastPath(1.09);x.fill();
+  x.fillStyle='#4da653';coastPath(1);x.fill();
+  coastPath(1);x.save();x.clip();
+  for(const[,bx,bz,rx,rz,col]of BIOMES){x.fillStyle='#'+col.toString(16).padStart(6,'0');x.beginPath();x.ellipse(X(bx),Y(bz),rx*k,rz*k,0,0,7);x.fill()}
+  // contour shading rings for hills
+  x.strokeStyle='#2f7d3a55';x.lineWidth=2;
+  for(const[hx,hz,hr]of[[-70,-30,34],[70,-70,30],[40,70,36],[-40,80,28],[100,20,24],[-110,40,26]]){
+    for(let r=hr;r>8;r-=9){x.beginPath();x.ellipse(X(hx),Y(hz),r*k,r*.72*k,.4,0,7);x.stroke()}}
+  // rivers with sandy banks
+  for(const river of RIVERS){for(const[w,col]of[[7,'#ecd9a0'],[4.5,'#2ea8dd']]){x.strokeStyle=col;x.lineWidth=Math.max(1.5,w*k);x.lineJoin='round';x.beginPath();
+    river.forEach(([px,pz],i)=>i?x.lineTo(X(px),Y(pz)):x.moveTo(X(px),Y(pz)));x.stroke()}}
+  // roads connecting POIs: casing + asphalt + dashed centre line
+  for(const[a,b]of MAP_ROADS){const A=POIS[a],B=POIS[b];if(!A||!B)continue;
+    const mx=(A.x+B.x)/2+(B.z-A.z)*.14,mz=(A.z+B.z)/2-(B.x-A.x)*.14;
+    for(const[w,col,dash]of[[7,'#8a7a55',[]],[4.6,'#5b6470',[]],[1.4,'#facc15',[7,7]]]){
+      x.strokeStyle=col;x.lineWidth=Math.max(1,w*k);x.setLineDash(dash);x.beginPath();
+      x.moveTo(X(A.x),Y(A.z));x.quadraticCurveTo(X(mx),Y(mz),X(B.x),Y(B.z));x.stroke()}x.setLineDash([])}
+  // POI urban footprint + deterministic building blocks (map detail)
+  POIS.forEach((P,pi)=>{
+    x.fillStyle='#d8cfb8aa';x.beginPath();x.ellipse(X(P.x),Y(P.z),P.r*.72*k,P.r*.58*k,pi,0,7);x.fill();
+    let seed=pi*997+13;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+    const n=big?16:9;
+    for(let i=0;i<n;i++){const a=rnd()*6.28,d=rnd()*P.r*.52,bx=P.x+Math.cos(a)*d,bz=P.z+Math.sin(a)*d*.8;
+      x.save();x.translate(X(bx),Y(bz));x.rotate(rnd()*3.14);
+      x.fillStyle=['#e7d4ff','#f6d7a8','#bfe3ff','#ffc7d6','#d9f2c2'][i%5];
+      x.strokeStyle='#10182866';x.lineWidth=1;
+      const bw=(4+rnd()*6)*k,bh=(3+rnd()*5)*k;x.fillRect(-bw/2,-bh/2,bw,bh);x.strokeRect(-bw/2,-bh/2,bw,bh);x.restore()}
+  });
+  // trees speckle in forest biome
+  x.fillStyle='#1e5c2e';let ts=42;const trnd=()=>{ts=(ts*1103515245+12345)%2147483648;return ts/2147483648};
+  for(let i=0;i<(big?130:50);i++){const a=trnd()*6.28,d=20+trnd()*185,tx=Math.cos(a)*d,tz=Math.sin(a)*d;
+    if(!onLand(tx,tz,8))continue;x.beginPath();x.arc(X(tx),Y(tz),Math.max(1.6,2.6*k),0,7);x.fill()}
+  x.restore();
+  // grid coordinates like Fortnite (A-H / 1-8) on full map
+  if(big){x.strokeStyle='#ffffff33';x.lineWidth=1;x.fillStyle='#fff';x.font='900 15px system-ui';x.textAlign='center';
+    for(let i=0;i<=8;i++){const gx=-224+i*56;x.beginPath();x.moveTo(X(gx),0);x.lineTo(X(gx),S);x.stroke();
+      x.beginPath();x.moveTo(0,Y(gx));x.lineTo(S,Y(gx));x.stroke();
+      if(i<8){x.strokeStyle='#101828';x.lineWidth=3;x.strokeText('ABCDEFGH'[i],X(gx+28),20);x.fillText('ABCDEFGH'[i],X(gx+28),20);
+        x.strokeText(String(i+1),16,Y(gx+28)+5);x.fillText(String(i+1),16,Y(gx+28)+5);x.strokeStyle='#ffffff33';x.lineWidth=1}}}
+  // bus route dashed
+  x.strokeStyle='#ffffffaa';x.lineWidth=2.5;x.setLineDash([9,8]);x.beginPath();
+  x.moveTo(X(-215),Y(-215));x.lineTo(X(215),Y(215));x.stroke();x.setLineDash([]);
+  // storm: purple shade outside current circle + white next circle
+  x.beginPath();x.rect(0,0,S,S);x.arc(X(0),Y(0),stormR*k,0,7,true);
+  x.fillStyle='#7c3aed66';x.fill('evenodd');
+  x.strokeStyle='#c084fc';x.lineWidth=4;x.beginPath();x.arc(X(0),Y(0),stormR*k,0,7);x.stroke();
+  if(stormTarget<stormR-1){x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(X(0),Y(0),stormTarget*k,0,7);x.stroke()}
+  // chests + supply drops
+  for(const l of loot)if(!l.taken&&l.kind==='chest'){x.fillStyle='#f59e0b';x.strokeStyle='#78350f';x.lineWidth=1.2;
+    const px=X(l.pos.x),py=Y(l.pos.z);x.fillRect(px-4,py-3,8,6);x.strokeRect(px-4,py-3,8,6)}
+  for(const d of supplyDrops)if(!d.opened){const px=X(d.pos.x),py=Y(d.pos.z);
+    x.fillStyle='#38bdf8';x.beginPath();x.arc(px,py,9,0,7);x.fill();x.strokeStyle='#fde047';x.lineWidth=3;x.stroke();
+    x.font='12px system-ui';x.textAlign='center';x.fillText('🎈',px,py+4)}
+  // POI icons + name pills (all on big map, nearby on minimap)
+  x.textAlign='center';
+  POIS.forEach((P,pi2)=>{const px=X(P.x),py=Y(P.z);
+    if(px<-70||px>S+70||py<-40||py>S+40)return;
+    const near=Math.hypot(P.x-player.pos.x,P.z-player.pos.z)<95;
+    x.fillStyle=P.color;x.beginPath();x.arc(px,py,big?10:10,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2.5;x.stroke();
+    x.font=(big?12:13)+'px system-ui';x.fillText(POI_ICON[P.name]||'🐾',px,py+(big?4:5));
+    if(big||near){const label=P.name.toUpperCase();x.font='900 '+(big?10.5:11)+'px system-ui';const ly=py+((big&&pi2%2)?24:-(big?30:30));
+      const w=x.measureText(label).width+12;x.fillStyle='#101828d9';
+      x.beginPath();x.roundRect(px-w/2,ly,w,big?17:18,8);x.fill();
+      x.strokeStyle=P.color;x.lineWidth=1.6;x.stroke();x.fillStyle='#fff';x.fillText(label,px,ly+(big?12.5:13))}});
+  // player arrow with view cone
+  const px=X(player.pos.x),py=Y(player.pos.z),ang=Math.atan2(Math.cos(yaw),Math.sin(yaw));
+  x.fillStyle='#ffffff33';x.beginPath();x.moveTo(px,py);
+  x.arc(px,py,44,ang-.42,ang+.42);x.closePath();x.fill();
+  x.save();x.translate(px,py);x.rotate(ang);
+  x.fillStyle='#fff';x.strokeStyle='#ec4899';x.lineWidth=3;x.beginPath();
+  x.moveTo(13,0);x.lineTo(-9,-8);x.lineTo(-4,0);x.lineTo(-9,8);x.closePath();x.fill();x.stroke();x.restore();
+  // compass + scale + storm timer chip
+  x.fillStyle='#101828d9';x.beginPath();x.roundRect(S/2-52,8,104,26,13);x.fill();
+  x.fillStyle='#fff';x.font='900 14px system-ui';x.textAlign='center';
+  x.fillText('🧭 N · '+(big?'FULL MAP':'MINIMAP'),S/2,26);
+  x.fillStyle='#101828d9';x.beginPath();x.roundRect(8,S-34,150,26,13);x.fill();
+  x.fillStyle='#e9d5ff';x.textAlign='left';
+  x.fillText('⛈️ '+Math.round(stormR)+'m · '+Math.max(0,Math.ceil(stormTimer))+'s',16,S-16);
+  x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(S-58,S-18);x.lineTo(S-58+50*k,S-18);x.stroke();
+  x.fillStyle='#fff';x.textAlign='center';x.font='900 11px system-ui';x.fillText('50m',S-58+25*k,S-24);
 }
 // Full map like Fortnite: M key or tap minimap toggles big island view.
 const toggleMap=()=>$('map').classList.toggle('big');$('map').addEventListener('pointerdown',toggleMap);
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m')toggleMap()});
-if(new URLSearchParams(location.search).get('map')==='1')$('map').classList.add('big');
+const _mq=new URLSearchParams(location.search);if(_mq.get('map')==='1')$('map').classList.add('big');if(_mq.get('demo')==='br'||_mq.get('map')){player.phase='ground';player.pos.set(-58,0,-18);yaw=.8;bus.visible=false;drawMap()}
 requestAnimationFrame(frame);
   const dt=Math.min(.05,(now-last)/1000);last=now;elapsed+=dt;shotCd-=dt;
   if(player.reloading>0){player.reloading-=dt;if(player.reloading<=0){const w=weapon(),take=Math.min(w.mag-w.ammo,w.reserve);w.ammo+=take;w.reserve-=take;updateHUD()}}

@@ -42,6 +42,27 @@ export const PASSES=[
   premium:[R('car','Turbo Body'),R('trail','Aurora Boost Trail'),R('emote','Goal Explosion Paw'),R('wrap','Turbo Wrap'),R('coins','250 PawCoins',{coins:250}),R('car','Golden Wheels'),R('banner','Grand Champion Banner'),R('emote','Aerial Emote'),R('trail','Star Boost Trail'),R('skin','Turbo Paw skin',{skin:'turbo'})]},
 ];
 export const passById=id=>PASSES.find(p=>p.id===id)||PASSES[0];
+// Detailed pass menu like Fortnite (fandom): reward PAGES, each page unlocks by
+// claiming N more rewards OR reaching a level, plus BONUS rewards page after
+// claiming everything, auto-claim toggle, quest + victory reward notes.
+export const PASS_PAGES=[{page:1,tiers:[1,2],claimReq:0,levelReq:1},{page:2,tiers:[3,4],claimReq:3,levelReq:3},{page:3,tiers:[5,6],claimReq:7,levelReq:5},{page:4,tiers:[7,8],claimReq:11,levelReq:7},{page:5,tiers:[9,10],claimReq:15,levelReq:9}];
+export const BONUS_REWARDS={
+ br:[R('style','Aurora Super Style'),R('glider','Champion Balloon Style'),R('emote','Super Howl Emote')],
+ music:[R('style','Neon Super Style'),R('song','Bonus Paw Anthem',{song:'aurora-anthem'}),R('emote','Super DJ Emote')],
+ brick:[R('style','Brick Super Style'),R('build','Golden Castle Blueprint'),R('emote','Super Stack Emote')],
+ snake:[R('style','Serpent Super Style'),R('trail','Super Scale Trail'),R('emote','Super Coil Emote')],
+ puppy:[R('style','Royal Super Style'),R('trail','Super Heart Trail'),R('emote','Super Spin Emote')],
+ rocket:[R('style','Turbo Super Style'),R('car','Super Turbo Wheels'),R('emote','Super Boost Emote')]};
+export const claimedCount=(save,id='br')=>{ensureShop(save);const st=save.passes[passById(id).id];return st.claimedFree.length+st.claimedPremium.length};
+export const pageUnlocked=(save,page,id='br')=>{const pg=PASS_PAGES[page-1];return !!pg&&(claimedCount(save,id)>=pg.claimReq||passTier(save,id)>=pg.levelReq)};
+export const bonusUnlocked=(save,id='br')=>claimedCount(save,id)>=20;
+export function claimBonus(save,n,id='br'){ensureShop(save);const p=passById(id),st=save.passes[p.id];st.claimedBonus=st.claimedBonus||[];
+ const r=(BONUS_REWARDS[p.id]||[])[n-1];if(!r)return{ok:false,why:'bonus'};if(!bonusUnlocked(save,p.id))return{ok:false,why:'claim-all'};
+ if(st.claimedBonus.includes(n))return{ok:false,why:'claimed'};st.claimedBonus.push(n);
+ const cos=p.id+':'+r.name;if(!save.cosmetics.includes(cos))save.cosmetics.push(cos);save.loadout[cosmeticKind(r.name)]=cos;return{ok:true,reward:r}}
+export function setAutoClaim(save,id,on){ensureShop(save);save.passes[passById(id).id].autoClaim=!!on;return save}
+export function autoClaimPass(save,id='br'){ensureShop(save);const p=passById(id),st=save.passes[p.id];if(!st.autoClaim)return 0;let n=0;
+ for(let t=1;t<=10;t++)for(const track of['free','premium'])if(claimTier(save,t,track,p.id).ok)n++;return n}
 export const PASS_TIERS=PASSES[0].free.map((free,i)=>({tier:i+1,free,premium:PASSES[0].premium[i]}));
 export function cosmeticKind(name){const n=name.toLowerCase();
  if(n.includes('trail'))return 'trail'; if(n.includes('emote'))return 'emote';
@@ -59,7 +80,7 @@ export function ensureShop(save){
  save.claimedFree=save.claimedFree||[]; save.claimedPremium=save.claimedPremium||[];
  save.modeXp=save.modeXp||{}; save.cosmetics=save.cosmetics||[]; save.loadout=save.loadout||{};
  save.passes=save.passes||{};
- for(const p of PASSES){save.passes[p.id]=save.passes[p.id]||{premium:false,claimedFree:[],claimedPremium:[]};}
+ for(const p of PASSES){save.passes[p.id]=save.passes[p.id]||{premium:false,claimedFree:[],claimedPremium:[]};save.passes[p.id].claimedBonus=save.passes[p.id].claimedBonus||[];}
  if(save.passPremium)save.passes.br.premium=true; // migrate old single pass
  if(save.claimedFree.length&&!save.passes.br.claimedFree.length)save.passes.br.claimedFree=[...save.claimedFree];
  if(save.claimedPremium.length&&!save.passes.br.claimedPremium.length)save.passes.br.claimedPremium=[...save.claimedPremium];
