@@ -174,3 +174,12 @@ glacier-core-camp, noodle-alley-last-bowl, kawaii-sfx-studio-finale,
 fire-station-night-watch, botanical-glasshouse-round, 406 total, 216 new era,
 190 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm 2026-12-27 21:24: Snake +6 new mechanics (hc-011263 to
+hc-011268, cooperadze, flaxretting, charcoalclamp, thatchspar, limekiln,
+millfurrow), 11,268 total, 241 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 23: submarine-dry-dock,
+clock-tower-mechanism, ski-lift-top-station, bakery-dawn-shift,
+radio-telescope-array, salt-mine-gallery, 406 total, 222 new era,
+184 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
