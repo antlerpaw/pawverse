@@ -7,10 +7,10 @@ body{background:linear-gradient(#38bdf8 0%,#7dd3fc 34%,#bae6fd 52%,#4ade80 53%,#
 header{position:absolute;top:0;left:0;right:0;height:58px;display:flex;align-items:center;gap:4px;padding:0 14px;background:linear-gradient(#0b1226e6,#0b122680 78%,transparent);z-index:5}
 .logo{font-weight:1000;font-style:italic;font-size:24px;letter-spacing:.5px;margin-right:18px;text-shadow:0 3px 0 #7c2d12;white-space:nowrap}
 .logo b{color:#fde047}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}
 nav button{border:0;background:transparent;color:#dbeafe;font:inherit;font-weight:900;font-style:italic;letter-spacing:.4px;padding:19px 13px 15px;cursor:pointer;white-space:nowrap;border-bottom:5px solid transparent}
 nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(transparent,#ffffff22)}
-.sp{flex:1}.coins{background:#0b1226b8;border:2px solid #fff6;border-radius:99px;padding:6px 12px;font-weight:1000;white-space:nowrap}
+.sp{flex:0 0 4px}.coins{flex:0 0 auto;cursor:pointer;background:#0b1226b8;border:2px solid #fff6;border-radius:99px;padding:6px 12px;font-weight:1000;white-space:nowrap}
 .avatar{width:40px;height:40px;border-radius:50%;background:#ec4899;border:3px solid #fff;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
 #news{position:absolute;top:76px;left:16px;width:250px;z-index:4;background:#0b1226a8;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px #0006}
 #news .art{height:92px;background:linear-gradient(135deg,#7c3aed,#ec4899 55%,#f59e0b);display:grid;place-items:center;font-size:46px}
@@ -103,7 +103,7 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 .tier{min-width:76px;text-align:center;background:#1e293bb8;border:2px solid #fff3;border-radius:16px;padding:9px}.tier.got{border-color:#4ade80}.tier.lock{opacity:.55}
 #panel h2{max-width:1100px;margin:4px auto 12px;font-style:italic}
 @media(max-width:760px){
- .logo{font-size:18px;margin-right:4px}nav button{padding:19px 8px 15px;font-size:13px}.coins{font-size:12px;padding:5px 8px}
+ .logo{font-size:16px;margin-right:2px}nav button{padding:19px 6px 15px;font-size:12px}.coins{font-size:12px;padding:5px 8px}
  #news{display:none}#friends{display:none}#homebar{display:none}
  #party{bottom:34%;width:96vw;justify-content:center}.slot{width:21vw}.slot.main{width:27vw}
  #level{bottom:auto;top:70px;left:12px}#lvlring{width:50px;height:50px}#lvlring span{width:39px;height:39px}#level .bar{width:84px}
@@ -245,6 +245,7 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
  #mode{bottom:108px}#party{bottom:52%}#level{bottom:auto}
  #emotebtn{top:178px;bottom:auto}
 }
+@media(max-width:760px){#friendsbtn{font-size:0;padding:7px 9px}#friendsbtn::after{content:'👥';font-size:16px}header{padding:0 8px;gap:2px}}
 </style></head><body class="pv-lobby">
 <div id="scene">
 <svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -261,8 +262,8 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 </svg>
 <header><div class="logo">PAW<b>VERSE</b></div>
 <nav id="tabs">
-<button data-tab="discover" aria-label="Search modes">🔍</button><button data-tab="play" class="on">PLAY</button><button data-tab="discover">DISCOVER</button><button data-tab="library">LIBRARY</button><button data-tab="browse">BROWSE</button><button data-tab="season">SEASON</button><button data-tab="shop">SHOP</button><button data-tab="locker">LOCKER</button><button data-tab="pass">PASSES</button><button data-tab="quests">QUESTS</button><button data-tab="compete">COMPETE</button><button data-tab="career">CAREER</button><button data-tab="create">CREATE</button><button data-tab="account">ACCOUNT</button>
-</nav><div class="sp"></div><span class="coins" id="coins"></span><button id="friendsbtn" onclick="show('friends')" aria-label="Friends">👥</button><div class="avatar" title="cwel puppygirl dog floppy ears collar bone"><svg viewBox="0 0 64 64" width="34" height="34" role="img" aria-label="cwel puppygirl dog floppy ears collar bone tag" style="vertical-align:middle"><path d="M17 14 C5 16 4 40 11 50 C17 56 22 46 21 32 C20 23 19 17 17 14Z" fill="#7c4a21"/><path d="M47 14 C59 16 60 40 53 50 C47 56 42 46 43 32 C44 23 45 17 47 14Z" fill="#7c4a21"/><circle cx="32" cy="31" r="17" fill="#ffd7ec"/><circle cx="25" cy="29" r="2.2" fill="#222"/><circle cx="39" cy="29" r="2.2" fill="#222"/><ellipse cx="32" cy="39" rx="8" ry="6" fill="#fff"/><ellipse cx="32" cy="36.5" rx="3.4" ry="2.4" fill="#222"/><path d="M32 39v3M27 44Q32 48 37 44" stroke="#9f1239" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 49Q32 57 46 49" stroke="#ff2e88" stroke-width="5" fill="none"/><g fill="#ffd97d"><circle cx="26" cy="54" r="3"/><circle cx="26" cy="59" r="3"/><circle cx="38" cy="54" r="3"/><circle cx="38" cy="59" r="3"/><rect x="26" y="54" width="12" height="5" rx="2.5"/></g></svg></div></header>
+<button data-tab="discover" aria-label="Search modes">🔍</button><button data-tab="play" class="on">PLAY</button><button data-tab="discover">DISCOVER</button><button data-tab="library">LIBRARY</button><button data-tab="browse">BROWSE</button><button data-tab="season">SEASON</button><button data-tab="shop">SHOP</button><button data-tab="locker">LOCKER</button><button data-tab="pass">PASSES</button><button data-tab="crew">CREW</button><button data-tab="quests">QUESTS</button><button data-tab="compete">COMPETE</button><button data-tab="career">CAREER</button><button data-tab="create">CREATE</button><button data-tab="account">ACCOUNT</button>
+</nav><div class="sp"></div><span class="coins" id="coins" title="PawCoins - earned only, no real money" onclick="show('shop')"></span><button id="friendsbtn" onclick="show('friends')" aria-label="Friends">👥</button><div class="avatar" id="profilebtn" role="button" tabindex="0" aria-label="Profile" onclick="show('career')" title="cwel puppygirl dog floppy ears collar bone"><svg viewBox="0 0 64 64" width="34" height="34" role="img" aria-label="cwel puppygirl dog floppy ears collar bone tag" style="vertical-align:middle"><path d="M17 14 C5 16 4 40 11 50 C17 56 22 46 21 32 C20 23 19 17 17 14Z" fill="#7c4a21"/><path d="M47 14 C59 16 60 40 53 50 C47 56 42 46 43 32 C44 23 45 17 47 14Z" fill="#7c4a21"/><circle cx="32" cy="31" r="17" fill="#ffd7ec"/><circle cx="25" cy="29" r="2.2" fill="#222"/><circle cx="39" cy="29" r="2.2" fill="#222"/><ellipse cx="32" cy="39" rx="8" ry="6" fill="#fff"/><ellipse cx="32" cy="36.5" rx="3.4" ry="2.4" fill="#222"/><path d="M32 39v3M27 44Q32 48 37 44" stroke="#9f1239" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 49Q32 57 46 49" stroke="#ff2e88" stroke-width="5" fill="none"/><g fill="#ffd97d"><circle cx="26" cy="54" r="3"/><circle cx="26" cy="59" r="3"/><circle cx="38" cy="54" r="3"/><circle cx="38" cy="59" r="3"/><rect x="26" y="54" width="12" height="5" rx="2.5"/></g></svg></div></header>
 
 <aside id="news"><div class="art">🐾</div><div><b>SEASON PAW</b><p>Snake 11,220 modes. New lobby, shop and pass live.</p></div></aside>
 
@@ -551,6 +552,8 @@ const PANELS={
   <div class="season-hero"><span class="rarity">${p.icon} ${p.name.toUpperCase()} · TIER ${cur}/10</span><h3>${p.name}</h3><p>XP: ${p.xpSource} · ${into}/${PS.TIER_XP} XP to next tier</p><div class="divbar"><i style="width:${into/PS.TIER_XP*100}%"></i></div>
   <button class="disc-play" onclick="claimAllPass()">CLAIM ALL</button> ${st.premium?'<b>PREMIUM ACTIVE ✓</b>':`<button class="disc-play" ${S.coins<PS.PASS_PRICE?'disabled':''} onclick="buyPass()">UNLOCK PREMIUM - ${PS.PASS_PRICE} 🪙</button>`}</div>
   ${p.free.map((fr,i)=>`<div class="tier-row"><b>TIER ${i+1}</b>${rw(fr,i+1,'free')}${rw(p.premium[i],i+1,'premium')}</div>`).join('')}`},
+ crew:()=>{const month=new Date().toISOString().slice(0,7);const claimed=(S.crew||{}).month===month;
+  return `<h2>PAW CREW</h2><div class="season-hero"><span class="rarity">CREW · FREE · NO REAL MONEY</span><h3>PAW CREW<br>${month}</h3><p>Monthly crew pack, earned in game: 500 PawCoins, crew banner and trail. Cosmetic only, no subscription, no real dollars - Jan said no.</p><button class="disc-play" ${claimed?'disabled':''} onclick="claimCrew()">${claimed?'CLAIMED ✓ THIS MONTH':'CLAIM CREW PACK'}</button></div><div class="grid" style="margin-top:14px">${[['🪙','500 PawCoins','Spend in SHOP and PASSES'],['🚩','Crew Banner','Equip in LOCKER, shows in every game'],['✨','Crew Trail','Equip in LOCKER, follows your skin'],['🎟️','All Passes','Crew members grind BR, Music, Brick, Snake, Puppy, Rocket passes']].map(x=>`<div class="card"><div class="art">${x[0]}</div><h3>${x[1]}</h3><p class="small">${x[2]}</p></div>`).join('')}</div>`},
  quests:()=>{const st=S.stats||{};const qs=[['harvest','Harvest 100 mats',Math.min(100,st.harvest||0),100,50],['weak','Weak point x10',Math.min(10,st.weak||0),10,50],['top5','Top 5 in BR',st.top5?1:0,1,100],['build','Build 20 pieces',Math.min(20,st.build||0),20,50],['snake','Play Snake modes',Math.min(5,st.snake||0),5,50],['music','Clear a Music song',st.music?1:0,1,50]];
   return '<h2>QUESTS</h2><p class="small">📌 Tracked (max 3 pinned to HUD): '+((S.tracked||[]).join(', ')||'none - pin a quest')+'</p><p class="small" style="max-width:1100px;margin:auto">DAILY resets each day · WEEKLY and SEASON quests feed pass XP in every mode.</p><h3 class="shop-sec" style="max-width:1100px;margin:10px auto">📅 DAILY / WEEKLY / SEASON</h3><div class="grid">'+qs.map(q=>{const done=q[2]>=q[3],got=(S.questClaimed||[]).includes(q[0]);return `<div class="card quest"><h3>${q[1]}</h3><div class="bar"><i style="width:${q[2]/q[3]*100}%"></i></div><p class="small">${q[2]} / ${q[3]} · +${q[4]} XP</p><button onclick="pinQuest('${q[0]}')">${(S.tracked||[]).includes(q[0])?'📌 PINNED':'PIN'}</button> <button ${done&&!got?'':'disabled'} onclick="claimQuest('${q[0]}',${q[4]})">${got?'CLAIMED ✓':done?'CLAIM':'IN PROGRESS'}</button></div>`}).join('')+'</div>'},
  compete:()=>{const rows=[[SOC.self,S.xp||0],...SOC.friends.map(id=>[id,(PawSocial.person(SOC,id).level||1)*200])].sort((a,b)=>b[1]-a[1]);
@@ -591,6 +594,7 @@ window.randomLoadout=()=>{const cos=S.cosmetics||[];if(window.PawLocker&&cos.len
 window.preset=n=>{S.presets=S.presets||{};if(S.presets[n]){S.loadout={...S.presets[n]};S.equipped=S.presets[n].__skin||S.equipped}else{S.presets[n]={...(S.loadout||{}),__skin:S.equipped}}save();render();show('locker')};
 window.joinEvent=i=>{S.events=S.events||[];if(!S.events.includes(i))S.events.push(i);save();show('compete')};
 window.pinQuest=id=>{S.tracked=S.tracked||[];S.tracked=S.tracked.includes(id)?S.tracked.filter(x=>x!==id):[...S.tracked,id].slice(-3);save();show('quests')};
+window.claimCrew=()=>{const month=new Date().toISOString().slice(0,7);if((S.crew||{}).month===month)return;S.crew={month};S.coins+=500;S.cosmetics=[...new Set([...(S.cosmetics||[]),'crew-banner','crew-trail'])];save();render();show('crew')};
 window.claimQuest=(id,xp)=>{S.questClaimed=S.questClaimed||[];if(!S.questClaimed.includes(id)){S.questClaimed.push(id);S.xp=(S.xp||0)+xp;S.coins+=Math.floor(xp/2)}render();show('quests')};
 
 window.doAuth=async(e,kind)=>{e.preventDefault();const n=document.getElementById(kind==='register'?'accname':'accname2').value;
