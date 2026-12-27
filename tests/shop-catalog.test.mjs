@@ -66,3 +66,14 @@ test('cosmetic only: earned coins, no real money, no copied assets', () => {
   assert.ok(all.includes('no lootboxes') || all.includes('Bez lootboxów'));
   assert.ok(all.includes('earned') || all.includes('zdobywa się graniem'));
 });
+
+test('locker: 11 slots, equip owned only, outfit starter fallback, honest empty', () => {
+  for (const fn of ['shop_locker_slot_count','shop_locker_slot_of','shop_equip_result','shop_equipped_outfit','shop_locker_say_slot'])
+    assert.ok(paw.includes('fn '+fn), fn);
+  assert.ok(paw.includes('return 11;'), '11 locker slots like locker.js');
+  for (const slot of ['outfit','pickaxe','glider','emote','wrap','trail','banner','car','build','song','style'])
+    assert.ok(page.includes('"'+slot+'"'), 'preview slot '+slot);
+  assert.ok(page.includes('Szafka (locker)'));
+  assert.ok(page.includes('wkrótce, graj dalej'), 'empty slots honest, no fake item');
+  assert.ok(page.includes('Sata Cloud Nap ✓ założony'));
+});
