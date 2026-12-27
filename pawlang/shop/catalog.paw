@@ -1353,6 +1353,21 @@ fn shop_all_say_stamps_remaining(n: int) -> void {
     if (n == 0) { say("no stamps remaining, card full, only celebrates"); }
 }
 
+// Which stamp already sits on the card last: -1 none yet,
+// 0 cloud, 1 sata andagi, 2 little deer, 3 whole slow afternoon.
+// Remembering it only celebrates, it never stamps anything itself.
+fn shop_all_summary_last_stamp_id(mask: int) -> int {
+    return shop_all_summary_stamp_count(mask) - 1;
+}
+
+fn shop_all_say_last_stamp(id: int) -> void {
+    if (id < 0) { say("no stamp yet, card waits slowly"); }
+    if (id == 0) { say("last stamp: cloud, only celebrates"); }
+    if (id == 1) { say("last stamp: sata andagi, only celebrates"); }
+    if (id == 2) { say("last stamp: little deer, only celebrates"); }
+    if (id == 3) { say("last stamp: whole slow afternoon, only celebrates"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
