@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pawverse - Snake 3D Metaverse, one world every game</title><style>
+<link rel="stylesheet" href="ui.css?v=1"><title>Pawverse - Snake 3D Metaverse, one world every game</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(160deg,#1a0b2e,#14532d);color:#fff;min-height:100vh}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:10px}
 h1{margin:0;font-size:clamp(30px,6vw,54px)}.sub{opacity:.92}
@@ -48,7 +48,7 @@ button{border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:poin
 .card{background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.25);border-radius:22px;padding:20px;color:#fff;text-decoration:none;transition:.15s}
 .card:hover{transform:translateY(-4px);border-color:#f9a8d4}.card h2{margin:8px 0}.art{font-size:40px;font-weight:900}
 footer{padding:0 20px 26px;opacity:.9}footer a{color:#fbcfe8}
-#discover{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}#discover .chip{flex:0 0 auto;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px}#discover a.chip{background:#ec4899;color:#fff;text-decoration:none;border-color:#f9a8d4}.districts{padding:22px 18px 2px}.districts h2{margin:0;font-size:clamp(24px,5vw,38px)}.districts p{opacity:.92;max-width:760px}</style></head><body>
+#discover{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}#discover .chip{flex:0 0 auto;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px}#discover a.chip{background:#ec4899;color:#fff;text-decoration:none;border-color:#f9a8d4}.districts{padding:22px 18px 2px}.districts h2{margin:0;font-size:clamp(24px,5vw,38px)}.districts p{opacity:.92;max-width:760px}</style></head><body class="pv-home">
 <header><div><h1><svg viewBox="0 0 64 64" width="54" height="54" role="img" aria-label="cwel puppygirl dog floppy ears collar bone tag" style="vertical-align:middle"><path d="M17 14 C5 16 4 40 11 50 C17 56 22 46 21 32 C20 23 19 17 17 14Z" fill="#7c4a21"/><path d="M47 14 C59 16 60 40 53 50 C47 56 42 46 43 32 C44 23 45 17 47 14Z" fill="#7c4a21"/><circle cx="32" cy="31" r="17" fill="#ffd7ec"/><circle cx="25" cy="29" r="2.2" fill="#222"/><circle cx="39" cy="29" r="2.2" fill="#222"/><ellipse cx="32" cy="39" rx="8" ry="6" fill="#fff"/><ellipse cx="32" cy="36.5" rx="3.4" ry="2.4" fill="#222"/><path d="M32 39v3M27 44Q32 48 37 44" stroke="#9f1239" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 49Q32 57 46 49" stroke="#ff2e88" stroke-width="5" fill="none"/><g fill="#ffd97d"><circle cx="26" cy="54" r="3"/><circle cx="26" cy="59" r="3"/><circle cx="38" cy="54" r="3"/><circle cx="38" cy="59" r="3"/><rect x="26" y="54" width="12" height="5" rx="2.5"/></g></svg> Pawverse</h1><div class="sub" data-en="Snake 3D Metaverse LIVE: cwel, debil, pedał and osaka live here in 3D - watch them, follow them, talk to them." data-pl="Snake 3D Metaverse LIVE: cwel, debil, pedał i osaka żyją tu w 3D - podglądaj ich, śledź kamerą i gadaj z nimi." data-sz="c:PV MD=all">One mega-metaverse to discover. Agents live here, portals lead to districts.</div></div>
 <div><span class="pill" id="xp">XP 0</span> <button onclick="pawverseLang('pl')">PL</button> <button onclick="pawverseLang('en')">EN</button> <button onclick="pawverseLang('sz')">SZ</button></div></header>
 
@@ -91,7 +91,7 @@ footer{padding:0 20px 26px;opacity:.9}footer a{color:#fbcfe8}
 </main>
 <footer>Antler &amp; Paw Labs - original assets, procedural 3D - shared XP/level across every district - <a href="PARITY.md">parity proof</a> - <a href="https://antlerpaw.github.io/pawsnap-hub/cipher.html">SZ cipher</a></footer>
 <script type="module" src="live3d.js?v=7"></script>
-<script type="module" src="shop.js?v=2"></script>
+<script type="module" src="shop.js?v=3"></script>
 <script>
 let s=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');
 document.getElementById('xp').textContent='XP '+(s.xp||0)+' · LV '+(1+Math.floor((s.xp||0)/200));
