@@ -69,14 +69,15 @@ test('black engine replies with a legal move',()=>{
 
 test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.deepEqual([...new Set(Object.values(HYBRID_KINDS))].sort(),
-    ['audio','beam','bomb','breakout','bullet','canallock','chess','comet',
-     'constellation','crevasse','current','deck','dice','escapement','falling',
-     'floe','impossible','irrigation','joker','kite','magnet','mathkey','maze',
-     'mines','oven','perspective','pinball','pocket','pollinate','pong',
-     'portalboss','possess','pressure','shadow','slingshot','sluice','smoker',
-     'sokoban','sonar','sorting','spotlight','stretch','switchyard','taiko',
-     'timeloop','tower','vent','vine']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,94);
+    ['audio','ballast','beam','bomb','breakout','bullet','calving','canallock',
+     'chess','comet','constellation','crevasse','current','deck','dice','domeslit',
+     'escapement','falling','fireflyjar','floe','geargap','impossible','irrigation',
+     'joker','kilncones','kite','ladderheights','magnet','marionette','marketscale',
+     'mathkey','maze','mines','mistvents','oven','perspective','pinball','pocket',
+     'pollinate','pong','portalboss','possess','pressure','seeddrill','shadow',
+     'slingshot','sluice','smoker','sokoban','sonar','sorting','spotlight','stretch',
+     'switchyard','taiko','timeloop','tower','vent','vine','windmill']);
+  assert.equal(Object.keys(HYBRID_KINDS).length,106);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -98,6 +99,11 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011118-snake-pressure-valves'),'pressure');
   assert.equal(kindOf('hc-011121-snake-canal-lock-level'),'canallock');
   assert.equal(kindOf('hc-011124-snake-comet-stardust'),'comet');
+  // hourly batch 2026-12-27 night: twelve more new families, no variants
+  assert.equal(kindOf('hc-011125-snake-windmill-sail-shadow'),'windmill');
+  assert.equal(kindOf('hc-011129-snake-market-scale-exact'),'marketscale');
+  assert.equal(kindOf('hc-011132-snake-glacier-calving-crystal'),'calving');
+  assert.equal(kindOf('hc-011136-snake-balloon-ballast-band'),'ballast');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{

@@ -15,9 +15,9 @@ const core={classic:['🌿 Classic','Classic Snake 3D: eat apples, grow, do not 
 const extra={...WEATHER_MODES,...ARENA_MODES,...CHAOS_MODES,...SWARM_MODES,...BATCH_B_MODES,...BATCH_A_MODES,...BATCH_C_MODES,...BATCH_E_MODES,...BATCH_D_MODES,...HANDCRAFTED_MODES};
 function params(c){let p=[];if(c.tick)p.push(`tick ${c.tick} ms`);if(c.obstacles)p.push(`${c.obstacles} obstacles`);if(c.wrap)p.push('walls wrap (portals)');if(c.fog)p.push('fog');if(c.mirror)p.push('reversed controls');if(c.ghost)p.push('ghost (passes through tail)');if(c.appleValue&&c.appleValue!==1)p.push(`apple +${c.appleValue}`);if(c.growth)p.push(`growth +${c.growth}`);if(c.shrink)p.push('shrinking arena');if(c.deer)p.push('deer opponent');if(c.golden)p.push('golden bones');if(c.shield)p.push('shield');if(c.intern)p.push('intern turns');if(c.hazard)p.push(`hazard: ${c.hazard}`);if(c.timer)p.push(`time ${c.timer} s`);if(c.target)p.push(`goal ${c.target}`);if(c.ai)p.push(`${c.ai} AI rivals`);return p.length?p.join(', '):'standard rules';}
 let rows=[];let n=0;
-for(const[id,[label,desc]]of Object.entries(core)){n++;rows.push(`| ${n} | [${label}](https://antlerpaw.github.io/snake-3d/?mode=${id}) | \`${id}\` | ${desc} |`)}
-for(const[id,c]of Object.entries(extra)){n++;rows.push(`| ${n} | [${c.label}](https://antlerpaw.github.io/snake-3d/?mode=${id}) | \`${id}\` | ${c.desc} _(${params(c)}; ${rulesSummary(id,c)})_ |`)}
-for(const d of [...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM]){n++;rows.push(`| ${n} | [🦌 ${d.name}](https://antlerpaw.github.io/snake-3d/?mode=${d.id}) | \`${d.id}\` | ${d.desc} _(debil round/swarm${d.tickMod?`, tick modifier ${d.tickMod}, intensity ${d.intensity}`:''})_ |`)}
+for(const[id,[label,desc]]of Object.entries(core)){n++;rows.push(`| ${n} | [${label}](https://antlerpaw.github.io/pawverse/snake/?mode=${id}) | \`${id}\` | ${desc} |`)}
+for(const[id,c]of Object.entries(extra)){n++;rows.push(`| ${n} | [${c.label}](https://antlerpaw.github.io/pawverse/snake/?mode=${id}) | \`${id}\` | ${c.desc} _(${params(c)}; ${rulesSummary(id,c)})_ |`)}
+for(const d of [...MODES_ROUND_FOUR,...MODES_ROUND_FIVE,...MODES_SWARM]){n++;rows.push(`| ${n} | [🦌 ${d.name}](https://antlerpaw.github.io/pawverse/snake/?mode=${d.id}) | \`${d.id}\` | ${d.desc} _(debil round/swarm${d.tickMod?`, tick modifier ${d.tickMod}, intensity ${d.intensity}`:''})_ |`)}
 const section=`
 ## 📖 Mode catalog (${n} handcrafted - all explained)
 
