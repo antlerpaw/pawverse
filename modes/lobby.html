@@ -38,7 +38,7 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 #mode .panel{background:linear-gradient(160deg,#0b1226d9,#1e1b4bd9);border-radius:16px;padding:14px 16px;box-shadow:0 14px 36px #0008}
 #mode h2{margin:0;font-size:27px;font-style:italic;letter-spacing:.4px}
 #mode .sub{opacity:.88;font-size:13px;margin:3px 0 10px}
-.chips{display:flex;gap:7px;flex-wrap:wrap}.chips button{border:2px solid #fff5;background:#ffffff18;color:#fff;border-radius:9px;padding:7px 11px;font-weight:900;cursor:pointer}
+.chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.chips .grp{width:100%;font-size:10px;font-weight:1000;letter-spacing:1.5px;opacity:.65;margin-top:4px}.chips button:disabled{opacity:.35;cursor:not-allowed}#ready:disabled{filter:grayscale(.7);opacity:.75}.chips button{border:2px solid #fff5;background:#ffffff18;color:#fff;border-radius:9px;padding:7px 11px;font-weight:900;cursor:pointer}
 .chips button.on{background:#fff;color:#111827}
 #change{margin-top:10px;border:0;background:transparent;color:#fde047;font-weight:1000;cursor:pointer;padding:4px 0}
 #ready{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;background:linear-gradient(#fde047,#facc15);color:#422006;font-size:30px;font-weight:1000;font-style:italic;letter-spacing:1px;padding:15px;cursor:pointer;transform:skewX(-6deg);box-shadow:0 8px 0 #a16207,0 18px 34px #0007}
@@ -68,9 +68,9 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
  #news{display:none}#friends{display:none}#homebar{display:none}
  #party{bottom:34%;width:96vw;justify-content:center}.slot{width:21vw}.slot.main{width:27vw}
  #level{bottom:auto;top:70px;left:12px}#lvlring{width:50px;height:50px}#lvlring span{width:39px;height:39px}#level .bar{width:84px}
- #mode{right:12px;left:12px;bottom:14px;width:auto}#mode h2{font-size:22px}#ready{font-size:25px;padding:13px}
+ #mode{right:12px;left:12px;bottom:14px;width:auto}#mode h2{font-size:20px}#mode .panel{padding:10px 12px}#mode .sub{margin:2px 0 6px}.chips{gap:5px}.chips .grp{width:auto;margin-top:0;font-size:9px}.chips button{padding:6px 10px;font-size:13px}#change{margin-top:6px}#ready{font-size:25px;padding:13px}#party{bottom:40%}
 }
-</style></head><body>
+</style></head><body class="pv-lobby">
 <div id="scene">
 <svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
@@ -98,7 +98,7 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 <div id="level"><div id="lvlring"><span id="lvl">1</span></div><div><b id="lvltext"></b><div class="bar"><i id="xpfill"></i></div><span class="small" id="xptext"></span></div></div>
 
 <nav id="homebar" aria-label="modes">
-<a class="on" href="battle-royale.html" title="Battle Royale Paw">🏝️</a><a href="../snake/" title="Snake 3D">🐍</a><a href="../puppy/" title="Puppygirl">🐶</a><a href="rocket-paw.html" title="Rocket Paw">🚗</a><a href="hybrid.html" title="Hybrid">🧬</a><a href="../pawlang/" title="PawLang">⌨️</a>
+<a data-mode="br" href="lobby.html?mode=br" title="Battle Royale Paw lobby">🏝️</a><a data-mode="snake" href="lobby.html?mode=snake" title="Snake 3D lobby">🐍</a><a data-mode="puppy" href="lobby.html?mode=puppy" title="Puppygirl lobby">🐶</a><a data-mode="rocket" href="lobby.html?mode=rocket" title="Rocket Paw lobby">🚗</a><a data-mode="hybrid" href="lobby.html?mode=hybrid" title="Hybrid lobby">🧬</a><a href="../pawlang/" title="PawLang">⌨️</a>
 </nav>
 
 <section id="mode"><div class="panel">
@@ -114,8 +114,51 @@ const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins
 const save=()=>localStorage.setItem('pawverse',JSON.stringify(S));
 const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0,'RARE OUTFIT','#7c2d12'],['mint','Mint Puppy','🐕','#34d399',200,'RARE OUTFIT','#064e3b'],['gold','Gold Deer','🦌','#f59e0b',500,'LEGENDARY OUTFIT','#78350f'],['void','Void Osaka','☁️','#7c3aed',800,'EPIC OUTFIT','#e0f2fe'],['bone','Bone Pickaxe','🦴','#e7e5e4',150,'RARE PICKAXE','#a8a29e'],['antler','Antler Glider','🪽','#38bdf8',350,'EPIC GLIDER','#92400e'],['kintsugi','Kintsugi Wrap','🏺','#d97706',400,'LEGENDARY WRAP','#181020'],['aura','Aura Emote','✨','#a855f7',250,'EPIC EMOTE','#f0abfc']];
 const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7+a[0].length*13)%9)-((day*7+b[0].length*13)%9)).slice(0,6);
-const MODES=[['BATTLE ROYALE PAW','Build - Solo - Fill','battle-royale.html'],['ZERO BUILD PAW','No building - overshield','battle-royale.html?zero=1'],['SNAKE 3D','11,220 handcrafted modes','../snake/'],['PUPPYGIRL VS JELENIE','406 modes','../puppy/'],['ROCKET PAW','Car soccer 3D','rocket-paw.html'],['HYBRID PAW','Snake x puppygirl 3D','hybrid.html']];
-let modeIx=0;
+// Lobby per mode. Option groups are EXCLUSIVE (radio): picking one unpicks
+// its group. Fill is a lone toggle, only meaningful with a party.
+const MODES={
+ br:{name:'BATTLE ROYALE PAW',icon:'🏝️',desc:'Drop, harvest wood/brick/metal, build, last paw standing.',url:o=>'battle-royale.html?build='+(o.build==='Zero Build'?0:1)+'&party='+o.party.toLowerCase()+'&fill='+(o.fill?1:0),
+  groups:[['build','BUILD',['Build','Zero Build']],['party','PARTY',['Solo','Squad']]],fill:true},
+ snake:{name:'SNAKE 3D',icon:'🐍',desc:'11,220 handcrafted modes to discover.',url:o=>'../snake/?party='+o.party.toLowerCase()+'&speed='+o.speed.toLowerCase(),
+  groups:[['speed','SPEED',['Normal','Fast']],['party','PARTY',['Solo','Squad']]],fill:true},
+ puppy:{name:'PUPPYGIRL VS JELENIE',icon:'🐶',desc:'406 modes, bones and deer.',url:o=>'../puppy/?party='+o.party.toLowerCase()+'&diff='+o.diff.toLowerCase(),
+  groups:[['diff','DIFFICULTY',['Normal','Hard']],['party','PARTY',['Solo','Squad']]],fill:true},
+ hybrid:{name:'HYBRID PAW',icon:'🧬',desc:'Snake x puppygirl 3D.',url:o=>'hybrid.html?party='+o.party.toLowerCase()+'&speed='+o.speed.toLowerCase(),
+  groups:[['speed','SPEED',['Normal','Fast']],['party','PARTY',['Solo','Squad']]],fill:true},
+ rocket:{name:'ROCKET PAW',icon:'🚗',desc:'Car soccer 3D, boost and flip.',url:o=>'rocket-paw.html?team='+encodeURIComponent(o.team)+'&fill='+(o.fill?1:0),
+  groups:[['team','TEAM SIZE',['1v1','2v2','3v3']]],fill:true},
+ music:{name:'PAW RHYTHM',icon:'🎵',desc:'Music district: Standard, Taiko, Catch, Mania.',url:o=>'https://antlerpaw.github.io/paw-rhythm/?mode='+o.style.toLowerCase()+'&party='+o.party.toLowerCase(),
+  groups:[['style','STYLE',['Standard','Taiko','Catch','Mania']],['party','PARTY',['Solo','Squad']]],fill:true},
+ brick:{name:'PAWCRAFT / BRICK',icon:'🧱',desc:'Brick district: build, mine, survive.',url:o=>'https://antlerpaw.github.io/pawcraft/?mode='+o.style.toLowerCase()+'&party='+o.party.toLowerCase(),
+  groups:[['style','STYLE',['Survival','Creative']],['party','PARTY',['Solo','Squad']]],fill:true},
+ wot:{name:'PAW TANKS',icon:'🛡️',desc:'Tank district voted by DAO, in the workshop. Lobby open, battle soon.',url:null,soon:true,
+  groups:[['style','BATTLE',['Standard','Frontline']],['party','PARTY',['Solo','Platoon']]],fill:true},
+};
+S.lobby=S.lobby||{};let modeId=new URLSearchParams(location.search).get('mode');
+if(!MODES[modeId])modeId=S.lobby.mode in MODES?S.lobby.mode:'br';
+function opts(id){const m=MODES[id];S.lobby[id]=S.lobby[id]||{};const o=S.lobby[id];
+ for(const [g,,vals] of m.groups)if(!vals.includes(o[g]))o[g]=vals[0];
+ if(o.fill===undefined)o.fill=true;return o}
+function partyOf(o){return o.party||o.team||'Solo'}
+function renderMode(){const m=MODES[modeId],o=opts(modeId);S.lobby.mode=modeId;
+ modename.textContent=m.icon+' '+m.name;
+ const fillOn=m.fill&&o.fill&&partyOf(o)!=='Solo'&&partyOf(o)!=='1v1';
+ modesub.textContent=[...m.groups.map(([g])=>o[g]),...(m.fill?[fillOn?'Fill':'No Fill']:[])].join(' - ');
+ const chips=document.getElementById('chips');chips.innerHTML='';
+ for(const [g,label,vals] of m.groups){const s=document.createElement('span');s.className='grp';s.textContent=label;chips.append(s);
+  for(const v of vals){const b=document.createElement('button');b.textContent=v;b.dataset.group=g;b.dataset.value=v;
+   b.className=o[g]===v?'on':'';b.setAttribute('aria-pressed',o[g]===v);
+   b.onclick=()=>{o[g]=v;renderMode()};chips.append(b)}}
+ if(m.fill){const s=document.createElement('span');s.className='grp';s.textContent='MATCHMAKING';chips.append(s);
+  const b=document.createElement('button');b.textContent='Fill';b.id='fillbtn';
+  const solo=partyOf(o)==='Solo'||partyOf(o)==='1v1';
+  b.className=fillOn?'on':'';b.disabled=solo;b.title=solo?'Fill needs Squad / team play':'Fill empty party slots';
+  b.setAttribute('aria-pressed',fillOn);b.onclick=()=>{o.fill=!o.fill;renderMode()};chips.append(b)}
+ const ready=document.getElementById('ready');
+ ready.disabled=!!m.soon;ready.textContent=m.soon?'SOON 🛡️':'READY!';
+ document.querySelectorAll('#homebar a').forEach(a=>a.classList.toggle('on',a.dataset.mode===modeId));
+ const news=document.querySelector('#news p');if(news)news.textContent=m.desc;
+ party();save()}
 function char(kind,main){
  const skin=(ITEMS.find(i=>i[0]===S.equipped)||ITEMS[0])[3];
  const body=main?skin:{deer:'#b45309',novel:'#334155',cloud:'#a78bfa',puppy:'#ec4899'}[kind];
@@ -134,7 +177,9 @@ function char(kind,main){
  ${main?'<path d="M66 122 Q100 138 134 122" stroke="#ff2e88" stroke-width="10" fill="none"/><g fill="#ffd97d"><circle cx="88" cy="134" r="6"/><circle cx="88" cy="144" r="6"/><circle cx="112" cy="134" r="6"/><circle cx="112" cy="144" r="6"/><rect x="88" y="134" width="24" height="10" rx="5"/></g><path d="M52 34 Q100 2 148 34 L140 52 Q100 30 60 52Z" fill="#fde047"/>':''}</svg>`;
 }
 function party(){
- const rows=[['debil','deer','Not Ready',''],['cwel','puppy','Ready','main'],['pedał','novel','Not Ready',''],['osaka','cloud','In Lobby','']];
+ const solo=partyOf(opts(modeId))==='Solo'||partyOf(opts(modeId))==='1v1';
+ const st=solo?'In Lobby':'Not Ready';
+ const rows=[['debil','deer',st,''],['cwel','puppy','Ready','main'],['pedał','novel',st,''],['osaka','cloud','In Lobby','']];
  document.getElementById('party').innerHTML=rows.map(r=>`<div class="slot ${r[3]}"><div class="name">${r[0]}</div><div class="status">${r[2]}</div>${char(r[1],r[3]==='main')}<div class="pad"></div></div>`).join('');
  document.getElementById('friends').innerHTML=['🦌','📖','☁️','🐧','+'].map(e=>`<div class="avatar">${e}<i></i></div>`).join('');
 }
@@ -144,7 +189,7 @@ function render(){const xp=S.xp||0,lv=1+Math.floor(xp/200);
  xptext.textContent=(200-xp%200)+' XP to LVL '+(lv+1);party();save()}
 function cards(list,btn){return '<div class="grid">'+list.map(i=>`<div class="card"><div class="art" style="background:${i[3]}">${i[2]}</div><h3>${i[1]}</h3>${btn(i)}</div>`).join('')+'</div>'}
 const PANELS={
- discover:()=>'<h2>DISCOVER PAWVERSE</h2><p class="small">One mega-metaverse to explore. Plaza is home, portals lead to districts, agents live here.</p><div class="grid">'+[['🐾 Plaza / World','../','Walk, talk, follow agents'],['🐍 Snake District','../snake/','11,220 modes'],['🐶 Puppygirl District','../puppy/','406 modes, bones'],['🏝️ Battle Royale','battle-royale.html','Drop, harvest, build'],['🚀 Rocket Paw','rocket-paw.html','Car soccer 3D'],['🌀 Hybrid','hybrid.html','Snake x puppygirl'],['🛏️ Bedwars','https://antlerpaw.github.io/bedwars/','District portal'],['☁️ Skyblock','https://antlerpaw.github.io/skyblock/','District portal'],['⛏️ PawCraft','https://antlerpaw.github.io/pawcraft/','District portal'],['🎵 Paw Rhythm','https://antlerpaw.github.io/paw-rhythm/','Music district']].map(d=>`<a class="card" href="${d[1]}" style="text-decoration:none;color:inherit"><h3>${d[0]}</h3><p>${d[2]}</p><b>ENTER ›</b></a>`).join('')+'</div>',
+ discover:()=>'<h2>DISCOVER PAWVERSE</h2><p class="small">One mega-metaverse to explore. Plaza is home, portals lead to districts, agents live here.</p><div class="grid">'+[['🐾 Plaza / World','../','Walk, talk, follow agents'],['🐍 Snake District','lobby.html?mode=snake','11,220 modes'],['🐶 Puppygirl District','lobby.html?mode=puppy','406 modes, bones'],['🏝️ Battle Royale','lobby.html?mode=br','Drop, harvest, build'],['🚀 Rocket Paw','lobby.html?mode=rocket','Car soccer 3D'],['🌀 Hybrid','lobby.html?mode=hybrid','Snake x puppygirl'],['🛏️ Bedwars','https://antlerpaw.github.io/bedwars/','District portal'],['☁️ Skyblock','https://antlerpaw.github.io/skyblock/','District portal'],['⛏️ PawCraft','lobby.html?mode=brick','District portal'],['🎵 Paw Rhythm','lobby.html?mode=music','Music district'],['🛡️ Paw Tanks','lobby.html?mode=wot','Tank district, soon']].map(d=>`<a class="card" href="${d[1]}" style="text-decoration:none;color:inherit"><h3>${d[0]}</h3><p>${d[2]}</p><b>ENTER ›</b></a>`).join('')+'</div>',
  shop:()=>{const sel=ITEMS.find(i=>i[0]===S.selectedShop)||shop[0];const left=Math.max(0,86400-Math.floor(Date.now()/1000)%86400);const timer=String(Math.floor(left/3600)).padStart(2,'0')+':'+String(Math.floor(left%3600/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
   const card=(i,big)=>`<button class="skin3d-card ${sel[0]===i[0]?'sel':''}" onclick="selectSkin('${i[0]}')" style="background:linear-gradient(160deg,${i[3]},#0b1226 135%)"><div class="art">${i[2]}</div><span class="rarity">${i[5]}</span><h3>${i[1]}</h3><div class="price">🪙 ${i[4]} PawCoins ${S.owned.includes(i[0])?'· OWNED':''}</div></button>`;
   return `<h2>ITEM SHOP <span class="small">new items in <span class="timer">${timer}</span> - day ${day}</span></h2>
@@ -168,10 +213,13 @@ function show(tab){document.querySelectorAll('#tabs button').forEach(b=>b.classL
  if(tab==='play'){panel.hidden=true;return}
  panel.hidden=false;document.getElementById('panelbody').innerHTML=PANELS[tab]()}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
-document.getElementById('change').onclick=()=>{modeIx=(modeIx+1)%MODES.length;modename.textContent=MODES[modeIx][0];modesub.textContent=MODES[modeIx][1]};
-document.getElementById('ready').onclick=()=>location.href=MODES[modeIx][2];
-document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
-const q=new URLSearchParams(location.search).get('tab');render();if(q&&PANELS[q])show(q);
+document.getElementById('change').onclick=()=>{
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==='play'));
+ const panel=document.getElementById('panel');panel.hidden=false;
+ document.getElementById('panelbody').innerHTML='<h2>CHANGE MODE - pick a lobby</h2><div class="grid">'+
+  Object.entries(MODES).map(([id,m])=>`<a class="card" href="lobby.html?mode=${id}" style="text-decoration:none;color:inherit;${id===modeId?'border-color:#fde047':''}"><div class="art" style="background:#312e81">${m.icon}</div><h3>${m.name}</h3><p class="small">${m.desc}</p><b>${id===modeId?'CURRENT LOBBY ✓':'ENTER LOBBY ›'}</b></a>`).join('')+'</div>'};
+document.getElementById('ready').onclick=()=>{const m=MODES[modeId];if(m.url)location.href=m.url(opts(modeId))};
+const q=new URLSearchParams(location.search).get('tab');render();renderMode();if(q&&PANELS[q])show(q);
 </script><script type="module">
 // Live 3D skin preview (original procedural puppygirl, Three.js vendored).
 import * as THREE from '../snake/vendor/three.module.js';
