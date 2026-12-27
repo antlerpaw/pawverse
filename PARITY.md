@@ -237,3 +237,12 @@ snow-shed-plough-crew, kelp-farm-harvest, automaton-repair-workshop,
 volcano-rim-station, seed-bank-vault, 406 total, 258 new era,
 148 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm batch 30 2026-12-27: Snake +6 new mechanics (hc-011305 to
+hc-011310, etchbite, spawnrun, shearing, quillvoice, pouncecartoon,
+windpump), 11,310 total, 283 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 30: pilot-boat-night-run,
+dining-car-service, coral-reef-nursery, turbine-blade-repair,
+winter-observatory-dome, sourdough-bakery-dawn, 406 total, 264 new era,
+142 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.

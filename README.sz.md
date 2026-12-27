@@ -4,7 +4,7 @@
 
 c!PV https://antlerpaw.github.io/pawverse/
 c:PV 3D world;c/d/p/o LIVE
-c:S3=11304/100000 PJ=406
+c:S3=11310/100000 PJ=406
 c:BR drop/harvest/build/storm
 c:RP car-ball;HY puppy-snake
 c:PL wasm x5;-LLVM;-JS-transpile
