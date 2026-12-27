@@ -1,0 +1,1 @@
+{"name":"pawverse","private":true,"version":"1.0.0","type":"module","description":"Pawverse - Snake 3D + Puppygirl vs Jelenie + Battle Royale + Rocket Paw, one game","scripts":{"test":"node --test 'tests/*.test.mjs' && (cd snake && npm test) && (cd puppy && npm test)"}}

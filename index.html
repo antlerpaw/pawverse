@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pawverse - one game, every mode</title><style>
+body{margin:0;font-family:system-ui;background:linear-gradient(160deg,#2b1055,#7597de);color:#fff;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:clamp(34px,7vw,64px)} .sub{opacity:.9} button{border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:20px}
+.card{background:rgba(0,0,0,.38);border:2px solid rgba(255,255,255,.25);border-radius:24px;padding:22px;color:#fff;text-decoration:none;transition:.15s}
+.card:hover{transform:translateY(-4px) scale(1.01);border-color:#f9a8d4}.card h2{margin:8px 0}.art{font-size:54px}
+.pill{display:inline-block;background:#ec4899;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+footer{padding:0 22px 26px;opacity:.9}</style></head><body>
+<header><div><h1>🐾 Pawverse</h1><div class="sub" data-en="One game. Every mode. Snake, Puppygirl, Battle Royale, Rocket Paw." data-pl="Jedna gra. Wszystkie tryby. Snake, Puppygirl, Battle Royale, Rocket Paw." data-sz="c:PV MD=all">One game. Every mode.</div></div>
+<div><span class="pill" id="xp">XP 0</span> <button onclick="lang('pl')">PL</button> <button onclick="lang('en')">EN</button> <button onclick="lang('sz')">SZ</button></div></header>
+<main class="grid">
+<a class="card" href="snake/"><div class="art">🐍🦌</div><span class="pill">11,100 / 100,000</span><h2>Snake 3D</h2><p data-en="All handcrafted modes, daily, versus, osu, portals, bosses." data-pl="Wszystkie ręczne tryby, daily, versus, osu, portale, bossy." data-sz="c:S3 MD=11100">All modes.</p></a>
+<a class="card" href="puppy/"><div class="art">🐾🦌</div><span class="pill">406 modes</span><h2>Puppygirl vs Jelenie</h2><p data-en="Collect bones, dash through the herd." data-pl="Zbieraj kości, dashuj przez stado." data-sz="c:PJ MD=406">Collect bones.</p></a>
+<a class="card" href="modes/hybrid.html"><div class="art">🐶🐍</div><span class="pill">NEW</span><h2>Hybrid</h2><p data-en="Puppygirl snake: eat bones, grow, dodge deer." data-pl="Puppygirl-wąż: jedz kości, rośnij, unikaj jeleni." data-sz="c:HY MD=NW">Puppygirl snake.</p></a>
+<a class="card" href="modes/battle-royale.html"><div class="art">🏝️🐾</div><span class="pill">NEW</span><h2>Battle Royale Paw</h2><p data-en="20 fighters, loot, shrinking zone, build walls, last paw standing." data-pl="20 zawodników, loot, kurcząca się strefa, buduj ściany, ostatnia łapa wygrywa." data-sz="c:BR MD=NW">Last paw standing.</p></a>
+<a class="card" href="modes/rocket-paw.html"><div class="art">🚗⚽</div><span class="pill">NEW</span><h2>Rocket Paw</h2><p data-en="Car soccer vs deer AI, boost, first to 5." data-pl="Samochodowa piłka przeciw jeleniowi AI, boost, pierwszy do 5." data-sz="c:RP MD=NW">Car soccer.</p></a>
+</main><footer>Antler &amp; Paw Labs · original assets, hand-drawn canvas · <a style="color:#fbcfe8" href="PARITY.md">parity proof</a></footer>
+<script>
+let s=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');document.getElementById('xp').textContent='XP '+s.xp+' · LV '+(1+Math.floor(s.xp/200));
+function lang(l){localStorage.setItem('pawverse-lang',l);document.querySelectorAll('[data-'+l+']').forEach(e=>e.textContent=e.dataset[l])}
+lang(new URLSearchParams(location.search).get('lang')||localStorage.getItem('pawverse-lang')||'en');
+</script></body></html>
