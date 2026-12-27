@@ -169,6 +169,56 @@ fn shop_rarity_color(rarity: int) -> int {
     return 16777215;
 }
 
+// Locker loadout (Osaka, after main got shared locker.js slots):
+// slot: 0 outfit, 1 pickaxe, 2 glider, 3 emote, 4 wrap, 5 trail,
+//       6 banner, 7 car, 8 build, 9 song, 10 style.
+// Catalog kinds map 1:1 onto slots 0..5; slots 6..10 have no catalog
+// item yet and must show an honest empty "wkrotce / graj dalej" state,
+// never a fake equipped item. Equip rule: owned only, one per slot,
+// outfit always falls back to starter 0 so the model is never naked.
+fn shop_locker_slot_count() -> int { return 11; }
+
+fn shop_locker_slot_of(i: int) -> int {
+    if (i < 0 || i >= 12) { return -1; }
+    return shop_skin_kind(i);
+}
+
+fn shop_locker_slot_has_item(slot: int) -> int {
+    if (slot >= 0 && slot <= 5) { return 1; }
+    return 0;
+}
+
+// 0 can equip, 1 not owned yet, 2 no such skin, 3 empty slot (no item)
+fn shop_equip_result(mask: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 2; }
+    if (shop_locker_slot_has_item(shop_locker_slot_of(i)) == 0) { return 3; }
+    if (shop_owned(mask, i) == 0) { return 1; }
+    return 0;
+}
+
+// Equipped outfit for a mask + chosen index: chosen if owned outfit,
+// else starter 0. Slow-cute default, never an unowned skin on model.
+fn shop_equipped_outfit(mask: int, chosen: int) -> int {
+    if (chosen < 0 || chosen >= 12) { return 0; }
+    if (shop_skin_kind(chosen) != 0) { return 0; }
+    if (shop_owned(mask, chosen) == 0) { return 0; }
+    return chosen;
+}
+
+fn shop_locker_say_slot(slot: int) -> void {
+    if (slot == 0) { say("outfit"); }
+    if (slot == 1) { say("pickaxe"); }
+    if (slot == 2) { say("glider"); }
+    if (slot == 3) { say("emote"); }
+    if (slot == 4) { say("wrap"); }
+    if (slot == 5) { say("trail"); }
+    if (slot == 6) { say("banner"); }
+    if (slot == 7) { say("car"); }
+    if (slot == 8) { say("build"); }
+    if (slot == 9) { say("song"); }
+    if (slot == 10) { say("style"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
