@@ -68,3 +68,8 @@ Pełnej kopii wiki nie hostujemy (prawa autorskie) - trzymamy notatki + linki.
 - Compete kalendarz/bookmark, Career replaye i filtry sezonów.
 - Shop sekcje zależne od trybu, gift do znajomego.
 - BR: reboot van, pojazdy, 100 graczy online, ranked.
+- Island Details: tap obrazka kafelka (sheet/Discover/Library/Browse) otwiera
+  pełnoekranowe szczegóły jak na screenach Fandomu (Discover v26.30: tap nie
+  wybiera od razu, v28.20: details fullscreen) - duży podgląd, twórca, gracze,
+  poleca %, kod wyspy, tagi, 3 podglądy, opcje trybu, ulubione. Dopiero żółty
+  WYBIERZ (Select) zmienia tryb lobby. Deep link: lobby.html?details=br

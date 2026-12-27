@@ -33,3 +33,13 @@ test('bottom sheet: swipe down reveals image tiles, tap switches mode',()=>{
  for(const id of['br','snake','puppy','rocket','hybrid','music','brick','pawlans','wot'])
   assert.ok(h.includes("'"+id+"'"),id);
 });
+
+test('tap tile image opens Island Details, only WYBIERZ selects (Fortnite Fandom)',()=>{
+ assert.ok(h.includes('id="islanddetails"'));assert.ok(h.includes('SZCZEGÓŁY WYSPY'));
+ assert.ok(h.includes('window.openDetails'));assert.ok(h.includes('window.selectDetails'));
+ assert.ok(h.includes("window.tapSheetMode=id=>openDetails(id)")); // tap != instant switch
+ assert.ok(h.includes('onclick="openDetails(\'${id}\')"')); // Discover tiles too
+ assert.ok(h.includes('WYBIERZ ✓'));assert.ok(h.includes('Kod wyspy'));assert.ok(h.includes('POLECA'));
+ assert.ok(h.includes('PODGLĄD'));assert.ok(h.includes("get('details')")); // deep link ?details=br
+ assert.ok(h.includes('detailsId')); // options target previewed mode
+});

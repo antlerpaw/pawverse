@@ -261,6 +261,48 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
  #mode{bottom:108px}#party{bottom:52%}#level{bottom:auto}
  #emotebtn{top:178px;bottom:auto}
 }
+
+/* Island Details: tap tile image -> fullscreen preview, like Fortnite
+   Discover screenshots on Fandom (v26.30+: tap opens details, NOT select;
+   v28.20: details fullscreen; yellow Select button picks the mode). */
+#islanddetails{position:fixed;inset:0;z-index:20;background:#0b1226f5;backdrop-filter:blur(10px);overflow-y:auto;overscroll-behavior:contain}
+#islanddetails[hidden]{display:none}
+#islanddetails .wrap{max-width:1180px;margin:auto;padding:16px 16px 40px}
+#islanddetails .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#islanddetails .back{border:2px solid #fff5;background:#ffffff1c;color:#fff;border-radius:99px;padding:11px 20px;font:inherit;font-weight:1000;cursor:pointer}
+#islanddetails .crumb{font-weight:1000;letter-spacing:1.4px;font-size:12px;opacity:.8}
+#islanddetails .hero{position:relative;border-radius:28px 28px 28px 8px;overflow:hidden;border:3px solid #fde047;box-shadow:0 24px 60px #000a;aspect-ratio:16/7;background:#111827}
+#islanddetails .hero .art{position:absolute;inset:0;overflow:hidden}
+#islanddetails .hero .art svg{width:100%;height:100%;display:block;animation:previewPan 7s ease-in-out infinite alternate}
+#islanddetails .hero.p2 .art svg{filter:hue-rotate(38deg) saturate(1.25)}
+#islanddetails .hero.p3 .art svg{filter:hue-rotate(-32deg) brightness(1.12)}
+#islanddetails .hero .shade{position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,#0b1226e8)}
+#islanddetails .hero .cap{position:absolute;left:22px;right:22px;bottom:18px;text-shadow:0 3px 14px #000}
+#islanddetails .hero h2{margin:4px 0 2px;font-size:clamp(34px,6.5vw,68px);font-style:italic;line-height:.95}
+#islanddetails .creator{font-weight:900;opacity:.95}
+#islanddetails .stats{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 0}
+#islanddetails .stat{background:#1e293bcc;border:2px solid #fff3;border-radius:16px;padding:10px 16px;font-weight:1000}
+#islanddetails .stat small{display:block;font-size:10px;letter-spacing:1.3px;opacity:.7}
+#islanddetails .cols{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px;align-items:start}
+#islanddetails .box{background:#1e293bcc;border:2px solid #fff3;border-radius:22px;padding:18px}
+#islanddetails .box h3{margin:0 0 8px;font-style:italic}
+#islanddetails .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#islanddetails .tags span{background:#ffffff1c;border:2px solid #fff3;border-radius:99px;padding:6px 13px;font-weight:900;font-size:13px}
+#islanddetails .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+#islanddetails .thumb{border:3px solid #fff3;border-radius:16px;overflow:hidden;padding:0;cursor:pointer;background:#111827;aspect-ratio:16/9;position:relative}
+#islanddetails .thumb svg{width:100%;height:100%;display:block}
+#islanddetails .thumb.on{border-color:#fde047;box-shadow:0 0 0 3px #fde04766}
+#islanddetails .thumb i{position:absolute;left:8px;bottom:6px;font-style:normal;font-weight:1000;font-size:11px;background:#0b1226cc;border-radius:99px;padding:3px 9px;color:#fff}
+#islanddetails .thumb.t2 svg{filter:hue-rotate(38deg) saturate(1.25)}
+#islanddetails .thumb.t3 svg{filter:hue-rotate(-32deg) brightness(1.12)}
+#islanddetails .select{display:block;width:100%;margin-top:16px;border:0;border-radius:16px;background:linear-gradient(#fde047,#facc15);color:#422006;font-size:30px;font-weight:1000;font-style:italic;letter-spacing:1px;padding:16px;cursor:pointer;transform:skewX(-6deg);box-shadow:0 8px 0 #a16207,0 18px 34px #0007}
+#islanddetails .select:active{transform:skewX(-6deg) translateY(5px);box-shadow:0 3px 0 #a16207}
+#islanddetails .select:disabled{filter:grayscale(.7);opacity:.75}
+#islanddetails .actions{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:stretch;margin-top:16px}
+#islanddetails .actions .select{margin-top:0}
+#islanddetails .favbtn{width:100%;margin-top:0;border:2px solid #fff5;background:#ffffff1c;color:#fff;border-radius:99px;padding:12px;font:inherit;font-weight:1000;cursor:pointer}
+@media(max-width:760px){#islanddetails .wrap{padding:12px 12px 34px}#islanddetails .hero{aspect-ratio:16/11}#islanddetails .cols{grid-template-columns:1fr}#islanddetails .select{font-size:25px;padding:14px}}
+
 @media(max-width:760px){#friendsbtn{font-size:0;padding:7px 9px}#friendsbtn::after{content:'👥';font-size:16px}header{padding:0 8px;gap:2px}}
 </style></head><body class="pv-lobby">
 <div id="scene">
@@ -305,8 +347,9 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 <button id="sheettoggle" aria-expanded="false" aria-controls="sheetbody"><span class="grab"></span><b>TRYBY</b><span class="chev">⌃</span><small>SWIPE DOWN / TAP OBRAZEK</small></button>
 <div id="sheetpeek" aria-label="Tryby - obrazki"></div>
 </div>
-<div id="sheetbody"><h2>WYBIERZ TRYB</h2><p>Tapnij obrazek, lobby zmieni tryb. Swipe down na uchwycie zamyka.</p><div class="sheet-grid" id="sheetgrid"></div></div>
+<div id="sheetbody"><h2>WYBIERZ TRYB</h2><p>Tapnij obrazek: otworzą się szczegóły wyspy jak w Fortnite. Dopiero żółty WYBIERZ zmienia tryb. Swipe down na uchwycie zamyka.</p><div class="sheet-grid" id="sheetgrid"></div></div>
 </section>
+<section id="islanddetails" hidden aria-label="Szczegóły wyspy"><div class="wrap" id="detailsbody"></div></section>
 <section id="panel" hidden><div id="panelbody"></div></section>
 </div>
 <script src="accounts.js?v=1"></script><script src="api-client.js?v=1"></script><script src="social.js?v=2"></script><script>
@@ -398,12 +441,50 @@ function renderSheet(){
  const peek=document.getElementById('sheetpeek'),grid=document.getElementById('sheetgrid');
  if(!peek||!grid)return;
  peek.innerHTML=SHEET_IDS.map(id=>`<button class="sheet-mini ${id===modeId?'sel':''}" data-sheet-mode="${id}" onclick="tapSheetMode('${id}')" aria-label="${MODES[id].name}">${tileArt(id)}<span>${MODES[id].icon} ${MODES[id].name}</span></button>`).join('');
- grid.innerHTML=SHEET_IDS.map(id=>{const x=MODES[id];return `<button class="sheet-tile ${id===modeId?'sel':''}" data-sheet-mode="${id}" onclick="tapSheetMode('${id}')" aria-pressed="${id===modeId}"><span class="tag">${ART[id][0]}</span><span class="tap">${id===modeId?'WYBRANY ✓':'TAP'}</span><div class="art">${tileArt(id)}</div><div class="meta"><b>${x.icon} ${x.name}</b><span class="small">${x.desc}</span></div></button>`}).join('');
+ grid.innerHTML=SHEET_IDS.map(id=>{const x=MODES[id];return `<button class="sheet-tile ${id===modeId?'sel':''}" data-sheet-mode="${id}" onclick="tapSheetMode('${id}')" aria-pressed="${id===modeId}"><span class="tag">${ART[id][0]}</span><span class="tap">${id===modeId?'WYBRANY ✓':'SZCZEGÓŁY ›'}</span><div class="art">${tileArt(id)}</div><div class="meta"><b>${x.icon} ${x.name}</b><span class="small">${x.desc}</span></div></button>`}).join('');
 }
 window.setSheet=open=>{const s=document.getElementById('modesheet');if(!s)return;
  s.classList.toggle('open',!!open);s.style.transform='';
  document.getElementById('sheettoggle').setAttribute('aria-expanded',String(!!open))};
-window.tapSheetMode=id=>{modeId=id;S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,6);save();renderMode();setSheet(false);show('play')};
+window.tapSheetMode=id=>openDetails(id);
+
+// Island Details (Fortnite Discover, Fandom screenshots): tapping a tile
+// image opens a fullscreen preview - big art, creator, players, recommend %,
+// island code, tags, 3 preview shots, mode options - and only the yellow
+// WYBIERZ (Select) button actually switches the lobby mode.
+let detailsId=null,detailsShot=1;
+const DETAIL_TAGS={br:['Battle Royale','Budowanie','Harvest','POI'],snake:['Arcade','Handcrafted','Rekordy'],puppy:['Arcade','Kości','Jelenie'],rocket:['Sport','Auta','Boost'],hybrid:['Arcade','3D'],music:['Rytm','Muzyka','Score'],brick:['Sandbox','Budowanie','Mining'],bedwars:['Team','Obrona łóżka','Mosty'],skyblock:['Wyspa','Grind','Generator'],aura:['Climb','Aura','Boss'],pawlans:['Słowa','Daily','Streak'],pawlang:['PawLang','WASM','3D'],wot:['Czołgi','DAO','Workshop']};
+function detailCode(id){return 'PAW-'+({br:'BR',snake:'SNAKE',music:'MUSIC',brick:'BRICK',pawlans:'LANS'}[id]||id.toUpperCase())}
+function detailLike(id){let n=0;for(const c of id)n+=c.charCodeAt(0);return 88+(n%12)}
+window.openDetails=(id,keepShot)=>{if(!MODES[id])return;detailsId=id;if(!keepShot)detailsShot=1;
+ const m=MODES[id],[tag,players]=ART[id],fav=(S.favs||[]).includes(id);
+ const creator=id==='pawlans'?'pedał':'Antler & Paw Labs';
+ document.getElementById('detailsbody').innerHTML=`
+ <div class="top"><button class="back" onclick="closeDetails()">‹ WRÓĆ</button><span class="crumb">DISCOVER › SZCZEGÓŁY WYSPY</span></div>
+ <div class="hero p${detailsShot}"><div class="art">${tileArt(id)}</div><div class="shade"></div>
+  <div class="cap"><span class="rarity">${tag}</span><h2>${m.icon} ${m.name}</h2>
+  <div class="creator">Twórca: ${creator} · Kod wyspy: ${detailCode(id)}</div></div></div>
+ <div class="stats">
+  <span class="stat"><small>GRACZE</small>👥 ${players}</span>
+  <span class="stat"><small>POLECA</small>👍 ${detailLike(id)}%</span>
+  <span class="stat"><small>TRYB</small>${id===modeId?'WYBRANY ✓':'DO WYBORU'}</span>
+  <span class="stat"><small>AKTUALIZACJA</small>dziś</span>
+  <span class="stat"><small>WIEK</small>7+</span></div>
+ <div class="actions"><button class="select" ${m.soon?'disabled':''} onclick="selectDetails('${id}')">${m.soon?'SOON 🛡️':'WYBIERZ ✓'}</button>
+ <button class="favbtn" onclick="toggleFav(event,'${id}')">${fav?'❤️ ULUBIONE':'🤍 ULUBIONE'}</button></div>
+ <div class="thumbs">${[1,2,3].map(n=>`<button class="thumb t${n} ${detailsShot===n?'on':''}" onclick="detailsShot=${n};openDetails('${id}',1)" aria-label="Podgląd ${n}">${tileArt(id)}<i>PODGLĄD ${n}</i></button>`).join('')}</div>
+ <div class="cols">
+  <div class="box"><h3>O TRYBIE</h3><p>${m.desc}</p>
+   <p class="small">Kosmetyki, passy, XP i PawCoins działają w tym trybie jak w całym Pawverse. Tap obrazka tylko pokazuje szczegóły - tryb zmienia dopiero WYBIERZ.</p>
+   <div class="tags">${(DETAIL_TAGS[id]||['Pawverse']).map(t=>`<span>${t}</span>`).join('')}</div></div>
+  <div class="box"><h3>OPCJE TRYBU</h3>${optChips(id)}</div>
+ </div>`;
+ const el=document.getElementById('islanddetails');el.hidden=false;el.scrollTop=0;
+ document.body.dataset.details=id};
+window.closeDetails=()=>{detailsId=null;document.getElementById('islanddetails').hidden=true;delete document.body.dataset.details};
+window.selectDetails=id=>{closeDetails();pickMode(id,1);setSheet(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&detailsId)closeDetails()});
+
 function initSheet(){
  const sheet=document.getElementById('modesheet'),head=document.getElementById('sheethead');
  let drag=null;
@@ -433,11 +514,13 @@ function initSheet(){
  addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false)});
  const sq=new URLSearchParams(location.search).get('sheet');
  if(sq==='1'||sq==='open')setSheet(true);
+ const dq=new URLSearchParams(location.search).get('details');
+ if(dq&&MODES[dq])openDetails(dq);
 }
-window.setOpt=(g,v)=>{const o=opts(modeId);if(g==='fill')o.fill=v==='Fill';else o[g]=v;renderMode();if(!document.getElementById('panel').hidden)show('discover')};
+window.setOpt=(g,v)=>{const id=detailsId||modeId,o=opts(id);if(g==='fill')o.fill=v==='Fill';else o[g]=v;save();if(detailsId){openDetails(id,1);if(id===modeId)renderMode()}else{renderMode();if(!document.getElementById('panel').hidden)show('discover')}};
 window.filterTiles=q=>{q=q.toLowerCase();document.querySelectorAll('.shelf .tile').forEach(t=>t.style.display=t.textContent.toLowerCase().includes(q)?'':'none')};
 window.pickMode=(id,play)=>{modeId=id;S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,6);save();renderMode();show(play?'play':'discover')};
-window.toggleFav=(e,id)=>{e.stopPropagation();S.favs=S.favs||[];S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):[...S.favs,id];save();show('discover')};
+window.toggleFav=(e,id)=>{e.stopPropagation();S.favs=S.favs||[];S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):[...S.favs,id];save();if(detailsId)openDetails(id,1);else show('discover')};
 window.readyMode=()=>{const m=MODES[modeId];S.history=[{mode:m.name,when:new Date().toLocaleDateString()},...(S.history||[])].slice(0,20);S.recent=[modeId,...(S.recent||[]).filter(x=>x!==modeId)].slice(0,6);save();if(m.url)location.href=m.url(opts(modeId))+'&members='+encodeURIComponent( [SOC.self,...SOC.party].join(','))};
 function char(kind,main){
  const skin=(ITEMS.find(i=>i[0]===S.equipped)||ITEMS[0])[3];
@@ -538,16 +621,16 @@ window.addFriendForm=e=>{e.preventDefault();const v=document.getElementById('add
 const PANELS={
  friends:()=>friendsPanel(),
  discover:()=>{const m=MODES[modeId],[tag,players]=ART[modeId];
-  const tile=id=>{const x=MODES[id];return `<button data-cat="${['br','snake','puppy','rocket','hybrid','music','brick'].includes(id)?'By Pawverse':'Districts'}" data-search="${(x.name+' '+x.desc).toLowerCase()}" class="tile ${id===modeId?'sel':''}" onclick="pickMode('${id}',0)" aria-pressed="${id===modeId}"><span class="tag">${ART[id][0]}</span><span class="players">${ART[id][1]}</span><span class="fav" role="button" aria-label="favorite ${x.name}" onclick="toggleFav(event,'${id}')">${(S.favs||[]).includes(id)?'❤️':'🤍'}</span><div class="art">${tileArt(id)}</div><div class="meta"><b>${x.name}</b><span class="small">${x.desc}</span></div></button>`};
+  const tile=id=>{const x=MODES[id];return `<button data-cat="${['br','snake','puppy','rocket','hybrid','music','brick'].includes(id)?'By Pawverse':'Districts'}" data-search="${(x.name+' '+x.desc).toLowerCase()}" class="tile ${id===modeId?'sel':''}" onclick="openDetails('${id}')" aria-pressed="${id===modeId}"><span class="tag">${ART[id][0]}</span><span class="players">${ART[id][1]}</span><span class="fav" role="button" aria-label="favorite ${x.name}" onclick="toggleFav(event,'${id}')">${(S.favs||[]).includes(id)?'❤️':'🤍'}</span><div class="art">${tileArt(id)}</div><div class="meta"><b>${x.name}</b><span class="small">${x.desc}</span></div></button>`};
   const shelf=(title,ids)=>`<div class="shelf"><h3>${title}</h3><div class="shelf-row">${ids.map(tile).join('')}</div></div>`;
   return `<h2>DISCOVER</h2><div class="disc-tools"><input id="discq" type="search" placeholder="Search modes or island code (e.g. PAW-BR)..." oninput="discFilter()" aria-label="Search modes">${['For You','By Pawverse','Districts','All'].map((c,i)=>`<button class="cat ${i===0?'on':''}" onclick="discCat(this,'${c}')">${c}</button>`).join('')}</div><div class="disc-hero"><div class="disc-preview">${tileArt(modeId)}<div class="cap"><span class="rarity">${tag}</span><h3>${m.name}</h3><p>${m.desc}</p><button class="disc-play" onclick="pickMode('${modeId}',1)">PLAY IN LOBBY</button></div></div><aside class="disc-side"><h3>${m.name}</h3><p class="small">${m.desc}</p><p class="small">👥 ${players} · cosmetics, passes, XP and coins supported</p>${optChips(modeId)}<button class="disc-play" ${m.soon?'disabled':''} onclick="readyMode()">${m.soon?'SOON':'READY!'}</button></aside></div>`
   +((S.recent||[]).length?shelf('RECENTLY PLAYED',S.recent.filter(id=>MODES[id])):'')+((S.favs||[]).length?shelf('FAVORITES',S.favs.filter(id=>MODES[id])):'')+shelf('FOR YOU',['br','snake','pawlans','music','rocket','puppy'])
   +shelf('BY PAWVERSE',['br','snake','puppy','rocket','hybrid'])
   +shelf('DISTRICTS',['pawlans','music','brick','bedwars','skyblock','aura','pawlang','wot'])+creatorShelf()},
- library:()=>{const fav=(S.favs||[]).filter(id=>MODES[id]),rec=(S.recent||[]).filter(id=>MODES[id]);const row=ids=>ids.length?'<div class="grid">'+ids.map(id=>`<div class="card"><div class="art">${MODES[id].icon}</div><h3>${MODES[id].name}</h3><p class="small">${MODES[id].desc}</p><button onclick="pickMode('${id}',1)">PLAY</button></div>`).join('')+'</div>':'<p class="small">Empty. Heart a tile in Discover, play a mode, it lands here.</p>';
+ library:()=>{const fav=(S.favs||[]).filter(id=>MODES[id]),rec=(S.recent||[]).filter(id=>MODES[id]);const row=ids=>ids.length?'<div class="grid">'+ids.map(id=>`<div class="card"><div class="art" style="padding:0;overflow:hidden;cursor:pointer" onclick="openDetails('${id}')">${tileArt(id)}</div><h3>${MODES[id].name}</h3><p class="small">${MODES[id].desc}</p><button onclick="openDetails('${id}')">SZCZEGÓŁY ›</button></div>`).join('')+'</div>':'<p class="small">Empty. Heart a tile in Discover, play a mode, it lands here.</p>';
   return '<h2>MY LIBRARY</h2><p class="small" style="max-width:1100px;margin:auto">Favorites and recently played, like Fortnite Library. Followed creators: PawCreative modes in Discover BY CREATORS.</p><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">❤️ FAVORITES</h3>'+row(fav)+'<h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">🕘 RECENT</h3>'+row(rec)+'<div class="frow"><button onclick="show(\'discover\')">DISCOVER</button><button onclick="show(\'create\')">CREATE</button></div>'},
  browse:()=>{const cats=[['Combat',['br','hybrid','wot']],['Racing',['rocket']],['Music',['music','pawlans']],['Building',['brick','bedwars','skyblock']],['Classic',['snake','puppy','aura']],['Code',['pawlang','pawlans']]];
-  return '<h2>BROWSE</h2><p class="small" style="max-width:1100px;margin:auto">Categories like Fortnite Browse. Island codes: PAW-BR, PAW-SNAKE, PAW-MUSIC, PAW-BRICK, PAW-LANS in Discover search.</p>'+cats.map(c=>'<h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">'+c[0].toUpperCase()+'</h3><div class="grid">'+c[1].map(id=>`<div class="card"><div class="art">${MODES[id].icon}</div><h3>${MODES[id].name}</h3><button onclick="pickMode('${id}',1)">PLAY</button></div>`).join('')+'</div>').join('')},
+  return '<h2>BROWSE</h2><p class="small" style="max-width:1100px;margin:auto">Categories like Fortnite Browse. Island codes: PAW-BR, PAW-SNAKE, PAW-MUSIC, PAW-BRICK, PAW-LANS in Discover search.</p>'+cats.map(c=>'<h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">'+c[0].toUpperCase()+'</h3><div class="grid">'+c[1].map(id=>`<div class="card"><div class="art" style="padding:0;overflow:hidden;cursor:pointer" onclick="openDetails('${id}')">${tileArt(id)}</div><h3>${MODES[id].name}</h3><button onclick="openDetails('${id}')">SZCZEGÓŁY ›</button></div>`).join('')+'</div>').join('')},
  season:()=>`<h2>SEASON</h2><div class="season-hero"><span class="rarity">SEASON PAW · LIVE</span><h3>PAWVERSE<br>INFINITE</h3><p>Discover districts, claim pass rewards, equip them in every game. Cosmetic only, earned coins, no real money.</p><button class="disc-play" onclick="show('pass')">VIEW PASSES</button> <button class="disc-play" onclick="show('discover')">DISCOVER</button></div><div class="grid" style="margin-top:14px">${[['🏆','Battle Royale','Harvest, build, supply drops'],['🎵','Music','Songs unlock in Paw Rhythm'],['🧱','Brick','Blueprints in PawCraft'],['🛡️','Paw Tanks','DAO voted, workshop']].map(x=>`<div class="card"><div class="art">${x[0]}</div><h3>${x[1]}</h3><p class="small">${x[2]}</p></div>`).join('')}</div>`,
  shop:()=>{const sel=ITEMS.find(i=>i[0]===S.selectedShop)||shop[0];const left=Math.max(0,86400-Math.floor(Date.now()/1000)%86400);const timer=String(Math.floor(left/3600)).padStart(2,'0')+':'+String(Math.floor(left%3600/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
   const card=(i,big)=>`<button class="skin3d-card ${sel[0]===i[0]?'sel':''}" onclick="selectSkin('${i[0]}')" style="background:linear-gradient(160deg,${i[3]},#0b1226 135%)"><div class="art">${i[2]}</div><span class="rarity">${i[5]}</span><h3>${i[1]}</h3><div class="price">🪙 ${i[4]} PawCoins ${S.owned.includes(i[0])?'· OWNED':''}</div></button>`;
