@@ -44,3 +44,9 @@ test('BR Fortnite Mobile landscape HUD',()=>{
  for(const id of['id="rotate"','Obróć telefon','id="crouch"','id="reload"','id="sprint"','id="slots"','id="pieces"','data-piece="roof"','orientation:portrait'])assert.ok(html.includes(id),id);
  for(const k of['toggleCrouch','sprintLock','renderSlots','setPiece','lockLandscape',"screen.orientation.lock('landscape')",'crouching?2.8'])assert.ok(js.includes(k),k);
 });
+test('BR irregular island coastline biomes rivers not circle',()=>{
+ for(const k of['COAST=[','coastR','onLand','COAST_PTS','coastMesh','BIOMES','Śnieg','Pustynia','Ciemny Las','RIVERS','plank bridges','__pawCoast','coastPath'])assert.ok(js.includes(k),k);
+ assert.ok(!js.includes('CircleGeometry(ISLAND_R'),'no circle island');
+ const m=js.match(/COAST=\[([\d,]+)\]/);const r=m[1].split(',').map(Number);
+ assert.ok(r.length>=20&&Math.max(...r)-Math.min(...r)>=40,'coast varies bays/peninsulas');
+});

@@ -37,14 +37,30 @@ function cyl(parent,x,y,z,r1,r2,h,c,seg=14){
 
 // Island with readable hills, paths, houses, trees, rocks and loot spots.
 const island=new THREE.Group();scene.add(island);
-const ISLAND_R=150;const ground=new THREE.Mesh(new THREE.CircleGeometry(ISLAND_R,96),mat(0x58a94c,1));
-ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;island.add(ground);
-const beach=new THREE.Mesh(new THREE.RingGeometry(146,170,96),mat(0xe8d49a,1));
-beach.rotation.x=-Math.PI/2;beach.position.y=-.04;beach.receiveShadow=true;island.add(beach);
+const ISLAND_R=150;
+// Irregular handmade coastline: bays, peninsulas, a paw-shaped lobe - not a circle.
+// Radii every 15 degrees, cosine-interpolated; POI directions get peninsulas.
+const COAST=[168,160,150,168,172,176,150,124,138,162,148,120,136,166,178,146,152,140,160,172,138,116,144,164];
+function coastR(a){const t=((a%(Math.PI*2))+Math.PI*2)%(Math.PI*2)/(Math.PI*2)*COAST.length,i=Math.floor(t)%COAST.length,f=t-Math.floor(t),u=(1-Math.cos(f*Math.PI))/2;return COAST[i]*(1-u)+COAST[(i+1)%COAST.length]*u}
+const onLand=(x,z,m=0)=>Math.hypot(x,z)<coastR(Math.atan2(z,x))-m;
+const COAST_PTS=Array.from({length:96},(_,i)=>{const a=i/96*Math.PI*2,r=coastR(a);return[Math.cos(a)*r,Math.sin(a)*r]});
+function coastMesh(scale,c,y){const sh=new THREE.Shape();COAST_PTS.forEach(([x,z],i)=>i?sh.lineTo(x*scale,z*scale):sh.moveTo(x*scale,z*scale));sh.closePath();
+  const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),mat(c,1));m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;island.add(m);return m}
+const ground=coastMesh(1,0x58a94c,0);
+const beach=coastMesh(1.09,0xe8d49a,-.05);
+// Biomes: snow north, salt-pink NW, dark forest west, autumn east, desert SE, meadow center.
+const BIOMES=[['Śnieg',0,-108,50,30,0xe8f4ff],['Sól',-96,-72,52,40,0xfbcfe8],['Ciemny Las',-104,26,38,50,0x2f6b3a],['Jesień',88,-40,44,38,0xd97706],['Pustynia',80,88,50,40,0xe8c87a],['Łąka',-6,30,86,64,0x6fbf57],['Bagno',-64,96,48,36,0x4a7a5a]];
+for(const[name,bx,bz,rx,rz,c]of BIOMES){const b=new THREE.Mesh(new THREE.CircleGeometry(1,28),mat(c,1));b.rotation.x=-Math.PI/2;b.position.set(bx,.015,bz);b.scale.set(rx,rz,1);b.receiveShadow=true;island.add(b)}
+// Rivers: lake to coast, meandering ribbons with sandy banks and plank bridges.
+const RIVERS=[[[62,-104],[48,-78],[58,-48],[40,-18],[52,14],[74,38],[104,52],[138,64]],[[ -8,-128],[-2,-96],[-16,-64],[-6,-34],[6,-8],[2,26],[-14,58],[-30,92],[-38,128]],[[-104,-78],[-82,-52],[-92,-20],[-74,10],[-88,42],[-96,74],[-112,102]]];
+for(const river of RIVERS)for(let i=0;i<river.length-1;i++){const[x1,z1]=river[i],[x2,z2]=river[i+1],mx=(x1+x2)/2,mz=(z1+z2)/2,len=Math.hypot(x2-x1,z2-z1)+3,ry=-Math.atan2(z2-z1,x2-x1);
+  box(island,mx,.03,mz,len,.06,7.5,0xe8d49a,ry);const w=box(island,mx,.06,mz,len,.06,5.2,0x2ea8dd,ry);w.material.roughness=.15;
+  if(i%3===1)for(let j=-2;j<=2;j++)box(island,mx+Math.sin(ry)*j*1.4,.32,mz+Math.cos(ry)*j*1.4,1.2,.22,8.6,0x8a5a2b,ry)}
+window.__pawCoast={COAST,coastR,onLand,BIOMES:BIOMES.map(b=>b[0]),RIVERS:RIVERS.length};
 const water=new THREE.Mesh(new THREE.CircleGeometry(420,64),new THREE.MeshStandardMaterial({color:0x1597c9,roughness:.25,metalness:.05}));
 water.rotation.x=-Math.PI/2;water.position.y=-.45;scene.add(water);
 for(let i=0;i<44;i++){
-  const a=i/44*Math.PI*2,r=rand(30,138),h=ball(island,Math.cos(a)*r,-rand(2,4),Math.sin(a)*r,rand(7,15),i%2?0x65b957:0x4d9c48,1,.28,1);
+  const a=i/44*Math.PI*2,r=rand(30,Math.max(40,coastR(a)-18)),h=ball(island,Math.cos(a)*r,-rand(2,4),Math.sin(a)*r,rand(7,15),i%2?0x65b957:0x4d9c48,1,.28,1);
   h.receiveShadow=true;
 }
 for(let i=0;i<17;i++)box(island,0,.025,-144+i*18,5,.05,15,0xcbb27a);
@@ -76,11 +92,11 @@ function tree(x,z,s=1){
 }
 for(let i=0;i<190;i++){
   const a=rand(0,Math.PI*2),r=rand(13,142),x=Math.cos(a)*r,z=Math.sin(a)*r;
-  if(Math.abs(x)<6||Math.abs(z)<6||nearPOISpot(x,z))continue;tree(x,z,rand(.75,1.45));
+  if(!onLand(x,z,6)||Math.abs(x)<6||Math.abs(z)<6||nearPOISpot(x,z))continue;tree(x,z,rand(.75,1.45));
 }
 for(let i=0;i<70;i++){
   const a=rand(0,Math.PI*2),r=rand(15,142),x=Math.cos(a)*r,z=Math.sin(a)*r;
-  if(nearPOISpot(x,z,-4))continue;
+  if(!onLand(x,z,5)||nearPOISpot(x,z,-4))continue;
   const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(.7,1.8),0),mat(0x8b939e,1));
   rock.position.set(x,.55,z);rock.rotation.set(rand(0,3),rand(0,3),rand(0,3));rock.castShadow=rock.receiveShadow=true;island.add(rock);
   colliders.push({x,z,r:1.15});harvestables.push({x,z,hp:400,maxHp:400,mesh:rock,kind:'rock',mat:'brick',yield:6});
@@ -206,7 +222,7 @@ const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0
 const weapon=()=>player.weapons[player.wi];
 const _lo=window.PawLocker?PawLocker.colors():{};const _load=window.PawLocker?PawLocker.loadout():{};
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,_hex(_lo.trail,0xec4899),1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
-player.mesh.position.copy(player.pos);if(!emoteId)player.mesh.scale.set(1,crouching?.68:1,1);
+player.mesh.position.copy(player.pos);
 // Cosmetics in-scene: wrap recolors blaster, pickaxe on back, trail ribbon.
 try{const _gun=player.mesh.userData.parts.gun;_gun.children.forEach(m=>{if(m.material)m.material=mat(_hex(_lo.wrap,0xec4899))});
 const _pick=new THREE.Group();_pick.position.set(-.2,.1,-.5);_pick.rotation.z=.7;player.mesh.userData.parts.bones.chest.add(_pick);
@@ -216,7 +232,7 @@ const trailPts=[];const trailLine=new THREE.Line(new THREE.BufferGeometry(),new 
 const botNames=['debil','pedał','osaka','jelen','łapa','chmura','kintsugi','aura','paw','szyszka','mgła','błysk','sarna','rogacz','śnieżka','piorun','kotka','lisica','wydra'];
 const bots=[];
 for(let i=0;i<19;i++){
-  const a=i/19*Math.PI*2+rand(-.15,.15),r=rand(55,132);
+  const a=i/19*Math.PI*2+rand(-.15,.15),r=rand(55,Math.max(60,coastR(a)-16));
   const pos=V3(Math.cos(a)*r,rand(28,44),Math.sin(a)*r);
   const mesh=character('deer',[0x2563eb,0x16a34a,0x9333ea,0xea580c,0x0891b2][i%5],0x451a03);
   mesh.position.copy(pos);
@@ -233,7 +249,7 @@ function chest(x,z){
 }
 for(const P of POIS)for(let i=0;i<P.chests;i++){const a=i/P.chests*Math.PI*2+.5;chest(P.x+Math.cos(a)*P.r*.55,P.z+Math.sin(a)*P.r*.55)}chest(0,0);chest(-12,58);chest(14,-58);
 for(let i=0;i<110;i++){
-  const a=rand(0,Math.PI*2),r=rand(8,140),x=Math.cos(a)*r,z=Math.sin(a)*r;
+  const a=rand(0,Math.PI*2),r=rand(8,Math.max(20,coastR(a)-12)),x=Math.cos(a)*r,z=Math.sin(a)*r;
   const kind=['ammo','shield','med','wood','weapon','weapon'][i%6];
   if(kind==='weapon'){
     const type=['smg','scatter','sniper','rifle'][i%4],rarity=Math.min(3,Math.floor(Math.random()*Math.random()*4));
@@ -542,7 +558,7 @@ function shoot(){
 }
 
 function collide(pos,r=.75){
-  const d=Math.hypot(pos.x,pos.z);if(d>ISLAND_R-4){pos.x*=(ISLAND_R-4)/d;pos.z*=(ISLAND_R-4)/d}
+  const d=Math.hypot(pos.x,pos.z),lim=coastR(Math.atan2(pos.z,pos.x))-4;if(d>lim){pos.x*=lim/d;pos.z*=lim/d}
   for(const c of[...colliders,...builds.filter(b=>b.mode==='wall')]){
     const dx=pos.x-c.x,dz=pos.z-c.z,dist=Math.hypot(dx,dz),min=c.r+r;
     if(dist>0&&dist<min){pos.x=c.x+dx/dist*min;pos.z=c.z+dz/dist*min}
@@ -605,7 +621,11 @@ function frame(now){
 }
 function drawMap(){
   const c=$('map'),x=c.getContext('2d'),S=c.width,k=S/330;
-  x.clearRect(0,0,S,S);x.fillStyle='#1597c9';x.fillRect(0,0,S,S);x.fillStyle='#e8d49a';x.beginPath();x.arc(S/2,S/2,166*k,0,7);x.fill();x.fillStyle='#2f7d3a';x.beginPath();x.arc(S/2,S/2,ISLAND_R*k,0,7);x.fill();
+  x.clearRect(0,0,S,S);x.fillStyle='#1597c9';x.fillRect(0,0,S,S);
+  const coastPath=sc=>{x.beginPath();COAST_PTS.forEach(([px,pz],i)=>i?x.lineTo(S/2+px*sc*k,S/2+pz*sc*k):x.moveTo(S/2+px*sc*k,S/2+pz*sc*k));x.closePath()};
+  x.fillStyle='#e8d49a';coastPath(1.09);x.fill();x.fillStyle='#2f7d3a';coastPath(1);x.fill();
+  coastPath(1);x.save();x.clip();for(const[,bx,bz,rx,rz,c]of BIOMES){x.fillStyle='#'+c.toString(16).padStart(6,'0');x.beginPath();x.ellipse(S/2+bx*k,S/2+bz*k,rx*k,rz*k,0,0,7);x.fill()}
+  x.strokeStyle='#2ea8dd';x.lineWidth=3;for(const river of RIVERS){x.beginPath();river.forEach(([px,pz],i)=>i?x.lineTo(S/2+px*k,S/2+pz*k):x.moveTo(S/2+px*k,S/2+pz*k));x.stroke()}
   x.strokeStyle='#d8bf8366';x.lineWidth=3;x.beginPath();x.moveTo(S/2,S/2-ISLAND_R*k);x.lineTo(S/2,S/2+ISLAND_R*k);x.moveTo(S/2-ISLAND_R*k,S/2);x.lineTo(S/2+ISLAND_R*k,S/2);x.stroke();
   x.font='900 11px system-ui';x.textAlign='center';
   for(const P of POIS){const px=S/2+P.x*k,py=S/2+P.z*k;x.fillStyle=P.color;x.beginPath();x.arc(px,py,5,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
@@ -618,6 +638,10 @@ function drawMap(){
   x.strokeStyle='#ec4899';x.lineWidth=4;x.beginPath();x.moveTo(S/2+player.pos.x*k,S/2+player.pos.z*k);
   x.lineTo(S/2+(player.pos.x+Math.sin(yaw)*12)*k,S/2+(player.pos.z+Math.cos(yaw)*12)*k);x.stroke();
 }
+// Full map like Fortnite: M key or tap minimap toggles big island view.
+const toggleMap=()=>$('map').classList.toggle('big');$('map').addEventListener('pointerdown',toggleMap);
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m')toggleMap()});
+if(new URLSearchParams(location.search).get('map')==='1')$('map').classList.add('big');
 requestAnimationFrame(frame);
   const dt=Math.min(.05,(now-last)/1000);last=now;elapsed+=dt;shotCd-=dt;
   if(player.reloading>0){player.reloading-=dt;if(player.reloading<=0){const w=weapon(),take=Math.min(w.mag-w.ammo,w.reserve);w.ammo+=take;w.reserve-=take;updateHUD()}}
@@ -751,4 +775,4 @@ if(new URLSearchParams(location.search).get('demo')==='br'){
   const sd=spawnSupplyDrop(-104,-52);sd.pos.y=11;sd.mesh.position.copy(sd.pos);bus.visible=false;banner('KOPALNIA SOLI',3000);$('prompt').textContent='BUILD hold=turbo · PICK hold=harvest';updateHUD();
 }
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape};
+window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v;$('mode').textContent=v.toUpperCase()},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,setPiece,renderSlots,lockLandscape};
