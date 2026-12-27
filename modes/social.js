@@ -1,4 +1,4 @@
-// Pawverse friends + party system (local-first, no backend yet).
+// Pawverse friends + party. People = PawAccounts usernames only.
 // Fortnite lobby parity: Solo shows ONLY the player on the podium.
 // Squad/Platoon shows invited party members, empty invite slots, and -
 // only with Fill on - matchmaking fill players. Friends can be added,
@@ -6,21 +6,17 @@
 // shared `pawverse` localStorage blob under S.social.
 (function (root) {
   'use strict';
-  var ROSTER = {
-    debil:   { id: 'debil',   name: 'debil',   kind: 'deer',  icon: '🦌', presence: 'In Lobby',        level: 12 },
-    pedal:   { id: 'pedal',   name: 'pedał',   kind: 'novel', icon: '📖', presence: 'In Game - Snake', level: 10 },
-    osaka:   { id: 'osaka',   name: 'osaka',   kind: 'cloud', icon: '☁️', presence: 'In Lobby',        level: 11 },
-    pengwius:{ id: 'pengwius',name: 'pengwius',kind: 'cloud', icon: '🐧', presence: 'Away',            level: 4 }
-  };
+  // No hardcoded people (Jan): friends are real PawAccounts usernames.
+  var ROSTER = {};
   function seed() {
     return {
-      friends: ['debil', 'osaka'],      // accepted friends
-      requestsIn: ['pedal'],            // they asked us
+      friends: [],                     // PawAccounts friends
+      requestsIn: [],                   // they asked us
       requestsOut: [],                  // we asked them
       party: [],                        // invited party member ids (not self)
       pendingParty: [],                 // invites sent, awaiting accept
-      leader: 'cwel',
-      ready: { cwel: true },
+      leader: 'guest', self: 'guest',
+      ready: { guest: true },
       custom: {}                        // id -> {name,icon,presence,level,kind}
     };
   }
@@ -29,13 +25,13 @@
     var s = S.social;
     s.requestsIn = s.requestsIn || []; s.requestsOut = s.requestsOut || [];
     s.party = s.party || []; s.pendingParty = s.pendingParty || [];
-    s.ready = s.ready || { cwel: true }; s.custom = s.custom || {};
-    s.leader = s.leader || 'cwel';
+    s.self = s.self || 'guest'; s.ready = s.ready || {}; if(s.ready[s.self]===undefined)s.ready[s.self]=true; s.custom = s.custom || {};
+    s.leader = s.leader || s.self;
     return s;
   }
   function person(s, id) {
-    if (id === 'cwel') return { id: 'cwel', name: 'cwel', kind: 'puppy', icon: '🐶', presence: 'In Lobby', level: 0 };
-    return ROSTER[id] || s.custom[id] || { id: id, name: id, kind: 'cloud', icon: '🐾', presence: 'Online', level: 1 };
+    if (id === s.self) return { id: id, name: (s.custom[id]||{}).name || id, kind: 'puppy', icon: '🐶', presence: 'In Lobby', level: (s.custom[id]||{}).level || 1 };
+    return s.custom[id] || { id: id, name: id, kind: 'cloud', icon: '🐾', presence: 'Online', level: 1 };
   }
   // Party capacity from the mode's PARTY / TEAM SIZE option.
   function capacity(partyVal) {
@@ -49,8 +45,9 @@
   // Solo -> exactly one slot (self). Squad -> self + party + fill/empty.
   function slots(s, partyVal, fill) {
     var cap = capacity(partyVal);
-    var self = { id: 'cwel', kind: 'puppy', name: 'cwel', main: true,
-      status: (s.leader === 'cwel' ? '👑 ' : '') + (s.ready.cwel ? 'Ready' : 'Not Ready') };
+    var me = person(s, s.self);
+    var self = { id: s.self, kind: 'puppy', name: me.name, main: true,
+      status: (s.leader === s.self ? '👑 ' : '') + (s.ready[s.self] ? 'Ready' : 'Not Ready') };
     if (cap === 1) return [self];
     var members = s.party.filter(function (id) { return s.friends.includes(id); }).slice(0, cap - 1);
     var rows = members.map(function (id) {
@@ -75,10 +72,10 @@
   }
   function addFriend(s, rawName) {
     var name = String(rawName || '').trim().slice(0, 24);
-    if (!name || name.toLowerCase() === 'cwel') return null;
+    if (!name || name.toLowerCase() === s.self) return null;
     var id = name.toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
     if (s.friends.includes(id) || s.requestsOut.includes(id)) return null;
-    if (!ROSTER[id]) s.custom[id] = { id: id, name: name, kind: 'cloud', icon: '🐾', presence: 'Online', level: 1 };
+    if (!s.custom[id]) s.custom[id] = { id: id, name: name, kind: 'cloud', icon: '🐾', presence: 'Online', level: 1 };
     if (s.requestsIn.includes(id)) { acceptRequest(s, id); return id; }
     s.requestsOut.push(id);
     return id;
@@ -95,7 +92,7 @@
     s.friends = s.friends.filter(function (x) { return x !== id; });
     s.party = s.party.filter(function (x) { return x !== id; });
     s.pendingParty = s.pendingParty.filter(function (x) { return x !== id; });
-    if (s.leader === id) s.leader = 'cwel';
+    if (s.leader === id) s.leader = s.self;
     delete s.ready[id];
   }
   // Invite a friend to the party. Returns 'pending' | 'full' | 'already' | 'not-friend'.
@@ -122,24 +119,35 @@
   function joinParty(s, id) {
     if (!s.friends.includes(id)) return false;
     s.party = [id]; s.pendingParty = []; s.leader = id;
-    s.ready = { cwel: false }; s.ready[id] = true;
+    s.ready = {}; s.ready[s.self] = false; s.ready[id] = true;
     return true;
   }
   function leaveParty(s) {
-    s.party = []; s.pendingParty = []; s.leader = 'cwel'; s.ready = { cwel: true };
+    s.party = []; s.pendingParty = []; s.leader = s.self; s.ready = {}; s.ready[s.self] = true;
   }
-  function toggleReady(s) { s.ready.cwel = !s.ready.cwel; return s.ready.cwel; }
-  function suggestions(s) {
-    return Object.keys(ROSTER).filter(function (id) {
-      return !s.friends.includes(id) && !s.requestsIn.includes(id) && !s.requestsOut.includes(id);
-    });
+  function toggleReady(s) { s.ready[s.self] = !s.ready[s.self]; return s.ready[s.self]; }
+  function suggestions(s) { return []; } // accounts only, no hardcoded list
+  // Sync friends/requests from PawAccounts (source of truth).
+  function syncAccounts(s, me, social, profiles) {
+    s.self = me; if (s.leader === 'guest' || !s.leader) s.leader = me;
+    s.friends = social.friends.slice();
+    s.requestsIn = social.requestsIn.slice();
+    s.requestsOut = social.requestsOut.slice();
+    (profiles || []).forEach(function (p) {
+      s.custom[p.name] = { id: p.name, name: p.display || p.name,
+        kind: 'cloud', icon: p.icon || '🐾', presence: 'Online',
+        level: p.level || 1 }; });
+    s.party = s.party.filter(function (id) { return s.friends.includes(id); });
+    if (s.ready[me] === undefined) s.ready[me] = true;
+    return s;
   }
   var api = { ROSTER: ROSTER, seed: seed, ensure: ensure, person: person,
     capacity: capacity, isSolo: isSolo, slots: slots, addFriend: addFriend,
     acceptRequest: acceptRequest, declineRequest: declineRequest,
     removeFriend: removeFriend, invite: invite, acceptInvite: acceptInvite,
     cancelInvite: cancelInvite, kick: kick, joinParty: joinParty,
-    leaveParty: leaveParty, toggleReady: toggleReady, suggestions: suggestions };
+    leaveParty: leaveParty, toggleReady: toggleReady, suggestions: suggestions,
+    syncAccounts: syncAccounts };
   root.PawSocial = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

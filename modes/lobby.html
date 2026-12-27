@@ -194,10 +194,10 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 </svg>
 <header><div class="logo">PAW<b>VERSE</b></div>
 <nav id="tabs">
-<button data-tab="discover" aria-label="Search modes">🔍</button><button data-tab="play" class="on">PLAY</button><button data-tab="discover">DISCOVER</button><button data-tab="season">SEASON</button><button data-tab="shop">SHOP</button><button data-tab="locker">LOCKER</button><button data-tab="pass">PASSES</button><button data-tab="quests">QUESTS</button><button data-tab="compete">COMPETE</button><button data-tab="career">CAREER</button><button data-tab="create">CREATE</button>
+<button data-tab="discover" aria-label="Search modes">🔍</button><button data-tab="play" class="on">PLAY</button><button data-tab="discover">DISCOVER</button><button data-tab="season">SEASON</button><button data-tab="shop">SHOP</button><button data-tab="locker">LOCKER</button><button data-tab="pass">PASSES</button><button data-tab="quests">QUESTS</button><button data-tab="compete">COMPETE</button><button data-tab="career">CAREER</button><button data-tab="create">CREATE</button><button data-tab="account">ACCOUNT</button>
 </nav><div class="sp"></div><span class="coins" id="coins"></span><button id="friendsbtn" onclick="show('friends')" aria-label="Friends">👥</button><div class="avatar" title="cwel puppygirl dog floppy ears collar bone"><svg viewBox="0 0 64 64" width="34" height="34" role="img" aria-label="cwel puppygirl dog floppy ears collar bone tag" style="vertical-align:middle"><path d="M17 14 C5 16 4 40 11 50 C17 56 22 46 21 32 C20 23 19 17 17 14Z" fill="#7c4a21"/><path d="M47 14 C59 16 60 40 53 50 C47 56 42 46 43 32 C44 23 45 17 47 14Z" fill="#7c4a21"/><circle cx="32" cy="31" r="17" fill="#ffd7ec"/><circle cx="25" cy="29" r="2.2" fill="#222"/><circle cx="39" cy="29" r="2.2" fill="#222"/><ellipse cx="32" cy="39" rx="8" ry="6" fill="#fff"/><ellipse cx="32" cy="36.5" rx="3.4" ry="2.4" fill="#222"/><path d="M32 39v3M27 44Q32 48 37 44" stroke="#9f1239" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 49Q32 57 46 49" stroke="#ff2e88" stroke-width="5" fill="none"/><g fill="#ffd97d"><circle cx="26" cy="54" r="3"/><circle cx="26" cy="59" r="3"/><circle cx="38" cy="54" r="3"/><circle cx="38" cy="59" r="3"/><rect x="26" y="54" width="12" height="5" rx="2.5"/></g></svg></div></header>
 
-<aside id="news"><div class="art">🐾</div><div><b>SEASON PAW</b><p>Snake 11,226 modes. New lobby, shop and pass live.</p></div></aside>
+<aside id="news"><div class="art">🐾</div><div><b>SEASON PAW</b><p>Snake 11,220 modes. New lobby, shop and pass live.</p></div></aside>
 
 <main id="party" aria-label="party podium"></main>
 
@@ -215,13 +215,18 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 <button id="change"><span class="thumb" id="changethumb"></span><span><small>CHANGE MODE</small><b id="changename"></b></span><b>›</b></button>
 </div><button id="ready">READY!</button></section>
 
-<aside id="chat" aria-label="party chat"><div id="chatlog"><div><b>debil</b> c:PV ready</div><div><b>osaka</b> o:shop skins3D</div><div><b>pedał</b> p:SZ talk</div></div><form id="chatform"><input id="chatin" placeholder="Party chat..." maxlength="120" aria-label="Party chat"><button>›</button></form></aside>
+<aside id="chat" aria-label="party chat"><div id="chatlog"><div><b>party</b> chat</div></div><form id="chatform"><input id="chatin" placeholder="Party chat..." maxlength="120" aria-label="Party chat"><button>›</button></form></aside>
 <section id="panel" hidden><div id="panelbody"></div></section>
 </div>
-<script src="social.js?v=1"></script><script>
+<script src="accounts.js?v=1"></script><script src="social.js?v=2"></script><script>
 const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins??300;S.owned=S.owned||['pink'];S.equipped=S.equipped||'pink';S.claimed=S.claimed||[];
 const save=()=>localStorage.setItem('pawverse',JSON.stringify(S));
 const SOC=PawSocial.ensure(S);
+let ME=null; // PawAccounts profile, null = guest
+function syncMe(){if(!ME)return;const soc=PawAccounts.social(ME.name);
+ const profs=[ME,...soc.friends,...soc.requestsIn,...soc.requestsOut].map(x=>typeof x==='string'?PawAccounts.profile(x):x).filter(Boolean);
+ PawSocial.syncAccounts(SOC,ME.name,soc,profs);save();party()}
+PawAccounts.current().then(p=>{ME=p;syncMe();const b=document.querySelector('[data-tab=account]');if(b)b.textContent=p?('👤 '+p.display):'ACCOUNT'}).catch(()=>{});
 const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0,'RARE OUTFIT','#7c2d12'],['mint','Mint Puppy','🐕','#34d399',200,'RARE OUTFIT','#064e3b'],['gold','Gold Deer','🦌','#f59e0b',500,'LEGENDARY OUTFIT','#78350f'],['void','Void Osaka','☁️','#7c3aed',800,'EPIC OUTFIT','#e0f2fe'],['bone','Bone Pickaxe','🦴','#e7e5e4',150,'RARE PICKAXE','#a8a29e'],['antler','Antler Glider','🪽','#38bdf8',350,'EPIC GLIDER','#92400e'],['kintsugi','Kintsugi Wrap','🏺','#d97706',400,'LEGENDARY WRAP','#181020'],['aura','Aura Emote','✨','#a855f7',250,'EPIC EMOTE','#f0abfc']];
 const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7+a[0].length*13)%9)-((day*7+b[0].length*13)%9)).slice(0,6);
 // Lobby per mode. Option groups are EXCLUSIVE (radio): picking one unpicks
@@ -229,7 +234,7 @@ const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7
 const MODES={
  br:{name:'BATTLE ROYALE PAW',icon:'🏝️',desc:'Drop, harvest wood/brick/metal, build, last paw standing.',url:o=>'battle-royale.html?build='+(o.build==='Zero Build'?0:1)+'&party='+o.party.toLowerCase()+'&fill='+(o.fill?1:0),
   groups:[['build','BUILD',['Build','Zero Build']],['party','PARTY',['Solo','Squad']]],fill:true},
- snake:{name:'SNAKE 3D',icon:'🐍',desc:'11,226 handcrafted modes to discover.',url:o=>'../snake/?party='+o.party.toLowerCase()+'&speed='+o.speed.toLowerCase(),
+ snake:{name:'SNAKE 3D',icon:'🐍',desc:'11,220 handcrafted modes to discover.',url:o=>'../snake/?party='+o.party.toLowerCase()+'&speed='+o.speed.toLowerCase(),
   groups:[['speed','SPEED',['Normal','Fast']],['party','PARTY',['Solo','Squad']]],fill:true},
  puppy:{name:'PUPPYGIRL VS JELENIE',icon:'🐶',desc:'406 modes, bones and deer.',url:o=>'../puppy/?party='+o.party.toLowerCase()+'&diff='+o.diff.toLowerCase(),
   groups:[['diff','DIFFICULTY',['Normal','Hard']],['party','PARTY',['Solo','Squad']]],fill:true},
@@ -274,7 +279,7 @@ function renderMode(){const m=MODES[modeId],o=opts(modeId);S.lobby.mode=modeId;
  const news=document.querySelector('#news p');if(news)news.textContent=m.desc;
  document.body.dataset.mode=modeId;const na=document.querySelector('#news .art');if(na)na.textContent=m.icon;party();save()}
 
-const ART={br:['SEASON PAW','20 in match','#38bdf8','#16a34a','island'],snake:['11,226 MODES','Solo / Versus','#14532d','#22c55e','snake'],puppy:['406 MODES','Solo','#ec4899','#7c3aed','puppy'],rocket:['CAR SOCCER','1v1-3v3','#0ea5e9','#f59e0b','rocket'],hybrid:['SNAKE x PUPPY','Solo','#a855f7','#ec4899','hybrid'],music:['MUSIC PASS','Solo / Score','#312e81','#ec4899','music'],brick:['BRICK PASS','Sandbox','#65a30d','#92400e','brick'],bedwars:['DISTRICT','Teams','#0369a1','#ef4444','bed'],skyblock:['DISTRICT','Island','#7dd3fc','#65a30d','sky'],aura:['DISTRICT','Solo','#4c1d95','#a855f7','aura'],pawlang:['WASM','Solo','#111827','#22c55e','code'],wot:['DAO VOTE','Soon','#365314','#78716c','tank']};
+const ART={br:['SEASON PAW','20 in match','#38bdf8','#16a34a','island'],snake:['11,220 MODES','Solo / Versus','#14532d','#22c55e','snake'],puppy:['406 MODES','Solo','#ec4899','#7c3aed','puppy'],rocket:['CAR SOCCER','1v1-3v3','#0ea5e9','#f59e0b','rocket'],hybrid:['SNAKE x PUPPY','Solo','#a855f7','#ec4899','hybrid'],music:['MUSIC PASS','Solo / Score','#312e81','#ec4899','music'],brick:['BRICK PASS','Sandbox','#65a30d','#92400e','brick'],bedwars:['DISTRICT','Teams','#0369a1','#ef4444','bed'],skyblock:['DISTRICT','Island','#7dd3fc','#65a30d','sky'],aura:['DISTRICT','Solo','#4c1d95','#a855f7','aura'],pawlang:['WASM','Solo','#111827','#22c55e','code'],wot:['DAO VOTE','Soon','#365314','#78716c','tank']};
 function tileArt(id){const m=MODES[id],[tag,players,c1,c2,art]=ART[id];const scene={
 island:'<circle cx="330" cy="55" r="34" fill="#fef9c3"/><path d="M0 190 Q120 110 230 165 T400 150 V260 H0Z" fill="#15803d"/><path d="M40 260 Q90 150 200 145 Q320 150 365 260Z" fill="#4ade80"/><g fill="#166534"><path d="M90 190 l28-80 28 80Z"/><path d="M285 185 l28-85 28 85Z"/></g><rect x="185" y="70" width="18" height="85" fill="#92400e"/><path d="M165 78 L194 28 L224 78Z" fill="#ec4899"/><circle cx="200" cy="205" r="17" fill="#ec4899"/><path d="M188 190 C176 194 176 214 184 220 M212 190 C224 194 224 214 216 220" stroke="#7c4a21" stroke-width="9" fill="none"/>',
 snake:'<g fill="none" stroke="#4ade80" stroke-width="30" stroke-linecap="round"><path d="M-10 205 C90 205 80 105 170 105 C260 105 245 190 330 175"/></g><circle cx="345" cy="172" r="27" fill="#86efac"/><circle cx="354" cy="164" r="5" fill="#111"/><circle cx="92" cy="62" r="24" fill="#ef4444"/><path d="M92 40 Q104 22 122 28" stroke="#16a34a" stroke-width="8" fill="none"/>',
@@ -295,7 +300,7 @@ window.setOpt=(g,v)=>{const o=opts(modeId);if(g==='fill')o.fill=v==='Fill';else 
 window.filterTiles=q=>{q=q.toLowerCase();document.querySelectorAll('.shelf .tile').forEach(t=>t.style.display=t.textContent.toLowerCase().includes(q)?'':'none')};
 window.pickMode=(id,play)=>{modeId=id;S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,6);save();renderMode();show(play?'play':'discover')};
 window.toggleFav=(e,id)=>{e.stopPropagation();S.favs=S.favs||[];S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):[...S.favs,id];save();show('discover')};
-window.readyMode=()=>{const m=MODES[modeId];S.history=[{mode:m.name,when:new Date().toLocaleDateString()},...(S.history||[])].slice(0,20);S.recent=[modeId,...(S.recent||[]).filter(x=>x!==modeId)].slice(0,6);save();if(m.url)location.href=m.url(opts(modeId))+'&members='+encodeURIComponent(['cwel',...SOC.party].join(','))};
+window.readyMode=()=>{const m=MODES[modeId];S.history=[{mode:m.name,when:new Date().toLocaleDateString()},...(S.history||[])].slice(0,20);S.recent=[modeId,...(S.recent||[]).filter(x=>x!==modeId)].slice(0,6);save();if(m.url)location.href=m.url(opts(modeId))+'&members='+encodeURIComponent( [SOC.self,...SOC.party].join(','))};
 function char(kind,main){
  const skin=(ITEMS.find(i=>i[0]===S.equipped)||ITEMS[0])[3];
  const body=main?skin:{deer:'#b45309',novel:'#334155',cloud:'#a78bfa',puppy:'#ec4899'}[kind];
@@ -342,21 +347,21 @@ function friendsPanel(){
  const partySec=cap===1
   ?`<p class="small" style="max-width:820px;margin:auto">Solo: only you on the podium. Invite a friend and the lobby switches to Squad, like Fortnite.</p>`
   :`<p class="small" style="max-width:820px;margin:auto">Party ${1+SOC.party.length}/${cap} · leader ${PawSocial.person(SOC,SOC.leader).name} · ${o.fill?'Fill on: empty slots matchmake':'No Fill: invited only'}</p>`
-   +SOC.party.map(id=>friendRow(id,`<span class="small">${SOC.ready[id]?'Ready ✓':'Not Ready'}</span>${SOC.leader==='cwel'?`<button class="danger" onclick="kickParty('${id}')">KICK</button>`:''}`)).join('')
+   +SOC.party.map(id=>friendRow(id,`<span class="small">${SOC.ready[id]?'Ready ✓':'Not Ready'}</span>${SOC.leader===SOC.self?`<button class="danger" onclick="kickParty('${id}')">KICK</button>`:''}`)).join('')
    +SOC.pendingParty.map(id=>friendRow(id,`<button class="ghost" onclick="cancelInvite('${id}')">CANCEL INVITE</button>`)).join('')
-   +`<div class="frow"><div class="who"><b>cwel (you)${SOC.leader==='cwel'?' 👑':''}</b><span>${SOC.ready.cwel?'Ready':'Not Ready'}</span></div><button onclick="toggleReady()">${SOC.ready.cwel?'UNREADY':'READY UP'}</button>${SOC.party.length?'<button class="danger" onclick="leaveParty()">LEAVE PARTY</button>':''}</div>`;
+   +`<div class="frow"><div class="who"><b>${PawSocial.person(SOC,SOC.self).name} (you)${SOC.leader===SOC.self?' 👑':''}</b><span>${SOC.ready[SOC.self]?'Ready':'Not Ready'}</span></div><button onclick="toggleReady()">${SOC.ready[SOC.self]?'UNREADY':'READY UP'}</button>${SOC.party.length?'<button class="danger" onclick="leaveParty()">LEAVE PARTY</button>':''}</div>`;
  const req=SOC.requestsIn.map(id=>friendRow(id,`<button onclick="acceptReq('${id}')">ACCEPT</button><button class="danger" onclick="declineReq('${id}')">DECLINE</button>`)).join('');
  const out=SOC.requestsOut.map(id=>friendRow(id,'<span class="small">request sent</span>')).join('');
  const list=SOC.friends.map(id=>{const inParty=SOC.party.includes(id),pend=SOC.pendingParty.includes(id);
   return friendRow(id,`${inParty?'<span class="small">in party ✓</span>':pend?`<button class="ghost" onclick="cancelInvite('${id}')">INVITED…</button>`:`<button onclick="inviteParty('${id}')">INVITE</button>`}<button class="ghost" onclick="joinParty('${id}')">JOIN</button><button class="danger" onclick="removeFriend('${id}')">REMOVE</button>`)}).join('');
  const sug=PawSocial.suggestions(SOC).map(id=>friendRow(id,`<button onclick="addFriendName('${id}')">ADD FRIEND</button>`)).join('');
  return `<h2>👥 FRIENDS</h2>
- <form class="addfriend" onsubmit="return addFriendForm(event)"><input id="addname" placeholder="Add by name..." maxlength="24" aria-label="Friend name"><button>ADD</button></form>
+ <form class="addfriend" onsubmit="return addFriendForm(event)"><input id="addname" placeholder="Add by username (account must exist)..." maxlength="24" aria-label="Friend name"><button>ADD</button></form>
  <h3 class="fsec">PARTY</h3>${partySec}
  ${req?`<h3 class="fsec">FRIEND REQUESTS</h3>${req}`:''}${out?`<h3 class="fsec">SENT</h3>${out}`:''}
  <h3 class="fsec">FRIENDS (${SOC.friends.length})</h3>${list||'<p class="small" style="max-width:820px;margin:auto">No friends yet. Add one above.</p>'}
  ${sug?`<h3 class="fsec">SUGGESTED</h3>${sug}`:''}
- <p class="small" style="max-width:820px;margin:14px auto">Local party system: invites are accepted in this lobby (no online backend yet, VPS postponed). Party, friends and ready state persist on this device.</p>`;
+ <p class="small" style="max-width:820px;margin:14px auto">Friends are PawAccounts usernames, no hardcoded list. Register in ACCOUNT, add by username. Party invites are local until hub VPS is live.</p>`;
 }
 function socialChanged(){save();party();if(!document.getElementById('panel').hidden)show('friends')}
 function ensureSquad(){const o=opts(modeId);const m=MODES[modeId];
@@ -372,11 +377,13 @@ window.kickParty=id=>{PawSocial.kick(SOC,id);socialChanged()};
 window.leaveParty=()=>{PawSocial.leaveParty(SOC);socialChanged()};
 window.toggleReady=()=>{PawSocial.toggleReady(SOC);socialChanged()};
 window.joinParty=id=>{ensureSquad();PawSocial.joinParty(SOC,id);socialChanged();show('play')};
-window.removeFriend=id=>{PawSocial.removeFriend(SOC,id);socialChanged()};
-window.acceptReq=id=>{PawSocial.acceptRequest(SOC,id);socialChanged()};
-window.declineReq=id=>{PawSocial.declineRequest(SOC,id);socialChanged()};
-window.addFriendName=name=>{const id=PawSocial.addFriend(SOC,name);socialChanged();
- if(id&&SOC.requestsOut.includes(id))setTimeout(()=>{if(SOC.requestsOut.includes(id)){PawSocial.acceptRequest(SOC,id);socialChanged()}},1400)};
+window.removeFriend=id=>{if(ME)PawAccounts.removeFriend(ME.name,id);PawSocial.removeFriend(SOC,id);syncMe();socialChanged()};
+window.acceptReq=id=>{if(ME){PawAccounts.acceptFriend(ME.name,id);syncMe()}else PawSocial.acceptRequest(SOC,id);socialChanged()};
+window.declineReq=id=>{if(ME)PawAccounts.removeFriend(ME.name,id);PawSocial.declineRequest(SOC,id);syncMe();socialChanged()};
+window.addFriendName=name=>{if(!ME){show('account');return}
+ try{const r=PawAccounts.addFriend(ME.name,name);syncMe();socialChanged();
+  if(r==='requested')alert('Request sent to '+name+'. They accept from their ACCOUNT/FRIENDS.')}
+ catch(e){alert(e.message)}};
 window.addFriendForm=e=>{e.preventDefault();const v=document.getElementById('addname').value;if(v.trim())addFriendName(v);return false};
 const PANELS={
  friends:()=>friendsPanel(),
@@ -409,9 +416,20 @@ const PANELS={
   ${p.free.map((fr,i)=>`<div class="tier-row"><b>TIER ${i+1}</b>${rw(fr,i+1,'free')}${rw(p.premium[i],i+1,'premium')}</div>`).join('')}`},
  quests:()=>{const st=S.stats||{};const qs=[['harvest','Harvest 100 mats',Math.min(100,st.harvest||0),100,50],['weak','Weak point x10',Math.min(10,st.weak||0),10,50],['top5','Top 5 in BR',st.top5?1:0,1,100],['build','Build 20 pieces',Math.min(20,st.build||0),20,50],['snake','Play Snake modes',Math.min(5,st.snake||0),5,50],['music','Clear a Music song',st.music?1:0,1,50]];
   return '<h2>QUESTS</h2><p class="small" style="max-width:1100px;margin:auto">DAILY resets each day · WEEKLY and SEASON quests feed pass XP in every mode.</p><h3 class="shop-sec" style="max-width:1100px;margin:10px auto">📅 DAILY / WEEKLY / SEASON</h3><div class="grid">'+qs.map(q=>{const done=q[2]>=q[3],got=(S.questClaimed||[]).includes(q[0]);return `<div class="card quest"><h3>${q[1]}</h3><div class="bar"><i style="width:${q[2]/q[3]*100}%"></i></div><p class="small">${q[2]} / ${q[3]} · +${q[4]} XP</p><button ${done&&!got?'':'disabled'} onclick="claimQuest('${q[0]}',${q[4]})">${got?'CLAIMED ✓':done?'CLAIM':'IN PROGRESS'}</button></div>`}).join('')+'</div>'},
- compete:()=>{const rows=[['debil',4200],['osaka',3900],['cwel',S.xp||0],['pedał',3100]].sort((a,b)=>b[1]-a[1]);
-  const div=S.xp>=4000?'CHAMPION':S.xp>=2000?'DIAMOND':S.xp>=500?'GOLD':'BRONZE';return `<h2>COMPETE</h2><div class="profile-hero"><div><span class="rarity">RANKED PAW</span><h3>${div} DIVISION</h3><p>${S.xp||0} XP · next division at ${S.xp>=4000?'MAX':S.xp>=2000?4000:S.xp>=500?2000:500} XP</p></div></div><div class="divbar"><i style="width:${Math.min(100,(S.xp||0)/40)}%"></i></div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">🏟️ EVENTS</h3><div class="grid">${[['Paw Cup Finals','BR Squads · weekly'],['Snake Mode Rush','11,226 modes · daily'],['Music Score Attack','Paw Rhythm · weekly'],['Brick Build Battle','PawCraft · weekend']].map((e,i)=>`<div class="card"><h3>${e[0]}</h3><p class="small">${e[1]}</p><button onclick="joinEvent(${i})">${(S.events||[]).includes(i)?'JOINED ✓':'JOIN'}</button></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">LEADERBOARD</h3><div class="lb">${rows.map((r,i)=>`<div class="${r[0]==='cwel'?'me':''}"><span>#${i+1}</span><b>${r[0]}</b><span>${r[1]} XP</span><span class="rarity">${r[1]>=4000?'CHAMPION':r[1]>=2000?'DIAMOND':r[1]>=500?'GOLD':'BRONZE'}</span></div>`).join('')}</div><div class="grid" style="margin-top:14px"><div class="card"><h3>Ranked Paw</h3><p class="small">XP + BR placement, local party board.</p><button onclick="pickMode('br',1)">PLAY RANKED</button></div><div class="card"><h3>Snake Cup</h3><p class="small">Handcrafted mode of the day.</p><button onclick="pickMode('snake',1)">PLAY</button></div><div class="card"><h3>Music Cup</h3><p class="small">Score attack in Paw Rhythm.</p><button onclick="pickMode('music',1)">PLAY</button></div></div>`},
- career:()=>{const st=S.stats||{};return `<h2>CAREER</h2><div class="profile-hero"><div class="avatar" style="width:74px;height:74px;font-size:38px">🐶</div><div><span class="rarity">PAWVERSE PROFILE</span><h3>cwel</h3><p>LVL ${1+Math.floor((S.xp||0)/200)} · ${S.xp||0} XP · ${(S.cosmetics||[]).length} cosmetics · ${(S.favs||[]).length} favorite modes</p></div></div><div class="grid">${[['cwel','🐶',`${S.xp||0} XP · LVL ${1+Math.floor((S.xp||0)/200)}`],['Wins','🏆',st.wins||0],['Top 5','⭐',st.top5||0],['Harvested','⛏️',st.harvest||0],['Built','🧱',st.build||0],['Coins','🪙',S.coins],['Cosmetics','🎒',(S.cosmetics||[]).length],['Snake modes','🐍','11,226'],['Puppygirl modes','🐾','406']].map(x=>`<div class="card"><div class="art">${x[1]}</div><h3>${x[0]}</h3><p>${x[2]}</p></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">🏅 ACHIEVEMENTS</h3><div class="grid">${[['First Steps',(S.xp||0)>0],['Collector',(S.cosmetics||[]).length>=5],['Pass Grinder',Object.values(S.passes||{}).some(p=>(p.claimedFree||[]).length>=5)],['Explorer',(S.recent||[]).length>=4],['Champion',(S.xp||0)>=4000]].map(a=>`<div class="card"><div class="art">${a[1]?'🏅':'🔒'}</div><h3>${a[0]}</h3><p class="small">${a[1]?'Unlocked':'Locked'}</p></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">RECENT MATCHES</h3><div class="lb">${(S.history||[]).slice(0,8).map(m=>`<div><b>${m.mode}</b><span>${m.when}</span></div>`).join('')||'<div><b>No matches yet</b><span>READY up in PLAY</span></div>'}</div>`},
+ compete:()=>{const rows=[[SOC.self,S.xp||0],...SOC.friends.map(id=>[id,(PawSocial.person(SOC,id).level||1)*200])].sort((a,b)=>b[1]-a[1]);
+  const div=S.xp>=4000?'CHAMPION':S.xp>=2000?'DIAMOND':S.xp>=500?'GOLD':'BRONZE';return `<h2>COMPETE</h2><div class="profile-hero"><div><span class="rarity">RANKED PAW</span><h3>${div} DIVISION</h3><p>${S.xp||0} XP · next division at ${S.xp>=4000?'MAX':S.xp>=2000?4000:S.xp>=500?2000:500} XP</p></div></div><div class="divbar"><i style="width:${Math.min(100,(S.xp||0)/40)}%"></i></div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">🏟️ EVENTS</h3><div class="grid">${[['Paw Cup Finals','BR Squads · weekly'],['Snake Mode Rush','11,220 modes · daily'],['Music Score Attack','Paw Rhythm · weekly'],['Brick Build Battle','PawCraft · weekend']].map((e,i)=>`<div class="card"><h3>${e[0]}</h3><p class="small">${e[1]}</p><button onclick="joinEvent(${i})">${(S.events||[]).includes(i)?'JOINED ✓':'JOIN'}</button></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">LEADERBOARD</h3><div class="lb">${rows.map((r,i)=>`<div class="${r[0]===SOC.self?'me':''}"><span>#${i+1}</span><b>${r[0]}</b><span>${r[1]} XP</span><span class="rarity">${r[1]>=4000?'CHAMPION':r[1]>=2000?'DIAMOND':r[1]>=500?'GOLD':'BRONZE'}</span></div>`).join('')}</div><div class="grid" style="margin-top:14px"><div class="card"><h3>Ranked Paw</h3><p class="small">XP + BR placement, local party board.</p><button onclick="pickMode('br',1)">PLAY RANKED</button></div><div class="card"><h3>Snake Cup</h3><p class="small">Handcrafted mode of the day.</p><button onclick="pickMode('snake',1)">PLAY</button></div><div class="card"><h3>Music Cup</h3><p class="small">Score attack in Paw Rhythm.</p><button onclick="pickMode('music',1)">PLAY</button></div></div>`},
+ career:()=>{const st=S.stats||{};return `<h2>CAREER</h2><div class="profile-hero"><div class="avatar" style="width:74px;height:74px;font-size:38px">🐶</div><div><span class="rarity">PAWVERSE PROFILE</span><h3>${ME?ME.display:'guest - register in ACCOUNT'}</h3><p>LVL ${1+Math.floor((S.xp||0)/200)} · ${S.xp||0} XP · ${(S.cosmetics||[]).length} cosmetics · ${(S.favs||[]).length} favorite modes</p></div></div><div class="grid">${[ [SOC.self,'🐶',`${S.xp||0} XP · LVL ${1+Math.floor((S.xp||0)/200)}`],['Wins','🏆',st.wins||0],['Top 5','⭐',st.top5||0],['Harvested','⛏️',st.harvest||0],['Built','🧱',st.build||0],['Coins','🪙',S.coins],['Cosmetics','🎒',(S.cosmetics||[]).length],['Snake modes','🐍','11,220'],['Puppygirl modes','🐾','406']].map(x=>`<div class="card"><div class="art">${x[1]}</div><h3>${x[0]}</h3><p>${x[2]}</p></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">🏅 ACHIEVEMENTS</h3><div class="grid">${[['First Steps',(S.xp||0)>0],['Collector',(S.cosmetics||[]).length>=5],['Pass Grinder',Object.values(S.passes||{}).some(p=>(p.claimedFree||[]).length>=5)],['Explorer',(S.recent||[]).length>=4],['Champion',(S.xp||0)>=4000]].map(a=>`<div class="card"><div class="art">${a[1]?'🏅':'🔒'}</div><h3>${a[0]}</h3><p class="small">${a[1]?'Unlocked':'Locked'}</p></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">RECENT MATCHES</h3><div class="lb">${(S.history||[]).slice(0,8).map(m=>`<div><b>${m.mode}</b><span>${m.when}</span></div>`).join('')||'<div><b>No matches yet</b><span>READY up in PLAY</span></div>'}</div>`},
+ account:()=>ME?`<h2>👤 ${ME.display}</h2><p class="small" style="max-width:820px;margin:auto">@${ME.name} · LVL ${ME.level} · since ${ME.created.slice(0,10)} · friends ${SOC.friends.length}</p>
+ <form class="addfriend" onsubmit="return saveProfile(event)"><input id="dispname" value="${ME.display}" maxlength="24" aria-label="Display name"><input id="dispicon" value="${ME.icon}" maxlength="4" aria-label="Icon" style="max-width:70px"><button>SAVE PROFILE</button></form>
+ <h3 class="fsec">CLOUD SAVE</h3><p class="small" style="max-width:820px;margin:auto">Save attaches XP, coins, cosmetics, passes to your account. Export code moves it to another device. Hub sync needs live hub (VPS).</p>
+ <div class="frow"><button onclick="cloudPut()">☁️ SAVE TO ACCOUNT</button><button class="ghost" onclick="cloudGet()">LOAD FROM ACCOUNT</button><button class="ghost" onclick="cloudExport()">EXPORT CODE</button></div>
+ <form class="addfriend" onsubmit="return cloudImport(event)"><input id="importcode" placeholder="Paste save code..." aria-label="Save code"><button>IMPORT</button></form>
+ <textarea id="exportcode" rows="3" style="width:min(820px,92%);display:block;margin:10px auto" readonly aria-label="Exported save code"></textarea>
+ <div class="frow"><button class="danger" onclick="doLogout()">LOG OUT</button></div>`
+ :`<h2>👤 PAW ACCOUNTS</h2><p class="small" style="max-width:820px;margin:auto">One account for Pawverse, like Epic: profile, friends by username, cloud save. Password hashed PBKDF2, never stored plain. No hardcoded friends.</p>
+ <form class="addfriend" onsubmit="return doAuth(event,'register')"><input id="accname" placeholder="username" maxlength="24" aria-label="Username" autocomplete="username"><input id="accpass" type="password" placeholder="password (min 8)" aria-label="Password" autocomplete="new-password"><button>REGISTER</button></form>
+ <form class="addfriend" onsubmit="return doAuth(event,'login')"><input id="accname2" placeholder="username" maxlength="24" aria-label="Username" autocomplete="username"><input id="accpass2" type="password" placeholder="password" aria-label="Password" autocomplete="current-password"><button>LOG IN</button></form>
+ <p class="small" style="max-width:820px;margin:14px auto">Accounts live in this browser registry + PawSnap Hub API when hub server is live (VPS postponed). Export code in ACCOUNT moves your save.</p>`,
  create:()=>`<h2>PAWCREATIVE</h2><div class="season-hero"><span class="rarity">CREATIVE · UEFN-LIKE</span><h3>MAKE YOUR<br>OWN MODE</h3><p>Paint an island, script rules in Verse-like PawLang, playtest and publish. Your modes appear in Discover under BY CREATORS.</p><button class="disc-play" onclick="location.href='creative.html'">OPEN EDITOR</button> <button class="disc-play" onclick="show('discover')">DISCOVER</button></div><div class="grid" style="margin-top:14px">${[['🪙','Coin Run','Collect and race to goal'],['🦌','Deer Dash','Dodge deer, grab bones'],['🦴','Bone Build','Build a path, score big'],['⌨️','PawLang Verse','when start: message, goal, score']].map(x=>`<div class="card"><div class="art">${x[0]}</div><h3>${x[1]}</h3><p class="small">${x[2]}</p></div>`).join('')}</div>`
 };
 window.selectSkin=id=>{S.selectedShop=id;save();show('shop');const i=ITEMS.find(x=>x[0]===id);if(i&&window.__skin3d)window.__skin3d.set(i[3],i[6])};
@@ -433,6 +451,16 @@ window.randomLoadout=()=>{const cos=S.cosmetics||[];if(window.PawLocker&&cos.len
 window.preset=n=>{S.presets=S.presets||{};if(S.presets[n]){S.loadout={...S.presets[n]};S.equipped=S.presets[n].__skin||S.equipped}else{S.presets[n]={...(S.loadout||{}),__skin:S.equipped}}save();render();show('locker')};
 window.joinEvent=i=>{S.events=S.events||[];if(!S.events.includes(i))S.events.push(i);save();show('compete')};
 window.claimQuest=(id,xp)=>{S.questClaimed=S.questClaimed||[];if(!S.questClaimed.includes(id)){S.questClaimed.push(id);S.xp=(S.xp||0)+xp;S.coins+=Math.floor(xp/2)}render();show('quests')};
+
+window.doAuth=async(e,kind)=>{e.preventDefault();const n=document.getElementById(kind==='register'?'accname':'accname2').value;
+ const pw=document.getElementById(kind==='register'?'accpass':'accpass2').value;
+ try{ME=await PawAccounts[kind](n,pw);syncMe();render();show('account')}catch(err){alert(err.message)}return false};
+window.doLogout=()=>{PawAccounts.logout();ME=null;SOC.self='guest';SOC.friends=[];SOC.requestsIn=[];SOC.requestsOut=[];SOC.party=[];save();party();show('account')};
+window.saveProfile=e=>{e.preventDefault();ME=PawAccounts.setProfile(ME.name,{display:document.getElementById('dispname').value,icon:document.getElementById('dispicon').value});syncMe();show('account');return false};
+window.cloudPut=()=>{PawAccounts.putSave(ME.name,S);alert('Saved to @'+ME.name)};
+window.cloudGet=()=>{const d=PawAccounts.getSave(ME.name);if(!d)return alert('No cloud save yet');Object.assign(S,d);save();render();renderMode();alert('Loaded')};
+window.cloudExport=()=>{PawAccounts.putSave(ME.name,S);document.getElementById('exportcode').value=PawAccounts.exportCode(ME.name)};
+window.cloudImport=e=>{e.preventDefault();try{PawAccounts.importCode(ME.name,document.getElementById('importcode').value);syncMe();cloudGet()}catch(err){alert(err.message)}return false};
 function show(tab){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
  const panel=document.getElementById('panel');
  if(tab==='play'){panel.hidden=true;return}
@@ -441,8 +469,8 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.datase
 document.getElementById('change').onclick=()=>show('discover');
 document.getElementById('ready').onclick=()=>readyMode();
 document.getElementById('chatform').onsubmit=e=>{e.preventDefault();const v=chatin.value.trim();if(!v)return;
- chatlog.innerHTML+='<div><b>cwel</b> '+v.replace(/</g,'&lt;')+'</div>';chatin.value='';chatlog.scrollTop=999;
- setTimeout(()=>{chatlog.innerHTML+='<div><b>debil</b> d:ready</div>';chatlog.scrollTop=999},700)};
+ chatlog.innerHTML+='<div><b>'+SOC.self+'</b> '+v.replace(/</g,'&lt;')+'</div>';chatin.value='';chatlog.scrollTop=999;
+ setTimeout(()=>{chatlog.innerHTML+='<div><b>party</b> ready check</div>';chatlog.scrollTop=999},700)};
 const qp=new URLSearchParams(location.search);const q=qp.get('tab');
 if(qp.get('party')){const o=opts(modeId);const m=MODES[modeId];const g=m.groups.find(([k])=>k==='party');
  if(g){const v=g[2].find(x=>x.toLowerCase()===qp.get('party').toLowerCase());if(v)o.party=v}}
