@@ -1021,6 +1021,56 @@ fn shop_stage_say_summary(state: int) -> void {
     if (state == 5) { say("still missing coins, try-on free, summary only reads"); }
 }
 
+// Locker summary slow confirm (Osaka): one calm line above the
+// locker: how many of 12 are yours, how many wait un-equipped,
+// how many of 11 slots are still honestly empty. Summary only
+// reads: it never buys, equips, stamps, hides or moves coins,
+// and nothing in the locker expires while you read it.
+// State: 0 only what is equipped (starter at least),
+//        1 some owned things wait in the locker,
+//        2 whole catalog owned, still no rush.
+fn shop_locker_summary_owned_count(mask: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        if (shop_owned(mask, i) == 1) { n = n + 1; }
+        i = i + 1;
+    }
+    return n;
+}
+
+// Owned but not equipped right now; never below zero.
+fn shop_locker_summary_waiting(mask: int, equipped_count: int) -> int {
+    let w: int = shop_locker_summary_owned_count(mask) - equipped_count;
+    if (w < 0) { return 0; }
+    return w;
+}
+
+// Empty of the 11 slots; empty slots say wkrotce, never fake.
+fn shop_locker_summary_empty_slots(filled: int) -> int {
+    if (filled < 0) { return 11; }
+    if (filled > 11) { return 0; }
+    return 11 - filled;
+}
+
+fn shop_locker_summary_state(mask: int, equipped_count: int) -> int {
+    if (shop_locker_summary_owned_count(mask) >= 12) { return 2; }
+    if (shop_locker_summary_waiting(mask, equipped_count) > 0) { return 1; }
+    return 0;
+}
+
+// Reading the locker summary itself costs nothing.
+fn shop_locker_summary_cost(mask: int) -> int {
+    if (mask < 0) { return 0; }
+    return 0;
+}
+
+fn shop_locker_say_summary(state: int) -> void {
+    if (state == 0) { say("locker calm, equipped only, summary only reads"); }
+    if (state == 1) { say("owned things wait in locker, nothing expires, summary only reads"); }
+    if (state == 2) { say("whole catalog owned, no rush, summary only reads"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

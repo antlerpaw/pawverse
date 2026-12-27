@@ -52,7 +52,7 @@ tylko przy udanym zakupie, a kupiona rzecz ląduje w szafce poniżej i da się z
 Ceny te same co zawsze, rotacja niczego nie ukrywa.</p><ol id="daily"></ol><p class="note" style="padding:0" id="daily-note" role="status" aria-live="polite"></p></section>
 <section class="stage" aria-label="Przymierzalnia"><h2>👀 Przymierzalnia</h2>
 <div class="stagebox"><div class="preview" aria-hidden="true"><div class="model" id="stage-model"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
-<div><h3 id="stage-name" style="margin:4px 0"></h3><p><span class="trybadge" id="stage-badge" role="status" aria-live="polite"></span></p><p id="stage-why" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-price" role="status" aria-live="polite" style="margin:4px 0;font-weight:800"></p><p id="stage-earn" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-pass" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-locker" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-equip" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-buy" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-wish" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-daily" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-sort" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-filter" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-search" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-summary" role="status" aria-live="polite" style="margin:4px 0"></p>
+<div><h3 id="stage-name" style="margin:4px 0"></h3><p><span class="trybadge" id="stage-badge" role="status" aria-live="polite"></span></p><p id="stage-why" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-price" role="status" aria-live="polite" style="margin:4px 0;font-weight:800"></p><p id="stage-earn" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-pass" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-locker" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-equip" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-buy" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-wish" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-daily" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-sort" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-filter" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-search" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-summary" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-locker-summary" role="status" aria-live="polite" style="margin:4px 0"></p>
 <p class="note" style="padding:0">Przymiarka tylko pokazuje kolory na dużym modelu: nie kupuje,
 nie zakłada i nie zdejmuje monet. Założyć da się tylko to, co masz w szafce
 (PawLang <code>shop_preview_result</code> vs <code>shop_equip_result</code>).</p></div></div></section>
@@ -229,6 +229,13 @@ const stageSummary=i=>{const s=SKINS[i];
  if(s[1]==='pass')return '☁️ powolne podsumowanie przymierzalni: 🔒 '+s[6]+', przymiarka za darmo · '+base+', monety bez zmian';
  if(coins>=s[2])return '☁️ powolne podsumowanie przymierzalni: stać cię ('+s[2]+' 🐾, po kupnie '+(coins-s[2])+' 🐾), bez pośpiechu · '+base;
  return '☁️ powolne podsumowanie przymierzalni: brakuje '+(s[2]-coins)+' 🐾, przymiarka za darmo · '+base+', graj powoli';};
+// Mirror of PawLang shop_locker_summary_owned_count/waiting/
+// empty_slots/state: one calm locker line. Summary only reads,
+// nothing in the locker expires while you read it.
+const lockerSummary=()=>{const eq=Object.keys(equipped).length;
+ const waiting=Math.max(0,owned.size-eq),empty=Math.max(0,11-eq);
+ const head=owned.size>=12?'cały katalog twój, bez pośpiechu':waiting?'rzeczy czekają w szafce, nic nie wygasa':'spokojnie, założone to co masz';
+ return '🧺 powolne podsumowanie szafki: '+head+' · masz '+owned.size+'/12 · założone '+eq+'/11 slotów · czeka '+waiting+' · puste sloty '+empty+' mówią „wkrótce”';};
 function render(){
  document.getElementById('coins').textContent='🐾 '+coins+' PawCoins';
  const shown=SKINS.map((s,i)=>i).filter(i=>matchFilter(i)&&matchSearch(i)).sort((a,b)=>sortKey(a)-sortKey(b)||a-b);
@@ -250,7 +257,7 @@ function render(){
   const dis=isEq||pass||(!isOwned&&missing>0);
   return `<article class="card${FEATURED.has(i)?' featured':''}${preview===i?' selected':''}">${FEATURED.has(i)?'<span class="today">☀️ dziś w rotacji</span>':''}${preview===i?'<span class="trybadge">👀 przymierzasz powoli · '+tryBadge(i)+'</span><br>':''}<div class="preview" aria-hidden="true"><div class="model" style="--dress:${s[3]};--hair:${s[4]};--accent:${s[5]}"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
   <h2>${s[0]}</h2><span class="chip ${s[1]}">${s[1]}</span>
-  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div><div class="why">${priceBreak(i)}</div><div class="why">${coinEarn(i)}</div><div class="why">${passPath(i)}</div><div class="why">${lockerReturn(i)}</div><div class="why">${equipConfirm(i)}</div><div class="why">${buyConfirm(i)}</div><div class="why">${wishConfirm(i)}</div><div class="why">${dailyConfirm(i)}</div><div class="why">${sortConfirm(i)}</div><div class="why">${filterConfirm(i)}</div><div class="why">${searchConfirm(i)}</div><div class="why">${stageSummary(i)}</div>
+  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div><div class="why">${priceBreak(i)}</div><div class="why">${coinEarn(i)}</div><div class="why">${passPath(i)}</div><div class="why">${lockerReturn(i)}</div><div class="why">${equipConfirm(i)}</div><div class="why">${buyConfirm(i)}</div><div class="why">${wishConfirm(i)}</div><div class="why">${dailyConfirm(i)}</div><div class="why">${sortConfirm(i)}</div><div class="why">${filterConfirm(i)}</div><div class="why">${searchConfirm(i)}</div><div class="why">${stageSummary(i)}</div><div class="why">${lockerSummary()}</div>
   <button class="try" data-p="${i}" aria-pressed="${preview===i}">👀 Przymierz</button>
   <button class="try" data-w="${i}" aria-pressed="${wish.has(i)}">${wish.has(i)?'♥ na liście życzeń':'♡ pieczątka życzeń'}</button>
   <button data-i="${i}" ${dis?'disabled':''}>${label}</button>
@@ -294,6 +301,7 @@ function renderStage(){
  document.getElementById('stage-filter').textContent=filterConfirm(preview)+' · potwierdzenie tylko czyta, filtr nie kupuje ani nie usuwa rzeczy (PawLang shop_filter_confirm_state)';
  document.getElementById('stage-search').textContent=searchConfirm(preview)+' · potwierdzenie tylko czyta, szukanie nie kupuje ani nie usuwa rzeczy (PawLang shop_search_confirm_state)';
  document.getElementById('stage-summary').textContent=stageSummary(preview)+' · podsumowanie tylko czyta, nie kupuje, nie zakłada ani nie zdejmuje monet (PawLang shop_stage_summary_state)';
+ document.getElementById('stage-locker-summary').textContent=lockerSummary()+' · podsumowanie szafki tylko czyta, nie kupuje, nie zakłada ani nie zdejmuje monet (PawLang shop_locker_summary_state)';
 }
 function act(i){ preview=i;
  const s=SKINS[i],msg=document.getElementById('msg');
@@ -308,6 +316,7 @@ function act(i){ preview=i;
 Strój zawsze wraca do startera Sata Cloud Nap, model nigdy nie jest goły.
 Puste sloty mówią uczciwie „wkrótce”, bez udawanego przedmiotu.</p>
 <p class="plate" id="locker-plate" role="status" aria-live="polite"></p>
+<p class="plate" id="locker-summary" role="status" aria-live="polite"></p>
 <div class="slots" id="slots"></div></section>
 <script>
 const SLOT_NAMES=["outfit","pickaxe","glider","emote","wrap","trail","banner","car","build","song","style"];
@@ -319,6 +328,7 @@ function renderSlots(){
  const filled=SLOT_NAMES.filter(n=>equipped[n]!==undefined).length;
  const o=SKINS[equipped.outfit];
  document.getElementById('locker-plate').textContent='🏷️ tabliczka szafki: strój '+o[0]+' ('+o[1]+') · założone '+filled+'/11 slotów · puste sloty mówią „wkrótce”, tabliczka niczego nie kupuje ani nie zakłada sama (PawLang shop_locker_filled_count)';
+ document.getElementById('locker-summary').textContent=lockerSummary()+' · podsumowanie szafki tylko czyta, nic nie wygasa (PawLang shop_locker_summary_state)';
  document.getElementById('slots').innerHTML=SLOT_NAMES.map(n=>{
   const i=equipped[n];
   const v=i!==undefined?SKINS[i][0]+' ✓ założony':(SLOT_HINT[n]||"wkrótce, graj dalej");

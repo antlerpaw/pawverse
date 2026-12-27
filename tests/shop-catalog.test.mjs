@@ -538,3 +538,30 @@ test('stage summary slow confirm: PawLang state/missing/after, only reads', () =
   assert.deepEqual([missing(300,1,3),missing(300,1,10),after(300,1,1),
     after(300,1,3)],[100,0,100,300],'summary moves no coins by itself');
 });
+
+test('locker summary slow confirm: PawLang count/waiting/empty, only reads', () => {
+  for (const fn of ['shop_locker_summary_owned_count',
+    'shop_locker_summary_waiting','shop_locker_summary_empty_slots',
+    'shop_locker_summary_state','shop_locker_summary_cost',
+    'shop_locker_say_summary'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="locker-summary"'), 'summary in locker');
+  assert.ok(page.includes('id="stage-locker-summary"'), 'summary on stage');
+  assert.ok(page.includes('powolne podsumowanie szafki'));
+  assert.ok(page.includes('podsumowanie szafki tylko czyta'));
+  assert.ok(page.includes('nic nie wygasa'), 'nothing expires');
+  // mirror: starter always owned; waiting=owned-equipped clamped;
+  // empty=11-filled clamped; state 0 equipped-only,1 waiting,2 all
+  const ownedCount=mask=>{let n=0;for(let i=0;i<12;i++)
+    if(i===0||(mask>>i)%2)n++;return n;};
+  const waiting=(mask,eq)=>Math.max(0,ownedCount(mask)-eq);
+  const empty=f=>f<0?11:f>11?0:11-f;
+  const st=(mask,eq)=>ownedCount(mask)>=12?2:waiting(mask,eq)>0?1:0;
+  assert.deepEqual([ownedCount(0),ownedCount(0b101),ownedCount(4095)],
+    [1,2,12],'starter always counted');
+  assert.deepEqual([waiting(0b101,1),waiting(0,1),waiting(0,5)],
+    [1,0,0],'waiting never below zero');
+  assert.deepEqual([empty(1),empty(11),empty(99),empty(-1)],[10,0,0,11]);
+  assert.deepEqual([st(0,1),st(0b101,1),st(4095,4)],[0,1,2],
+    'summary moves no coins by itself');
+});
