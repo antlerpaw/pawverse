@@ -633,9 +633,9 @@ function spawnWeaponLoot(w,x,z,y=0){
   const l={mesh:g,pos:V3(x,y,z),kind:'weapon',taken:false,weapon:w,beam};loot.push(l);return l;
 }
 function spawnItemLoot(kind,x,z,extra={}){
-  const c={ammo:0xfacc15,shield:0x38bdf8,med:0xf87171,wood:0xb07a45}[kind];
-  const m=box(scene,x,.45,z,.75,.75,.75,c,rand(0,3));
-  const l={mesh:m,pos:V3(x,0,z),kind,taken:false,...extra};loot.push(l);return l;
+  const c={ammo:0xfacc15,shield:0x38bdf8,med:0xf87171,wood:0xb07a45,brick:0xc2410c,metal:0x94a3b8}[kind];
+  const y=extra.y||0;const m=box(scene,x,y+.45,z,.75,.75,.75,c,rand(0,3));
+  const l={mesh:m,pos:V3(x,y,z),kind,taken:false,...extra};loot.push(l);return l;
 }
 for(const [lx,lz,ly] of interiorLootSpots)chest(lx,lz,ly); // interiors + roofs first
 for(const P of POIS)for(let i=0;i<P.chests;i++){const a=i/P.chests*Math.PI*2+.5;chest(P.x+Math.cos(a)*P.r*.62,P.z+Math.sin(a)*P.r*.62)}chest(0,0);chest(-16,78);chest(18,-78);
@@ -874,7 +874,7 @@ function beep(freq=.0,dur=.08,type='sine'){try{audioCtx=audioCtx||new(window.Aud
 const keys={};let yaw=Math.PI,pitch=.16,aiming=false,firing=false,crouching=false,sprintLock=false,building=false,placeCd=0; // Fortnite Mobile HUD state
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;const k=e.key.toLowerCase();
   if(e.code==='Space'){if(player.phase==='bus')drop();else firing=true;e.preventDefault()}
-  if(k==='b')toggleBuildMode();if(k==='f')cycleBuild();if(k==='e')editBuild();if(k==='g')repairBuild();if(k==='h')harvest();if(k==='x')cycleMat();
+  if(k==='b')toggleBuildMode();if(k==='f')cycleBuild();if(k==='e'&&!tryPickup())editBuild();if(k==='g')repairBuild();if(k==='h')harvest();if(k==='x')cycleMat();
   if(k==='c')toggleCrouch();if(k==='z')useZipline();if(k==='v')toggleEmoteWheel();if(k==='q')swapWeapon();if(k==='r')reload();if(k==='t')interact();if(['1','2','3','4','5'].includes(k))setWeapon(+k-1)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.code==='Space')firing=false});
 let drag=null;
@@ -944,7 +944,7 @@ function drop(){if(player.phase!=='bus')return;player.phase='fall';vy=-2;banner(
 function setWeapon(i){if(player.weapons[i]){player.wi=i;player.reloading=0;updateHUD();banner(weapon().rarityName+' '+weapon().name,700)}}
 function swapWeapon(){if(player.weapons.length>1)setWeapon((player.wi+1)%player.weapons.length)}
 function reload(){const w=weapon();if(player.reloading>0||w.ammo>=w.mag||reserveOf(w)<=0)return;player.reloading=w.reload;banner('przeładowanie '+AMMO_TYPES[w.ammoType].label+'...',w.reload*1000)}
-addEventListener('keydown',e=>{if(e.key==='Shift')keys.shift=true;if(e.key.toLowerCase()==='e')toggleVehicle()});addEventListener('keyup',e=>{if(e.key==='Shift')keys.shift=false});
+addEventListener('keydown',e=>{if(e.key==='Shift')keys.shift=true;if(e.key.toLowerCase()==='e'&&!pickupTarget())toggleVehicle()});addEventListener('keyup',e=>{if(e.key==='Shift')keys.shift=false});
 
 function banner(text,ms=1600){$('banner').textContent=text;clearTimeout(banner.t);banner.t=setTimeout(()=>$('banner').textContent='',ms)}
 function feed(text){
@@ -1101,22 +1101,110 @@ function giveWeapon(w){
 function nearestLoot(maxD=4.2){let best=null,bd=maxD;
  for(const l of loot){if(l.taken)continue;const d=Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z);
   if(d<bd&&Math.abs(player.pos.y-l.pos.y)<3.4){bd=d;best=l}}return best}
+let searching=null; // chest search progress (tap-to-search, ~0.45s)
 function openChest(l){
+  searching=null;
   l.taken=true;l.openT=.0001;if(l.beam)l.beam.visible=false;beep(880,.16,'triangle');
   const types=['rifle','smg','scatter','sniper','pistol','bow'];
   const w=makeWeapon(types[Math.floor(Math.random()*types.length)],1+Math.floor(Math.random()*4));
   const a=rand(0,Math.PI*2);
   spawnWeaponLoot(w,l.pos.x+Math.cos(a)*1.8,l.pos.z+Math.sin(a)*1.8,l.pos.y);
   spawnItemLoot('ammo',l.pos.x+Math.cos(a+2.1)*1.8,l.pos.z+Math.sin(a+2.1)*1.8,{ammoType:w.ammoType,amount:AMMO_TYPES[w.ammoType].per*2});
-  spawnItemLoot(Math.random()<.5?'med':'shield',l.pos.x+Math.cos(a+4.2)*1.8,l.pos.z+Math.sin(a+4.2)*1.8);
-  banner('skrzynka: '+w.rarityName+' '+w.name+' + amunicja + leczenie',1700);feed('otwarto skrzynkę');xp(5);updateHUD();
+  spawnItemLoot(Math.random()<.5?'med':'shield',l.pos.x+Math.cos(a+4.2)*1.8,l.pos.z+Math.sin(a+4.2)*1.8,{y:l.pos.y});
+  spawnItemLoot(['wood','brick','metal'][Math.floor(Math.random()*3)],l.pos.x+Math.cos(a+5.4)*1.8,l.pos.z+Math.sin(a+5.4)*1.8,{y:l.pos.y,amount:30});
+  banner('SKRZYNKA OTWARTA!',1400);pickupToast('skrzynka: '+w.rarityName+' '+w.name,'#f59e0b');feed('otwarto skrzynkę');xp(5);updateHUD();renderPickupCard();
 }
-function interact(){
-  const l=nearestLoot();if(!l||player.phase!=='ground')return;
-  if(l.kind==='chest')return openChest(l);
-  if(l.kind==='weapon'){l.taken=true;l.mesh.visible=false;if(l.beam)l.beam.visible=false;
-    giveWeapon(l.weapon);banner(l.weapon.rarityName+' '+l.weapon.name+'!',1200);updateHUD()}
+function interact(){tryPickup()}
+// ---- Pickup prompt + auto-collect (Fortnite parity, original paw loot) ----
+// Ammo/materials auto-collect on walk-over: fly to player + toast.
+// Weapon (full quickbar), shield, med, chest, supply drop: prompt card
+// with rarity name, T/E on desktop, tap the card on phone. Chest search
+// takes ~0.45s with a progress bar, then loot spills (openChest).
+const AUTO_LOOT=new Set(['ammo','wood','brick','metal']);
+const _ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,.07,8,32),
+  new THREE.MeshBasicMaterial({color:0xfde047,transparent:true,opacity:.9}));
+_ring.rotation.x=Math.PI/2;_ring.visible=false;scene.add(_ring);
+function pickupToast(text,color='#fde047'){
+  const boxEl=$('pickups');if(!boxEl)return;
+  const d=document.createElement('div');d.textContent=text;d.style.borderColor=color;
+  boxEl.appendChild(d);while(boxEl.children.length>4)boxEl.firstChild.remove();
+  setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),350)},2200);
 }
+function nearestSupply(){if(player.phase!=='ground'||!player.alive)return null;
+  return supplyDrops.find(d=>!d.opened&&d.landed&&Math.hypot(d.pos.x-player.pos.x,d.pos.z-player.pos.z)<4.2)||null}
+function pickupTarget(){
+  if(player.phase!=='ground'||!player.alive||driving)return null;
+  let best=null,bd=4.2;
+  for(const l of loot){if(l.taken||AUTO_LOOT.has(l.kind))continue;
+    if(l.kind==='weapon'&&player.weapons.length<QUICKBAR_SLOTS)continue; // auto-pickup, free slot
+    if(Math.abs(player.pos.y-l.pos.y)>3.4)continue;
+    const d=Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z);
+    if(d<bd){bd=d;best=l}}
+  const sd=nearestSupply();
+  if(sd&&(!best||Math.hypot(sd.pos.x-player.pos.x,sd.pos.z-player.pos.z)<bd))return{kind:'supply',drop:sd,pos:sd.pos};
+  return best;
+}
+function collectItem(l){
+  l.taken=true;l.mesh.visible=false;if(l.beam)l.beam.visible=false;xp(2);
+  if(l.kind==='ammo'){player.ammo[l.ammoType]+=l.amount;
+    pickupToast('+'+l.amount+' amunicji '+AMMO_TYPES[l.ammoType].label,AMMO_TYPES[l.ammoType].color);beep(660,.07)}
+  else if(AUTO_LOOT.has(l.kind)){const amt=l.amount||50,got=Math.min(amt,MAT_CAP-player.mats[l.kind]);
+    player.mats[l.kind]+=got;
+    pickupToast('+'+got+' '+({wood:'drewna',brick:'cegły',metal:'metalu'}[l.kind]),'#fde047');beep(520,.07)}
+  else if(l.kind==='shield'){const got=Math.min(40,100-player.shield);player.shield+=got;
+    pickupToast('+'+Math.round(got)+' tarczy','#38bdf8');beep(740,.1)}
+  else if(l.kind==='med'){const got=Math.min(40,100-player.hp);player.hp+=got;
+    pickupToast('+'+Math.round(got)+' HP','#f87171');beep(740,.1)}
+  else if(l.kind==='weapon'){giveWeapon(l.weapon);
+    pickupToast(l.weapon.rarityName+' '+l.weapon.name,'#'+l.weapon.color.toString(16).padStart(6,'0'))}
+  updateHUD();renderPickupCard();
+}
+function openSupply(d){
+  d.opened=true;d.mesh.visible=false;d.beam.visible=false;
+  const w=makeWeapon(['sniper','rifle','scatter'][Math.floor(Math.random()*3)],4);
+  spawnWeaponLoot(w,d.pos.x+1.6,d.pos.z+1);
+  spawnItemLoot('ammo',d.pos.x-1.6,d.pos.z+1,{ammoType:w.ammoType,amount:AMMO_TYPES[w.ammoType].per*3});
+  for(const m of['wood','brick','metal'])spawnItemLoot(m,d.pos.x+rand(-2,2),d.pos.z-1.6,{amount:60});
+  spawnItemLoot('shield',d.pos.x,d.pos.z+2.2);
+  banner('SUPPLY DROP: legendary + mats + shield',1700);feed('supply drop otwarty');xp(20);beep(880,.15);
+  updateHUD();renderPickupCard();
+}
+function tryPickup(){
+  const t=pickupTarget();if(!t)return false;
+  if(t.kind==='supply'){openSupply(t.drop);return true}
+  if(t.kind==='chest'){if(!searching)searching={l:t,started:performance.now()};return true}
+  if(t.kind==='shield'&&player.shield>=100){banner('TARCZA MAX',800);return true}
+  if(t.kind==='med'&&player.hp>=100){banner('HP MAX',800);return true}
+  collectItem(t);return true;
+}
+function pickupCardData(){
+  const t=pickupTarget();if(!t)return null;
+  if(t.kind==='supply')return{t,icon:'🎈',title:'Supply Drop',sub:'legendarny loot',color:'#a855f7',action:'OTWÓRZ'};
+  if(t.kind==='weapon')return{t,icon:'🔫',title:t.weapon.rarityName+' '+t.weapon.name,
+    sub:'zamieni: '+weapon().name+' · obrażenia '+t.weapon.dmg,
+    color:'#'+t.weapon.color.toString(16).padStart(6,'0'),action:'PODNIEŚ'};
+  if(t.kind==='chest')return{t,icon:'🧰',title:'Skrzynka',
+    sub:searching&&searching.l===t?'otwieranie…':'broń + amunicja + materiał + leczenie',
+    color:'#f59e0b',action:'OTWÓRZ'};
+  const shield=t.kind==='shield',max=shield?player.shield>=100:player.hp>=100;
+  return{t,icon:shield?'🛡️':'❤️',title:(shield?'Tarcza':'Apteczka')+' +40',
+    sub:max?'MAX - nie potrzebujesz':'użyj od razu',color:shield?'#38bdf8':'#f87171',
+    action:max?'MAX':'PODNIEŚ'};
+}
+function renderPickupCard(){
+  const card=$('pickup');if(!card)return;
+  const d=pickupCardData();
+  if(!d){card.style.display='none';_ring.visible=false;return}
+  card.style.display='flex';card.style.borderColor=d.color;
+  $('pickupIcon').textContent=d.icon;
+  $('pickupTitle').textContent=d.title;$('pickupTitle').style.color=d.color;
+  $('pickupSub').textContent=d.sub;
+  $('pickupBtn').textContent='T / TAP '+d.action;
+  $('pickupBar').style.width=(searching?Math.min(100,(performance.now()-searching.started)/4.5):0)+'%';
+  _ring.visible=true;_ring.position.set(d.t.pos.x,(d.t.pos.y||0)+.18,d.t.pos.z);
+  _ring.material.color.set(d.color);
+}
+const _pc=$('pickup');if(_pc)_pc.addEventListener('pointerdown',e=>{e.preventDefault();tryPickup()});
 // Supply drop: balloon crate falls inside storm, beacon + minimap marker,
 // legendary loot on open. Fortnite parity, original paw crate.
 const supplyDrops=[];let supplyTimer=35;
@@ -1150,14 +1238,7 @@ function updateSupplyDrops(dt){
     if(!d.landed){d.pos.y-=dt*5.2;d.mesh.position.copy(d.pos);d.mesh.rotation.y+=dt*.7;
       if(d.pos.y<=1){d.pos.y=1;d.mesh.position.copy(d.pos);d.landed=true;feed('supply drop landed');beep(220,.15)}}
     else{
-      d.mesh.rotation.y+=dt*.5;
-      if(player.alive&&Math.hypot(d.pos.x-player.pos.x,d.pos.z-player.pos.z)<2.6){
-        d.opened=true;d.mesh.visible=false;d.beam.visible=false;
-        giveWeapon(makeWeapon(['sniper','rifle','scatter'][Math.floor(Math.random()*3)],3));
-        for(const m of['wood','brick','metal'])player.mats[m]=Math.min(MAT_CAP,player.mats[m]+60);
-        player.shield=clamp(player.shield+50,0,100);player.hp=clamp(player.hp+25,0,100);player.ammo[weapon().ammoType]+=80;
-        banner('SUPPLY DROP: legendary + mats + shield',1800);feed('cwel opened supply drop');xp(20);updateHUD();
-      }
+      d.mesh.rotation.y+=dt*.5; // opens via pickup prompt, not walk-over
     }
   }
 }
@@ -1175,7 +1256,7 @@ function frame(now){
   const h=nearestHarvest();const sd=supplyDrops.find(d=>!d.opened&&d.landed&&Math.hypot(d.pos.x-player.pos.x,d.pos.z-player.pos.z)<7);
   const near=nearestPOI(player.pos);const poiName=near.dist<near.poi.r?near.poi.name:'';
   if(poiName&&poiName!==currentPOI){currentPOI=poiName;banner(poiName.toUpperCase(),1800);feed('entered '+poiName)}else if(!poiName)currentPOI='';
-  const ib=$('interact');if(ib){const nl=nearestLoot();const show=nl&&(nl.kind==='chest'||nl.kind==='weapon');ib.style.display=show?'grid':'none';if(show)ib.textContent=nl.kind==='chest'?'📦 OTWÓRZ':'✋ PODNIEŚ'}
+  const ib=$('interact');if(ib)ib.style.display='none'; // pickup card replaces the old button
   $('prompt').textContent=driving?'🚗 '+Math.round(Math.abs(driving.speed))+' ⛽'+Math.round(driving.fuel):vehicles.some(v=>Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<5)?'🚗 E':bots.some(b=>b.teammate&&b.downed)?'➕':bots.some(b=>b.rebootCard)?'🪪→🚐':zipRide?'🪂 ⬆':swimming?'🏊 ⬆':nearZipline(player.pos)?'🪂 Z':sd?'🎈':l?(l.kind==='weapon'?'🔫':l.kind==='chest'?'🧰':l.kind==='shield'?'🛡':l.kind==='med'?'❤':l.kind==='ammo'?'•':'🪵'):h?('⛏ '+BREAKABLE_MATS[h.mat].icon+' '+Math.ceil(h.hp)+'/'+h.maxHp+' ◎×2'):'';
   $('prompt').style.display=$('prompt').textContent?'':'none';
 }
@@ -1409,22 +1490,31 @@ requestAnimationFrame(frame);
     }
   }
 
-  // Loot pickup + spin.
+  // Loot: auto-collect ammo/materials (fly + toast), prompt for the rest.
   for(const l of loot){
     if(l.kind==='chest'&&l.openT>0&&l.openT<1){l.openT=Math.min(1,l.openT+dt*2.4);if(l.lid)l.lid.rotation.x=-1.9*l.openT}
     if(l.taken)continue;if(l.kind!=='chest')l.mesh.rotation.y+=dt*1.4;
-    if(player.alive&&player.phase==='ground'&&Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z)<2.4&&Math.abs(player.pos.y-l.pos.y)<3.2){
-      if(l.kind==='chest')continue; // interact only, see openChest
-      if(l.kind==='weapon'&&player.weapons.length>=QUICKBAR_SLOTS)continue; // full quickbar: T swaps
-      l.taken=true;l.mesh.visible=false;if(l.beam)l.beam.visible=false;
-      if(l.kind==='ammo'){player.ammo[l.ammoType]+=l.amount;banner('+'+l.amount+' amunicji '+AMMO_TYPES[l.ammoType].label,700)}
-      if(l.kind==='weapon'){giveWeapon(l.weapon);banner(l.weapon.rarityName+' '+l.weapon.name+'!',1200)}
-      if(l.kind==='shield'){player.shield=clamp(player.shield+40,0,100);banner('+40 shield',700)}
-      if(l.kind==='med'){player.hp=clamp(player.hp+40,0,100);banner('+40 HP',700)}
-      if(l.kind==='wood'){player.mats.wood=Math.min(500,player.mats.wood+50);banner('+50 wood',700)}
-      xp(2);updateHUD();
+    if(l.fly){l.fly+=dt*3.2;const t=Math.min(1,l.fly);
+      l.mesh.position.lerpVectors(l.flyFrom,V3(player.pos.x,player.pos.y+1.4,player.pos.z),t);
+      l.mesh.scale.setScalar(1-t*.7);if(t>=1)collectItem(l);continue}
+    const near=player.alive&&player.phase==='ground'
+      &&Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z)<2.6
+      &&Math.abs(player.pos.y-l.pos.y)<3.2;
+    if(!near)continue;
+    if(AUTO_LOOT.has(l.kind)){
+      if(l.kind!=='ammo'&&player.mats[l.kind]>=MAT_CAP)continue; // full stack stays
+      l.fly=.01;l.flyFrom=l.mesh.position.clone();
+    }else if(l.kind==='weapon'&&player.weapons.length<QUICKBAR_SLOTS){
+      collectItem(l); // auto-pickup weapons into a free slot
     }
+    // chest/weapon-full/shield/med wait for the prompt (T / tap card)
   }
+  if(searching){
+    if(searching.l.taken||Math.hypot(searching.l.pos.x-player.pos.x,searching.l.pos.z-player.pos.z)>4.6)searching=null;
+    else if(performance.now()-searching.started>=450)openChest(searching.l);
+  }
+  if(_ring.visible){const rs=1+Math.sin(elapsed*6)*.12;_ring.scale.set(rs,rs,1)}
+  renderPickupCard();
   updateSupplyDrops(dt);
   for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.life-=dt;
     if(f.vy!==undefined){f.vy-=16*dt;f.mesh.position.x+=f.vx*dt;f.mesh.position.y=Math.max(.15,f.mesh.position.y+f.vy*dt);
@@ -1509,5 +1599,22 @@ if(new URLSearchParams(location.search).get('demo')==='breakable'){
   banner('NISZCZALNE: skrzynia=drewno beczka=metal gruz=cegła',4000);
   $('prompt').textContent='⛏ PICK / H = harvest · ◎ weak x2 · strzał niszczy bez matów';updateHUD();
 }
+// Playtest demo: ?demo=loot - prompt card + auto-collect toasts.
+if(new URLSearchParams(location.search).get('demo')==='loot'){
+  bus.visible=false;player.phase='ground';player.pos.set(-110,0,5);yaw=Math.PI;
+  player.hp=65;player.shield=25;window.__demoCamDist=7.5;window.__demoCamH=3;
+  camera.position.set(-110,4.5,13);
+  player.weapons=[makeWeapon('rifle',0),makeWeapon('smg',1),makeWeapon('scatter',2),makeWeapon('sniper',3),makeWeapon('pistol',1)];player.wi=0;
+  chest(-113.2,2);
+  spawnWeaponLoot(makeWeapon('scatter',3),-110,1.5);
+  spawnItemLoot('shield',-106.8,2);
+  spawnItemLoot('ammo',-108.6,3.4,{ammoType:'shells',amount:16});
+  spawnItemLoot('wood',-111.4,3.4,{amount:50});
+  banner('LOOT: T / TAP = podnieś, amunicja sama wpada',4000);updateHUD();
+  if(new URLSearchParams(location.search).get('open')==='1')setTimeout(()=>{
+    player.pos.set(-113.2,0,4);tryPickup();
+    setTimeout(()=>{player.pos.set(-110,0,5)},1200);
+  },700);
+}
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,WEAPONS,AMMO_TYPES,QUICKBAR_SLOTS,makeWeapon,giveWeapon,openChest,interact,nearestLoot,spawnWeaponLoot,spawnItemLoot,reserveOf,setWeapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v},get yaw(){return yaw},headingDeg,updateCompass,set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,get building(){return building},toggleBuildMode,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide},PARTY,ZERO_BUILD,RARITY,STORM_PHASES,stormDps,stormC,stormNextC,get stormPhase(){return stormPhase},inStorm,vehicles,rebootVans,toggleVehicle,get driving(){return driving},downTeammate,reviveBot,damagePlayer,registerBreakable,damageBreakable,breakObject,BREAKABLE_MATS,nearestHarvest,harvestDist,get over(){return over},get shotCd(){return shotCd},set shotCd(v){shotCd=v}};
+window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,WEAPONS,AMMO_TYPES,QUICKBAR_SLOTS,makeWeapon,giveWeapon,openChest,interact,nearestLoot,pickupTarget,tryPickup,collectItem,pickupCardData,renderPickupCard,pickupToast,nearestSupply,openSupply,get searching(){return searching},spawnWeaponLoot,spawnItemLoot,reserveOf,setWeapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v},get yaw(){return yaw},headingDeg,updateCompass,set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,get building(){return building},toggleBuildMode,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide},PARTY,ZERO_BUILD,RARITY,STORM_PHASES,stormDps,stormC,stormNextC,get stormPhase(){return stormPhase},inStorm,vehicles,rebootVans,toggleVehicle,get driving(){return driving},downTeammate,reviveBot,damagePlayer,registerBreakable,damageBreakable,breakObject,BREAKABLE_MATS,nearestHarvest,harvestDist,get over(){return over},get shotCd(){return shotCd},set shotCd(v){shotCd=v}};

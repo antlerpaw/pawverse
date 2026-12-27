@@ -1,6 +1,6 @@
 # Fortnite reference (DAO local notes)
 
-Jan's rule 2026-12-27: before adding anything Pawverse-BR, check the
+Design rule 2026-12-27: before adding anything Pawverse-BR, check the
 Fortnite reference first. This folder is our own hosted observation
 notebook - mechanics and layout notes in our words, with source links.
 We do NOT copy Fortnite art, text, names or code; Pawverse assets and
@@ -16,6 +16,8 @@ names stay original. Hosted with the repo on GitHub Pages under
 
 ## Notes
 
+- [LOOT-PICKUP.md](LOOT-PICKUP.md) - prompt card, auto-collect
+  ammo/materials, chest search + spill, swap, supply prompt.
 - [WEAPONS-CHESTS.md](WEAPONS-CHESTS.md) - quickbar 5 slots, rarity
   colours, ammo types, chest interact + floor loot beams.
 - [HARVESTING.md](HARVESTING.md) - breakable world, wood/brick/metal,
