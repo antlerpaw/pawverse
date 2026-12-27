@@ -9,15 +9,40 @@ export const SKINS=[
  {id:'deer', name:'Deer Scout', dress:'#92400e', hair:'#451a03', accent:'#f59e0b', price:400, rarity:'Epic'},
  {id:'gold', name:'Golden Bone', dress:'#f59e0b', hair:'#78350f', accent:'#fde68a', price:800, rarity:'Legendary'},
  {id:'kintsugi', name:'Kintsugi Night', dress:'#181020', hair:'#f59e0b', accent:'#fde68a', price:1200, rarity:'Legendary'},
- {id:'aurora', name:'Aurora Paw', dress:'#0ea5e9', hair:'#a855f7', accent:'#4ade80', price:0, rarity:'Pass', passOnly:true},
+ {id:'aurora', name:'Aurora Paw', dress:'#0ea5e9', hair:'#a855f7', accent:'#4ade80', price:0, rarity:'BR Pass', passOnly:true},
+ {id:'neonbeat', name:'Neon Beat', dress:'#111827', hair:'#22d3ee', accent:'#f0abfc', price:0, rarity:'Music Pass', passOnly:true},
+ {id:'brickbuilder', name:'Brick Builder', dress:'#dc2626', hair:'#facc15', accent:'#2563eb', price:0, rarity:'Brick Pass', passOnly:true},
+ {id:'serpent', name:'Serpent Queen', dress:'#14532d', hair:'#84cc16', accent:'#facc15', price:0, rarity:'Snake Pass', passOnly:true},
+ {id:'royalpup', name:'Royal Puppy', dress:'#7c3aed', hair:'#f59e0b', accent:'#fde68a', price:0, rarity:'Puppy Pass', passOnly:true},
+ {id:'turbo', name:'Turbo Paw', dress:'#ea580c', hair:'#111827', accent:'#38bdf8', price:0, rarity:'Rocket Pass', passOnly:true},
 ];
 export const PASS_PRICE=500; // PawCoins, earned only
 export const TIER_XP=200;
-export const PASS_TIERS=Array.from({length:10},(_,i)=>({
- tier:i+1,
- free:{coins:50*(i+1)},
- premium:i===9?{skin:'aurora'}:{coins:100*(i+1)},
-}));
+// Six mode passes (Jan: separate like Fortnite BR / Music / Lego passes).
+// Rewards are real cosmetics per mode, not only coins.
+const R=(kind,name,extra={})=>({kind,name,...extra});
+export const PASSES=[
+ {id:'br',icon:'🏆',name:'Battle Royale Pass',xpSource:'elims, placement, victory',skin:'aurora',
+  free:[R('banner','Paw Island Banner'),R('coins','50 PawCoins',{coins:50}),R('emote','Bone Wave Emote'),R('trail','Storm Trail'),R('coins','150 PawCoins',{coins:150}),R('pickaxe','Wooden Paw Pickaxe'),R('banner','Victory Banner'),R('emote','Deer Dodge Emote'),R('trail','Aurora Trail'),R('coins','300 PawCoins',{coins:300})],
+  premium:[R('skin-style','Aurora Hood'),R('glider','Paw Balloon Glider'),R('emote','Crown Pup Emote'),R('wrap','Storm Wrap'),R('coins','250 PawCoins',{coins:250}),R('pickaxe','Crystal Paw Pickaxe'),R('banner','Champion Banner'),R('trail','Champion Trail'),R('emote','Victory Howl'),R('skin','Aurora Paw skin',{skin:'aurora'})]},
+ {id:'music',icon:'🎵',name:'Music Pass',xpSource:'Paw Rhythm clears, full combo, grades',skin:'neonbeat',
+  free:[R('banner','Beat Banner'),R('coins','50 PawCoins',{coins:50}),R('emote','Head Bob Emote'),R('trail','Note Trail'),R('song','Paw Night Song'),R('skin-style','Neon Headphones'),R('banner','Combo Banner'),R('emote','Air Drum Emote'),R('trail','Rainbow Beat Trail'),R('coins','300 PawCoins',{coins:300})],
+  premium:[R('skin-style','Laser Visor'),R('song','Mofumofu Rave Song'),R('emote','DJ Paw Emote'),R('wrap','Equalizer Wrap'),R('coins','250 PawCoins',{coins:250}),R('trail','Bass Drop Trail'),R('banner','SS Banner'),R('emote','Encore Emote'),R('song','Aurora Anthem'),R('skin','Neon Beat skin',{skin:'neonbeat'})]},
+ {id:'brick',icon:'🧱',name:'Brick Pass',xpSource:'PawCraft building, mining, crafting',skin:'brickbuilder',
+  free:[R('banner','Brick Banner'),R('coins','50 PawCoins',{coins:50}),R('emote','Stack Emote'),R('trail','Brick Trail'),R('build','Paw House Blueprint'),R('skin-style','Builder Cap'),R('banner','Castle Banner'),R('emote','Hammer Time Emote'),R('build','Deer Tower Blueprint'),R('coins','300 PawCoins',{coins:300})],
+  premium:[R('skin-style','Golden Hard Hat'),R('build','Kintsugi Castle Blueprint'),R('emote','Crane Lift Emote'),R('wrap','Brick Wrap'),R('coins','250 PawCoins',{coins:250}),R('trail','Stud Trail'),R('banner','Master Builder Banner'),R('build','Sky Paw Blueprint'),R('emote','Blueprint Reveal'),R('skin','Brick Builder skin',{skin:'brickbuilder'})]},
+ {id:'snake',icon:'🐍',name:'Snake Pass',xpSource:'Snake modes, apples, mode clears',skin:'serpent',
+  free:[R('banner','Apple Banner'),R('coins','50 PawCoins',{coins:50}),R('emote','Slither Emote'),R('trail','Scale Trail'),R('skin-style','Apple Hat'),R('banner','11214 Banner'),R('emote','Coil Emote'),R('trail','Golden Apple Trail'),R('skin-style','Serpent Scarf'),R('coins','300 PawCoins',{coins:300})],
+  premium:[R('skin-style','Emerald Crown'),R('trail','Rainbow Scale Trail'),R('emote','Hypno Snake Emote'),R('wrap','Scale Wrap'),R('coins','250 PawCoins',{coins:250}),R('banner','Mode Master Banner'),R('emote','Apple Feast Emote'),R('trail','Star Serpent Trail'),R('skin-style','Serpent Wings'),R('skin','Serpent Queen skin',{skin:'serpent'})]},
+ {id:'puppy',icon:'🐶',name:'Puppygirl Pass',xpSource:'Puppygirl modes, bones, deer dodges',skin:'royalpup',
+  free:[R('banner','Bone Banner'),R('coins','50 PawCoins',{coins:50}),R('emote','Tail Wag Emote'),R('trail','Heart Trail'),R('skin-style','Bone Hairpin'),R('banner','Deer Park Banner'),R('emote','Puppy Spin Emote'),R('trail','Paw Print Trail'),R('skin-style','Pink Collar'),R('coins','300 PawCoins',{coins:300})],
+  premium:[R('skin-style','Royal Tiara'),R('emote','Crown Howl Emote'),R('trail','Royal Heart Trail'),R('wrap','Puppy Wrap'),R('coins','250 PawCoins',{coins:250}),R('banner','Polikula Banner'),R('emote','Kiss Kiss Emote'),R('skin-style','Golden Ears'),R('trail','Aurora Paw Trail'),R('skin','Royal Puppy skin',{skin:'royalpup'})]},
+ {id:'rocket',icon:'🚀',name:'Rocket Pass',xpSource:'Rocket Paw goals, saves, wins',skin:'turbo',
+  free:[R('banner','Goal Banner'),R('coins','50 PawCoins',{coins:50}),R('emote','Boost Emote'),R('trail','Boost Trail'),R('car','Paw Wheels'),R('banner','Champion Banner'),R('emote','Flip Reset Emote'),R('trail','Flame Trail'),R('car','Bone Antenna'),R('coins','300 PawCoins',{coins:300})],
+  premium:[R('car','Turbo Body'),R('trail','Aurora Boost Trail'),R('emote','Goal Explosion Paw'),R('wrap','Turbo Wrap'),R('coins','250 PawCoins',{coins:250}),R('car','Golden Wheels'),R('banner','Grand Champion Banner'),R('emote','Aerial Emote'),R('trail','Star Boost Trail'),R('skin','Turbo Paw skin',{skin:'turbo'})]},
+];
+export const passById=id=>PASSES.find(p=>p.id===id)||PASSES[0];
+export const PASS_TIERS=PASSES[0].free.map((free,i)=>({tier:i+1,free,premium:PASSES[0].premium[i]}));
 export const skinById=id=>SKINS.find(s=>s.id===id)||SKINS[0];
 export function ensureShop(save){
  save.xp=save.xp||0; save.bones=save.bones||0;
@@ -25,12 +50,20 @@ export function ensureShop(save){
  save.owned=save.owned||['pink']; if(!save.owned.includes('pink'))save.owned.push('pink');
  save.equipped=save.equipped||'pink'; save.passPremium=!!save.passPremium;
  save.claimedFree=save.claimedFree||[]; save.claimedPremium=save.claimedPremium||[];
+ save.modeXp=save.modeXp||{}; save.cosmetics=save.cosmetics||[];
+ save.passes=save.passes||{};
+ for(const p of PASSES){save.passes[p.id]=save.passes[p.id]||{premium:false,claimedFree:[],claimedPremium:[]};}
+ if(save.passPremium)save.passes.br.premium=true; // migrate old single pass
+ if(save.claimedFree.length&&!save.passes.br.claimedFree.length)save.passes.br.claimedFree=[...save.claimedFree];
+ if(save.claimedPremium.length&&!save.passes.br.claimedPremium.length)save.passes.br.claimedPremium=[...save.claimedPremium];
  // Earn: 1 PawCoin per 10 XP + 2 per bone collected, converted once.
  const target=Math.floor(save.xp/10)+save.bones*2;
  if(target>(save.coinsEarned||0)){save.coins+=target-(save.coinsEarned||0);save.coinsEarned=target;}
  return save;
 }
-export const passTier=save=>Math.min(10,1+Math.floor((save.xp||0)/TIER_XP));
+export const passXp=(save,id='br')=>{ensureShop(save);return id==='br'?Math.max(save.modeXp.br||0,save.xp||0):(save.modeXp[id]||0);};
+export const passTier=(save,id='br')=>Math.min(10,1+Math.floor(passXp(save,id)/TIER_XP));
+export function addModeXp(save,id,n){ensureShop(save);save.xp=(save.xp||0)+n;save.modeXp[id]=(save.modeXp[id]||0)+n;ensureShop(save);return save;}
 export function buySkin(save,id){
  ensureShop(save); const s=skinById(id);
  if(save.owned.includes(id))return{ok:false,why:'owned'};
@@ -43,20 +76,25 @@ export function equipSkin(save,id){
  const s=skinById(id); save.equipped=id; save.skin=s.dress; save.hair=s.hair; save.accent=s.accent;
  return{ok:true,skin:s};
 }
-export function buyPass(save){
- ensureShop(save); if(save.passPremium)return{ok:false,why:'owned'};
+export function buyPass(save,id='br'){
+ ensureShop(save); const st=save.passes[passById(id).id];
+ if(st.premium)return{ok:false,why:'owned'};
  if(save.coins<PASS_PRICE)return{ok:false,why:'coins'};
- save.coins-=PASS_PRICE; save.passPremium=true; return{ok:true};
+ save.coins-=PASS_PRICE; st.premium=true; if(id==='br')save.passPremium=true; return{ok:true};
 }
-export function claimTier(save,tier,track){
- ensureShop(save); const t=PASS_TIERS[tier-1]; if(!t)return{ok:false,why:'tier'};
- if(passTier(save)<tier)return{ok:false,why:'xp'};
- if(track==='premium'&&!save.passPremium)return{ok:false,why:'premium'};
- const claimed=track==='premium'?save.claimedPremium:save.claimedFree;
+export function claimTier(save,tier,track,id='br'){
+ ensureShop(save); const p=passById(id),st=save.passes[p.id];
+ const r=(track==='premium'?p.premium:p.free)[tier-1]; if(!r)return{ok:false,why:'tier'};
+ if(passTier(save,p.id)<tier)return{ok:false,why:'xp'};
+ if(track==='premium'&&!st.premium)return{ok:false,why:'premium'};
+ const claimed=track==='premium'?st.claimedPremium:st.claimedFree;
  if(claimed.includes(tier))return{ok:false,why:'claimed'};
- const r=t[track]; if(r.coins)save.coins+=r.coins;
+ if(r.coins)save.coins+=r.coins;
  if(r.skin&&!save.owned.includes(r.skin))save.owned.push(r.skin);
- claimed.push(tier); return{ok:true,reward:r};
+ const cos=p.id+':'+r.name; if(!save.cosmetics.includes(cos))save.cosmetics.push(cos);
+ claimed.push(tier);
+ if(p.id==='br'){save.claimedFree=st.claimedFree;save.claimedPremium=st.claimedPremium;}
+ return{ok:true,reward:r};
 }
 // ---- browser UI (lobby overlay) ----
 export function initShopUI(){
@@ -78,6 +116,7 @@ export function initShopUI(){
  .skin-card.equipped{border-color:#4ade80}.skin-card svg{width:84px;height:84px}
  .skin-card b{display:block;margin:6px 0 2px}.rarity{font-size:12px;opacity:.85}
  .skin-card button{margin-top:8px;width:100%}.skin-card button:disabled{opacity:.45;cursor:default}
+ .pass-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pass-tabs button{background:rgba(255,255,255,.14);color:#fff}.pass-tabs button.on{background:#f59e0b;color:#451a03}
  .tier-row{display:grid;grid-template-columns:64px 1fr 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15)}
  .tier-row button{width:100%}.tier-row button:disabled{opacity:.45;cursor:default}
  @media(max-width:640px){#shop-bar{padding:8px 10px 0}.shop-grid{grid-template-columns:repeat(2,1fr)}}`;
@@ -85,7 +124,7 @@ export function initShopUI(){
  const stage=document.getElementById('stage');
  stage.after(panel); stage.after(bar);
  const avatar=s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="${s.accent}33"/><path d="M28 38 L36 12 L46 34 Z" fill="${s.hair}"/><path d="M72 38 L64 12 L54 34 Z" fill="${s.hair}"/><circle cx="50" cy="46" r="24" fill="#ffd9b3"/><path d="M26 44 a24 24 0 0 1 48 0 l0 -8 a24 18 0 0 0 -48 0 Z" fill="${s.hair}"/><circle cx="42" cy="48" r="3" fill="#181020"/><circle cx="58" cy="48" r="3" fill="#181020"/><circle cx="36" cy="56" r="4" fill="#f9a8d4"/><circle cx="64" cy="56" r="4" fill="#f9a8d4"/><path d="M34 96 L50 66 L66 96 Z" fill="${s.dress}"/><circle cx="50" cy="70" r="5" fill="${s.accent}"/></svg>`;
- let tab='shop';
+ let tab='shop',passId='br';
  function render(){
   save=load();
   document.getElementById('coins').textContent='🐾 '+save.coins+' PawCoins';
@@ -93,22 +132,24 @@ export function initShopUI(){
   if(xpEl)xpEl.textContent='XP '+save.xp+' · LV '+(1+Math.floor(save.xp/200))+' · 🐾 '+save.coins;
   if(panel.hidden)return;
   if(tab==='pass'){
-   const cur=passTier(save), into=save.xp%TIER_XP;
-   panel.innerHTML=`<h2>⭐ Battle Pass - Season Paw</h2><div class="shop-note">Tier ${cur}/10 · ${into}/${TIER_XP} XP to next · premium ${save.passPremium?'ON':'OFF ('+PASS_PRICE+' PawCoins, earned only)'} · no real money, no lootboxes, no pay-to-win</div>`+
-    (save.passPremium?'':`<button id="buy-pass" ${save.coins<PASS_PRICE?'disabled':''}>Unlock premium - ${PASS_PRICE} 🐾</button>`)+
-    PASS_TIERS.map(t=>{
-     const f=save.claimedFree.includes(t.tier),p=save.claimedPremium.includes(t.tier),unlocked=cur>=t.tier;
-     const pr=t.premium.skin?'Aurora Paw skin':t.premium.coins+' 🐾';
-     return `<div class="tier-row"><b>Tier ${t.tier}</b><button data-claim="free:${t.tier}" ${f||!unlocked?'disabled':''}>${f?'Claimed ✓':'Free: '+t.free.coins+' 🐾'}</button><button data-claim="premium:${t.tier}" ${p||!unlocked||!save.passPremium?'disabled':''}>${p?'Claimed ✓':'Premium: '+pr}</button></div>`;
-    }).join('');
+   const p=passById(passId),st=save.passes[p.id],cur=passTier(save,p.id),into=passXp(save,p.id)%TIER_XP;
+   panel.innerHTML=`<h2>⭐ Passes</h2><div class="pass-tabs">`+PASSES.map(x=>`<button data-pass="${x.id}" class="${x.id===p.id?'on':''}">${x.icon} ${x.name}</button>`).join('')+`</div>`+
+    `<div class="shop-note">${p.icon} <b>${p.name}</b> · Tier ${cur}/10 · ${into}/${TIER_XP} XP to next · XP: ${p.xpSource} · premium ${st.premium?'ON':'OFF ('+PASS_PRICE+' PawCoins, earned only)'} · no real money, no lootboxes, no pay-to-win</div>`+
+    (st.premium?'':`<button id="buy-pass" ${save.coins<PASS_PRICE?'disabled':''}>Unlock ${p.name} premium - ${PASS_PRICE} 🐾</button>`)+
+    p.free.map((fr,i)=>{const tier=i+1,pr=p.premium[i];
+     const f=st.claimedFree.includes(tier),pm=st.claimedPremium.includes(tier),unlocked=cur>=tier;
+     return `<div class="tier-row"><b>Tier ${tier}</b><button data-claim="free:${tier}" ${f||!unlocked?'disabled':''}>${f?'Claimed ✓':'Free: '+fr.name}</button><button data-claim="premium:${tier}" ${pm||!unlocked||!st.premium?'disabled':''}>${pm?'Claimed ✓':'Premium: '+pr.name}</button></div>`;
+    }).join('')+
+    (save.cosmetics.length?`<div class="shop-note">Owned pass cosmetics: ${save.cosmetics.join(' · ')}</div>`:'');
    const bp=document.getElementById('buy-pass');
-   if(bp)bp.onclick=()=>{if(buyPass(save).ok)store(save);render();};
+   if(bp)bp.onclick=()=>{if(buyPass(save,p.id).ok)store(save);render();};
+   panel.querySelectorAll('[data-pass]').forEach(b=>b.onclick=()=>{passId=b.dataset.pass;render();});
   }else{
    const list=tab==='locker'?SKINS.filter(s=>save.owned.includes(s.id)):SKINS;
    panel.innerHTML=`<h2>${tab==='locker'?'🎒 Locker':'🛒 Item Shop'}</h2><div class="shop-note">Skins are cosmetic only. PawCoins are earned by playing (XP + bones), never sold. No lootboxes, no pay-to-win, no real money.</div><div class="shop-grid">`+
     list.map(s=>{
      const owned=save.owned.includes(s.id),eq=save.equipped===s.id;
-     const label=eq?'Equipped ✓':owned?'Equip':s.passOnly?'Pass tier 10':'Buy - '+s.price+' 🐾';
+     const label=eq?'Equipped ✓':owned?'Equip':s.passOnly?s.rarity+' tier 10':'Buy - '+s.price+' 🐾';
      const dis=eq||(!owned&&(s.passOnly||save.coins<s.price));
      return `<div class="skin-card${eq?' equipped':''}">${avatar(s)}<b>${s.name}</b><span class="rarity">${s.rarity}</span><button data-skin="${s.id}" ${dis?'disabled':''}>${label}</button></div>`;
     }).join('')+'</div>';
@@ -122,7 +163,7 @@ export function initShopUI(){
   });
   panel.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{
    const[track,tier]=b.dataset.claim.split(':');
-   if(claimTier(save,+tier,track).ok)store(save); render();
+   if(claimTier(save,+tier,track,passId).ok)store(save); render();
   });
  }
  bar.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
@@ -133,7 +174,8 @@ export function initShopUI(){
  });
  render();
  setInterval(render,4000); // pick up XP/coins earned in the world
- const q=new URLSearchParams(location.search).get('shop');
+ const params=new URLSearchParams(location.search),q=params.get('shop');
+ if(params.get('pass'))passId=passById(params.get('pass')).id;
  if(q){tab=['shop','pass','locker'].includes(q)?q:'shop';panel.hidden=false;render();}
 }
 if(typeof document!=='undefined'&&document.getElementById('stage'))initShopUI();

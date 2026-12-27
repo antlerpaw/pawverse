@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert';import fs from 'node:fs';
-import {SKINS,PASS_TIERS,PASS_PRICE,ensureShop,buySkin,equipSkin,buyPass,claimTier,passTier} from '../shop.js';
+import {SKINS,PASSES,PASS_TIERS,PASS_PRICE,ensureShop,buySkin,equipSkin,buyPass,claimTier,passTier,addModeXp} from '../shop.js';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('shop: earn coins from xp+bones once, welcome grant',()=>{
  const s=ensureShop({xp:1000,bones:10});assert.equal(s.coins,300+100+20);
@@ -19,7 +19,7 @@ test('pass: premium with earned coins, tiers claim once, aurora at 10',()=>{
  assert.equal(passTier(s),10);assert.equal(s.coins,PASS_PRICE);
  assert.equal(claimTier(s,1,'premium').why,'premium');
  assert.ok(buyPass(s).ok);assert.equal(s.coins,0);
- assert.ok(claimTier(s,1,'free').ok);assert.equal(s.coins,50);
+ assert.ok(claimTier(s,1,'free').ok);assert.ok(s.cosmetics.includes('br:Paw Island Banner'));assert.ok(claimTier(s,2,'free').ok);assert.equal(s.coins,50);
  assert.equal(claimTier(s,1,'free').why,'claimed');
  assert.ok(claimTier(s,10,'premium').ok);assert.ok(s.owned.includes('aurora'));
  assert.ok(equipSkin(s,'aurora').ok);
@@ -34,4 +34,20 @@ test('shop wired lobby+BR, cosmetic only no real money',()=>{
  const br=read('modes/battle-royale-3d.js');
  assert.ok(br.includes("_save.skin")&&br.includes("_save.hair"));
  assert.ok(read('live3d.js').includes('parts.hair.material'));
+});
+test('multi-pass: 6 passes, mode xp, per-pass premium+skin rewards',()=>{
+ assert.deepEqual(PASSES.map(p=>p.id),['br','music','brick','snake','puppy','rocket']);
+ for(const p of PASSES){assert.equal(p.free.length,10);assert.equal(p.premium.length,10);
+  assert.ok(p.premium[9].skin);assert.ok(p.free.some(r=>!r.coins));}
+ const s=ensureShop({xp:0,coins:2000});
+ addModeXp(s,'music',1800);assert.equal(passTier(s,'music'),10);assert.equal(passTier(s,'snake'),1);
+ assert.equal(claimTier(s,10,'premium','music').why,'premium');
+ assert.ok(buyPass(s,'music').ok);assert.equal(s.coins,1680);
+ assert.ok(claimTier(s,10,'premium','music').ok);assert.ok(s.owned.includes('neonbeat'));
+ assert.ok(equipSkin(s,'neonbeat').ok);
+ assert.equal(claimTier(s,10,'premium','music').why,'claimed');
+ const old=ensureShop({xp:2000,passPremium:true,claimedFree:[1]}); // migration
+ assert.ok(old.passes.br.premium);assert.deepEqual(old.passes.br.claimedFree,[1]);
+ assert.ok(read('modes/lobby.html').includes('Six mode passes'));
+ assert.ok(read('modes/engine.js').includes('modeXp'));
 });

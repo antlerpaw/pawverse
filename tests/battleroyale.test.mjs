@@ -12,7 +12,7 @@ test('BR FN parity mats weak build lobby shop pass',()=>{
  for(const k of['MAT_CAP=500','BUILD_COST=10','hp:150','hp:400','hp:600','weak point','cycleMat','edit reset (free)','mat:\'metal\'','mat:\'brick\''])assert.ok(js.includes(k),k);
  for(const id of['id="mats"','id="weak"','id="mat"'])assert.ok(html.includes(id),id);
  const lobby=fs.readFileSync(new URL('../modes/lobby.html',import.meta.url),'utf8');
- for(const k of['ITEM SHOP','BATTLE PASS','LOCKER','QUESTS','no real money','100 tiers'])assert.ok(lobby.includes(k),k);
+ for(const k of['ITEM SHOP','PASSES','LOCKER','QUESTS','no real money','Six mode passes'])assert.ok(lobby.includes(k),k);
  const spec=fs.readFileSync(new URL('../docs/FORTNITE-PARITY.md',import.meta.url),'utf8');
  for(const k of['Weak point','cap 500','80,000 XP','Gap list'])assert.ok(spec.includes(k),k);
 });
