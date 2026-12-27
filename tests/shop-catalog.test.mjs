@@ -496,3 +496,24 @@ test('filter slow confirm: PawLang state/count/cost, only reads', () => {
   assert.deepEqual([count(0),count(1),count(2),count(3),count(4),count(7)],
     [12,9,1,1,1,0],'kind counts, hidden cards still exist');
 });
+
+test('search slow confirm: PawLang state/count/cost, only reads', () => {
+  for (const fn of ['shop_search_confirm_match','shop_search_confirm_state',
+    'shop_search_confirm_count','shop_search_confirm_cost',
+    'shop_search_say_confirm'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-search"'), 'confirm visible on stage');
+  assert.ok(page.includes('powolne potwierdzenie szukania'));
+  assert.ok(page.includes('szukanie pokazuje '), 'shown count of twelve');
+  assert.ok(page.includes('schowana tylko przez szukanie'));
+  assert.ok(page.includes('szukanie nie kupuje ani nie usuwa rzeczy'));
+  assert.ok(page.includes('puste szukanie pokazuje wszystko'));
+  // mirror: 0 invalid,1 empty all,2 shown,3 hidden still catalog,4 no matches
+  const masks=[17,33,256,520,2,132,200,4,1056,17,40,2056];
+  const match=(i,tok)=>tok===-1?1:(tok<0||tok>11)?0:(masks[i]>>tok)%2;
+  const count=tok=>[...Array(12).keys()].reduce((n,i)=>n+match(i,tok),0);
+  const st=(tok,i)=>i<0||i>11?0:tok===-1?1:!count(tok)?4:match(i,tok)?2:3;
+  assert.deepEqual([st(-1,0),st(0,0),st(0,2),st(99,0),st(0,99)],[1,2,3,4,0]);
+  assert.deepEqual([count(-1),count(0),count(3),count(99)],[12,3,4,0],
+    'empty shows all, hidden cards still exist');
+});

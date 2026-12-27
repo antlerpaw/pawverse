@@ -936,6 +936,44 @@ fn shop_filter_say_confirm(state: int) -> void {
     if (state == 4) { say("no stamps yet, nothing lost, show all brings cards back"); }
 }
 
+// Search slow confirm (Osaka): searching only hides cards for now.
+// Hidden is not gone: same catalog, same price, locker and coins
+// unchanged, clearing the search brings every card back, and a
+// search with no matches lost nothing. Confirm note only reads.
+// Token: -1 empty query, 0..11 as shop_search_tag_mask, else unknown.
+// State: 0 no such skin, 1 empty search, all shown,
+//        2 shown by this search, 3 hidden by this search, still
+//        in catalog, same price, 4 no matches, nothing is lost.
+fn shop_search_confirm_match(i: int, token: int) -> int {
+    return shop_search_match(i, token);
+}
+
+fn shop_search_confirm_state(token: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (token == 0 - 1) { return 1; }
+    if (shop_search_count(token) == 0) { return 4; }
+    if (shop_search_confirm_match(i, token) == 1) { return 2; }
+    return 3;
+}
+
+// How many of the twelve this search shows, 0..12.
+fn shop_search_confirm_count(token: int) -> int {
+    return shop_search_count(token);
+}
+
+// Searching itself costs nothing and the price stays the same.
+fn shop_search_confirm_cost(token: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_search_say_confirm(state: int) -> void {
+    if (state == 1) { say("empty search, all shown, prices unchanged"); }
+    if (state == 2) { say("shown by this search, search only hides cards"); }
+    if (state == 3) { say("hidden by search, still in catalog, same price"); }
+    if (state == 4) { say("no matches, nothing lost, clear search brings cards back"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
