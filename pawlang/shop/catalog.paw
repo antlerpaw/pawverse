@@ -796,6 +796,44 @@ fn shop_wish_say_confirm(state: int) -> void {
     if (state == 4) { say("pass stamp free, no PawCoins taken"); }
 }
 
+// Daily slow confirm (Osaka): rotation only highlights three skins,
+// it never hides the rest, changes a price or makes anything vanish
+// tomorrow. Confirm note only reads: never buys, equips or stamps.
+// State: 0 no such skin, 1 featured and yours, 2 featured affordable,
+//        3 featured missing PawCoins, 4 featured pass,
+//        5 not featured today, still in catalog at same price.
+fn shop_daily_confirm_slot(day: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return -1; }
+    if (shop_daily_skin(day, 0) == i) { return 0; }
+    if (shop_daily_skin(day, 1) == i) { return 1; }
+    if (shop_daily_skin(day, 2) == i) { return 2; }
+    return -1;
+}
+
+fn shop_daily_confirm_state(day: int, i: int, coins: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_daily_confirm_slot(day, i) < 0) { return 5; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 4; }
+    if (shop_missing_coins(coins, i) > 0) { return 3; }
+    return 2;
+}
+
+// Same price featured or not; pass skins take no PawCoins.
+fn shop_daily_confirm_price(i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_skin_pass(i) >= 0) { return 0; }
+    return shop_skin_price(i);
+}
+
+fn shop_daily_say_confirm(state: int) -> void {
+    if (state == 1) { say("featured today, already yours"); }
+    if (state == 2) { say("featured today, same price, no hurry"); }
+    if (state == 3) { say("featured today, missing PawCoins, nothing vanishes tomorrow"); }
+    if (state == 4) { say("featured today, pass tier 10, no PawCoins taken"); }
+    if (state == 5) { say("not featured today, still in catalog, same price"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

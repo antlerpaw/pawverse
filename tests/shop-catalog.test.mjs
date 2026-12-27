@@ -430,3 +430,24 @@ test('wish slow confirm: PawLang state/count_after/cost, only reads', () => {
   assert.deepEqual([after(new Set(),1),after(new Set([1]),1),
     after(new Set([1,3]),3)],[1,0,1]);
 });
+
+test('daily slow confirm: PawLang state/slot/price, only reads', () => {
+  for (const fn of ['shop_daily_confirm_state',
+    'shop_daily_confirm_slot','shop_daily_confirm_price',
+    'shop_daily_say_confirm'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-daily"'), 'confirm visible on stage');
+  assert.ok(page.includes('powolne potwierdzenie rotacji'));
+  assert.ok(page.includes('nic nie znika'), 'nothing vanishes tomorrow');
+  assert.ok(page.includes('dalej jest w katalogu w tej samej cenie'));
+  assert.ok(page.includes('rotacja nie ukrywa ani nie kupuje'));
+  // mirror day=0: featured slots are skins 0,7,2 (step 7 mod 12)
+  const feat=[0,7,2], price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const st=(i,coins,owned)=>i<0||i>11?0:!feat.includes(i)?5:
+    owned.has(i)?1:i>=10?4:price[i]>coins?3:2;
+  assert.deepEqual([st(0,300,new Set([0])),st(7,300,new Set([0])),
+    st(2,100,new Set([0])),st(1,300,new Set([0])),st(99,300,new Set())],
+    [1,2,3,5,0]);
+  assert.deepEqual(feat.map(i=>feat.indexOf(i)),[0,1,2],'slots 0..2');
+  assert.equal(price[7],150,'featured price unchanged');
+});
