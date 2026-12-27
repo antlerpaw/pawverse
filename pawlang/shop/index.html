@@ -30,6 +30,10 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;c
 .dress{position:absolute;left:7px;bottom:0;width:60px;height:52px;background:var(--dress,#f472b6);clip-path:polygon(50% 0,100% 100%,0 100%);box-shadow:inset -12px 0 0 rgba(0,0,0,.16)}
 .gem{position:absolute;left:29px;top:58px;width:16px;height:16px;border-radius:50%;background:var(--accent,#fde68a);border:2px solid #fff}
 .face{position:absolute;left:0;top:24px;width:100%;text-align:center;font-size:15px;color:#181020;font-weight:900}
+.today{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:900;margin-bottom:6px}
+.card.featured{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.45)}
+.daily{max-width:1100px;margin:auto;padding:0 14px 4px}.daily ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0;padding:0}.daily li{background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:800}
+@media(prefers-reduced-motion:reduce){.model{transition:none}.card:hover .model,.card:focus-within .model{transform:none}}
 .locker{max-width:1100px;margin:auto;padding:0 14px 28px}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:559px){.slots{grid-template-columns:repeat(2,1fr)}}.slot{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.45);border-radius:16px;padding:12px;min-height:64px}.slot b{display:block}.slot span{opacity:.92;font-size:14px}
 </style></head><body>
 <header><h1>🛒 Skins3D Shop</h1><span class="coins" id="coins">🐾 300 PawCoins</span></header>
@@ -40,6 +44,10 @@ bez pay-to-win, bez prawdziwych pieniędzy. Najedź albo dotknij karty, żeby ob
 „szczegóły” otwiera opis bez JS. Kupno działa tu na żywo: monety schodzą
 tylko przy udanym zakupie, a kupiona rzecz ląduje w szafce poniżej i da się założyć.</p>
 <p class="note" id="msg" role="status" aria-live="polite"></p>
+<section class="daily" aria-label="Dzisiejsza rotacja"><h2>☀️ Dzisiejsza rotacja</h2>
+<p class="note" style="padding:0">Trzy wyróżnione rzeczy na dziś, liczone w PawLang
+(<code>shop_daily_skin</code>): co dzień inna kolejność, bez powtórek i bez pustych slotów.
+Ceny te same co zawsze, rotacja niczego nie ukrywa.</p><ol id="daily"></ol></section>
 <main class="grid" id="grid"></main>
 <script>
 // Thin static renderer only: names/prices mirror catalog.paw 1:1 and are
@@ -58,6 +66,10 @@ const SKINS=[
 ["Cloud Nap Emote","rare",250,"#c0c8ff","#ffffff","#f472b6","drzemka w chmurze"],
 ["Aurora Paw","pass",0,"#0e7c86","#a855f7","#4ade80","BR Pass tier 10"],
 ["Neon Beat","pass",0,"#111827","#22d3ee","#f0abfc","Music Pass tier 10"]];
+// Mirror of PawLang shop_daily_skin(day, slot): (day%12 + slot*7) % 12.
+const DAY=Math.floor(Date.now()/86400000);
+const dailySkin=slot=>(((DAY%12)+12)%12+slot*7)%12;
+const FEATURED=new Set([0,1,2].map(dailySkin));
 let coins=300;const owned=new Set([0]);const equipped={outfit:0};
 const SLOT_OF=i=>i===7?"pickaxe":i===8?"glider":i===9?"emote":"outfit";
 function render(){
@@ -68,13 +80,15 @@ function render(){
   const why=isEq?'założony w szafce':isOwned?'twój, w szafce':pass?'🔒 odblokuj: '+s[6]:missing?'🔒 brakuje '+missing+' PawCoins':'stać cię, zdobyte graniem';
   const label=isEq?'Założony ✓':isOwned?'Załóż':'Kup - '+s[2]+' 🐾';
   const dis=isEq||pass||(!isOwned&&missing>0);
-  return `<article class="card"><div class="preview" aria-hidden="true"><div class="model" style="--dress:${s[3]};--hair:${s[4]};--accent:${s[5]}"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
+  return `<article class="card${FEATURED.has(i)?' featured':''}">${FEATURED.has(i)?'<span class="today">☀️ dziś w rotacji</span>':''}<div class="preview" aria-hidden="true"><div class="model" style="--dress:${s[3]};--hair:${s[4]};--accent:${s[5]}"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
   <h2>${s[0]}</h2><span class="chip ${s[1]}">${s[1]}</span>
   <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div>
   <button data-i="${i}" ${dis?'disabled':''}>${label}</button>
   <details><summary>szczegóły</summary><p>${s[6]}. Kolory podglądu 3D: dress ${s[3]}, accent ${s[5]}. Tylko kosmetyka.</p></details></article>`}).join('');
  document.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>act(+b.dataset.i));
  renderSlots();
+ document.getElementById('daily').innerHTML=[0,1,2].map(k=>{const i=dailySkin(k);
+  return `<li>☀️ ${SKINS[i][0]} · ${SKINS[i][1]==='pass'?SKINS[i][6]:SKINS[i][2]+' 🐾'}</li>`}).join('');
 }
 function act(i){
  const s=SKINS[i],msg=document.getElementById('msg');
