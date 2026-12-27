@@ -55,6 +55,18 @@ button small{display:block;font-size:8px;letter-spacing:.04em}
 #sprint{position:fixed;z-index:7;left:calc(140px + env(safe-area-inset-left));bottom:calc(126px + env(safe-area-inset-bottom));width:56px;height:56px;background:#0369a1dd}
 #sprint.on,#crouch.on{background:#facc15;color:#422006;border-color:#fff}
 @media(max-height:500px){#buttons{grid-template-columns:52px 52px 68px;bottom:72px;right:10px}#shoot{height:68px}#row{bottom:auto;top:calc(88px + env(safe-area-inset-top));right:10px}#row button{width:46px;height:40px}#joy{bottom:78px;left:14px}#sprint{left:118px;bottom:82px}#pieces{right:166px}#slots{bottom:8px}#bottom{bottom:8px}#bars{width:230px}#weapon{display:none}#map{width:76px;height:76px}}
+
+#bugbtn{position:fixed;z-index:30;left:10px;top:calc(58px + env(safe-area-inset-top));height:44px;border-radius:99px;padding:0 16px;background:#facc15;color:#422006;font-size:14px}
+#bugdlg{position:fixed;z-index:50;inset:0;display:none;place-items:center;background:#101828aa;padding:16px}
+#bugdlg.open{display:grid}
+#bugdlg .card{background:#1e1b4b;border:3px solid #facc15;border-radius:24px;padding:20px;width:min(520px,94vw);max-height:92dvh;overflow:auto;color:#fff}
+#bugdlg h2{margin:0 0 6px}#bugdlg p{opacity:.9;font-size:14px}
+#bugdlg label{display:block;font-weight:900;margin:12px 0 5px}
+#bugdlg input,#bugdlg textarea,#bugdlg select{width:100%;border-radius:14px;border:2px solid #ffffff66;padding:11px;font:inherit;background:#fff;color:#111}
+#bugdlg .acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+#bugdlg .acts button{flex:1;height:50px;border-radius:99px;padding:0 14px}
+#bugsend{background:#22c55e}#bugcopy{background:#0284c7}#bugclose{background:#475569}
+@media(max-height:500px){#bugbtn{top:calc(52px + env(safe-area-inset-top));height:38px}#bugdlg .card{padding:12px 16px}#bugdlg p{display:none}#bugdlg label{margin:7px 0 3px}#bugdlg textarea{height:52px}#bugdlg input,#bugdlg textarea,#bugdlg select{padding:7px}#bugdlg .acts{margin-top:10px}#bugdlg .acts button{height:42px}}
 </style></head><body>
 <div id="game"></div>
 <div class="hud" id="top"><a class="pill" href="../">← Pawverse</a><div><div class="pill" id="alive">20 alive</div><div class="pill" id="storm" style="margin-top:6px">drop!</div></div><canvas id="map" width="360" height="360"></canvas></div>
@@ -71,4 +83,36 @@ button small{display:block;font-size:8px;letter-spacing:.04em}
 <div class="hud" id="end"><div class="card"><h1 id="endTitle">VICTORY</h1><p id="endStats"></p><button onclick="location.reload()">PLAY AGAIN</button></div></div>
 <script src="../rig.js?v=1"></script><script src="../emotes.js?v=2"></script>
 <script type="module" src="battle-royale-3d.js?v=rig2"></script>
+
+<button id="bugbtn" aria-haspopup="dialog">🐛 Zgłoś błąd</button>
+<div id="bugdlg" role="dialog" aria-modal="true" aria-labelledby="bugtitle"><div class="card">
+<h2 id="bugtitle">🐛 Zgłoś błąd w Battle Royale</h2>
+<p>Opisz co się stało. Przycisk otworzy gotowe zgłoszenie na GitHubie (antlerpaw/pawverse Issues) - tam je wyślesz. Bez konta GitHub użyj Kopiuj raport.</p>
+<label for="bugwhat">Co nie działa?</label><input id="bugwhat" maxlength="120" placeholder="np. joystick działa odwrotnie">
+<label for="bugsteps">Jak to powtórzyć?</label><textarea id="bugsteps" rows="4" placeholder="1. Wchodzę do BR"></textarea>
+<label for="bugsev">Jak bardzo psuje grę?</label><select id="bugsev"><option>blokuje grę</option><option selected>przeszkadza</option><option>drobiazg</option></select>
+<div class="acts"><button id="bugsend">Wyślij na GitHub</button><button id="bugcopy">Kopiuj raport</button><button id="bugclose">Zamknij</button></div>
+<p id="bugmsg" aria-live="polite"></p>
+</div></div>
+<script>
+(function(){const d=document.getElementById('bugdlg');
+const openDlg=()=>{d.classList.add('open');document.getElementById('bugwhat').focus()};
+const closeDlg=()=>d.classList.remove('open');
+document.getElementById('bugbtn').onclick=openDlg;
+document.getElementById('bugclose').onclick=closeDlg;
+d.addEventListener('click',e=>{if(e.target===d)closeDlg()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+function report(){const what=document.getElementById('bugwhat').value.trim()||'Błąd w Battle Royale Paw';
+const steps=document.getElementById('bugsteps').value.trim();
+const sev=document.getElementById('bugsev').value;
+const body=['## Co nie działa',what,'','## Jak powtórzyć',steps||'(nie podano)','','## Waga',sev,'','## Środowisko','- Gra: Battle Royale Paw (Pawverse)','- Adres: '+location.href,'- Urządzenie: '+navigator.userAgent,'- Ekran: '+innerWidth+'x'+innerHeight].join('\n');
+return{what,body}}
+document.getElementById('bugsend').onclick=()=>{const r=report();
+const url='https://github.com/antlerpaw/pawverse/issues/new?labels=bug&title='+encodeURIComponent('[BR] '+r.what)+'&body='+encodeURIComponent(r.body);
+window.open(url,'_blank','noopener')};
+document.getElementById('bugcopy').onclick=async()=>{const r=report();
+try{await navigator.clipboard.writeText('[BR] '+r.what+'\n\n'+r.body);document.getElementById('bugmsg').textContent='Skopiowane. Wklej w zgłoszeniu: github.com/antlerpaw/pawverse/issues'}catch(e){document.getElementById('bugmsg').textContent='Nie udało się skopiować - użyj Wyślij na GitHub.'}};
+if(new URLSearchParams(location.search).has('bug'))openDlg();
+})();
+</script>
 <script src="../locker.js" data-game="br"></script>

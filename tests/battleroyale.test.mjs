@@ -55,3 +55,5 @@ test('BR large POI variants + chapters research doc',()=>{
  const doc=fs.readFileSync(new URL('../docs/FORTNITE-POI-CHAPTERS.md',import.meta.url),'utf8');
  for(const k of['Athena','Apollo','Artemis','Asteria','Helios','Oninoshima','Pleasant Park','Tilted Towers','Salty Springs','Reload','Blitz','irregular','Łapkowe Przedmieście','Krzywe Wieże'])assert.ok(doc.includes(k),k);
 });
+
+test('bug report button and GitHub issue form visible in BR',()=>{for(const x of ['id="bugbtn"','Zgłoś błąd','id="bugdlg"','github.com/antlerpaw/pawverse/issues/new','labels=bug','Kopiuj raport','bugwhat','bugsteps'])assert.ok(html.includes(x),x)});
