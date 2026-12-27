@@ -59,3 +59,17 @@ test('wheel + dance wired in lobby, metaverse and BR',()=>{
  assert.ok(lobby.includes('PawEmotes.wheel')&&lobby.includes('PawEmotes.css')&&lobby.includes('id="emotebtn"'));
  assert.ok(lobby.includes('id="dancelabel"'),'lobby shows dancing emote name');
  assert.ok(read('locker.js').includes('PawEmotes.wheel'));});
+test('emote button is a small round icon everywhere, no big EMOTE pill',()=>{
+ const locker=read('locker.js');
+ assert.ok(locker.includes('id="paw-emote"')&&locker.includes('width:28px;height:28px'),'locker badge emote 28px');
+ assert.ok(!locker.includes('>EMOTE</button>'),'no EMOTE text pill in locker badge');
+ const idx=read('index.html');
+ assert.ok(idx.includes('id="emotebtn"')&&idx.includes('width:36px;height:36px'),'metaverse emote 36px');
+ assert.ok(!idx.includes('💃 EMOTE'),'no EMOTE text in metaverse');
+ const lobby=read('modes/lobby.html');
+ assert.ok(lobby.includes('#emotebtn{position:absolute')&&lobby.includes('width:38px;height:38px'),'lobby emote 38px');
+ assert.ok(!lobby.includes("'<span>EMOTE [B]</span>'"),'lobby emote icon only');
+ const br=read('modes/battle-royale.html');
+ assert.ok(br.includes('#emote{right:14px')&&br.includes('width:34px;height:34px'),'BR emote 34px');
+ assert.ok(!/#emote\{[^}]*width:(4[26])px/.test(br),'BR emote not 42/46px anymore');
+});

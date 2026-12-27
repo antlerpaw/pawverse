@@ -45,14 +45,15 @@ var badgeEl=null,gameName='pawverse';
 function renderBadge(){if(!badgeEl)return;var s=load(),lo=loadout(),c=colors();
  var bits=[s.equipped];['trail','emote','banner','wrap','pickaxe','car','build','song','style','glider']
   .forEach(function(k){if(lo[k])bits.push(lo[k].name);});
- badgeEl.innerHTML='<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:'+c.dress+
-  ';border:2px solid '+c.accent+';vertical-align:-2px"></span> 🎒 '+bits.join(' · ')+
-  ' <button id="paw-emote" style="background:'+c.accent+';color:#fff;border:0;border-radius:999px;padding:2px 10px;font-weight:800;cursor:pointer">EMOTE</button>';
+ badgeEl.title='🎒 '+bits.join(' · ');
+ badgeEl.innerHTML='<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+c.dress+
+  ';border:2px solid '+c.accent+';vertical-align:-2px"></span> 🎒 '+s.equipped+
+  ' <button id="paw-emote" aria-label="EMOTE" title="EMOTE" style="background:'+c.accent+';color:#fff;border:0;border-radius:50%;width:28px;height:28px;padding:0;font-size:14px;line-height:1;vertical-align:-8px;cursor:pointer">💃</button>';
  var b=badgeEl.querySelector('#paw-emote');
  if(b)b.onclick=function(){var e=lo.emote?lo.emote.name:'Tail Wag Emote';
   badgeEl.setAttribute('data-emote',e);
   if(window.PawEmotes){PawEmotes.wheel(function(id){if(window.pawverseDance)pawverseDance(id);});return;}
-  b.textContent='💃 '+e;setTimeout(renderBadge,1600);};
+  b.title='💃 '+e;setTimeout(renderBadge,1600);};
 }
 function badge(game){if(typeof document==='undefined')return;gameName=game||gameName;
  if(document.getElementById('paw-locker-badge')){badgeEl=document.getElementById('paw-locker-badge');renderBadge();return;}
@@ -60,7 +61,7 @@ function badge(game){if(typeof document==='undefined')return;gameName=game||game
  badgeEl.setAttribute('data-game',gameName);
  badgeEl.style.cssText='position:fixed;left:8px;bottom:8px;z-index:9999;max-width:92vw;overflow:hidden;'+
   'white-space:nowrap;text-overflow:ellipsis;background:rgba(10,6,24,.88);color:#fff;border:2px solid var(--paw-accent,#ec4899);'+
-  'border-radius:999px;padding:5px 12px;font:700 12px system-ui,sans-serif';
+  'border-radius:999px;padding:3px 8px;font:700 11px system-ui,sans-serif';
  document.body.appendChild(badgeEl);applyCSS();renderBadge();}
 function demoSeed(){ // ?cosmetics=demo : preview a full loadout (shots/testing)
  var s=load();s.equipped='aurora';s.owned=['pink','aurora'];
