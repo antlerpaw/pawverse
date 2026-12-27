@@ -474,3 +474,25 @@ test('sort slow confirm: PawLang state/position/cost, only reads', () => {
   assert.deepEqual(order,[0,7,1,2,9,8,3,4,5,6,10,11]);
   assert.equal(order.indexOf(10)+1,11,'pass waits near end, not cheapest');
 });
+
+test('filter slow confirm: PawLang state/count/cost, only reads', () => {
+  for (const fn of ['shop_filter_confirm_match','shop_filter_confirm_state',
+    'shop_filter_confirm_count','shop_filter_confirm_cost',
+    'shop_filter_say_confirm'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-filter"'), 'confirm visible on stage');
+  assert.ok(page.includes('powolne potwierdzenie filtra'));
+  assert.ok(page.includes('filtr pokazuje '), 'shown count of twelve');
+  assert.ok(page.includes('schowana tylko przez filtr'));
+  assert.ok(page.includes('filtr nie kupuje ani nie usuwa rzeczy'));
+  // mirror: 0 invalid,1 all,2 shown,3 hidden still catalog,4 wish empty
+  const kind=i=>i===7?1:i===8?2:i===9?3:0;
+  const match=(mode,i)=>mode===0?1:mode>=1&&mode<=4?(kind(i)===mode-1?1:0):
+    mode===7?0:1;
+  const st=(mode,i,wishN=0)=>i<0||i>11?0:mode===7&&!wishN?4:
+    mode===0?1:match(mode,i)?2:3;
+  assert.deepEqual([st(0,0),st(2,7),st(2,0),st(7,0),st(0,99)],[1,2,3,4,0]);
+  const count=mode=>[...Array(12).keys()].reduce((n,i)=>n+match(mode,i),0);
+  assert.deepEqual([count(0),count(1),count(2),count(3),count(4),count(7)],
+    [12,9,1,1,1,0],'kind counts, hidden cards still exist');
+});

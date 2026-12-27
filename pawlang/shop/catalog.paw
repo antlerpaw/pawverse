@@ -876,6 +876,66 @@ fn shop_sort_say_confirm(state: int) -> void {
     if (state == 5) { say("pass waits at end in price sort, 0 is not free"); }
 }
 
+// Filter slow confirm (Osaka): a filter only hides cards for now.
+// Hidden is not gone: same catalog, same price, locker and coins
+// unchanged, and "show all" brings every card back. Confirm reads.
+// Mode: 0 all, 1..4 kind outfit/pickaxe/glider/emote, 5 can-get,
+//       6 today rotation, 7 wishlist stamps.
+// State: 0 no such skin, 1 all shown, 2 shown by this filter,
+//        3 hidden by this filter, still in catalog, same price,
+//        4 wishlist filter with no stamps yet, nothing is lost.
+fn shop_filter_confirm_match(mode: int, i: int, coins: int,
+                             mask: int, wish: int, day: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (mode == 0) { return 1; }
+    if (mode >= 1 && mode <= 4) {
+        return shop_filter_match(i, mode - 1, 0 - 1);
+    }
+    if (mode == 5) { return shop_filter_can_get(coins, mask, i); }
+    if (mode == 6) {
+        if (shop_daily_confirm_slot(day, i) >= 0) { return 1; }
+        return 0;
+    }
+    if (mode == 7) { return shop_wish_has(wish, i); }
+    return 1;
+}
+
+fn shop_filter_confirm_state(mode: int, i: int, coins: int,
+                             mask: int, wish: int, day: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (mode == 7 && shop_wish_count(wish) == 0) { return 4; }
+    if (mode == 0) { return 1; }
+    if (shop_filter_confirm_match(mode, i, coins, mask, wish, day) == 1) {
+        return 2;
+    }
+    return 3;
+}
+
+// How many of the twelve this filter shows, 0..12.
+fn shop_filter_confirm_count(mode: int, coins: int, mask: int,
+                             wish: int, day: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        n = n + shop_filter_confirm_match(mode, i, coins, mask, wish, day);
+        i = i + 1;
+    }
+    return n;
+}
+
+// Filtering itself costs nothing and the price stays the same.
+fn shop_filter_confirm_cost(mode: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_filter_say_confirm(state: int) -> void {
+    if (state == 1) { say("all shown, prices and locker unchanged"); }
+    if (state == 2) { say("shown by this filter, filter only hides cards"); }
+    if (state == 3) { say("hidden by filter, still in catalog, same price"); }
+    if (state == 4) { say("no stamps yet, nothing lost, show all brings cards back"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
