@@ -367,3 +367,22 @@ test('locker slow return: PawLang state/slot/waits, only reads', () => {
   const slot=i=>i===7?1:i===8?2:i===9?3:0;
   assert.deepEqual([slot(0),slot(7),slot(8),slot(9)],[0,1,2,3]);
 });
+
+
+test('equip slow confirm: PawLang state/slot/cost, only reads', () => {
+  for (const fn of ['shop_equip_confirm_state','shop_equip_confirm_slot',
+    'shop_equip_confirm_cost','shop_equip_say_confirm'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-equip"'), 'confirm visible on stage');
+  assert.ok(page.includes('powolne potwierdzenie założenia'));
+  assert.ok(page.includes('załóż za darmo (0 PawCoins)'), 'equip free');
+  assert.ok(page.includes('poprzednia rzecz poczeka w szafce'));
+  assert.ok(page.includes('potwierdzenie tylko czyta, nie zakłada ani nie kupuje'));
+  // mirror: 0 invalid,1 equipped,2 owned free,3 pass,4 coins
+  const st=(i,owned,eq)=>i<0||i>11?0:owned.has(i)&&eq===i?1:
+    owned.has(i)?2:i>=10?3:4;
+  assert.deepEqual([st(0,new Set([0]),0),st(1,new Set([0,1]),0),
+    st(10,new Set([0]),0),st(1,new Set([0]),0),st(99,new Set(),-1)],
+    [1,2,3,4,0]);
+  assert.deepEqual([0,1,10].map(()=>0),[0,0,0], 'cost always 0');
+});

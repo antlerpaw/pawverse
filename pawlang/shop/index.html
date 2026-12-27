@@ -52,7 +52,7 @@ tylko przy udanym zakupie, a kupiona rzecz ląduje w szafce poniżej i da się z
 Ceny te same co zawsze, rotacja niczego nie ukrywa.</p><ol id="daily"></ol><p class="note" style="padding:0" id="daily-note" role="status" aria-live="polite"></p></section>
 <section class="stage" aria-label="Przymierzalnia"><h2>👀 Przymierzalnia</h2>
 <div class="stagebox"><div class="preview" aria-hidden="true"><div class="model" id="stage-model"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
-<div><h3 id="stage-name" style="margin:4px 0"></h3><p><span class="trybadge" id="stage-badge" role="status" aria-live="polite"></span></p><p id="stage-why" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-price" role="status" aria-live="polite" style="margin:4px 0;font-weight:800"></p><p id="stage-earn" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-pass" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-locker" role="status" aria-live="polite" style="margin:4px 0"></p>
+<div><h3 id="stage-name" style="margin:4px 0"></h3><p><span class="trybadge" id="stage-badge" role="status" aria-live="polite"></span></p><p id="stage-why" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-price" role="status" aria-live="polite" style="margin:4px 0;font-weight:800"></p><p id="stage-earn" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-pass" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-locker" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-equip" role="status" aria-live="polite" style="margin:4px 0"></p>
 <p class="note" style="padding:0">Przymiarka tylko pokazuje kolory na dużym modelu: nie kupuje,
 nie zakłada i nie zdejmuje monet. Założyć da się tylko to, co masz w szafce
 (PawLang <code>shop_preview_result</code> vs <code>shop_equip_result</code>).</p></div></div></section>
@@ -156,6 +156,14 @@ const lockerReturn=i=>{const s=SKINS[i],slot=SLOT_OF(i);
  if(owned.has(i))return '🧺 powolny powrót do szafki: twój, czeka w szafce poniżej (slot '+slot+'), załóż kiedy chcesz, bez timera';
  if(s[1]==='pass')return '🧺 powolny powrót do szafki: jeszcze nie w szafce, najpierw '+s[6]+', potem ląduje w szafce (slot '+slot+')';
  return '🧺 powolny powrót do szafki: jeszcze nie w szafce, po kupnie ląduje w szafce poniżej (slot '+slot+'), przymiarka za darmo';};
+// Mirror of PawLang shop_equip_confirm_state/slot/cost: equipping
+// owned is free, only same slot changes, old waits in locker.
+// Confirm note only reads, never equips or buys.
+const equipConfirm=i=>{const s=SKINS[i],slot=SLOT_OF(i);
+ if(equipped[slot]===i)return '☁️ powolne potwierdzenie założenia: założony teraz, nic nie trzeba potwierdzać';
+ if(owned.has(i))return '☁️ powolne potwierdzenie założenia: twój, załóż za darmo (0 PawCoins), zmieni się tylko slot '+slot+', poprzednia rzecz poczeka w szafce';
+ if(s[1]==='pass')return '☁️ powolne potwierdzenie założenia: jeszcze nie twój, najpierw '+s[6]+', przymiarka za darmo';
+ return '☁️ powolne potwierdzenie założenia: jeszcze nie twój, najpierw kupno za '+s[2]+' 🐾, przymiarka za darmo';};
 function render(){
  document.getElementById('coins').textContent='🐾 '+coins+' PawCoins';
  const shown=SKINS.map((s,i)=>i).filter(i=>matchFilter(i)&&matchSearch(i)).sort((a,b)=>sortKey(a)-sortKey(b)||a-b);
@@ -177,7 +185,7 @@ function render(){
   const dis=isEq||pass||(!isOwned&&missing>0);
   return `<article class="card${FEATURED.has(i)?' featured':''}${preview===i?' selected':''}">${FEATURED.has(i)?'<span class="today">☀️ dziś w rotacji</span>':''}${preview===i?'<span class="trybadge">👀 przymierzasz powoli · '+tryBadge(i)+'</span><br>':''}<div class="preview" aria-hidden="true"><div class="model" style="--dress:${s[3]};--hair:${s[4]};--accent:${s[5]}"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
   <h2>${s[0]}</h2><span class="chip ${s[1]}">${s[1]}</span>
-  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div><div class="why">${priceBreak(i)}</div><div class="why">${coinEarn(i)}</div><div class="why">${passPath(i)}</div><div class="why">${lockerReturn(i)}</div>
+  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div><div class="why">${priceBreak(i)}</div><div class="why">${coinEarn(i)}</div><div class="why">${passPath(i)}</div><div class="why">${lockerReturn(i)}</div><div class="why">${equipConfirm(i)}</div>
   <button class="try" data-p="${i}" aria-pressed="${preview===i}">👀 Przymierz</button>
   <button class="try" data-w="${i}" aria-pressed="${wish.has(i)}">${wish.has(i)?'♥ na liście życzeń':'♡ pieczątka życzeń'}</button>
   <button data-i="${i}" ${dis?'disabled':''}>${label}</button>
@@ -213,6 +221,7 @@ function renderStage(){
  document.getElementById('stage-earn').textContent=coinEarn(preview)+' · podpowiedź tylko czyta, nie kupuje (PawLang shop_coin_earn_state)';
  document.getElementById('stage-pass').textContent=passPath(preview)+' · ścieżka tylko czyta, nie kupuje (PawLang shop_pass_path_state)';
  document.getElementById('stage-locker').textContent=lockerReturn(preview)+' · powrót tylko czyta, nie zakłada ani nie kupuje (PawLang shop_locker_return_state)';
+ document.getElementById('stage-equip').textContent=equipConfirm(preview)+' · potwierdzenie tylko czyta, nie zakłada ani nie kupuje (PawLang shop_equip_confirm_state)';
 }
 function act(i){ preview=i;
  const s=SKINS[i],msg=document.getElementById('msg');

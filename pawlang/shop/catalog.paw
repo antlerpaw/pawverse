@@ -694,6 +694,39 @@ fn shop_locker_say_return(state: int) -> void {
     if (state == 4) { say("not in locker yet, lands there after buying"); }
 }
 
+// Equip slow confirm (Osaka): before tapping Zaloz, say plainly what
+// happens. Equipping owned things is free, no coins move, only the
+// same slot changes and the old thing waits in the locker. Not owned
+// cannot equip yet, preview stays free. Confirm note only reads:
+// never buys, equips, stamps or moves coins.
+// State: 0 no such skin, 1 equipped now, 2 yours, can equip free,
+//        3 pass, not yours yet, 4 coins, not yours yet.
+fn shop_equip_confirm_state(i: int, mask: int, chosen: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1 && chosen == i) { return 1; }
+    if (shop_owned(mask, i) == 1) { return 2; }
+    if (shop_skin_pass(i) >= 0) { return 3; }
+    return 4;
+}
+
+// Slot that would change; -1 off catalog.
+fn shop_equip_confirm_slot(i: int) -> int {
+    return shop_locker_slot_of(i);
+}
+
+// Equipping what you own costs nothing, ever: 0 coins.
+fn shop_equip_confirm_cost(i: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_equip_say_confirm(state: int) -> void {
+    if (state == 1) { say("equipped now, nothing to confirm"); }
+    if (state == 2) { say("yours, equip free, old waits in locker"); }
+    if (state == 3) { say("not yours yet, pass tier 10 first"); }
+    if (state == 4) { say("not yours yet, buy first, preview free"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
