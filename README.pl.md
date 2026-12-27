@@ -30,7 +30,7 @@ Uczciwe ograniczenie: hosting statyczny, więc życie agęć jest symulowane w p
 na podstawie ich grafików - backendu na żywo jeszcze nie ma.
 
 ## Tryby
-- **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - wszystkie 11 202 / 100 000 ręcznie robionych trybów, tryb dnia, versus, osu, portale, bossowie.
+- **Snake 3D** (`snake/`, [README](snake/README.md) · [PL](snake/README.pl.md) · [SZ](snake/README.sz.md)) - wszystkie 11 208 / 100 000 ręcznie robionych trybów, tryb dnia, versus, osu, portale, bossowie.
 - **Puppygirl vs Jelenie** (`puppy/`, [README](puppy/README.md) · [PL](puppy/README.pl.md) · [SZ](puppy/README.sz.md)) - wszystkie 406 trybów, kości kontra stado.
 - **Hybrid 3D** (`modes/hybrid.html`) - puppygirl snake 3D: jedz kości, rośnij, unikaj jeleni, czeka na pierwszy ruch.
 - **Battle Royale Paw** (`modes/battle-royale.html`) - 20 walczących, loot, kurcząca się strefa, buduj ściany (B), strzelaj (Spacja), ostatnia łapa na nogach wygrywa.
