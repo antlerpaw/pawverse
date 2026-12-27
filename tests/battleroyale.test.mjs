@@ -20,3 +20,13 @@ test('lobby FN visual parity podium topbar mode ready friends',()=>{
  const h=fs.readFileSync(new URL('../modes/lobby.html',import.meta.url),'utf8');
  for(const k of['id="party"','id="friends"','id="news"','id="homebar"','READY!','CHANGE MODE','BATTLE ROYALE PAW','COMPETE','CAREER','Not Ready','pad'])assert.ok(h.includes(k),k);
 });
+test('BR roof/cone 3x3 edit repair supply drop',()=>{
+ for(const k of["'wall','ramp','floor','roof'",'ConeGeometry','tiles=Array(9)','edit 3x3','applyEdit','repairBuild','repairCost','damage share','spawnSupplyDrop','SUPPLY DROP','supplyDrops','legendary + mats'])assert.ok(js.includes(k),k);
+ for(const id of['id="edit3x3"','id="editGrid"','id="edit"','id="repair"','EDIT 3x3'])assert.ok(html.includes(id),id);
+});
+test('lobby item shop featured daily timer 3D skin preview',()=>{
+ const h=fs.readFileSync(new URL('../modes/lobby.html',import.meta.url),'utf8');
+ for(const k of['FEATURED','DAILY','skin3d-wrap','__skin3d','Floppy dog ears','selectSkin','new items in','RARE OUTFIT'])assert.ok(h.includes(k),k);
+ const shop=fs.readFileSync(new URL('../shop.js',import.meta.url),'utf8');
+ for(const k of['FEATURED','DAILY','preserve-3d'])assert.ok(shop.includes(k),k);
+});

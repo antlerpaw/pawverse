@@ -50,6 +50,17 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 .card button,.tier button{border:0;background:#fde047;color:#422006;border-radius:99px;padding:9px 16px;font-weight:1000;cursor:pointer}
 .card button:disabled{opacity:.45}.small{opacity:.88;font-size:13px}
 .tiers{display:flex;gap:7px;overflow-x:auto;padding:8px 0;max-width:1100px;margin:auto}
+.shop-layout{display:grid;grid-template-columns:1fr 320px;gap:16px;max-width:1180px;margin:auto;align-items:start}
+.shop-sec{font-style:italic;letter-spacing:1px;margin:14px 0 8px}.featured{display:grid;grid-template-columns:1fr 1fr;gap:12px}.daily{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.skin3d-card{position:relative;overflow:hidden;border:3px solid #fff3;border-radius:18px;padding:12px;cursor:pointer;text-align:left;color:#fff;font:inherit}
+.skin3d-card.sel{border-color:#fde047;box-shadow:0 0 0 3px #fde04766,0 16px 36px #0008}.skin3d-card .art{font-size:64px;text-align:center;padding:26px 8px;border-radius:14px;text-shadow:0 10px 20px #0008}
+.daily .art{font-size:40px;padding:16px 6px}.rarity{display:inline-block;font-size:11px;font-weight:1000;letter-spacing:1px;padding:3px 8px;border-radius:99px;background:#0b1226cc}
+.price{font-weight:1000}.timer{color:#fde047;font-weight:1000}
+#preview{position:sticky;top:8px;background:linear-gradient(170deg,#1e1b4bee,#0b1226ee);border:3px solid #f0abfc;border-radius:22px;padding:14px;text-align:center}
+#skin3d-wrap{height:340px;border-radius:16px;background:radial-gradient(circle at 50% 78%,#fde04755,transparent 42%),linear-gradient(#38bdf8,#312e81);overflow:hidden}
+#skin3d-wrap canvas{width:100%;height:100%;display:block}
+#preview button{border:0;background:linear-gradient(#fde047,#facc15);color:#422006;border-radius:99px;padding:12px 26px;font-weight:1000;font-style:italic;cursor:pointer;width:100%}
+@media(max-width:860px){.shop-layout{grid-template-columns:1fr}#preview{order:-1;position:static}#skin3d-wrap{height:250px}.daily{grid-template-columns:repeat(2,1fr)}}
 .tier{min-width:76px;text-align:center;background:#1e293bb8;border:2px solid #fff3;border-radius:16px;padding:9px}.tier.got{border-color:#4ade80}.tier.lock{opacity:.55}
 #panel h2{max-width:1100px;margin:4px auto 12px;font-style:italic}
 @media(max-width:760px){
@@ -101,7 +112,7 @@ nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(
 <script>
 const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins??300;S.owned=S.owned||['pink'];S.equipped=S.equipped||'pink';S.claimed=S.claimed||[];
 const save=()=>localStorage.setItem('pawverse',JSON.stringify(S));
-const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0],['mint','Mint Puppy','🐕','#34d399',200],['gold','Gold Deer','🦌','#f59e0b',500],['void','Void Osaka','☁️','#7c3aed',800],['bone','Bone Pickaxe','🦴','#e7e5e4',150],['antler','Antler Glider','🪽','#38bdf8',350],['kintsugi','Kintsugi Wrap','🏺','#d97706',400],['aura','Aura Emote','✨','#a855f7',250]];
+const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0,'RARE OUTFIT','#7c2d12'],['mint','Mint Puppy','🐕','#34d399',200,'RARE OUTFIT','#064e3b'],['gold','Gold Deer','🦌','#f59e0b',500,'LEGENDARY OUTFIT','#78350f'],['void','Void Osaka','☁️','#7c3aed',800,'EPIC OUTFIT','#e0f2fe'],['bone','Bone Pickaxe','🦴','#e7e5e4',150,'RARE PICKAXE','#a8a29e'],['antler','Antler Glider','🪽','#38bdf8',350,'EPIC GLIDER','#92400e'],['kintsugi','Kintsugi Wrap','🏺','#d97706',400,'LEGENDARY WRAP','#181020'],['aura','Aura Emote','✨','#a855f7',250,'EPIC EMOTE','#f0abfc']];
 const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7+a[0].length*13)%9)-((day*7+b[0].length*13)%9)).slice(0,6);
 const MODES=[['BATTLE ROYALE PAW','Build - Solo - Fill','battle-royale.html'],['ZERO BUILD PAW','No building - overshield','battle-royale.html?zero=1'],['SNAKE 3D','11,220 handcrafted modes','../snake/'],['PUPPYGIRL VS JELENIE','406 modes','../puppy/'],['ROCKET PAW','Car soccer 3D','rocket-paw.html'],['HYBRID PAW','Snake x puppygirl 3D','hybrid.html']];
 let modeIx=0;
@@ -134,15 +145,23 @@ function render(){const xp=S.xp||0,lv=1+Math.floor(xp/200);
 function cards(list,btn){return '<div class="grid">'+list.map(i=>`<div class="card"><div class="art" style="background:${i[3]}">${i[2]}</div><h3>${i[1]}</h3>${btn(i)}</div>`).join('')+'</div>'}
 const PANELS={
  discover:()=>'<h2>DISCOVER PAWVERSE</h2><p class="small">One mega-metaverse to explore. Plaza is home, portals lead to districts, agents live here.</p><div class="grid">'+[['🐾 Plaza / World','../','Walk, talk, follow agents'],['🐍 Snake District','../snake/','11,220 modes'],['🐶 Puppygirl District','../puppy/','406 modes, bones'],['🏝️ Battle Royale','battle-royale.html','Drop, harvest, build'],['🚀 Rocket Paw','rocket-paw.html','Car soccer 3D'],['🌀 Hybrid','hybrid.html','Snake x puppygirl'],['🛏️ Bedwars','https://antlerpaw.github.io/bedwars/','District portal'],['☁️ Skyblock','https://antlerpaw.github.io/skyblock/','District portal'],['⛏️ PawCraft','https://antlerpaw.github.io/pawcraft/','District portal'],['🎵 Paw Rhythm','https://antlerpaw.github.io/paw-rhythm/','Music district']].map(d=>`<a class="card" href="${d[1]}" style="text-decoration:none;color:inherit"><h3>${d[0]}</h3><p>${d[2]}</p><b>ENTER ›</b></a>`).join('')+'</div>',
- shop:()=>`<h2>ITEM SHOP <span class="small">rotates daily - day ${day}</span></h2><p class="small" style="max-width:1100px;margin:auto">Cosmetic only. Paw Coins earned in game, no real money, no lootboxes.</p>`+cards(shop,i=>`<p>🪙 ${i[4]}</p><button ${S.owned.includes(i[0])||S.coins<i[4]?'disabled':''} onclick="buy('${i[0]}')">${S.owned.includes(i[0])?'OWNED':'BUY'}</button>`),
+ shop:()=>{const sel=ITEMS.find(i=>i[0]===S.selectedShop)||shop[0];const left=Math.max(0,86400-Math.floor(Date.now()/1000)%86400);const timer=String(Math.floor(left/3600)).padStart(2,'0')+':'+String(Math.floor(left%3600/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  const card=(i,big)=>`<button class="skin3d-card ${sel[0]===i[0]?'sel':''}" onclick="selectSkin('${i[0]}')" style="background:linear-gradient(160deg,${i[3]},#0b1226 135%)"><div class="art">${i[2]}</div><span class="rarity">${i[5]}</span><h3>${i[1]}</h3><div class="price">🪙 ${i[4]} PawCoins ${S.owned.includes(i[0])?'· OWNED':''}</div></button>`;
+  return `<h2>ITEM SHOP <span class="small">new items in <span class="timer">${timer}</span> - day ${day}</span></h2>
+  <p class="small" style="max-width:1180px;margin:auto">Cosmetic only. Paw Coins earned in game, no real money, no lootboxes, no pay-to-win. Tap a skin: live 3D preview rotates.</p>
+  <div class="shop-layout"><div><h3 class="shop-sec">⭐ FEATURED</h3><div class="featured">${shop.slice(0,2).map(i=>card(i,1)).join('')}</div>
+  <h3 class="shop-sec">DAILY</h3><div class="daily">${shop.slice(2,6).map(i=>card(i)).join('')}</div></div>
+  <aside id="preview"><div id="skin3d-wrap" data-dress="${sel[3]}" data-hair="${sel[6]}" aria-label="3D skin preview"></div><span class="rarity">${sel[5]}</span><h3>${sel[1]}</h3><p class="price">🪙 ${sel[4]} PawCoins</p>
+  <button ${S.equipped===sel[0]?'disabled':''} onclick="${S.owned.includes(sel[0])?`equip('${sel[0]}')`:`buy('${sel[0]}')`}">${S.equipped===sel[0]?'EQUIPPED ✓':S.owned.includes(sel[0])?'EQUIP':'BUY - '+sel[4]+' 🪙'}</button></aside></div>`},
  locker:()=>'<h2>LOCKER</h2>'+cards(ITEMS.filter(i=>S.owned.includes(i[0])),i=>`<button onclick="equip('${i[0]}')">${S.equipped===i[0]?'EQUIPPED':'EQUIP'}</button>`),
  pass:()=>`<h2>PASSES</h2><p class="small">Six mode passes, free + premium with earned Paw Coins. No real money.</p><div class="tiers" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[['br','🏆 Battle Royale'],['music','🎵 Music'],['brick','🧱 Brick'],['snake','🐍 Snake'],['puppy','🐶 Puppygirl'],['rocket','🚀 Rocket']].map(([id,n])=>`<a class="tier" href="../?shop=pass&pass=${id}"><b>${n}</b><div>10 tiers</div>OPEN</a>`).join('')}</div>`,
  quests:()=>'<h2>QUESTS</h2><div class="grid">'+[['Harvest 100 mats','+50 XP'],['Weak point x10','+50 XP'],['Top 5 in BR','+100 XP'],['Build 20 pieces','+50 XP']].map(q=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join('')+'</div>',
  compete:()=>'<h2>COMPETE</h2><div class="grid"><div class="card"><h3>Ranked Paw</h3><p class="small">Local rank from XP and BR placement.</p></div><div class="card"><h3>Snake Cup</h3><p class="small">Handcrafted mode of the day.</p></div></div>',
  career:()=>`<h2>CAREER</h2><div class="grid"><div class="card"><h3>cwel</h3><p>${S.xp||0} XP - LVL ${1+Math.floor((S.xp||0)/200)}</p><p class="small">Snake 11,220 - Puppygirl 406</p></div></div>`
 };
-window.equip=id=>{S.equipped=id;const i=ITEMS.find(x=>x[0]===id);if(i)S.skin=i[3];render();show('locker')};
-window.buy=id=>{const i=ITEMS.find(x=>x[0]===id);if(S.coins>=i[4]&&!S.owned.includes(id)){S.coins-=i[4];S.owned.push(id)}render();show('shop')};
+window.selectSkin=id=>{S.selectedShop=id;save();show('shop');const i=ITEMS.find(x=>x[0]===id);if(i&&window.__skin3d)window.__skin3d.set(i[3],i[6])};
+window.equip=id=>{S.equipped=id;S.selectedShop=id;const i=ITEMS.find(x=>x[0]===id);if(i){S.skin=i[3];S.hair=i[6]}render();show('shop')};
+window.buy=id=>{const i=ITEMS.find(x=>x[0]===id);S.selectedShop=id;if(S.coins>=i[4]&&!S.owned.includes(id)){S.coins-=i[4];S.owned.push(id);S.equipped=id;S.skin=i[3];S.hair=i[6]}render();show('shop')};
 window.claim=t=>{S.claimed.push(t);S.coins+=50;render();show('pass')};
 function show(tab){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
  const panel=document.getElementById('panel');
@@ -153,4 +172,45 @@ document.getElementById('change').onclick=()=>{modeIx=(modeIx+1)%MODES.length;mo
 document.getElementById('ready').onclick=()=>location.href=MODES[modeIx][2];
 document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
 const q=new URLSearchParams(location.search).get('tab');render();if(q&&PANELS[q])show(q);
+</script><script type="module">
+// Live 3D skin preview (original procedural puppygirl, Three.js vendored).
+import * as THREE from '../snake/vendor/three.module.js';
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(320,340);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(42,320/340,.1,50);camera.position.set(0,2.2,7.2);camera.lookAt(0,1.7,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x312e81,2.4));
+const sun=new THREE.DirectionalLight(0xfff2cc,3);sun.position.set(3,6,5);scene.add(sun);
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.65});
+const dressM=M(0xec4899),hairM=M(0x7c2d12),skinM=M(0xffd9b3),darkM=M(0x26324a),goldM=M(0xffd166);
+const g=new THREE.Group();scene.add(g);
+function box(x,y,z,sx,sy,sz,m,rz=0){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.rotation.z=rz;g.add(o);return o}
+function ball(x,y,z,r,m,sy=1){const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),m);o.position.set(x,y,z);o.scale.y=sy;g.add(o);return o}
+box(-.28,.62,0,.38,1.25,.42,darkM);box(.28,.62,0,.38,1.25,.42,darkM);
+const skirt=new THREE.Mesh(new THREE.CylinderGeometry(.48,.82,.72,16),dressM);skirt.position.y=1.32;g.add(skirt);
+box(0,1.95,0,1.05,1.05,.62,dressM);
+const armL=box(-.72,1.95,0,.32,1.2,.36,skinM,.18),armR=box(.72,1.95,0,.32,1.2,.36,skinM,-.18);
+ball(0,2.92,0,.56,skinM);ball(0,3.2,-.08,.59,hairM,.72);
+// Floppy dog ears (not cat): long, hanging down beside head.
+box(-.58,2.95,0,.3,1.05,.16,hairM,.22);box(.58,2.95,0,.3,1.05,.16,hairM,-.22);
+ball(-.2,2.95,.52,.07,darkM);ball(.2,2.95,.52,.07,darkM);
+ball(0,2.76,.55,.16,M(0xffffff),.72);ball(0,2.82,.68,.09,darkM,.7);
+const collar=new THREE.Mesh(new THREE.TorusGeometry(.36,.09,10,24),M(0xff2e88));collar.position.set(0,2.48,.08);collar.rotation.x=Math.PI/2.25;g.add(collar);
+ball(0,2.28,.48,.17,goldM); // bone tag
+const tail=new THREE.Mesh(new THREE.CylinderGeometry(.08,.15,1.1,8),hairM);tail.position.set(.55,1.35,-.55);tail.rotation.z=-.8;g.add(tail);
+const podium=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.55,.22,28),M(0xfacc15));podium.position.y=-.12;scene.add(podium);
+window.__skin3d={set(dress,hair){dressM.color.set(dress);hairM.color.set(hair)}};
+try{const S2=JSON.parse(localStorage.getItem('pawverse')||'{}');if(S2.skin)dressM.color.set(S2.skin);if(S2.hair)hairM.color.set(S2.hair)}catch(e){}
+function frame(t){
+ requestAnimationFrame(frame);
+ const wrap=document.getElementById('skin3d-wrap');
+ if(wrap&&renderer.domElement.parentNode!==wrap){wrap.append(renderer.domElement)}
+ if(wrap&&wrap.dataset.dress){dressM.color.set(wrap.dataset.dress);hairM.color.set(wrap.dataset.hair||'#7c2d12')}
+ if(!wrap)return;
+ const w=wrap.clientWidth||320,h=wrap.clientHeight||340;
+ if(renderer.domElement.width!==w*renderer.getPixelRatio()){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ g.rotation.y=Math.sin(t*.0007)*.85;g.position.y=Math.abs(Math.sin(t*.003))*.09;
+ armL.rotation.x=Math.sin(t*.004)*.35;armR.rotation.x=-Math.sin(t*.004)*.35;tail.rotation.x=Math.sin(t*.006)*.4;
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
 </script><script src="../locker.js" data-game="lobby"></script></body></html>

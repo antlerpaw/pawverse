@@ -120,7 +120,7 @@ export function initShopUI(){
  #shop-panel{margin:12px 14px;background:rgba(10,6,24,.94);border:2px solid #f9a8d4;border-radius:22px;padding:16px}
  #shop-panel h2{margin:0 0 4px}.shop-note{opacity:.85;font-size:13px;margin-bottom:12px}
  .shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
- .skin-card{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:18px;padding:12px;text-align:center}
+ .skin-card{background:linear-gradient(165deg,var(--rc,#334155),rgba(255,255,255,.08) 72%);border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:12px;text-align:center;transform-style:preserve-3d;transition:transform .25s}.skin-card:hover{transform:perspective(600px) rotateY(-9deg) rotateX(4deg) translateY(-4px)}.skin-card svg{filter:drop-shadow(0 14px 12px #0008)}
  .skin-card.equipped{border-color:#4ade80}.skin-card svg{width:84px;height:84px}
  .skin-card b{display:block;margin:6px 0 2px}.rarity{font-size:12px;opacity:.85}
  .skin-card button{margin-top:8px;width:100%}.skin-card button:disabled{opacity:.45;cursor:default}
@@ -160,13 +160,11 @@ export function initShopUI(){
    panel.querySelectorAll('[data-pass]').forEach(b=>b.onclick=()=>{passId=b.dataset.pass;render();});
   }else{
    const list=tab==='locker'?SKINS.filter(s=>save.owned.includes(s.id)):SKINS;
+   const rc=r=>r.includes('Legendary')?'#b45309':r.includes('Epic')?'#7e22ce':r.includes('Rare')?'#0369a1':r.includes('Pass')?'#be185d':'#475569';
+   const card=s=>{const owned=save.owned.includes(s.id),eq=save.equipped===s.id;const label=eq?'Equipped ✓':owned?'Equip':s.passOnly?s.rarity+' tier 10':'Buy - '+s.price+' 🐾';const dis=eq||(!owned&&(s.passOnly||save.coins<s.price));return `<div class="skin-card${eq?' equipped':''}" style="--rc:${rc(s.rarity)}">${avatar(s)}<b>${s.name}</b><span class="rarity">${s.rarity.toUpperCase()}</span><button data-skin="${s.id}" ${dis?'disabled':''}>${label}</button></div>`};
    panel.innerHTML=`<h2>${tab==='locker'?'🎒 Locker':'🛒 Item Shop'}</h2><div class="shop-note">Skins are cosmetic only. PawCoins are earned by playing (XP + bones), never sold. No lootboxes, no pay-to-win, no real money.</div><div class="shop-grid">`+
-    list.map(s=>{
-     const owned=save.owned.includes(s.id),eq=save.equipped===s.id;
-     const label=eq?'Equipped ✓':owned?'Equip':s.passOnly?s.rarity+' tier 10':'Buy - '+s.price+' 🐾';
-     const dis=eq||(!owned&&(s.passOnly||save.coins<s.price));
-     return `<div class="skin-card${eq?' equipped':''}">${avatar(s)}<b>${s.name}</b><span class="rarity">${s.rarity}</span><button data-skin="${s.id}" ${dis?'disabled':''}>${label}</button></div>`;
-    }).join('')+'</div>'+(tab==='locker'?lockerSlots(save):'');
+    (tab==='locker'?list.map(card).join(''):'')+'</div>'+
+    (tab==='locker'?lockerSlots(save):'')+(tab==='shop'?`<h3>⭐ FEATURED</h3><div class="shop-grid">${list.slice(5,7).map(card).join('')}</div><h3>DAILY</h3><div class="shop-grid">${list.filter((_,i)=>![5,6].includes(i)).map(card).join('')}</div>`:'');
   }
   panel.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{
    const id=b.dataset.skin;

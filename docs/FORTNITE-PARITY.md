@@ -18,7 +18,7 @@ Goal: 1:1 mechanics clone feel, zero copied Fortnite art/text/code/names. Cosmet
 - Pieces: wall, floor, stairs/ramp, roof/cone. Each costs 10 of selected material. Edit and reset are free. Repair costs by damage share. No upgrading in BR.
 - Health/build speed: wood 150 fast, brick/stone 400 mid, metal 600 slow. Pieces start weak, grow to full HP while building.
 - Edit grids: wall/floor 3x3 tiles (window/door), stairs direction, roof 2x2 corners. Only own/team builds editable.
-- Pawverse slice: wall/ramp/floor, cost 10, HP 150/400/600, build-time growth, free edit window + free reset. TODO: roof/cone, 3x3 tile editor, repair, grid snapping/support rules, turbo build.
+- Pawverse slice: wall/ramp/floor, cost 10, HP 150/400/600, build-time growth, free edit window + free reset. Done 2026-12-27: roof/cone piece, 3x3 tile editor (wall/floor real tiles, free reset), repair by damage share. TODO: grid snapping/support rules, turbo build.
 
 ## Lobby / Locker / Modes
 - Lobby: character stage, level/XP, party slots, mode select (BR, Zero Build, Reload-style, Creative), Play, tabs Play/Locker/Shop/Pass/Quests/Career.
@@ -37,7 +37,9 @@ Goal: 1:1 mechanics clone feel, zero copied Fortnite art/text/code/names. Cosmet
 - Storm phases: wait, shrink to new circle, damage rises per phase; minimap circle + timer.
 - Rarity: Common grey, Uncommon green, Rare blue, Epic purple, Legendary orange, Mythic gold; higher rarity = more damage / better stats.
 - Loot: floor loot, chests, supply drops, llamas; shield/health, ammo types, heals over time.
-- Pawverse: storm shrink + timer + minimap, rarity weapons, chests. TODO: phase table/dps ramp, supply drop, ammo types, uncommon/mythic, reboot, vehicles, ziplines, augments.
+- Pawverse: storm shrink + timer + minimap, rarity weapons, chests. Done 2026-12-27: supply drop (balloon crate, beacon, minimap, legendary+mats+shield). TODO: phase table/dps ramp, ammo types, uncommon/mythic, reboot, vehicles, ziplines, augments.
 
 ## Gap list (honest, not 1:1 yet)
-Online multiplayer/accounts, 100 players, full map/POIs, roof/cone + 3x3 edits, repair, mantling/climbing/sliding physics parity, vehicles, reboot vans, NPCs, quests system, ranked, replay, anti-cheat. Each needs DAO slice + phone playtest.
+Online multiplayer/accounts, 100 players, full map/POIs, mantling/climbing/sliding physics parity, vehicles, reboot vans, NPCs, quests system, ranked, replay, anti-cheat. Each needs DAO slice + phone playtest.
+
+Item shop 2026-12-27: FEATURED + DAILY layout, daily rotation timer, rarity colors, live rotating 3D skin preview (original procedural puppygirl, floppy ears/collar/bone tag), earned PawCoins only.
