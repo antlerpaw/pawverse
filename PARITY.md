@@ -219,3 +219,12 @@ fox-sanctuary-dawn, chocolate-factory-night-shift, typewriter-repair-shop,
 oyster-beds-harvest, theatre-costume-store, 406 total, 246 new era,
 160 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm batch 28 2026-12-27: Snake +6 new mechanics (hc-011293 to
+hc-011298, fretsawpierce, chainmeasure, diviningfork, skateedges, hopcure,
+candledippairs), 11,298 total, 271 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 28: river-otter-survey,
+orchard-pruning-crew, night-bus-depot, hand-drawn-animation-studio,
+tidal-barrage-control-room, night-fish-auction, 406 total, 252 new era,
+154 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
