@@ -110,3 +110,7 @@ hc-011220, espresso, canopyflare, turbineyaw, pushback, coxswain,
 firstlayer), 11,220 total, 193 new era per-mode files, 11,027 still old.
 Manifest hashes refreshed for changed Snake files and the six new mode
 files added.
+Post-absorption locker round (2026-12-27, Jan: every game supports
+battle-pass rewards): `snake/index.html` + `puppy/index.html` gained the
+shared `../locker.js` badge script; manifest hashes refreshed. Mode data
+and counts untouched.

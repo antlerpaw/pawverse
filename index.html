@@ -97,4 +97,4 @@ let s=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');
 document.getElementById('xp').textContent='XP '+(s.xp||0)+' · LV '+(1+Math.floor((s.xp||0)/200));
 const ft=document.getElementById('feed-toggle'),fd=document.getElementById('feed');
 ft.onclick=()=>{const open=fd.classList.toggle('open');ft.setAttribute('aria-expanded',open);ft.textContent=open?'● LIVE ✕':'● LIVE';};
-</script></body></html>
+</script><script src="locker.js" data-game="pawverse"></script></body></html>

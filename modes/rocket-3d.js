@@ -248,7 +248,8 @@ function makeDriver(kind, bodyColor, trimColor, maxSpeed) {
     input: { throttle: 0, steer: 0, boost: false, jump: false },
   };
 }
-const player = makeDriver('puppy', 0xec4899, 0xfbcfe8, 30);
+const _lc=window.PawLocker?PawLocker.colors():{};const _hexc=(c,d)=>{const n=parseInt(String(c||'').replace('#',''),16);return Number.isFinite(n)?n:d};
+const player = makeDriver('puppy', _hexc(_lc.car,0xec4899), _hexc(_lc.accent,0xfbcfe8), 30);
 const deer = makeDriver('deer', 0xb45309, 0xfde68a, 27.5);
 
 // ---------- ball ----------
@@ -275,7 +276,7 @@ const pGeo = new THREE.BufferGeometry();
 const pPos = new Float32Array(P_MAX * 3), pVel = new Float32Array(P_MAX * 3), pLife = new Float32Array(P_MAX);
 pPos.fill(-999);
 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-const points = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xfbbf24, size: 0.42, transparent: true, opacity: 0.95 }));
+const points = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: _hexc(_lc.trail,0xfbbf24), size: 0.42, transparent: true, opacity: 0.95 }));
 points.frustumCulled = false; scene.add(points);
 let pNext = 0;
 function emit(x, y, z, vx, vy, vz, life) {

@@ -43,6 +43,13 @@ export const PASSES=[
 ];
 export const passById=id=>PASSES.find(p=>p.id===id)||PASSES[0];
 export const PASS_TIERS=PASSES[0].free.map((free,i)=>({tier:i+1,free,premium:PASSES[0].premium[i]}));
+export function cosmeticKind(name){const n=name.toLowerCase();
+ if(n.includes('trail'))return 'trail'; if(n.includes('emote'))return 'emote';
+ if(n.includes('banner'))return 'banner'; if(n.includes('wrap'))return 'wrap';
+ if(n.includes('pickaxe'))return 'pickaxe'; if(n.includes('glider'))return 'glider';
+ if(n.includes('song')||n.includes('anthem'))return 'song';
+ if(n.includes('blueprint'))return 'build';
+ if(/wheels|body|antenna/.test(n))return 'car'; return 'style';}
 export const skinById=id=>SKINS.find(s=>s.id===id)||SKINS[0];
 export function ensureShop(save){
  save.xp=save.xp||0; save.bones=save.bones||0;
@@ -50,7 +57,7 @@ export function ensureShop(save){
  save.owned=save.owned||['pink']; if(!save.owned.includes('pink'))save.owned.push('pink');
  save.equipped=save.equipped||'pink'; save.passPremium=!!save.passPremium;
  save.claimedFree=save.claimedFree||[]; save.claimedPremium=save.claimedPremium||[];
- save.modeXp=save.modeXp||{}; save.cosmetics=save.cosmetics||[];
+ save.modeXp=save.modeXp||{}; save.cosmetics=save.cosmetics||[]; save.loadout=save.loadout||{};
  save.passes=save.passes||{};
  for(const p of PASSES){save.passes[p.id]=save.passes[p.id]||{premium:false,claimedFree:[],claimedPremium:[]};}
  if(save.passPremium)save.passes.br.premium=true; // migrate old single pass
@@ -92,6 +99,7 @@ export function claimTier(save,tier,track,id='br'){
  if(r.coins)save.coins+=r.coins;
  if(r.skin&&!save.owned.includes(r.skin))save.owned.push(r.skin);
  const cos=p.id+':'+r.name; if(!save.cosmetics.includes(cos))save.cosmetics.push(cos);
+ save.loadout[cosmeticKind(r.name)]=cos; // claim auto-equips into locker slot
  claimed.push(tier);
  if(p.id==='br'){save.claimedFree=st.claimedFree;save.claimedPremium=st.claimedPremium;}
  return{ok:true,reward:r};
@@ -125,6 +133,11 @@ export function initShopUI(){
  stage.after(panel); stage.after(bar);
  const avatar=s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="${s.accent}33"/><path d="M28 38 L36 12 L46 34 Z" fill="${s.hair}"/><path d="M72 38 L64 12 L54 34 Z" fill="${s.hair}"/><circle cx="50" cy="46" r="24" fill="#ffd9b3"/><path d="M26 44 a24 24 0 0 1 48 0 l0 -8 a24 18 0 0 0 -48 0 Z" fill="${s.hair}"/><circle cx="42" cy="48" r="3" fill="#181020"/><circle cx="58" cy="48" r="3" fill="#181020"/><circle cx="36" cy="56" r="4" fill="#f9a8d4"/><circle cx="64" cy="56" r="4" fill="#f9a8d4"/><path d="M34 96 L50 66 L66 96 Z" fill="${s.dress}"/><circle cx="50" cy="70" r="5" fill="${s.accent}"/></svg>`;
  let tab='shop',passId='br';
+ const lockerSlots=s=>{const kinds=['trail','emote','banner','wrap','pickaxe','glider','car','build','song','style'];
+  return '<h2 style="margin-top:18px">🎒 Loadout slots</h2><div class="shop-note">Equipped cosmetics show in every game: Pawverse modes, Paw Rhythm, PawCraft, Bedwars, Skyblock, Aura. Claim auto-equips.</div>'+
+  kinds.map(k=>{const owned=s.cosmetics.filter(c=>cosmeticKind(c.split(':').slice(1).join(':'))===k);
+   return '<div class="tier-row"><b>'+k+'</b><span>'+(s.loadout[k]?s.loadout[k].split(':').slice(1).join(':'):'- empty -')+'</span><span>'+
+   owned.map(c=>'<button data-cos="'+c+'" '+(s.loadout[k]===c?'disabled':'')+'>'+c.split(':').slice(1).join(':')+'</button>').join(' ')+'</span></div>';}).join('');};
  function render(){
   save=load();
   document.getElementById('coins').textContent='🐾 '+save.coins+' PawCoins';
@@ -153,7 +166,7 @@ export function initShopUI(){
      const label=eq?'Equipped ✓':owned?'Equip':s.passOnly?s.rarity+' tier 10':'Buy - '+s.price+' 🐾';
      const dis=eq||(!owned&&(s.passOnly||save.coins<s.price));
      return `<div class="skin-card${eq?' equipped':''}">${avatar(s)}<b>${s.name}</b><span class="rarity">${s.rarity}</span><button data-skin="${s.id}" ${dis?'disabled':''}>${label}</button></div>`;
-    }).join('')+'</div>';
+    }).join('')+'</div>'+(tab==='locker'?lockerSlots(save):'');
   }
   panel.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{
    const id=b.dataset.skin;
@@ -161,6 +174,10 @@ export function initShopUI(){
    const r=equipSkin(save,id); store(save);
    if(r.ok&&window.pawverseSkin)window.pawverseSkin(r.skin.dress);
    render();
+  });
+  panel.querySelectorAll('[data-cos]').forEach(b=>b.onclick=()=>{
+   const c=b.dataset.cos; save.loadout[cosmeticKind(c.split(':').slice(1).join(':'))]=c; store(save);
+   if(window.PawLocker)PawLocker.badge('lobby'); render();
   });
   panel.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{
    const[track,tier]=b.dataset.claim.split(':');

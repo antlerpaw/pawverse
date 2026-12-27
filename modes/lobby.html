@@ -153,4 +153,4 @@ document.getElementById('change').onclick=()=>{modeIx=(modeIx+1)%MODES.length;mo
 document.getElementById('ready').onclick=()=>location.href=MODES[modeIx][2];
 document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
 const q=new URLSearchParams(location.search).get('tab');render();if(q&&PANELS[q])show(q);
-</script></body></html>
+</script><script src="../locker.js" data-game="lobby"></script></body></html>

@@ -94,7 +94,8 @@ function puppyHead(){
 const headMesh=puppyHead();scene.add(headMesh);
 // Body segment pool, alternating pink and purple, tapering to the tail.
 const segGeo=new THREE.SphereGeometry(.47,18,14);
-const segMats=[mat(0xf472b6),mat(0xa78bfa)];
+const _lc=window.PawLocker?PawLocker.colors():{};const _hx=(c,d)=>{const n=parseInt(String(c||'').replace('#',''),16);return Number.isFinite(n)?n:d};
+const segMats=[mat(_hx(_lc.dress,0xf472b6)),mat(_hx(_lc.trail,0xa78bfa))];
 const segMeshes=[];
 function segmentMesh(i){
   if(!segMeshes[i]){
