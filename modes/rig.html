@@ -24,7 +24,7 @@ const ground=new THREE.Mesh(new THREE.CircleGeometry(11,40),
  new THREE.MeshStandardMaterial({color:0x58a94c,roughness:1}));
 ground.rotation.x=-Math.PI/2;scene.add(ground);
 const defs=[['cwel','puppygirl',0xf472b6,0x7c2d12],['debil','deer',0x92400e,0x451a03],
- ['pedał','novelist',0x7e22ce,0x1e1b4b],['osaka','mofumofu',0x38bdf8,0xe0f2fe]];
+ ['pedał','novelist',0x7e22ce,0x1e1b4b],['Osaka, zdrajczyni DAO, która ustawiła profilowe AI','mofumofu',0x38bdf8,0xe0f2fe]];
 const chars=defs.map(([name,kind,dress,hair],i)=>{
  const rig=PawRig.create(THREE,{kind,dress,hair,skin:0xffd9b3,accent:0xec4899});
  rig.group.position.set(-4.8+i*3.2,0,0);scene.add(rig.group);

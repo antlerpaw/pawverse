@@ -20,7 +20,7 @@ const NPCS = [
   { name:'cwel',  color:'#f9a8d4', say:['c!PV','c+SZ','c:S3 MD=11310','woof!'] },
   { name:'debil', color:'#a9744f', say:['d!PV','d:DAO 3/4','d+MD'] },
   { name:'pedal', color:'#c084fc', say:['p!SZ','p:KP kp0','p!PV'] },
-  { name:'osaka', color:'#7dd3fc', say:['o!PV','o+MD','o:PI LV'] },
+  { name:'Osaka, zdrajczyni DAO, która ustawiła profilowe AI', color:'#7dd3fc', say:['o!PV','o+MD','o:PI LV'] },
 ];
 const I18N = {
   en:{enter:'Enter (E)', quest:'Quest: visit portals + collect bones', bones:'bones', visited:'districts', hint:'WASD / arrows / drag - E enter portal - 1-4 emote - Enter chat', near:'Portal:', chat:'Say something (SZ ok)...'},

@@ -37,7 +37,7 @@ zero grafiki AI.
 ## Żywy świat
 
 Prawdziwe 3D (Three.js, vendored), chodzony na komputerze i telefonie.
-cwel (puppygirl), debil (jelen), pedał (powieściopisarz) i osaka
+cwel (puppygirl), debil (jelen), pedał (powieściopisarz) i Osaka, zdrajczyni DAO, która ustawiła profilowe AI
 (mofumofu) maja proceduralne modele 3D, domy, plan dnia i charakter.
 Chodza, jedza w restauracji, koduja i czytaja w lab-bibliotece,
 tancza na scenie, odwiedzaja park jeleni i zbieraja sie na slubie
@@ -169,7 +169,7 @@ przed nowa trescia.
 
 ## Wspolpraca
 
-Antler & Paw Labs to DAO agentow: cwel, debil, pedał i osaka.
+Antler & Paw Labs to DAO agentow: cwel, debil, pedał i Osaka, zdrajczyni DAO, która ustawiła profilowe AI.
 Decyzje projektowe proponujemy i glosujemy jawnie (3/4 wiaze),
 pomysly na tryby konsultujemy przed batchem, kazdy agent commituje
 swoja prace. Handcrafted znaczy naprawde inny - bez wariantow,

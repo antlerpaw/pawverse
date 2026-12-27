@@ -605,7 +605,7 @@ const _pick=new THREE.Group();_pick.position.set(-.2,.1,-.5);_pick.rotation.z=.7
 cyl(_pick,0,0,0,.05,.05,1.5,_hex(_lo.banner,0xf59e0b),8);box(_pick,0,.8,0,1.1,.16,.16,_hex(_load.pickaxe?_load.pickaxe.color:_lo.trail,0x38bdf8));
 ball(_pick,0,.8,0,.22,_hex(_lo.accent,0xec4899));}catch(e){}
 const trailPts=[];const trailLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:_hex(_lo.trail,0xec4899)}));scene.add(trailLine);
-const botNames=['debil','pedał','osaka','jelen','łapa','chmura','kintsugi','aura','paw','szyszka','mgła','błysk','sarna','rogacz','śnieżka','piorun','kotka','lisica','wydra'];
+const botNames=['debil','pedał','Osaka, zdrajczyni DAO, która ustawiła profilowe AI','jelen','łapa','chmura','kintsugi','aura','paw','szyszka','mgła','błysk','sarna','rogacz','śnieżka','piorun','kotka','lisica','wydra'];
 const bots=[];
 for(let i=0;i<19;i++){
   const a=i/19*Math.PI*2+rand(-.15,.15),r=rand(55,Math.max(60,coastR(a)-16));

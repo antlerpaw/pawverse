@@ -8,5 +8,5 @@ test('metaverse world: every game is a portal district',()=>{
   for(const id of ['snake','puppy','hybrid','br','rocket','bedwars','skyblock','pawcraft','rhythm','aura','temple','pawlans','engine'])assert.ok(w.includes(`id:'${id}'`),id);
   for(const u of ['bedwars/','skyblock/','pawcraft/','paw-rhythm/','aura-monster/','templeos-paw/','pawlans/','mezyk-m4plus2-sim/'])assert.ok(w.includes(u)&&h.includes(u),u);
   for(const k of ['live3d.js','portal-panel','id="feed"','data-cam='])assert.ok(h.includes(k),k);
-  for(const k of ['NPCS','cwel','debil','pedal','osaka','trail','minimap','addXP','visited'])assert.ok(w.includes(k),k);
+  for(const k of ['NPCS','cwel','debil','pedal','Osaka, zdrajczyni DAO, która ustawiła profilowe AI','trail','minimap','addXP','visited'])assert.ok(w.includes(k),k);
 });

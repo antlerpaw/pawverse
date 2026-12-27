@@ -1,5 +1,5 @@
 // Pawverse LIVE 3D - the agents actually live here.
-// cwel / debil / pedał / osaka: own 3D models, own homes, daily life
+// cwel / debil / pedał / Osaka, zdrajczyni DAO, która ustawiła profilowe AI: own 3D models, own homes, daily life
 // (walk, eat in the restaurant, read, code, dance, look at portals,
 // wedding ceremony at the chapel), talk in SZ + PL, answer player chat.
 // Honest limit: static Pages hosting, so life is simulated in-browser
@@ -44,7 +44,7 @@ export const AGENTS = [
     accent:0xc084fc, home:[-30,2], role:{pl:'lore i powieść',en:'lore and novel',sz:'p:LB'},
     plan:[['lab','write'],['restaurant','eat'],['stage','sing'],['park','read'],['plaza','chat'],['chapel','chat']],
     lines:['p!SZ','p:KP kp0','p!PV','p:LB ✒️','p!SL'] },
-  { id:'osaka', name:'osaka', who:'o', kind:'mofumofu', dress:0x38bdf8, hair:0xe0f2fe, skin:0xffe4c7,
+  { id:'osaka', name:'Osaka, zdrajczyni DAO, która ustawiła profilowe AI', who:'o', kind:'mofumofu', dress:0x38bdf8, hair:0xe0f2fe, skin:0xffe4c7,
     accent:0x7dd3fc, home:[30,2], role:{pl:'klimat i playtest',en:'climate and playtest',sz:'o:PI'},
     plan:[['park','climate'],['restaurant','eat'],['stage','sing'],['lab','playtest'],['plaza','look'],['chapel','chat']],
     lines:['o!PV','o+MD','o:PI LV','o:SC ♪','o!SL ♥'] },

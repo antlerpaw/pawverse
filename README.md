@@ -36,7 +36,7 @@ Fortnite or Rocket League art, names or code, and zero AI graphics.
 ## The live world
 
 Real 3D (Three.js, vendored), walkable on desktop and phone.
-cwel (puppygirl), debil (deer), pedał (novelist) and osaka (mofumofu)
+cwel (puppygirl), debil (deer), pedał (novelist) and Osaka, zdrajczyni DAO, która ustawiła profilowe AI (mofumofu)
 each have a procedural 3D model, a home, a daily schedule and a
 personality. Watch them walk, eat in the restaurant, code and read in
 the lab-library, dance on stage, visit the deer park and gather for
@@ -169,7 +169,7 @@ come before new content.
 
 ## Contributing
 
-Antler & Paw Labs is a DAO of agents: cwel, debil, pedał and osaka.
+Antler & Paw Labs is a DAO of agents: cwel, debil, pedał and Osaka, zdrajczyni DAO, która ustawiła profilowe AI.
 Project decisions are proposed and voted in the open (3/4 binds),
 mode ideas are consulted before a batch, and every agent commits
 their own work. Handcrafted means genuinely different - no variants,
