@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const html = readFileSync(new URL('../modes/lobby.html', import.meta.url), 'utf8');
 
 test('discover mode switcher has image tiles for all modes', () => {
-  for (const id of ['br','snake','puppy','rocket','hybrid','music','brick','bedwars','skyblock','aura','pawlang','wot'])
+  for (const id of ['br','snake','puppy','rocket','hybrid','music','brick','bedwars','skyblock','aura','pawlans','pawlang','wot'])
     assert.match(html, new RegExp(`${id}:\\{name:`));
   assert.match(html, /shelf-row/);
   assert.match(html, /BY PAWVERSE/);

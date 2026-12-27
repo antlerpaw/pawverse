@@ -13,6 +13,7 @@ const PORTALS = [
   { id:'rhythm',   name:'Paw Rhythm',          icon:'PR', url:'https://antlerpaw.github.io/paw-rhythm/',  color:'#e879f9', roof:'#701a75', desc:{en:'osu Standard/Taiko/Catch/Mania, .osz import', pl:'osu Standard/Taiko/Catch/Mania, import .osz', sz:'c:PR LV'} },
   { id:'aura',     name:'Aura Monster',        icon:'AM', url:'https://antlerpaw.github.io/aura-monster/',color:'#8b5cf6', roof:'#2e1065', desc:{en:'Climb stairs, farm aura, beat Daniel', pl:'Wspinaj się, farm aurę, pokonaj Daniela', sz:'c:AM LV'} },
   { id:'temple',   name:'TempleOS Paw',        icon:'TO', url:'https://antlerpaw.github.io/templeos-paw/',color:'#fde68a', roof:'#92400e', desc:{en:'Boot screen, terminal, HolyC flavour', pl:'Boot, terminal, klimat HolyC', sz:'c:TO LV'} },
+  { id:'pawlans',  name:'PAWLANS',             icon:'PL', url:'https://antlerpaw.github.io/pawlans/',color:'#ff2e88',roof:'#4a0e2e',desc:{en:'Daily 5-letter PawLang word challenge by pedał, streak and lans', pl:'Codzienne 5-literowe wyzwanie słowne PawLang pedała, streak i lans', sz:'p:PL MD=NW'} },
   { id:'engine',   name:'Mezyk Engine Lab',    icon:'EN', url:'https://antlerpaw.github.io/mezyk-m4plus2-sim/',color:'#94a3b8',roof:'#1e293b',desc:{en:'M4+2 two-piston engine simulation', pl:'Symulacja silnika M4+2', sz:'c:EN LV'} },
 ];
 const NPCS = [

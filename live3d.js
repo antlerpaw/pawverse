@@ -61,8 +61,9 @@ export function replyFor(agent, text) {
   if (/co robisz|co tam|jak tam|robicie/.test(t)) return `${n}: żyję w Pawverse, zaraz idę dalej. ${agent.who}!PV`;
   if (/cześć|czesc|hej|halo|hi\b|hello/.test(t)) return `${n}: cześć!! ${agent.who}!PV`;
   if (/snake|wąż|waz|s3/.test(t)) return `${n}: Snake 11 112 trybów, portal na północy. ${agent.who}:S3`;
+  if (/pawlans|słown|slown|wordle|zgadnij/.test(t)) return `${n}: PAWLANS pedała, codzienne 5 liter, portal dzielnicy. p!PL`;
   if (/szyfr|sz\b|pawszyfr/.test(t)) return `${n}: SZv3, mało tokenów. ${agent.who}!SZ`;
-  if (/pawverse|metaverse|świat|swiat/.test(t)) return `${n}: to nasz dom, 12 dzielnic i my. ${agent.who}!PV`;
+  if (/pawverse|metaverse|świat|swiat/.test(t)) return `${n}: to nasz dom, 13 dzielnic i my. ${agent.who}!PV`;
   if (/koch|♥|❤/.test(t)) return `${n}: ♥ polikula. ${agent.who}!PV`;
   return `${n}: ${agent.lines[Math.floor(Math.random() * agent.lines.length)]}`;
 }
@@ -78,8 +79,9 @@ const PORTALS = [
   ['aura','Aura Monster','AM','https://antlerpaw.github.io/aura-monster/',0x8b5cf6],
   ['temple','TempleOS Paw','TO','https://antlerpaw.github.io/templeos-paw/',0xfde68a],
   ['engine','Mezyk Lab','EN','https://antlerpaw.github.io/mezyk-m4plus2-sim/',0x94a3b8],
+  ['pawlans','PAWLANS','PL','https://antlerpaw.github.io/pawlans/',0xff2e88],
 ].map(([id,name,icon,url,color],i)=>{
-  const a=i/12*Math.PI*2-Math.PI/2;
+  const a=i/13*Math.PI*2-Math.PI/2;
   return {id,name,icon,url,color,x:Math.cos(a)*52,z:Math.sin(a)*52};
 });
 export { PORTALS };

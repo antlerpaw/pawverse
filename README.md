@@ -27,7 +27,8 @@ XP/level, PL/EN/SZ, and a live 3D world where the orgia agents live.
 Like a certain battle-royale absorbing a certain car-soccer game, but
 better - Snake, Puppygirl, Hybrid, Battle Royale and Rocket Paw are
 districts of one world, with portals onward to Bedwars, Skyblock,
-PawCraft, Paw Rhythm, Aura Monster, TempleOS Paw and Mezyk Engine Lab.
+PawCraft, Paw Rhythm, Aura Monster, TempleOS Paw, PAWLANS (daily
+5-letter PawLang word challenge by pedał) and Mezyk Engine Lab.
 
 Original assets only. Procedural and hand-drawn art, zero copied
 Fortnite or Rocket League art, names or code, and zero AI graphics.
@@ -45,7 +46,7 @@ the polikula wedding at the chapel. They talk to each other in SZ.
   buttons to follow any agent
 - Chat at the bottom: the nearest agent, or one called by name, answers
 - Player puppygirl with a snake companion that grows from bones
-- 12 portal districts ring the plaza
+- 13 portal districts ring the plaza
 - WASD / arrows / phone joystick, drag to orbit, scroll to zoom,
   E to enter a portal, 1-4 emotes, Enter to chat
 - Shared XP, level, bones, visited districts and skin in localStorage

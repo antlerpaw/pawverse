@@ -5,8 +5,8 @@ test('original modes playable shells',()=>{for(const [m,f] of [['rocket-paw','ro
 test('parity manifests match vendored trees',()=>{for(const n of ['snake','puppy']){const man=JSON.parse(read(`tools/${n}-manifest.json`));for(const [p,h] of Object.entries(man)){const data=fs.readFileSync(new URL(`../${n}/${p}`,import.meta.url));assert.equal(crypto.createHash('sha256').update(data).digest('hex'),h,p)}}});
 test('metaverse world: every game is a portal district',()=>{
   const w=read('world.js'),h=read('index.html');
-  for(const id of ['snake','puppy','hybrid','br','rocket','bedwars','skyblock','pawcraft','rhythm','aura','temple','engine'])assert.ok(w.includes(`id:'${id}'`),id);
-  for(const u of ['bedwars/','skyblock/','pawcraft/','paw-rhythm/','aura-monster/','templeos-paw/','mezyk-m4plus2-sim/'])assert.ok(w.includes(u)&&h.includes(u),u);
+  for(const id of ['snake','puppy','hybrid','br','rocket','bedwars','skyblock','pawcraft','rhythm','aura','temple','pawlans','engine'])assert.ok(w.includes(`id:'${id}'`),id);
+  for(const u of ['bedwars/','skyblock/','pawcraft/','paw-rhythm/','aura-monster/','templeos-paw/','pawlans/','mezyk-m4plus2-sim/'])assert.ok(w.includes(u)&&h.includes(u),u);
   for(const k of ['live3d.js','portal-panel','id="feed"','data-cam='])assert.ok(h.includes(k),k);
   for(const k of ['NPCS','cwel','debil','pedal','osaka','trail','minimap','addXP','visited'])assert.ok(w.includes(k),k);
 });
