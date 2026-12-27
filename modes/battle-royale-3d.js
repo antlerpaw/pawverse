@@ -571,17 +571,24 @@ function toggleEmoteWheel(){if(!window.PawEmotes||player.phase!=='ground')return
  if(PawEmotes.wheelOpen()){PawEmotes.closeWheel();return;}
  PawEmotes.wheel(id=>startEmote(id));}
 window.pawverseDance=id=>{if(window.PawEmotes&&PawEmotes.play(id).ok)startEmote(id)};
+// Quickbar like Fortnite: pickaxe + 5 weapon slots, rarity colours the slot,
+// ammo is shared per type (light/medium/heavy/shells), reload draws from pool.
 const WEAPONS={
- rifle:{name:'Paw Rifle',dmg:22,rate:.16,mag:30,reload:1.4,spread:.05,pellets:1,range:90,color:0xec4899},
- smg:{name:'Purr SMG',dmg:11,rate:.07,mag:36,reload:1.1,spread:.11,pellets:1,range:55,color:0x38bdf8},
- scatter:{name:'Scatter Paw',dmg:9,rate:.85,mag:6,reload:2,spread:.16,pellets:7,range:34,color:0xf97316},
- sniper:{name:'Long Paw',dmg:78,rate:1.5,mag:5,reload:2.2,spread:.004,pellets:1,range:150,color:0xa855f7}};
+ rifle:{name:'Paw Rifle',dmg:22,rate:.16,mag:30,reload:1.4,spread:.05,pellets:1,range:90,color:0xec4899,ammoType:'medium',icon:'M4 30h26l5-9h9M15 30l3 10h8l-3-10M31 21l3-7h7'},
+ smg:{name:'Purr SMG',dmg:11,rate:.07,mag:36,reload:1.1,spread:.11,pellets:1,range:55,color:0x38bdf8,ammoType:'light',icon:'M8 28h24l4-7h8M17 28l2 11h7l-2-11M32 21l1-6h7'},
+ scatter:{name:'Scatter Paw',dmg:9,rate:.85,mag:6,reload:2,spread:.16,pellets:7,range:34,color:0xf97316,ammoType:'shells',icon:'M4 26h30l6-6h6M13 26l4 11h8l-4-11M34 20l4-5'},
+ sniper:{name:'Long Paw',dmg:78,rate:1.5,mag:5,reload:2.2,spread:.004,pellets:1,range:150,color:0xa855f7,ammoType:'heavy',icon:'M2 30h34l8-6M18 30l3 9h7l-3-9M20 18h12M26 18v6'},
+ pistol:{name:'Paw Pistol',dmg:16,rate:.28,mag:16,reload:1.2,spread:.03,pellets:1,range:65,color:0xfacc15,ammoType:'light',icon:'M10 22h24l3-6h7M16 22l3 16h9l-3-16'},
+ bow:{name:'Bone Bow',dmg:55,rate:.9,mag:1,reload:1.6,spread:.006,pellets:1,range:110,color:0xfde68a,ammoType:'heavy',icon:'M14 6c12 10 12 26 0 36M14 6l24 18-24 18M20 24h20M34 18l6 6-6 6'}};
+const AMMO_TYPES={light:{label:'lekka',color:'#fde047',per:24},medium:{label:'średnia',color:'#4ade80',per:20},heavy:{label:'ciężka',color:'#c084fc',per:8},shells:{label:'śrut',color:'#fb923c',per:8}};
+const QUICKBAR_SLOTS=5;
 const RARITY=[['Common',0x9ca3af,1],['Uncommon',0x4ade80,1.08],['Rare',0x38bdf8,1.18],['Epic',0xa855f7,1.32],['Legendary',0xf59e0b,1.5],['Mythic',0xef4444,1.75]]; // Fortnite rarity ladder
-function makeWeapon(type,rarity=0){const w=WEAPONS[type];return{type,...w,rarity,rarityName:RARITY[rarity][0],color:RARITY[rarity][1],dmg:Math.round(w.dmg*RARITY[rarity][2]),ammo:w.mag,reserve:type==='sniper'?15:120}}
+function makeWeapon(type,rarity=0){const w=WEAPONS[type];return{type,...w,rarity,rarityName:RARITY[rarity][0],color:RARITY[rarity][1],dmg:Math.round(w.dmg*RARITY[rarity][2]),ammo:w.mag}}
+const reserveOf=w=>player.ammo[w.ammoType]||0;
 const _save=JSON.parse(localStorage.getItem('pawverse')||'{}');
 const _hex=(c,d)=>{const n=parseInt(String(c||'').replace('#',''),16);return Number.isFinite(n)?n:d};
 const _q=new URLSearchParams(location.search);const PARTY=Math.min(4,Math.max(1,parseInt(_q.get('party'))||({solo:1,duo:2,duos:2,trio:3,trios:3,squad:4,squads:4}[_q.get('party')]||1)));const ZERO_BUILD=_q.get('build')==='zero'||_q.get('mode')==='zero';
-const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0x7c2d12)),pos:V3(-165,58,-165),velY:0,hp:100,shield:0,overshield:ZERO_BUILD?50:0,lastHurt:-99,downed:false,bleed:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0};
+const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0x7c2d12)),pos:V3(-165,58,-165),velY:0,hp:100,shield:0,overshield:ZERO_BUILD?50:0,lastHurt:-99,downed:false,bleed:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0,ammo:{light:72,medium:90,heavy:16,shells:16}};
 const weapon=()=>player.weapons[player.wi];
 const _lo=window.PawLocker?PawLocker.colors():{};const _load=window.PawLocker?PawLocker.loadout():{};
 const glider=new THREE.Group();ball(glider,0,4.6,0,2.4,_hex(_lo.trail,0xec4899),1,.35,1);cyl(glider,0,3.7,0,.06,.06,1.8,0x5b341d,6);glider.visible=false;player.mesh.add(glider);
@@ -606,9 +613,29 @@ for(let i=0;i<19;i++){
 const loot=[];
 function chest(x,z,y=0){
   const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rand(0,3);scene.add(g);
-  box(g,0,.55,0,1.7,1.1,1.15,0x8a5a2b);box(g,0,1.18,0,1.85,.32,1.3,0xb45309);
+  box(g,0,.55,0,1.7,1.1,1.15,0x8a5a2b);
+  const lid=new THREE.Group();lid.position.set(0,1.1,-.6);g.add(lid);
+  box(lid,0,.16,.6,1.85,.32,1.3,0xb45309);box(lid,0,.36,.6,1.5,.12,.9,0xffd166);
   box(g,0,.78,.61,.38,.48,.12,0xffd166);ball(g,0,1.65,0,.22,0xffe66d);
-  loot.push({mesh:g,pos:V3(x,y,z),kind:'chest',taken:false});
+  // golden glow beam so chests read from afar, like Fortnite chest audio/glow cue
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.34,.5,7,10,1,true),
+    new THREE.MeshBasicMaterial({color:0xfde047,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));
+  beam.position.set(x,y+3.5,z);scene.add(beam);
+  loot.push({mesh:g,pos:V3(x,y,z),kind:'chest',taken:false,lid,beam,openT:0});
+}
+function spawnWeaponLoot(w,x,z,y=0){
+  const g=new THREE.Group();g.position.set(x,y+.55,z);scene.add(g);
+  box(g,0,0,0,.28,.34,1.5,w.color);box(g,0,.3,-.2,.2,.3,.7,0x273449);
+  ball(g,0,.85,0,.2,w.color);
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.26,.4,5,10,1,true),
+    new THREE.MeshBasicMaterial({color:w.color,transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false}));
+  beam.position.set(x,y+2.5,z);scene.add(beam); // rarity beam, Fortnite floor loot
+  const l={mesh:g,pos:V3(x,y,z),kind:'weapon',taken:false,weapon:w,beam};loot.push(l);return l;
+}
+function spawnItemLoot(kind,x,z,extra={}){
+  const c={ammo:0xfacc15,shield:0x38bdf8,med:0xf87171,wood:0xb07a45}[kind];
+  const m=box(scene,x,.45,z,.75,.75,.75,c,rand(0,3));
+  const l={mesh:m,pos:V3(x,0,z),kind,taken:false,...extra};loot.push(l);return l;
 }
 for(const [lx,lz,ly] of interiorLootSpots)chest(lx,lz,ly); // interiors + roofs first
 for(const P of POIS)for(let i=0;i<P.chests;i++){const a=i/P.chests*Math.PI*2+.5;chest(P.x+Math.cos(a)*P.r*.62,P.z+Math.sin(a)*P.r*.62)}chest(0,0);chest(-16,78);chest(18,-78);
@@ -616,15 +643,11 @@ for(let i=0;i<190;i++){
   const a=rand(0,Math.PI*2),r=rand(10,Math.max(20,coastR(a)-12)),x=Math.cos(a)*r,z=Math.sin(a)*r;
   const kind=['ammo','shield','med','wood','weapon','weapon'][i%6];
   if(kind==='weapon'){
-    const type=['smg','scatter','sniper','rifle'][i%4],rarity=Math.random()<.02?5:Math.min(4,Math.floor(Math.random()*Math.random()*5));
-    const g=new THREE.Group();g.position.set(x,.55,z);scene.add(g);
-    box(g,0,0,0,.28,.34,1.5,RARITY[rarity][1]);box(g,0,.3,-.2,.2,.3,.7,0x273449);
-    ball(g,0,.85,0,.2,RARITY[rarity][1]);
-    loot.push({mesh:g,pos:V3(x,0,z),kind,taken:false,weapon:makeWeapon(type,rarity)});continue;
+    const type=['smg','scatter','sniper','rifle','pistol','bow'][i%6],rarity=Math.random()<.02?5:Math.min(4,Math.floor(Math.random()*Math.random()*5));
+    spawnWeaponLoot(makeWeapon(type,rarity),x,z);continue;
   }
-  const c={ammo:0xfacc15,shield:0x38bdf8,med:0xf87171,wood:0xb07a45}[kind];
-  const m=box(scene,x,.45,z,.75,.75,.75,c,rand(0,3));
-  loot.push({mesh:m,pos:V3(x,0,z),kind,taken:false});
+  if(kind==='ammo'){const at=['light','medium','heavy','shells'][i%4];spawnItemLoot('ammo',x,z,{ammoType:at,amount:AMMO_TYPES[at].per});continue}
+  spawnItemLoot(kind,x,z);
 }
 
 // Storm wall.
@@ -807,7 +830,7 @@ const keys={};let yaw=Math.PI,pitch=.16,aiming=false,firing=false,crouching=fals
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;const k=e.key.toLowerCase();
   if(e.code==='Space'){if(player.phase==='bus')drop();else firing=true;e.preventDefault()}
   if(k==='b')toggleBuildMode();if(k==='f')cycleBuild();if(k==='e')editBuild();if(k==='g')repairBuild();if(k==='h')harvest();if(k==='x')cycleMat();
-  if(k==='c')toggleCrouch();if(k==='z')useZipline();if(k==='v')toggleEmoteWheel();if(k==='q')swapWeapon();if(k==='r')reload();if(k==='1')setWeapon(0);if(k==='2')setWeapon(1)});
+  if(k==='c')toggleCrouch();if(k==='z')useZipline();if(k==='v')toggleEmoteWheel();if(k==='q')swapWeapon();if(k==='r')reload();if(k==='t')interact();if(['1','2','3','4','5'].includes(k))setWeapon(+k-1)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.code==='Space')firing=false});
 let drag=null;
 renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};if(e.pointerType==='mouse'&&e.button===0)firing=true});
@@ -840,13 +863,21 @@ hold('build',()=>toggleBuildMode());
 hold('edit',()=>editBuild());hold('repair',()=>repairBuild());const _ed=$('editDone');if(_ed)_ed.onclick=closeEdit;const _er=$('editReset');if(_er)_er.onclick=resetEdit;const weakEl=$('weak');if(weakEl)weakEl.addEventListener('pointerdown',e=>{e.preventDefault();harvest(true)});const _eb=$('emote');if(_eb)_eb.addEventListener('pointerdown',e=>{e.preventDefault();toggleEmoteWheel()});let turboPick=null;hold('pick',()=>{harvest();turboPick=setInterval(()=>harvest(),320)},()=>clearInterval(turboPick));
 hold('jump',()=>jump());const _zip=$('zip');if(_zip)hold('zip',()=>useZipline());
 function toggleCrouch(){crouching=!crouching;$('crouch').classList.toggle('on',crouching);banner(crouching?'crouch':'stand',500)}
-hold('crouch',()=>toggleCrouch());hold('reload',()=>reload());
+hold('crouch',()=>toggleCrouch());hold('reload',()=>reload());const _ib=$('interact');if(_ib)hold('interact',()=>interact());
 // Sprint: push joystick to the edge (ml>.92), no sprint button.
 // Build piece bar + weapon slots, tap like Fortnite Mobile inventory.
 function setPiece(p){buildMode=p;document.querySelectorAll('#pieces button').forEach(b=>b.classList.toggle('on',b.dataset.piece===p));banner('build: '+p,500)}
 document.querySelectorAll('#pieces button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();setPiece(b.dataset.piece)}));
-function renderSlots(){$('slots').innerHTML=player.weapons.map((w,i)=>`<button data-slot="${i}" class="${i===player.wi?'on':''}" title="${w.rarityName} ${w.name}" aria-label="${w.rarityName} ${w.name}" style="color:#${w.color.toString(16).padStart(6,'0')}">${i+1}<small>${w.ammo}/${w.reserve}</small></button>`).join('')+(player.weapons.length<2?'<button disabled title="empty">2<small>—</small></button>':'');
- document.querySelectorAll('#slots button[data-slot]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();setWeapon(+b.dataset.slot)}))}
+function renderSlots(){
+ const hex=c=>'#'+c.toString(16).padStart(6,'0');
+ const pick=`<button data-pick="1" class="pick" title="kilof - harvest"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M8 14c10-8 22-8 32 0M24 10v18M18 42l6-14 6 14"/></svg><small>kilof</small></button>`;
+ let slots='';
+ for(let i=0;i<QUICKBAR_SLOTS;i++){const w=player.weapons[i];
+  slots+=w?`<button data-slot="${i}" class="${i===player.wi?'on':''}" title="${w.rarityName} ${w.name}" style="background:linear-gradient(160deg,${hex(w.color)}e6,#101828d9 78%)"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="${w.icon}"/></svg><small>${w.ammo} · ${AMMO_TYPES[w.ammoType].label} ${reserveOf(w)}</small></button>`
+   :`<button disabled class="empty"><small>${i+1} pusty</small></button>`}
+ $('slots').innerHTML=pick+slots;
+ document.querySelectorAll('#slots button[data-slot]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();setWeapon(+b.dataset.slot)}));
+ const pb=document.querySelector('#slots button[data-pick]');if(pb)pb.addEventListener('pointerdown',e=>{e.preventDefault();harvest()});}
 // Landscape only gameplay: fullscreen + orientation lock on user gesture.
 async function lockLandscape(){try{await document.documentElement.requestFullscreen()}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}}
 if(ZERO_BUILD)document.body.classList.add('zero');if(new URLSearchParams(location.search).has('buildmode'))toggleBuildMode(true);
@@ -866,8 +897,8 @@ function jump(){stopEmote();
 }
 function drop(){if(player.phase!=='bus')return;player.phase='fall';vy=-2;banner('GLIDE! steer with joystick',1400);beep(660,.15)}
 function setWeapon(i){if(player.weapons[i]){player.wi=i;player.reloading=0;updateHUD();banner(weapon().rarityName+' '+weapon().name,700)}}
-function swapWeapon(){if(player.weapons.length>1)setWeapon(1-player.wi)}
-function reload(){const w=weapon();if(player.reloading>0||w.ammo>=w.mag||w.reserve<=0)return;player.reloading=w.reload;banner('reloading...',w.reload*1000)}
+function swapWeapon(){if(player.weapons.length>1)setWeapon((player.wi+1)%player.weapons.length)}
+function reload(){const w=weapon();if(player.reloading>0||w.ammo>=w.mag||reserveOf(w)<=0)return;player.reloading=w.reload;banner('przeładowanie '+AMMO_TYPES[w.ammoType].label+'...',w.reload*1000)}
 addEventListener('keydown',e=>{if(e.key==='Shift')keys.shift=true;if(e.key.toLowerCase()==='e')toggleVehicle()});addEventListener('keyup',e=>{if(e.key==='Shift')keys.shift=false});
 
 function banner(text,ms=1600){$('banner').textContent=text;clearTimeout(banner.t);banner.t=setTimeout(()=>$('banner').textContent='',ms)}
@@ -881,7 +912,7 @@ function updateHUD(){
   $('alive').textContent=`👥${aliveCount()} ☠${eliminations}`;
   $('storm').textContent=player.phase==='bus'?'⬇':`⛈${stormShrinking?'↓':''} ${Math.max(0,Math.ceil(stormTimer))}s`;
   $('storm').title=`storm phase ${stormPhase+1}, ${Math.round(stormR)}m, ${stormDps()} dps`;
-  const w=weapon();$('weapon').title=`${w.rarityName} ${w.name}`;$('weapon').innerHTML=player.reloading>0?'↻':`<span style="color:#${w.color.toString(16).padStart(6,'0')}">${w.ammo}</span><small>/ ${w.reserve}</small>`;
+  const w=weapon();$('weapon').title=`${w.rarityName} ${w.name} · ${AMMO_TYPES[w.ammoType].label}`;$('weapon').innerHTML=player.reloading>0?'↻':`<span style="color:#${w.color.toString(16).padStart(6,'0')}">${w.ammo}</span><small>/ ${reserveOf(w)}</small>`;
   document.querySelector('#hp i').style.width=clamp(player.hp,0,100)+'%';
   document.querySelector('#shield i').style.width=clamp(player.shield,0,100)+'%';
   if(typeof renderSlots==='function')renderSlots();$('stats').textContent=`❤${Math.ceil(player.hp)} 🛡${Math.ceil(player.shield)}${ZERO_BUILD?' +'+Math.ceil(player.overshield):''}${player.downed?' ⏳'+Math.ceil(player.bleed):''}`;document.body.classList.toggle('lowammo',w.ammo<w.mag&&w.reserve>0&&player.reloading<=0);document.body.classList.toggle('nearzip',!!nearZipline(player.pos)||!!zipRide);const me=$('mats');if(me){me.title='tap: material';me.onclick=()=>cycleMat();me.innerHTML=`<span class="${player.mat==='wood'?'on':''}" title="wood">🪵${player.mats.wood}</span><span class="${player.mat==='brick'?'on':''}" title="brick">🧱${player.mats.brick}</span><span class="${player.mat==='metal'?'on':''}" title="metal">🔩${player.mats.metal}</span>`;}}
@@ -1000,9 +1031,32 @@ function collide(pos,r=.75){
 
 const dpSafe=b=>Math.hypot(b.pos.x-player.pos.x,b.pos.z-player.pos.z);
 function giveWeapon(w){
-  if(player.weapons.length<2){player.weapons.push(w);player.wi=player.weapons.length-1}
-  else player.weapons[player.wi]=w;
+  if(player.weapons.length<QUICKBAR_SLOTS){player.weapons.push(w);player.wi=player.weapons.length-1}
+  else{const old=player.weapons[player.wi];player.weapons[player.wi]=w;
+    spawnWeaponLoot(old,player.pos.x+Math.sin(yaw+2.4)*2.2,player.pos.z+Math.cos(yaw+2.4)*2.2,Math.max(0,player.pos.y)); // swap drops old gun, Fortnite style
+    banner('wymiana: stara na ziemię ('+old.name+')',1100)}
   player.reloading=0;beep(740,.1);updateHUD();
+}
+// Chests open with interact (T / OTWÓRZ button), not by walking over:
+// lid flips, rarity weapon + ammo + heal spill out as floor loot.
+function nearestLoot(maxD=4.2){let best=null,bd=maxD;
+ for(const l of loot){if(l.taken)continue;const d=Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z);
+  if(d<bd&&Math.abs(player.pos.y-l.pos.y)<3.4){bd=d;best=l}}return best}
+function openChest(l){
+  l.taken=true;l.openT=.0001;if(l.beam)l.beam.visible=false;beep(880,.16,'triangle');
+  const types=['rifle','smg','scatter','sniper','pistol','bow'];
+  const w=makeWeapon(types[Math.floor(Math.random()*types.length)],1+Math.floor(Math.random()*4));
+  const a=rand(0,Math.PI*2);
+  spawnWeaponLoot(w,l.pos.x+Math.cos(a)*1.8,l.pos.z+Math.sin(a)*1.8,l.pos.y);
+  spawnItemLoot('ammo',l.pos.x+Math.cos(a+2.1)*1.8,l.pos.z+Math.sin(a+2.1)*1.8,{ammoType:w.ammoType,amount:AMMO_TYPES[w.ammoType].per*2});
+  spawnItemLoot(Math.random()<.5?'med':'shield',l.pos.x+Math.cos(a+4.2)*1.8,l.pos.z+Math.sin(a+4.2)*1.8);
+  banner('skrzynka: '+w.rarityName+' '+w.name+' + amunicja + leczenie',1700);feed('otwarto skrzynkę');xp(5);updateHUD();
+}
+function interact(){
+  const l=nearestLoot();if(!l||player.phase!=='ground')return;
+  if(l.kind==='chest')return openChest(l);
+  if(l.kind==='weapon'){l.taken=true;l.mesh.visible=false;if(l.beam)l.beam.visible=false;
+    giveWeapon(l.weapon);banner(l.weapon.rarityName+' '+l.weapon.name+'!',1200);updateHUD()}
 }
 // Supply drop: balloon crate falls inside storm, beacon + minimap marker,
 // legendary loot on open. Fortnite parity, original paw crate.
@@ -1042,7 +1096,7 @@ function updateSupplyDrops(dt){
         d.opened=true;d.mesh.visible=false;d.beam.visible=false;
         giveWeapon(makeWeapon(['sniper','rifle','scatter'][Math.floor(Math.random()*3)],3));
         for(const m of['wood','brick','metal'])player.mats[m]=Math.min(MAT_CAP,player.mats[m]+60);
-        player.shield=clamp(player.shield+50,0,100);player.hp=clamp(player.hp+25,0,100);weapon().reserve+=80;
+        player.shield=clamp(player.shield+50,0,100);player.hp=clamp(player.hp+25,0,100);player.ammo[weapon().ammoType]+=80;
         banner('SUPPLY DROP: legendary + mats + shield',1800);feed('cwel opened supply drop');xp(20);updateHUD();
       }
     }
@@ -1050,6 +1104,10 @@ function updateSupplyDrops(dt){
 }
 let last=performance.now(),elapsed=0;
 const _emq=new URLSearchParams(location.search).get('emote');if(_emq)setTimeout(()=>{player.phase='ground';player.pos.set(0,0,10);yaw=0;camera.position.set(0,5.8,19);window.pawverseDance(_emq)},800);
+if(_q.get('demo')==='weapons'){player.phase='ground';player.pos.set(0,0,14);yaw=Math.PI;
+ player.weapons=[makeWeapon('rifle',2),makeWeapon('scatter',4),makeWeapon('sniper',3),makeWeapon('smg',1),makeWeapon('bow',5)];player.wi=1;
+ chest(0,4);spawnWeaponLoot(makeWeapon('pistol',4),-4,7);spawnItemLoot('ammo',4,7,{ammoType:'shells',amount:16});
+ setTimeout(()=>banner('QUICKBAR: kilof + 5 broni · skrzynka T / OTWÓRZ',2600),400)}
 banner((_load.glider?_load.glider.name.toUpperCase():'PAW BALLOON')+'! tap JUMP to drop',3000);feed('20 fighters on the balloon');$('prompt').textContent='⬆ ⬇';updateHUD();
 function frame(now){
   function updatePrompt(){
@@ -1058,6 +1116,7 @@ function frame(now){
   const h=nearestHarvest();const sd=supplyDrops.find(d=>!d.opened&&d.landed&&Math.hypot(d.pos.x-player.pos.x,d.pos.z-player.pos.z)<7);
   const near=nearestPOI(player.pos);const poiName=near.dist<near.poi.r?near.poi.name:'';
   if(poiName&&poiName!==currentPOI){currentPOI=poiName;banner(poiName.toUpperCase(),1800);feed('entered '+poiName)}else if(!poiName)currentPOI='';
+  const ib=$('interact');if(ib){const nl=nearestLoot();const show=nl&&(nl.kind==='chest'||nl.kind==='weapon');ib.style.display=show?'grid':'none';if(show)ib.textContent=nl.kind==='chest'?'📦 OTWÓRZ':'✋ PODNIEŚ'}
   $('prompt').textContent=driving?'🚗 '+Math.round(Math.abs(driving.speed))+' ⛽'+Math.round(driving.fuel):vehicles.some(v=>Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<5)?'🚗 E':bots.some(b=>b.teammate&&b.downed)?'➕':bots.some(b=>b.rebootCard)?'🪪→🚐':zipRide?'🪂 ⬆':swimming?'🏊 ⬆':nearZipline(player.pos)?'🪂 Z':sd?'🎈':l?(l.kind==='weapon'?'🔫':l.kind==='chest'?'🧰':l.kind==='shield'?'🛡':l.kind==='med'?'❤':l.kind==='ammo'?'•':'🪵'):h?('⛏ '+BREAKABLE_MATS[h.mat].icon+' '+Math.ceil(h.hp)+'/'+h.maxHp+' ◎×2'):'';
   $('prompt').style.display=$('prompt').textContent?'':'none';
 }
@@ -1165,7 +1224,7 @@ addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m')toggleMap()});
 const _mq=new URLSearchParams(location.search);if(_mq.get('map')==='1')$('map').classList.add('big');if(_mq.get('demo')==='br'||_mq.get('map')){player.phase='ground';player.pos.set(-58,0,-18);yaw=.8;bus.visible=false;drawMap()}
 requestAnimationFrame(frame);
   const dt=Math.min(.05,(now-last)/1000);last=now;elapsed+=dt;shotCd-=dt;
-  if(player.reloading>0){player.reloading-=dt;if(player.reloading<=0){const w=weapon(),take=Math.min(w.mag-w.ammo,w.reserve);w.ammo+=take;w.reserve-=take;updateHUD()}}
+  if(player.reloading>0){player.reloading-=dt;if(player.reloading<=0){const w=weapon(),take=Math.min(w.mag-w.ammo,reserveOf(w));w.ammo+=take;player.ammo[w.ammoType]-=take;updateHUD()}}
   // Balloon flies a diagonal route; player rides, then glides down steering.
   if(player.phase==='bus'){
     player.pos.x+=dt*9;player.pos.z+=dt*9;
@@ -1293,13 +1352,13 @@ requestAnimationFrame(frame);
 
   // Loot pickup + spin.
   for(const l of loot){
-    if(l.taken)continue;l.mesh.rotation.y+=dt*1.4;
-    if(player.alive&&Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z)<2.4&&Math.abs(player.pos.y-l.pos.y)<3.2){
-      l.taken=true;l.mesh.visible=false;
-      if(l.kind==='chest'){weapon().reserve+=60;player.mats.wood=Math.min(500,player.mats.wood+30);player.mats.brick=Math.min(500,player.mats.brick+20);player.mats.metal=Math.min(500,player.mats.metal+10);player.shield=clamp(player.shield+35,0,100);
-        const types=['smg','scatter','sniper','rifle'];giveWeapon(makeWeapon(types[Math.floor(Math.random()*4)],1+Math.floor(Math.random()*4)));
-        banner('chest: weapon + mats + shield',1500)}
-      if(l.kind==='ammo'){weapon().reserve+=40;banner('+40 ammo',700)}
+    if(l.kind==='chest'&&l.openT>0&&l.openT<1){l.openT=Math.min(1,l.openT+dt*2.4);if(l.lid)l.lid.rotation.x=-1.9*l.openT}
+    if(l.taken)continue;if(l.kind!=='chest')l.mesh.rotation.y+=dt*1.4;
+    if(player.alive&&player.phase==='ground'&&Math.hypot(l.pos.x-player.pos.x,l.pos.z-player.pos.z)<2.4&&Math.abs(player.pos.y-l.pos.y)<3.2){
+      if(l.kind==='chest')continue; // interact only, see openChest
+      if(l.kind==='weapon'&&player.weapons.length>=QUICKBAR_SLOTS)continue; // full quickbar: T swaps
+      l.taken=true;l.mesh.visible=false;if(l.beam)l.beam.visible=false;
+      if(l.kind==='ammo'){player.ammo[l.ammoType]+=l.amount;banner('+'+l.amount+' amunicji '+AMMO_TYPES[l.ammoType].label,700)}
       if(l.kind==='weapon'){giveWeapon(l.weapon);banner(l.weapon.rarityName+' '+l.weapon.name+'!',1200)}
       if(l.kind==='shield'){player.shield=clamp(player.shield+40,0,100);banner('+40 shield',700)}
       if(l.kind==='med'){player.hp=clamp(player.hp+40,0,100);banner('+40 HP',700)}
@@ -1386,5 +1445,4 @@ if(new URLSearchParams(location.search).get('demo')==='breakable'){
   $('prompt').textContent='⛏ PICK / H = harvest · ◎ weak x2 · strzał niszczy bez matów';updateHUD();
 }
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,get building(){return building},toggleBuildMode,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide},PARTY,ZERO_BUILD,RARITY,STORM_PHASES,stormDps,stormC,stormNextC,get stormPhase(){return stormPhase},inStorm,vehicles,rebootVans,toggleVehicle,get driving(){return driving},downTeammate,reviveBot,damagePlayer,registerBreakable,damageBreakable,breakObject,BREAKABLE_MATS,nearestHarvest,harvestDist,get over(){return over},get shotCd(){return shotCd},set shotCd(v){shotCd=v}};
-window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,get building(){return building},toggleBuildMode,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide},PARTY,ZERO_BUILD,RARITY,STORM_PHASES,stormDps,stormC,stormNextC,get stormPhase(){return stormPhase},inStorm,vehicles,rebootVans,toggleVehicle,get driving(){return driving},downTeammate,reviveBot,damagePlayer};
+window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,WEAPONS,AMMO_TYPES,QUICKBAR_SLOTS,makeWeapon,giveWeapon,openChest,interact,nearestLoot,spawnWeaponLoot,spawnItemLoot,reserveOf,setWeapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,get building(){return building},toggleBuildMode,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide},PARTY,ZERO_BUILD,RARITY,STORM_PHASES,stormDps,stormC,stormNextC,get stormPhase(){return stormPhase},inStorm,vehicles,rebootVans,toggleVehicle,get driving(){return driving},downTeammate,reviveBot,damagePlayer,registerBreakable,damageBreakable,breakObject,BREAKABLE_MATS,nearestHarvest,harvestDist,get over(){return over},get shotCd(){return shotCd},set shotCd(v){shotCd=v}};

@@ -16,6 +16,8 @@ names stay original. Hosted with the repo on GitHub Pages under
 
 ## Notes
 
+- [WEAPONS-CHESTS.md](WEAPONS-CHESTS.md) - quickbar 5 slots, rarity
+  colours, ammo types, chest interact + floor loot beams.
 - [HARVESTING.md](HARVESTING.md) - breakable world, wood/brick/metal,
   pickaxe, weak point, caps. Done in BR 2026-12-27.
 - [../FORTNITE-POI-CHAPTERS.md](../FORTNITE-POI-CHAPTERS.md) - POIs and
