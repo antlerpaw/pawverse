@@ -50,3 +50,22 @@ test('lobby account UI wired',()=>{
  assert.match(lobby,/PAW ACCOUNTS/);assert.match(lobby,/CLOUD SAVE/);
  assert.ok(!/debil.*4200|osaka.*3900/.test(lobby),'no hardcoded leaderboard');
 });
+test('account save: cosmetics/passes/songs on account, merge never loses claims',async()=>{
+ // guest progress claimed before login
+ const guest={xp:900,coins:120,owned:['pink','sky'],
+  cosmetics:['music:Mofumofu Rave Song','br:Storm Trail'],loadout:{trail:'br:Storm Trail'},
+  passes:{music:{premium:true,claimedFree:[1],claimedPremium:[2]}}};
+ const merged=A.syncSave('janek',guest);
+ assert.ok(merged.songs.includes('mofumofu-rave'),'song derived + stored');
+ assert.equal(A.getSave('janek').cosmetics.length,2);
+ // later local save is empty (new device / plain link): account wins back
+ const restored=A.syncSave('janek',{xp:0,coins:300,cosmetics:[],passes:{}});
+ assert.ok(restored.cosmetics.includes('music:Mofumofu Rave Song'));
+ assert.ok(restored.songs.includes('mofumofu-rave'));
+ assert.deepEqual(restored.passes.music.claimedPremium,[2]);
+ assert.equal(restored.passes.music.premium,true);
+ assert.equal(restored.xp,900);
+ // lobby autosaves onto account, no link state
+ assert.match(lobby,/loadAccountSave/);assert.match(lobby,/PawAccounts\.putSave\(ME\.name,S\)/);
+ assert.match(lobby,/AUTO-SAVE ON/);assert.match(lobby,/beforeunload/);
+});

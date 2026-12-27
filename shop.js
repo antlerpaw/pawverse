@@ -79,6 +79,11 @@ export function ensureShop(save){
  save.equipped=save.equipped||'pink'; save.passPremium=!!save.passPremium;
  save.claimedFree=save.claimedFree||[]; save.claimedPremium=save.claimedPremium||[];
  save.modeXp=save.modeXp||{}; save.cosmetics=save.cosmetics||[]; save.loadout=save.loadout||{};
+ // Unlocked songs are account progress, never link state: derive them
+ // from claimed Music Pass cosmetics so old saves heal themselves.
+ save.songs=save.songs||[];
+ for(const [cos,song] of [['music:Paw Night Song','paw-night'],['music:Mofumofu Rave Song','mofumofu-rave'],['music:Aurora Anthem','aurora-anthem']])
+  if(save.cosmetics.includes(cos)&&!save.songs.includes(song))save.songs.push(song);
  save.passes=save.passes||{};
  for(const p of PASSES){save.passes[p.id]=save.passes[p.id]||{premium:false,claimedFree:[],claimedPremium:[]};save.passes[p.id].claimedBonus=save.passes[p.id].claimedBonus||[];}
  if(save.passPremium)save.passes.br.premium=true; // migrate old single pass
@@ -120,6 +125,7 @@ export function claimTier(save,tier,track,id='br'){
  if(r.coins)save.coins+=r.coins;
  if(r.skin&&!save.owned.includes(r.skin))save.owned.push(r.skin);
  const cos=p.id+':'+r.name; if(!save.cosmetics.includes(cos))save.cosmetics.push(cos);
+ if(r.song&&!save.songs.includes(r.song))save.songs.push(r.song);
  save.loadout[cosmeticKind(r.name)]=cos; // claim auto-equips into locker slot
  claimed.push(tier);
  if(p.id==='br'){save.claimedFree=st.claimedFree;save.claimedPremium=st.claimedPremium;}

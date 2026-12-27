@@ -97,3 +97,13 @@ test('music pass deep link: ?pass=music opens Music Pass, claimed song GRAJ to P
  assert.deepEqual([...music.free,...music.premium].filter(r=>r.song).map(r=>r.song),
   ['paw-night','mofumofu-rave','aurora-anthem']);
 });
+test('songs persist in save (account progress, not link state)',()=>{
+ const s=ensureShop({xp:0,coins:900});addModeXp(s,'music',900);buyPass(s,'music');
+ assert.ok(claimTier(s,2,'premium','music').ok);
+ assert.ok(s.songs.includes('mofumofu-rave'));
+ assert.ok(claimTier(s,5,'free','music').ok);
+ assert.ok(s.songs.includes('paw-night'));
+ // old save with only cosmetics heals songs on ensureShop
+ const old=ensureShop({xp:0,cosmetics:['music:Aurora Anthem']});
+ assert.ok(old.songs.includes('aurora-anthem'));
+});

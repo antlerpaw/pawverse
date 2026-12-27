@@ -170,6 +170,60 @@
     var u = load().users[norm(name)];
     return u && u.save ? u.save.data : null;
   }
+  // Account save is the source of truth, not a link: cosmetics, owned
+  // skins, passes and unlocked songs live on the account (local registry
+  // here, hub/API save when the VPS is live). Merge is a union so a
+  // claim made as guest or on another device is never lost on login.
+  var SONG_BY_COSMETIC = { 'music:Paw Night Song': 'paw-night',
+    'music:Mofumofu Rave Song': 'mofumofu-rave',
+    'music:Aurora Anthem': 'aurora-anthem' };
+  function union(a, b) {
+    var out = (a || []).slice();
+    (b || []).forEach(function (x) { if (!out.includes(x)) out.push(x); });
+    return out;
+  }
+  function songsOf(save) {
+    var songs = union([], (save && save.songs) || []);
+    ((save && save.cosmetics) || []).forEach(function (c) {
+      if (SONG_BY_COSMETIC[c] && !songs.includes(SONG_BY_COSMETIC[c]))
+        songs.push(SONG_BY_COSMETIC[c]);
+    });
+    return songs;
+  }
+  function mergeSave(a, b) {
+    a = a || {}; b = b || {};
+    var out = Object.assign({}, a, b);
+    ['cosmetics', 'owned', 'wishlist', 'favs', 'questClaimed', 'events']
+      .forEach(function (k) { out[k] = union(a[k], b[k]); });
+    out.songs = union(songsOf(a), songsOf(b));
+    ['xp', 'coins', 'bones', 'coinsEarned'].forEach(function (k) {
+      out[k] = Math.max(a[k] || 0, b[k] || 0);
+    });
+    out.modeXp = Object.assign({}, a.modeXp);
+    Object.keys(b.modeXp || {}).forEach(function (k) {
+      out.modeXp[k] = Math.max(out.modeXp[k] || 0, b.modeXp[k] || 0);
+    });
+    out.passes = {};
+    var ids = union(Object.keys(a.passes || {}), Object.keys(b.passes || {}));
+    ids.forEach(function (id) {
+      var pa = (a.passes || {})[id] || {}, pb = (b.passes || {})[id] || {};
+      out.passes[id] = { premium: !!(pa.premium || pb.premium),
+        autoClaim: !!(pa.autoClaim || pb.autoClaim),
+        claimedFree: union(pa.claimedFree, pb.claimedFree),
+        claimedPremium: union(pa.claimedPremium, pb.claimedPremium),
+        claimedBonus: union(pa.claimedBonus, pb.claimedBonus) };
+    });
+    out.loadout = Object.assign({}, a.loadout, b.loadout);
+    out.savedAt = new Date().toISOString();
+    return out;
+  }
+  // Merge local progress into the account and persist it there.
+  // Returns the merged save so the game can adopt it immediately.
+  function syncSave(name, localSave) {
+    var merged = mergeSave(getSave(name), localSave || {});
+    if (!putSave(name, merged)) return null;
+    return merged;
+  }
   function exportCode(name) {
     var u = load().users[norm(name)]; if (!u) throw new Error('no account');
     return JSON.stringify({ v: 1, kind: 'pawaccounts-save', user: u.name,
@@ -212,6 +266,7 @@
     setProfile: setProfile, addFriend: addFriend,
     acceptFriend: acceptFriend, removeFriend: removeFriend,
     social: social, putSave: putSave, getSave: getSave,
+    mergeSave: mergeSave, syncSave: syncSave, songsOf: songsOf,
     exportCode: exportCode, importCode: importCode, hub: hub,
     _load: load, _norm: norm };
   root.PawAccounts = api;
