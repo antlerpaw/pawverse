@@ -16,3 +16,7 @@ test('BR FN parity mats weak build lobby shop pass',()=>{
  const spec=fs.readFileSync(new URL('../docs/FORTNITE-PARITY.md',import.meta.url),'utf8');
  for(const k of['Weak point','cap 500','80,000 XP','Gap list'])assert.ok(spec.includes(k),k);
 });
+test('lobby FN visual parity podium topbar mode ready friends',()=>{
+ const h=fs.readFileSync(new URL('../modes/lobby.html',import.meta.url),'utf8');
+ for(const k of['id="party"','id="friends"','id="news"','id="homebar"','READY!','CHANGE MODE','BATTLE ROYALE PAW','COMPETE','CAREER','Not Ready','pad'])assert.ok(h.includes(k),k);
+});

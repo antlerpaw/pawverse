@@ -1,50 +1,154 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pawverse Lobby - Shop - Battle Pass</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;color:#fff;background:linear-gradient(160deg,#1a0b2e,#14532d);min-height:100dvh}
-header{display:flex;gap:8px;align-items:center;padding:12px;flex-wrap:wrap}h1{margin:0;font-size:26px}.pill{background:#101828cc;border:2px solid #fff5;border-radius:99px;padding:6px 11px;font-weight:900}
-nav{display:flex;gap:7px;padding:0 12px;overflow-x:auto}nav button{flex:0 0 auto}
-button{border:2px solid #fff7;background:#ec4899;color:#fff;border-radius:99px;padding:10px 16px;font-weight:1000;cursor:pointer}button.on{background:#fde047;color:#422006}button:disabled{opacity:.45}
-main{padding:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
-.card{background:#101828b8;border:2px solid #fff4;border-radius:20px;padding:14px}.card h3{margin:6px 0}.art{font-size:44px;text-align:center;padding:14px;border-radius:16px;background:linear-gradient(140deg,#7c3aed,#ec4899)}
-#stage{text-align:center;padding:18px;background:radial-gradient(circle at 50% 85%,#f9a8d488,transparent 42%),#10182888;border-radius:24px}
-#pup{font-size:96px;filter:drop-shadow(0 14px 12px #0008)}#play{font-size:22px;padding:15px 42px}
-.bar{height:14px;background:#0008;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#4ade80}
-.tiers{display:flex;gap:7px;overflow-x:auto;padding:8px 0}.tier{min-width:76px;text-align:center;background:#101828b8;border:2px solid #fff4;border-radius:16px;padding:9px}.tier.got{border-color:#4ade80}.tier.lock{opacity:.55}
-a{color:#fff}.small{opacity:.88;font-size:13px}
+<title>Pawverse Lobby</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui;color:#fff}
+body{background:linear-gradient(#38bdf8 0%,#7dd3fc 34%,#bae6fd 52%,#4ade80 53%,#16a34a 100%)}
+#scene{position:fixed;inset:0}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;top:0;left:0;right:0;height:58px;display:flex;align-items:center;gap:4px;padding:0 14px;background:linear-gradient(#0b1226e6,#0b122680 78%,transparent);z-index:5}
+.logo{font-weight:1000;font-style:italic;font-size:24px;letter-spacing:.5px;margin-right:18px;text-shadow:0 3px 0 #7c2d12;white-space:nowrap}
+.logo b{color:#fde047}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{border:0;background:transparent;color:#dbeafe;font:inherit;font-weight:900;font-style:italic;letter-spacing:.4px;padding:19px 13px 15px;cursor:pointer;white-space:nowrap;border-bottom:5px solid transparent}
+nav button.on{color:#fff;border-bottom-color:#fde047;background:linear-gradient(transparent,#ffffff22)}
+.sp{flex:1}.coins{background:#0b1226b8;border:2px solid #fff6;border-radius:99px;padding:6px 12px;font-weight:1000;white-space:nowrap}
+.avatar{width:40px;height:40px;border-radius:50%;background:#ec4899;border:3px solid #fff;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+#news{position:absolute;top:76px;left:16px;width:250px;z-index:4;background:#0b1226a8;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px #0006}
+#news .art{height:92px;background:linear-gradient(135deg,#7c3aed,#ec4899 55%,#f59e0b);display:grid;place-items:center;font-size:46px}
+#news div{padding:9px 12px}#news b{font-style:italic}#news p{margin:3px 0 0;font-size:13px;opacity:.9}
+#party{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:clamp(6px,3vw,44px);z-index:3}
+.slot{text-align:center;width:clamp(74px,15vw,168px)}
+.slot .name{font-weight:1000;text-shadow:0 2px 6px #000;font-size:clamp(12px,1.6vw,18px)}
+.slot .status{font-size:clamp(10px,1.2vw,13px);font-weight:800;color:#fef9c3;text-shadow:0 2px 5px #000}
+.slot svg{width:100%;height:auto;filter:drop-shadow(0 12px 10px #0007);animation:bob 2.6s ease-in-out infinite}
+.slot.main{width:clamp(104px,19vw,218px)}
+.slot:nth-child(2) svg{animation-delay:.5s}.slot:nth-child(3) svg{animation-delay:1s}.slot:nth-child(4) svg{animation-delay:1.5s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.pad{height:26px;margin:-14px 4% 0;border-radius:50%;background:radial-gradient(ellipse,#fef08a 0,#facc15aa 42%,#0ea5e955 72%,transparent 74%);box-shadow:0 0 34px #fde047}
+#friends{position:absolute;right:14px;top:86px;z-index:4;display:flex;flex-direction:column;gap:9px;align-items:center}
+#friends .avatar{width:44px;height:44px;font-size:22px;position:relative}
+#friends i{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+#level{position:absolute;left:18px;bottom:104px;z-index:4;display:flex;align-items:center;gap:10px;text-shadow:0 2px 6px #000}
+#lvlring{width:64px;height:64px;border-radius:50%;background:conic-gradient(#fde047 var(--p,20%),#0b1226aa 0);display:grid;place-items:center;font-weight:1000}
+#lvlring span{background:#0b1226;border-radius:50%;width:50px;height:50px;display:grid;place-items:center}
+#level .bar{width:150px;height:10px;background:#0b1226aa;border-radius:99px;overflow:hidden}#level .bar i{display:block;height:100%;background:#fde047}
+#homebar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;display:flex;gap:8px}
+#homebar a{width:58px;height:58px;border-radius:14px;background:#0b1226b8;border:2px solid #fff5;display:grid;place-items:center;font-size:26px;text-decoration:none}
+#homebar a.on{border-color:#fde047;background:#7c2d12cc}
+#mode{position:absolute;right:22px;bottom:22px;z-index:5;width:min(340px,86vw);text-align:left}
+#mode .panel{background:linear-gradient(160deg,#0b1226d9,#1e1b4bd9);border-radius:16px;padding:14px 16px;box-shadow:0 14px 36px #0008}
+#mode h2{margin:0;font-size:27px;font-style:italic;letter-spacing:.4px}
+#mode .sub{opacity:.88;font-size:13px;margin:3px 0 10px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chips button{border:2px solid #fff5;background:#ffffff18;color:#fff;border-radius:9px;padding:7px 11px;font-weight:900;cursor:pointer}
+.chips button.on{background:#fff;color:#111827}
+#change{margin-top:10px;border:0;background:transparent;color:#fde047;font-weight:1000;cursor:pointer;padding:4px 0}
+#ready{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;background:linear-gradient(#fde047,#facc15);color:#422006;font-size:30px;font-weight:1000;font-style:italic;letter-spacing:1px;padding:15px;cursor:pointer;transform:skewX(-6deg);box-shadow:0 8px 0 #a16207,0 18px 34px #0007}
+#ready:active{transform:skewX(-6deg) translateY(5px);box-shadow:0 3px 0 #a16207}
+#panel{position:absolute;inset:58px 0 0;z-index:6;overflow:auto;padding:18px;background:#0b1226d9;backdrop-filter:blur(6px)}
+#panel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;max-width:1100px;margin:auto}
+.card{background:#1e293bb8;border:2px solid #fff3;border-radius:18px;padding:14px}.card .art{font-size:46px;text-align:center;padding:16px;border-radius:14px}
+.card button,.tier button{border:0;background:#fde047;color:#422006;border-radius:99px;padding:9px 16px;font-weight:1000;cursor:pointer}
+.card button:disabled{opacity:.45}.small{opacity:.88;font-size:13px}
+.tiers{display:flex;gap:7px;overflow-x:auto;padding:8px 0;max-width:1100px;margin:auto}
+.tier{min-width:76px;text-align:center;background:#1e293bb8;border:2px solid #fff3;border-radius:16px;padding:9px}.tier.got{border-color:#4ade80}.tier.lock{opacity:.55}
+#panel h2{max-width:1100px;margin:4px auto 12px;font-style:italic}
+@media(max-width:760px){
+ .logo{font-size:18px;margin-right:4px}nav button{padding:19px 8px 15px;font-size:13px}.coins{font-size:12px;padding:5px 8px}
+ #news{display:none}#friends{display:none}#homebar{display:none}
+ #party{bottom:34%;width:96vw;justify-content:center}.slot{width:21vw}.slot.main{width:27vw}
+ #level{bottom:auto;top:70px;left:12px}#lvlring{width:50px;height:50px}#lvlring span{width:39px;height:39px}#level .bar{width:84px}
+ #mode{right:12px;left:12px;bottom:14px;width:auto}#mode h2{font-size:22px}#ready{font-size:25px;padding:13px}
+}
 </style></head><body>
-<header><a class="pill" href="../">← Pawverse</a><h1>🐾 Lobby</h1><span class="pill" id="lvl"></span><span class="pill" id="coins"></span></header>
-<nav><button data-tab="play" class="on">PLAY</button><button data-tab="locker">LOCKER</button><button data-tab="shop">ITEM SHOP</button><button data-tab="pass">BATTLE PASS</button><button data-tab="quests">QUESTS</button></nav>
-<main>
-<section id="tab-play"><div id="stage"><div id="pup">🐶</div><h2>cwel</h2><div class="bar"><i id="xpfill"></i></div><p id="xptext" class="small"></p>
-<p><button id="play" onclick="location.href='battle-royale.html'">▶ PLAY BATTLE ROYALE</button></p>
-<div class="grid"><div class="card"><h3>Battle Royale Paw</h3><p class="small">20 fighters, harvest wood/brick/metal, build, storm.</p></div>
-<div class="card"><h3>Zero Build Paw</h3><p class="small">TODO DAO slice: no building, overshield.</p></div>
-<div class="card"><h3>Snake 3D</h3><p class="small">11,208 handcrafted modes.</p><a href="../snake/">play</a></div>
-<div class="card"><h3>Rocket Paw</h3><p class="small">Car soccer 3D.</p><a href="rocket-paw.html">play</a></div></div></div></section>
-<section id="tab-locker" hidden><h2>Locker</h2><div class="grid" id="locker"></div></section>
-<section id="tab-shop" hidden><h2>Item Shop <span class="small" id="rotate"></span></h2><p class="small">Cosmetic only. Paw Coins earned in game, no real money, no lootboxes.</p><div class="grid" id="shop"></div></section>
-<section id="tab-pass" hidden><h2>Battle Pass - free track</h2><p class="small">100 tiers, 200 Pawverse XP per tier (Fortnite parity spec: 80,000 XP/level, docs/FORTNITE-PARITY.md). Reward every 5 tiers.</p><div class="tiers" id="tiers"></div></section>
-<section id="tab-quests" hidden><h2>Quests</h2><div class="grid" id="quests"></div></section>
-</main>
+<div id="scene">
+<svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></linearGradient></defs>
+<circle cx="1320" cy="130" r="74" fill="#fef9c3"/><circle cx="1320" cy="130" r="108" fill="#fef9c355"/>
+<g fill="#fff" opacity=".92"><ellipse cx="260" cy="130" rx="150" ry="38"/><ellipse cx="360" cy="108" rx="110" ry="34"/><ellipse cx="1050" cy="190" rx="170" ry="40"/><ellipse cx="700" cy="90" rx="120" ry="30"/></g>
+<path d="M0 560 Q300 430 620 520 T1600 500 V900 H0Z" fill="url(#sea)"/>
+<path d="M90 900 Q180 560 560 500 Q800 455 1040 500 Q1420 560 1510 900Z" fill="url(#hill)"/>
+<path d="M430 900 Q560 640 800 625 Q1040 640 1170 900Z" fill="#4ade80"/>
+<g><rect x="1122" y="330" width="36" height="190" fill="#92400e"/><path d="M1088 340 L1140 250 L1192 340Z" fill="#ec4899"/><rect x="1128" y="286" width="24" height="34" fill="#fef9c3"/></g>
+<g fill="#166534"><path d="M250 620 l55-150 55 150Z"/><path d="M330 650 l45-120 45 120Z"/><path d="M1180 640 l55-155 55 155Z"/><path d="M1280 665 l42-112 42 112Z"/><path d="M560 590 l38-100 38 100Z"/><path d="M1010 590 l38-100 38 100Z"/></g>
+<g fill="#fda4af"><circle cx="360" cy="760" r="9"/><circle cx="1240" cy="780" r="9"/><circle cx="520" cy="820" r="8"/><circle cx="1080" cy="825" r="8"/></g>
+</svg>
+<header><div class="logo">PAW<b>VERSE</b></div>
+<nav id="tabs">
+<button data-tab="play" class="on">PLAY</button><button data-tab="shop">SHOP</button><button data-tab="locker">LOCKER</button><button data-tab="pass">PASSES</button><button data-tab="quests">QUESTS</button><button data-tab="compete">COMPETE</button><button data-tab="career">CAREER</button>
+</nav><div class="sp"></div><span class="coins" id="coins"></span><div class="avatar" title="cwel">🐶</div></header>
+
+<aside id="news"><div class="art">🐾</div><div><b>SEASON PAW</b><p>Snake 11,208 modes. New lobby, shop and pass live.</p></div></aside>
+
+<main id="party" aria-label="party podium"></main>
+
+<aside id="friends" aria-label="friends"></aside>
+
+<div id="level"><div id="lvlring"><span id="lvl">1</span></div><div><b id="lvltext"></b><div class="bar"><i id="xpfill"></i></div><span class="small" id="xptext"></span></div></div>
+
+<nav id="homebar" aria-label="modes">
+<a class="on" href="battle-royale.html" title="Battle Royale Paw">🏝️</a><a href="../snake/" title="Snake 3D">🐍</a><a href="../puppy/" title="Puppygirl">🦌</a><a href="rocket-paw.html" title="Rocket Paw">🚗</a><a href="hybrid.html" title="Hybrid">🧬</a><a href="../pawlang/" title="PawLang">⌨️</a>
+</nav>
+
+<section id="mode"><div class="panel">
+<h2 id="modename">BATTLE ROYALE PAW</h2><p class="sub" id="modesub">Build - Solo - Fill</p>
+<div class="chips" id="chips"><button class="on">Build</button><button>Zero Build</button><button class="on">Solo</button><button>Squad</button><button class="on">Fill</button></div>
+<button id="change">CHANGE MODE ›</button>
+</div><button id="ready">READY!</button></section>
+
+<section id="panel" hidden><div id="panelbody"></div></section>
+</div>
 <script>
 const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins??300;S.owned=S.owned||['pink'];S.equipped=S.equipped||'pink';S.claimed=S.claimed||[];
 const save=()=>localStorage.setItem('pawverse',JSON.stringify(S));
 const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0],['mint','Mint Puppy','🐕','#34d399',200],['gold','Gold Deer','🦌','#f59e0b',500],['void','Void Osaka','🐱','#7c3aed',800],['bone','Bone Pickaxe','🦴','#e7e5e4',150],['antler','Antler Glider','🪽','#38bdf8',350],['kintsugi','Kintsugi Wrap','🏺','#d97706',400],['aura','Aura Emote','✨','#a855f7',250]];
 const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7+a[0].length*13)%9)-((day*7+b[0].length*13)%9)).slice(0,6);
+const MODES=[['BATTLE ROYALE PAW','Build - Solo - Fill','battle-royale.html'],['ZERO BUILD PAW','No building - overshield','battle-royale.html?zero=1'],['SNAKE 3D','11,208 handcrafted modes','../snake/'],['PUPPYGIRL VS JELENIE','406 modes','../puppy/'],['ROCKET PAW','Car soccer 3D','rocket-paw.html'],['HYBRID PAW','Snake x puppygirl 3D','hybrid.html']];
+let modeIx=0;
+function char(kind,main){
+ const skin=(ITEMS.find(i=>i[0]===S.equipped)||ITEMS[0])[3];
+ const body=main?skin:{deer:'#b45309',novel:'#334155',cat:'#a78bfa'}[kind];
+ const ears=kind==='deer'?'<path d="M52 44 Q30 8 18 16 M148 44 Q170 8 182 16" stroke="#92400e" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="52" cy="48" r="15" fill="#d97706"/><circle cx="148" cy="48" r="15" fill="#d97706"/>'
+  :kind==='cat'?'<path d="M58 58 L48 18 L88 42 M142 58 L152 18 L112 42Z" fill="'+body+'"/>'
+  :'<ellipse cx="50" cy="66" rx="20" ry="42" fill="'+body+'"/><ellipse cx="150" cy="66" rx="20" ry="42" fill="'+body+'"/>';
+ return `<svg viewBox="0 0 200 260" role="img" aria-label="${kind}"><path d="M138 205 Q190 190 182 140" stroke="${body}" stroke-width="17" fill="none" stroke-linecap="round"/>
+ <rect x="70" y="196" width="22" height="52" rx="10" fill="#1e3a8a"/><rect x="108" y="196" width="22" height="52" rx="10" fill="#1e3a8a"/>
+ <ellipse cx="76" cy="252" rx="20" ry="9" fill="#fff"/><ellipse cx="124" cy="252" rx="20" ry="9" fill="#fff"/>
+ <path d="M58 128 Q100 108 142 128 L150 208 Q100 224 50 208Z" fill="${body}"/><path d="M58 138 Q28 168 38 202 M142 138 Q172 168 162 202" stroke="${body}" stroke-width="20" fill="none" stroke-linecap="round"/>
+ ${ears}<circle cx="100" cy="78" r="54" fill="#ffe4e6"/><circle cx="80" cy="74" r="7" fill="#111827"/><circle cx="120" cy="74" r="7" fill="#111827"/>
+ <ellipse cx="100" cy="94" rx="13" ry="9" fill="#f472b6"/><path d="M84 110 Q100 122 116 110" stroke="#9f1239" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <circle cx="66" cy="96" r="10" fill="#fda4af"/><circle cx="134" cy="96" r="10" fill="#fda4af"/>
+ ${kind==='novel'?'<rect x="128" y="150" width="42" height="54" rx="5" fill="#fde047"/>':''}
+ ${main?'<path d="M52 34 Q100 2 148 34 L140 52 Q100 30 60 52Z" fill="#fde047"/>':''}</svg>`;
+}
+function party(){
+ const rows=[['debil','deer','Not Ready',''],['cwel','puppy','Ready','main'],['pedał','novel','Not Ready',''],['osaka','cat','In Lobby','']];
+ document.getElementById('party').innerHTML=rows.map(r=>`<div class="slot ${r[3]}"><div class="name">${r[0]}</div><div class="status">${r[2]}</div>${char(r[1],r[3]==='main')}<div class="pad"></div></div>`).join('');
+ document.getElementById('friends').innerHTML=['🦌','📖','🐱','🐧','+'].map(e=>`<div class="avatar">${e}<i></i></div>`).join('');
+}
 function render(){const xp=S.xp||0,lv=1+Math.floor(xp/200);
-lvl.textContent='LV '+lv;coins.textContent='🪙 '+S.coins+' Paw Coins';xpfill.style.width=(xp%200)/2+'%';xptext.textContent=xp+' XP · '+(200-xp%200)+' XP to tier '+(lv+1);
-pup.style.background='';pup.textContent=(ITEMS.find(i=>i[0]===S.equipped)||ITEMS[0])[2];
-locker.innerHTML=ITEMS.filter(i=>S.owned.includes(i[0])).map(i=>`<div class="card"><div class="art" style="background:${i[3]}">${i[2]}</div><h3>${i[1]}</h3><button onclick="equip('${i[0]}')">${S.equipped===i[0]?'EQUIPPED':'EQUIP'}</button></div>`).join('');
-shopEl();pass();questsEl();save()}
-function shopEl(){rotate.textContent='· rotates daily · day '+day;
-document.getElementById('shop').innerHTML=shop.map(i=>`<div class="card"><div class="art" style="background:${i[3]}">${i[2]}</div><h3>${i[1]}</h3><p>🪙 ${i[4]}</p><button ${S.owned.includes(i[0])||S.coins<i[4]?'disabled':''} onclick="buy('${i[0]}')">${S.owned.includes(i[0])?'OWNED':'BUY'}</button></div>`).join('')}
-function pass(){const lv=1+Math.floor((S.xp||0)/200);tiers.innerHTML=Array.from({length:100},(_,n)=>n+1).map(t=>{
-const reward=t%5===0;const got=S.claimed.includes(t);const can=reward&&t<=lv&&!got;
-return `<div class="tier ${got?'got':t>lv?'lock':''}"><b>${t}</b><div>${reward?'🎁':'·'}</div>${can?`<button onclick="claim(${t})">CLAIM</button>`:got?'✓':reward?'free':'XP'}</div>`}).join('')}
-function questsEl(){quests.innerHTML=[['Harvest 100 mats','+50 XP'],['Weak point x10','+50 XP'],['Top 5 in BR','+100 XP'],['Build 20 pieces','+50 XP']].map(q=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]} · tracked in BR soon</p></div>`).join('')}
-window.equip=id=>{S.equipped=id;const i=ITEMS.find(x=>x[0]===id);if(i)S.skin=i[3];render()};window.buy=id=>{const i=ITEMS.find(x=>x[0]===id);if(S.coins>=i[4]&&!S.owned.includes(id)){S.coins-=i[4];S.owned.push(id)}render()};
-window.claim=t=>{S.claimed.push(t);S.coins+=50;render()};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
-['play','locker','shop','pass','quests'].forEach(t=>document.getElementById('tab-'+t).hidden=t!==b.dataset.tab)});
-render();
+ lvl.textContent=lv;lvltext.textContent='LVL '+lv;coins.textContent='🪙 '+S.coins;
+ xpfill.style.width=(xp%200)/2+'%';document.getElementById('lvlring').style.setProperty('--p',((xp%200)/2)+'%');
+ xptext.textContent=(200-xp%200)+' XP to LVL '+(lv+1);party();save()}
+function cards(list,btn){return '<div class="grid">'+list.map(i=>`<div class="card"><div class="art" style="background:${i[3]}">${i[2]}</div><h3>${i[1]}</h3>${btn(i)}</div>`).join('')+'</div>'}
+const PANELS={
+ shop:()=>`<h2>ITEM SHOP <span class="small">rotates daily - day ${day}</span></h2><p class="small" style="max-width:1100px;margin:auto">Cosmetic only. Paw Coins earned in game, no real money, no lootboxes.</p>`+cards(shop,i=>`<p>🪙 ${i[4]}</p><button ${S.owned.includes(i[0])||S.coins<i[4]?'disabled':''} onclick="buy('${i[0]}')">${S.owned.includes(i[0])?'OWNED':'BUY'}</button>`),
+ locker:()=>'<h2>LOCKER</h2>'+cards(ITEMS.filter(i=>S.owned.includes(i[0])),i=>`<button onclick="equip('${i[0]}')">${S.equipped===i[0]?'EQUIPPED':'EQUIP'}</button>`),
+ pass:()=>{const lv=1+Math.floor((S.xp||0)/200);return `<h2>BATTLE PASS</h2><p class="small" style="max-width:1100px;margin:auto">100 tiers, free track + premium with earned Paw Coins. No real money.</p><div class="tiers">`+Array.from({length:100},(_,n)=>n+1).map(t=>{const reward=t%5===0,got=S.claimed.includes(t),can=reward&&t<=lv&&!got;return `<div class="tier ${got?'got':t>lv?'lock':''}"><b>${t}</b><div>${reward?'🎁':'·'}</div>${can?`<button onclick="claim(${t})">CLAIM</button>`:got?'✓':reward?'free':'XP'}</div>`}).join('')+'</div>'},
+ quests:()=>'<h2>QUESTS</h2><div class="grid">'+[['Harvest 100 mats','+50 XP'],['Weak point x10','+50 XP'],['Top 5 in BR','+100 XP'],['Build 20 pieces','+50 XP']].map(q=>`<div class="card"><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join('')+'</div>',
+ compete:()=>'<h2>COMPETE</h2><div class="grid"><div class="card"><h3>Ranked Paw</h3><p class="small">Local rank from XP and BR placement.</p></div><div class="card"><h3>Snake Cup</h3><p class="small">Handcrafted mode of the day.</p></div></div>',
+ career:()=>`<h2>CAREER</h2><div class="grid"><div class="card"><h3>cwel</h3><p>${S.xp||0} XP - LVL ${1+Math.floor((S.xp||0)/200)}</p><p class="small">Snake 11,208 - Puppygirl 406</p></div></div>`
+};
+window.equip=id=>{S.equipped=id;const i=ITEMS.find(x=>x[0]===id);if(i)S.skin=i[3];render();show('locker')};
+window.buy=id=>{const i=ITEMS.find(x=>x[0]===id);if(S.coins>=i[4]&&!S.owned.includes(id)){S.coins-=i[4];S.owned.push(id)}render();show('shop')};
+window.claim=t=>{S.claimed.push(t);S.coins+=50;render();show('pass')};
+function show(tab){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ const panel=document.getElementById('panel');
+ if(tab==='play'){panel.hidden=true;return}
+ panel.hidden=false;document.getElementById('panelbody').innerHTML=PANELS[tab]()}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.getElementById('change').onclick=()=>{modeIx=(modeIx+1)%MODES.length;modename.textContent=MODES[modeIx][0];modesub.textContent=MODES[modeIx][1]};
+document.getElementById('ready').onclick=()=>location.href=MODES[modeIx][2];
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+const q=new URLSearchParams(location.search).get('tab');render();if(q&&PANELS[q])show(q);
 </script></body></html>
