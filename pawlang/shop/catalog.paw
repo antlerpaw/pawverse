@@ -251,6 +251,34 @@ fn shop_preview_is_owned(mask: int, i: int) -> int {
     return shop_owned(mask, i);
 }
 
+// Shop filters (Osaka): a slow shopper on a phone should not scroll
+// past everything to find a glider. kind/rarity -1 means "any".
+// Filtering only hides cards, it never changes prices or ownership.
+fn shop_filter_match(i: int, kind: int, rarity: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (kind >= 0 && shop_skin_kind(i) != kind) { return 0; }
+    if (rarity >= 0 && shop_skin_rarity(i) != rarity) { return 0; }
+    return 1;
+}
+
+fn shop_filter_count(kind: int, rarity: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        n = n + shop_filter_match(i, kind, rarity);
+        i = i + 1;
+    }
+    return n;
+}
+
+// "Stac mnie" filter: already mine, or buyable right now. Pass-only
+// and too-expensive skins stay out, but try-on still shows them.
+fn shop_filter_can_get(coins: int, mask: int, i: int) -> int {
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_buy_result(coins, mask, i) == 0) { return 1; }
+    return 0;
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

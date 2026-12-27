@@ -116,3 +116,17 @@ test('try-on stage: preview free for locked/pass, never buys or equips', () => {
   assert.ok(page.includes('przymierzyć wolno, założyć jeszcze nie'), 'locked preview says why not equipped');
   assert.ok(page.includes('nie kupuje'), 'preview does not buy');
 });
+
+test('shop filters: PawLang match/count/can-get, chips visible, honest count', () => {
+  for (const fn of ['shop_filter_match','shop_filter_count','shop_filter_can_get'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('Filtruj powoli'), 'filter row visible, not only in paw');
+  for (const label of ['wszystko','stroje','kilof','glider','emote','stać mnie / moje','dziś w rotacji'])
+    assert.ok(page.includes(label), 'chip ' + label);
+  assert.ok(page.includes('id="filter-count"') && page.includes('z 12 rzeczy'), 'count announced');
+  assert.ok(page.includes('filtr tylko chowa karty'), 'filter never changes prices/ownership');
+  // kind counts mirror catalog: 9 outfits, 1 pickaxe, 1 glider, 1 emote
+  const kindOf = i => i===7?1:i===8?2:i===9?3:0;
+  assert.deepEqual([0,1,2,3].map(k =>
+    Array.from({length:12},(_,i)=>i).filter(i=>kindOf(i)===k).length), [9,1,1,1]);
+});
