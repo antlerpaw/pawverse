@@ -5,12 +5,12 @@ test('BR loop: balloon drop, glide, land',()=>{for(const k of["phase:'bus'","pha
 test('BR weapons variety + rarity + reload',()=>{for(const k of['Paw Rifle','Purr SMG','Scatter Paw','Long Paw','Legendary','reload()','swapWeapon'])assert.ok(js.includes(k),k)});
 test('BR building wall ramp floor edit + ground height',()=>{for(const k of["'wall','ramp','floor'",'cycleBuild','editBuild','groundHeight','placeBuild'])assert.ok(js.includes(k),k)});
 test('BR harvest, minimap, killfeed, victory, end screen',()=>{for(const k of['harvestables','drawMap','VICTORY ROYALE PAW','showEnd','eliminated'])assert.ok(js.includes(k),k);
-  for(const id of['id="map"','id="weapon"','id="mode"','id="swap"','id="pick"','id="end"'])assert.ok(html.includes(id),id)});
+  for(const id of['id="map"','id="weapon"','id="pick"','id="end"','id="menu"','id="menusheet"'])assert.ok(html.includes(id),id)});
 test('BR bots build cover, heal, no fake far elims',()=>{assert.ok(js.includes("placeBuild(best.name"));assert.ok(js.includes('b.heal'));assert.ok(!js.includes('occasionally eliminate each other far away'))});
 
 test('BR FN parity mats weak build lobby shop pass',()=>{
  for(const k of['MAT_CAP=500','BUILD_COST=10','hp:150','hp:400','hp:600','weak point','cycleMat','edit reset (free)','mat:\'metal\'','mat:\'brick\''])assert.ok(js.includes(k),k);
- for(const id of['id="mats"','id="weak"','id="mat"'])assert.ok(html.includes(id),id);
+ for(const id of['id="mats"','id="weak"'])assert.ok(html.includes(id),id);
  const lobby=fs.readFileSync(new URL('../modes/lobby.html',import.meta.url),'utf8');
  for(const k of['ITEM SHOP','PASSES','LOCKER','QUESTS','no real money','Six mode passes'])assert.ok(lobby.includes(k),k);
  const spec=fs.readFileSync(new URL('../docs/FORTNITE-PARITY.md',import.meta.url),'utf8');
@@ -41,7 +41,7 @@ test('BR huge island handmade POIs salt mine minimap names loot',()=>{
  assert.ok(html.includes('width="360"'),'big minimap');
 });
 test('BR Fortnite Mobile landscape HUD',()=>{
- for(const id of['id="rotate"','Obróć telefon','id="crouch"','id="reload"','id="sprint"','id="slots"','id="pieces"','data-piece="roof"','orientation:portrait'])assert.ok(html.includes(id),id);
+ for(const id of['id="rotate"','Obróć telefon','id="crouch"','id="reload"','id="slots"','id="pieces"','data-piece="roof"','orientation:portrait'])assert.ok(html.includes(id),id);
  for(const k of['toggleCrouch','sprintLock','renderSlots','setPiece','lockLandscape',"screen.orientation.lock('landscape')",'crouching?2.8'])assert.ok(js.includes(k),k);
 });
 test('BR irregular island coastline biomes rivers not circle',()=>{
@@ -64,7 +64,7 @@ test('BR POIs are Fortnite-size districts: streets, enterable buildings, interio
  assert.ok(js.includes('Math.abs(player.pos.y-l.pos.y)<3.2'),'loot pickup respects floor height');
 });
 test('BR terrain rivers lakes mountains swim zipline',()=>{
- for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'hudlayout2'])assert.ok(js.includes(k)||html.includes(k),k);
+ for(const k of['MOUNTAINS','RIVERS','LAKES','terrainHeight','inWater','riverDist','Góra Korone','Szczyt Jelenia','Jezioro Łapek','BRIDGES','Waterfall','ZIPLINES','useZipline','nearZipline','swimming','PŁYWASZ','dolphin','splash',"_terrainDemo==='terrain'",'fewerbtn1'])assert.ok(js.includes(k)||html.includes(k),k);
  assert.ok(html.includes('id="zip"'),'ZIP button');
  assert.ok((js.match(/name:'Zipline/g)||[]).length>=3,'3 ziplines');
  assert.ok(js.includes('h=terrainHeight(pos.x,pos.z)'),'ground height uses terrain');
@@ -95,7 +95,7 @@ test('BR breakable world: wood brick metal from buildings furniture props',()=>{
  const idx=fs.readFileSync(new URL('../docs/fortnite-reference/README.md',import.meta.url),'utf8');
  for(const k of['Check before you build','fortnite.fandom.com','HARVESTING.md','FORTNITE-POI-CHAPTERS.md'])assert.ok(idx.includes(k),k);
 });
-test('gamepad HUD icon buttons no emoji text labels',()=>{const html2=fs.readFileSync(new URL('../modes/battle-royale.html',import.meta.url),'utf8');for(const id of['aim','shoot','build','jump','crouch','reload','sprint'])assert.match(html2,new RegExp('id="'+id+'"><svg'));assert.ok(!html2.includes('<small>FIRE</small>'));assert.ok(!html2.includes('🧱<small>BUILD</small>'))});
+test('gamepad HUD icon buttons no emoji text labels',()=>{const html2=fs.readFileSync(new URL('../modes/battle-royale.html',import.meta.url),'utf8');for(const id of['aim','shoot','build','jump','crouch','reload'])assert.match(html2,new RegExp('id="'+id+'"><svg'));assert.ok(!html2.includes('<small>FIRE</small>'));assert.ok(!html2.includes('🧱<small>BUILD</small>'))});
 
 test('BR HUD icons and numbers, no text wall',()=>{
  for(const x of ['👥20 ☠0','aria-label="Zgłoś błąd"','←🐾','#help{display:none}'])assert.ok(html.includes(x),x);
@@ -108,4 +108,9 @@ test('BR HUD layout Fortnite mobile: big fire, quickbar/build swap, minimap top-
  const html2=fs.readFileSync(new URL('../modes/battle-royale.html',import.meta.url),'utf8');
  for(const k of['#buttons,#row{display:contents}','body:not(.building) #pieces','body.building #slots','body.building #mats','body.zero #build','#shoot{right:14px;bottom:calc(88px','#build{right:12px;bottom:calc(10px','#joy{left:14px;bottom:calc(12px','#map{width:92px;height:92px}'])assert.ok(html2.includes(k),k);
  for(const k of['toggleBuildMode','building=false','placeCd','tryb budowania','buildmode'])assert.ok(js.includes(k),k);
+});
+test('BR fewer buttons: menu sheet, contextual reload/zip, no sprint/swap/mat/mode',()=>{
+ for(const id of['id="sprint"','id="swap"','id="mat"','id="mode"'])assert.ok(!html.includes(id),'gone '+id);
+ for(const k of['#menusheet.open','body.lowammo #buttons #reload','body.nearzip #row #zip','body.building #aim'])assert.ok(html.includes(k),k);
+ for(const k of["classList.toggle('lowammo'","classList.toggle('nearzip'","me.onclick=()=>cycleMat()",'ml>.92'])assert.ok(js.includes(k),k);
 });
