@@ -70,4 +70,7 @@ node --test tests/pawlang.test.mjs
 
 AAA scene layer: games call stdlib.paw scene_entity() and the host
 renders modeled puppygirl/deer/snake/car/fighter assets with
-animation, ACES lighting, rim/fill lights and camera focus.
+animation, ACES lighting, rim/fill lights and smoothed camera
+focus. scene_arena(theme) adds a living prop ring outside the
+board per mode (swaying themed trees and paw banners, pulsing
+lamps with halos, flowers, mossy rocks) that never occludes play.

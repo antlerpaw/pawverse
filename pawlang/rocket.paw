@@ -226,6 +226,7 @@ fn draw_pad(gx: int, gy: int, cooldown: int, tick: int) -> void {
 
 fn draw(tick: int) -> void {
     scene_begin(tick);
+    scene_arena(4);
     scene_light(235);
     scene_focus(ball_x, ball_y);
     fb_clear(142370);

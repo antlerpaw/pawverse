@@ -128,6 +128,7 @@ fn decor() -> void {
 
 fn draw(tick: int) -> void {
     scene_begin(tick);
+    scene_arena(0);
     scene_light(215);
     scene_focus(head_x, head_y);
     fb_clear(339478);

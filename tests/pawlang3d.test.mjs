@@ -36,7 +36,7 @@ test("cell sampling reads the center pixel, background cells stay flat", () => {
 });
 
 test("wasm loading and controls are preserved exactly", () => {
-  assert.ok(host.includes('fetch("wasm/"+name+".wasm?v=7")'), "loads committed wasm");
+  assert.ok(host.includes('fetch("wasm/"+name+".wasm?v=8")'), "loads committed wasm");
   assert.ok(host.includes("WebAssembly.instantiate"), "instantiates wasm");
   for (const m of ["snake", "puppygirl", "hybrid", "battle", "rocket"]) {
     assert.ok(host.includes(`data-app="${m}"`), m + " mode button");
@@ -96,12 +96,13 @@ test("every PawLang core yields a non-empty voxel scene via center sampling", as
 
 test("AAA scene layer: PawLang emits modeled entities, host builds assets", async () => {
   for (const s of ["scene_entity","puppyModel","deerModel","snakeHeadModel","carModel",
+    "treeModel","lampModel","bannerModel","flowerModel","rockModel","THEME_CANOPY",
     "ACESFilmicToneMapping","syncEntities","ENTITY_POOL"])
     assert.ok(host.includes(s), s);
   const stdlib = readFileSync(new URL("../pawlang/stdlib.paw", import.meta.url), "utf8");
-  for (const s of ["scene_begin","scene_entity","scene_focus","scene_light","scene_shake","juice_squash"])
+  for (const s of ["scene_begin","scene_entity","scene_focus","scene_light","scene_shake","juice_squash","scene_prop","scene_arena"])
     assert.ok(stdlib.includes(s), "stdlib " + s);
-  const want = {snake:[1,2,3],puppygirl:[4,5,6],hybrid:[1,2,5,6],battle:[7,8,10],rocket:[11,12,13]};
+  const want = {snake:[1,2,3,18,21,22],puppygirl:[4,5,6,18,21],hybrid:[1,2,5,6,18,22],battle:[7,8,10,19,22],rocket:[11,12,13,21,23]};
   for (const [name,kinds] of Object.entries(want)) {
     const env={print_i32:()=>{},print_str:()=>{},fb_pixel:()=>{},fb_clear:()=>{},
       key_poll:()=>0,beep:()=>{},timer_now_s:()=>0,timer_ms:()=>0,rand_below:n=>67%n};
@@ -114,5 +115,10 @@ test("AAA scene layer: PawLang emits modeled entities, host builds assets", asyn
     const n=dv.getInt32(44004,true);assert.ok(n>=3,name+" entities "+n);
     const got=new Set();for(let i=0;i<n;i++)got.add(dv.getInt32(44032+i*20,true));
     for(const k of kinds)assert.ok(got.has(k),`${name} kind ${k} in ${[...got]}`);
+    let props=0;for(let i=0;i<n;i++){const b=44032+i*20;
+      if(dv.getInt32(b,true)>=18){props++;
+        const gx=dv.getInt32(b+4,true),gy=dv.getInt32(b+8,true);
+        assert.ok(gx<0||gx>=32||gy<0||gy>=24,name+" prop outside board "+gx+","+gy);}}
+    assert.ok(props>=20,name+" arena props "+props);
   }
 });

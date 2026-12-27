@@ -32,7 +32,7 @@ button.on{background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;box-shad
 <b>WebAssembly</b> for the web (pawc-wasm, no JS transpiling). All game logic
 stays 100% in the PawLang wasm core on its 32x24 grid, AAA scene layer
 in all five modes (stdlib.paw scene_entity: modeled puppygirl, deer,
-snake, cars and fighters, particles, beeps, camera focus, lighting);
+snake, cars and fighters, living arena props (themed trees, lamps, banners, flowers, rocks), particles, beeps, smoothed camera focus, lighting);
 this page is a thin
 host that renders that scene as modeled <b>3D assets</b> over the voxel board (Three.js,
 perspective camera, lighting, shadows). <a href="../">Pawverse lobby</a> ·
@@ -258,7 +258,11 @@ function placeCamera(){
   Math.sin(azimuth)*Math.sin(polar)*dist,
   Math.cos(polar)*dist,
   Math.cos(azimuth)*Math.sin(polar)*dist);
- const fx=focusCell?focusCell[0]*0.16:0,fz=focusCell?focusCell[1]*0.16:0.8;
+ const tx=focusCell?focusCell[0]*0.16:0,tz=focusCell?focusCell[1]*0.16:0.8;
+ if(!placeCamera.f){placeCamera.f=[tx,tz];}
+ placeCamera.f[0]+=(tx-placeCamera.f[0])*0.06;
+ placeCamera.f[1]+=(tz-placeCamera.f[1])*0.06;
+ const fx=placeCamera.f[0],fz=placeCamera.f[1];
  const sh=sceneShake/255*0.35;
  camera.lookAt(fx+(Math.random()-0.5)*sh,0,fz+(Math.random()-0.5)*sh);
  if(window.__fill){window.__fill.position.set(fx*3,10,fz*3+8);
@@ -401,10 +405,61 @@ function heartModel(){
  part(g,SPH,red,0.2,0.72,0,0.48,0.48,0.4);
  part(g,CONE,red,0,0.32,0,0.78,0.85,0.4,3.14,0,0);
  g.userData.limbs=[];return g;}
+
+const THEME_CANOPY=[0x27a35c,0xf9a8d4,0x14b8a6,0x5b21b6,0x38bdf8];
+const THEME_ACCENT=[0xec4899,0xf472b6,0x2dd4bf,0xa78bfa,0xfacc15];
+function treeModel(){
+ const g=new THREE.Group(),limbs=[];
+ part(g,CYL,MAT(0x7c4a21,0.9),0,0.55,0,0.34,1.1,0.34);
+ const canopy=new THREE.Group();canopy.position.y=1.05;g.add(canopy);limbs.push(canopy);
+ const cm=MAT(0x27a35c,0.85);cm.flatShading=true;
+ part(canopy,SPH,cm,0,0.62,0,1.5,1.35,1.5);
+ part(canopy,SPH,cm,-0.52,0.28,0.18,0.95,0.85,0.95);
+ part(canopy,SPH,cm,0.52,0.34,-0.14,1.0,0.9,1.0);
+ for(let i=0;i<5;i++){const a=i*1.26;
+  part(canopy,SPH,MAT(0xffffff,0.5),Math.sin(a)*0.62,0.55+(i%2)*0.4,Math.cos(a)*0.62,0.16,0.16,0.16);}
+ g.userData.limbs=limbs;g.userData.canopyMat=cm;return g;}
+function rockModel(){
+ const g=new THREE.Group(),rm=MAT(0x8b93a7,0.95);rm.flatShading=true;
+ part(g,new THREE.IcosahedronGeometry(0.55,0),rm,0,0.34,0,1.25,0.8,1);
+ part(g,new THREE.IcosahedronGeometry(0.36,0),rm,0.48,0.22,0.2,1,0.75,1);
+ part(g,SPH,MAT(0x4caf50,0.9),-0.25,0.62,0.1,0.5,0.22,0.5); // moss cap
+ g.userData.limbs=[];return g;}
+function flowerModel(){
+ const g=new THREE.Group(),limbs=[];
+ const head=new THREE.Group();head.position.y=0.52;g.add(head);limbs.push(head);
+ part(g,CYL,MAT(0x2e7d32,0.85),0,0.26,0,0.09,0.52,0.09);
+ part(g,SPH,MAT(0x43a047,0.85),0.16,0.24,0,0.34,0.14,0.2,0,0,-0.5);
+ const pm=MAT(0xec4899,0.55);
+ for(let i=0;i<6;i++){const a=i*1.047;
+  part(head,SPH,pm,Math.sin(a)*0.24,0,Math.cos(a)*0.24,0.34,0.14,0.34);}
+ part(head,SPH,MAT(0xfde68a,0.45),0,0.08,0,0.3,0.22,0.3);
+ g.userData.limbs=limbs;g.userData.petalMat=pm;return g;}
+function lampModel(){
+ const g=new THREE.Group();
+ part(g,CYL,MAT(0x374151,0.5,0.5),0,0.85,0,0.14,1.7,0.14);
+ part(g,CYL,MAT(0x1f2937,0.5,0.5),0,0.08,0,0.5,0.16,0.5);
+ const glowMat=new THREE.MeshStandardMaterial({color:0xfff3b0,emissive:0xffc94d,emissiveIntensity:1.8,roughness:0.3});
+ const glow=part(g,SPH,glowMat,0,1.88,0,0.52,0.58,0.52);
+ part(g,CONE,MAT(0xec4899,0.45),0,2.28,0,0.85,0.5,0.85);
+ const halo=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xffd54d,transparent:true,opacity:0.16,depthWrite:false}));
+ halo.position.y=1.88;halo.scale.set(1.5,1.5,1.5);g.add(halo);
+ g.userData.limbs=[];g.userData.glowMat=glowMat;g.userData.halo=halo;return g;}
+function bannerModel(){
+ const g=new THREE.Group(),limbs=[];
+ part(g,CYL,MAT(0x6b4423,0.85),0,1.15,0,0.13,2.3,0.13);
+ part(g,SPH,MAT(0xfacc15,0.3,0.7),0,2.38,0,0.24,0.24,0.24);
+ const cloth=new THREE.Group();cloth.position.set(0,2.18,0);g.add(cloth);limbs.push(cloth);
+ const cm=MAT(0xec4899,0.7);cm.side=THREE.DoubleSide;
+ part(cloth,BOX,cm,0.42,-0.48,0,0.84,0.96,0.05);
+ part(cloth,SPH,MAT(0xffffff,0.6),0.42,-0.42,0.05,0.42,0.34,0.08); // paw pad
+ for(const dx of[-0.22,0,0.22])part(cloth,SPH,MAT(0xffffff,0.6),0.42+dx,-0.72,0.05,0.16,0.14,0.08);
+ g.userData.limbs=limbs;g.userData.clothMat=cm;return g;}
 const MODEL_BUILDERS={1:snakeHeadModel,2:snakeBodyModel,3:appleModel,4:()=>puppyModel(false),
  5:()=>deerModel(false),6:boneModel,7:()=>puppyModel(true),8:()=>deerModel(true),
- 9:wallModel,10:lootModel,11:()=>carModel(false),12:()=>carModel(true),13:ballModel,15:heartModel};
-const POOL_SIZES={1:2,2:90,3:2,4:2,5:24,6:2,7:2,8:24,9:64,10:32,11:2,12:2,13:2,15:8};
+ 9:wallModel,10:lootModel,11:()=>carModel(false),12:()=>carModel(true),13:ballModel,15:heartModel,
+ 18:treeModel,19:rockModel,21:flowerModel,22:lampModel,23:bannerModel};
+const POOL_SIZES={1:2,2:90,3:2,4:2,5:24,6:2,7:2,8:24,9:64,10:32,11:2,12:2,13:2,15:8,18:24,19:16,21:16,22:16,23:16};
 let entityCells=new Set(),focusCell=null,sceneShake=0,sceneWarmth=200;
 function initEntities(){
  for(const[kind,build]of Object.entries(MODEL_BUILDERS)){
@@ -435,7 +490,7 @@ function syncEntities(){
  for(let i=0;i<n;i++){const b=44032+i*20;
   const kind=dv.getInt32(b,true),gx=dv.getInt32(b+4,true),gy=dv.getInt32(b+8,true),
    dir=dv.getInt32(b+12,true),variant=dv.getInt32(b+16,true);
-  cells.add(gy*COLS+gx);
+  if(gx>=0&&gx<COLS&&gy>=0&&gy<ROWS)cells.add(gy*COLS+gx);
   const pool=ENTITY_POOL[kind];if(!pool)continue;
   const idx=used[kind]=(used[kind]||0)+1;
   const m=pool[idx-1];if(!m)continue;
@@ -446,14 +501,24 @@ function syncEntities(){
   let dr=targetRot-m.rotation.y;while(dr>Math.PI)dr-=Math.PI*2;while(dr<-Math.PI)dr+=Math.PI*2;
   m.rotation.y+=dr*0.35;
   const bob=Math.abs(Math.sin(t*7+i*1.7))*0.09;
-  m.position.y=(kind===3||kind===6||kind===10||kind===15)?0.12+Math.sin(t*3.2+i)*0.1:bob;
-  const base={1:1.65,2:1.45,3:1.5,4:1.75,5:1.65,6:1.5,7:1.75,8:1.6,9:1.25,10:1.35,11:1.6,12:1.6,13:1.45,15:1.3}[kind]||1.4;
+  m.position.y=kind>=18?0:(kind===3||kind===6||kind===10||kind===15)?0.12+Math.sin(t*3.2+i)*0.1:bob;
+  const base={1:1.65,2:1.45,3:1.5,4:1.75,5:1.65,6:1.5,7:1.75,8:1.6,9:1.25,10:1.35,11:1.6,12:1.6,13:1.45,15:1.3,18:2.5,19:1.7,21:1.35,22:2.2,23:2.4}[kind]||1.4;
   const s=base*((kind===3||kind===15)?1+Math.sin(t*5+i)*0.1:1);
   m.scale.set(s,s*(kind===2?1+Math.sin(t*9-i*0.9)*0.08:1),s);
   if(kind===2&&m.userData.bodyMat){
    const c1=new THREE.Color(0xec4899),c2=new THREE.Color(0x8b5cf6),c3=new THREE.Color(0x14b8a6);
    m.userData.bodyMat.color.copy(variant<7?c1.lerp(c2,variant/7):c2.lerp(c3,Math.min(1,(variant-7)/10)));}
-  for(let j=0;j<(m.userData.limbs||[]).length;j++){
+  if(kind>=18){const theme=Math.min(4,Math.max(0,Math.floor(variant/10))),ph=variant%10;
+   if(m.userData.canopyMat)m.userData.canopyMat.color.setHex(THEME_CANOPY[theme]);
+   if(m.userData.petalMat)m.userData.petalMat.color.setHex(THEME_ACCENT[theme]);
+   if(m.userData.clothMat)m.userData.clothMat.color.setHex(THEME_ACCENT[theme]);
+   if(m.userData.glowMat){const pu=1.55+Math.sin(t*3.4+ph*1.7)*0.55;
+    m.userData.glowMat.emissiveIntensity=pu;
+    m.userData.glowMat.emissive.setHex(theme===3?0xa78bfa:theme===4?0x7dd3fc:0xffc94d);
+    if(m.userData.halo)m.userData.halo.scale.setScalar(1.35+pu*0.16);}
+   for(const limb of m.userData.limbs||[])
+    limb.rotation.z=Math.sin(t*1.7+ph*1.31)*(kind===23?0.16:0.07);}
+  else for(let j=0;j<(m.userData.limbs||[]).length;j++){
    const limb=m.userData.limbs[j];
    if(kind===11||kind===12)limb.rotation.x+=0.35; // wheels
    else limb.rotation.x=Math.sin(t*9+i*1.3+j*3.14)*0.55;}
@@ -531,7 +596,7 @@ document.getElementById("toggle2d").addEventListener("click",e=>{
 // --- Mode loading, keys, pad, swipe: exactly as before ---
 async function loadApp(name){appName=name;tick=0;pendingKey=0;prevCell.fill(-1);prevBg=-1;
  document.querySelectorAll("[data-app]").forEach(b=>b.classList.toggle("on",b.dataset.app===name));
- const res=await fetch("wasm/"+name+".wasm?v=7");
+ const res=await fetch("wasm/"+name+".wasm?v=8");
  const {instance}=await WebAssembly.instantiate(await res.arrayBuffer(),{env});
  memory=instance.exports.memory;current=instance.exports;current.main();}
 document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>loadApp(b.dataset.app)));

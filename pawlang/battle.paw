@@ -212,6 +212,7 @@ fn decor() -> void {
 
 fn draw(tick: int) -> void {
     scene_begin(tick);
+    scene_arena(3);
     scene_light(190);
     scene_focus(px, py);
     fb_clear(274222);
