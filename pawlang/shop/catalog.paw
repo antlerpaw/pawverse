@@ -1236,6 +1236,54 @@ fn shop_daily_say_summary(state: int) -> void {
     if (state == 2) { say("today waiting, play slowly, nothing expires, summary only reads"); }
 }
 
+// All summary plate slow confirm (Osaka): one calm plate above the
+// whole shop gathering locker, purse, wish stamps and today: how
+// much is yours, what is ready now, cheapest missing ahead.
+// Summary only reads: it never buys, never equips, never stamps,
+// never moves coins; pass things counted apart, nothing expires.
+// State: 0 whole catalog yours, 1 something ready now, no rush,
+//        2 nothing ready yet, play slowly.
+// Reuses the locker/coins/wish/daily summaries, no new rules.
+fn shop_all_summary_owned_count(mask: int) -> int {
+    return shop_locker_summary_owned_count(mask);
+}
+
+fn shop_all_summary_ready_count(coins: int, mask: int) -> int {
+    return shop_coins_summary_affordable_count(coins, mask);
+}
+
+fn shop_all_summary_wish_ready_count(coins: int, mask: int, wish: int) -> int {
+    return shop_wish_ready_count(coins, mask, wish);
+}
+
+fn shop_all_summary_daily_ready_count(day: int, coins: int, mask: int) -> int {
+    return shop_daily_summary_ready_count(day, coins, mask);
+}
+
+fn shop_all_summary_next_missing(coins: int, mask: int) -> int {
+    return shop_coins_summary_next_missing(coins, mask);
+}
+
+fn shop_all_summary_state(day: int, coins: int, mask: int, wish: int) -> int {
+    if (shop_all_summary_owned_count(mask) >= 12) { return 0; }
+    if (shop_all_summary_ready_count(coins, mask) > 0) { return 1; }
+    if (shop_all_summary_wish_ready_count(coins, mask, wish) > 0) { return 1; }
+    if (shop_all_summary_daily_ready_count(day, coins, mask) > 0) { return 1; }
+    return 2;
+}
+
+// Reading the all summary plate itself costs nothing.
+fn shop_all_summary_cost(day: int) -> int {
+    if (day < 0) { return 0; }
+    return 0;
+}
+
+fn shop_all_say_summary(state: int) -> void {
+    if (state == 0) { say("whole catalog yours, summary only reads"); }
+    if (state == 1) { say("something ready now, no rush, summary only reads"); }
+    if (state == 2) { say("nothing ready yet, play slowly, nothing expires, summary only reads"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

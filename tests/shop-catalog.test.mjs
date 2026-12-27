@@ -657,3 +657,42 @@ test('daily summary slow confirm: PawLang owned/pass/ready/next/state, only read
   assert.equal(ready(0,300,new Set([0])),2,
     'summary moves no coins by itself');
 });
+
+test('all summary plate slow confirm: PawLang owned/ready/wish/daily/next/state, only reads', () => {
+  for (const fn of ['shop_all_summary_owned_count',
+    'shop_all_summary_ready_count','shop_all_summary_wish_ready_count',
+    'shop_all_summary_daily_ready_count','shop_all_summary_next_missing',
+    'shop_all_summary_state','shop_all_summary_cost',
+    'shop_all_say_summary'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="all-summary"'), 'plate above the shop');
+  assert.ok(page.includes('id="stage-all-summary"'), 'plate on stage');
+  assert.ok(page.includes('powolna tabliczka całego sklepu'));
+  assert.ok(page.includes('tabliczka całego sklepu tylko czyta'));
+  assert.ok(page.includes('nic nie wygasa'), 'nothing expires');
+  // mirror: 0 whole catalog yours,1 something ready,2 nothing ready;
+  // pass never counts as ready or missing coins
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const daily=(day,k)=>(((day%12)+12)%12+k*7)%12;
+  const ready=(coins,own)=>price.map((p,i)=>i)
+    .filter(i=>i<10&&!own.has(i)&&coins>=price[i]).length;
+  const wishReady=(coins,own,wish)=>[...wish]
+    .filter(i=>i<10&&!own.has(i)&&coins>=price[i]).length;
+  const dailyReady=(day,coins,own)=>[0,1,2].map(k=>daily(day,k))
+    .filter(i=>i<10&&!own.has(i)&&coins>=price[i]).length;
+  const next=(coins,own)=>{const m=price.map((p,i)=>i)
+    .filter(i=>i<10&&!own.has(i)&&price[i]>coins).map(i=>price[i]-coins);
+    return m.length?Math.min(...m):0;};
+  const st=(day,coins,own,wish)=>own.size>=12?0:
+    (ready(coins,own)||wishReady(coins,own,wish)||
+     dailyReady(day,coins,own))?1:2;
+  const start=new Set([0]);
+  assert.deepEqual([ready(300,start),wishReady(300,start,new Set([1,10])),
+    dailyReady(0,300,start),next(300,start),st(0,300,start,new Set([1]))],
+    [4,1,2,50,1],'welcome plate: ready things, next missing 50');
+  assert.equal(st(0,0,start,new Set([10,11])),2,
+    'pass dreams alone are not ready, play slowly');
+  assert.equal(st(0,0,new Set([0,1,2,3,4,5,6,7,8,9,10,11]),
+    new Set()),0,'whole catalog yours');
+  assert.equal(ready(300,start),4,'plate moves no coins by itself');
+});
