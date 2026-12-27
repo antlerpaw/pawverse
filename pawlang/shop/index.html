@@ -32,12 +32,14 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;c
 .face{position:absolute;left:0;top:24px;width:100%;text-align:center;font-size:15px;color:#181020;font-weight:900}
 .locker{max-width:1100px;margin:auto;padding:0 14px 28px}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:559px){.slots{grid-template-columns:repeat(2,1fr)}}.slot{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.45);border-radius:16px;padding:12px;min-height:64px}.slot b{display:block}.slot span{opacity:.92;font-size:14px}
 </style></head><body>
-<header><h1>🛒 Skins3D Shop</h1><span class="coins">🐾 300 PawCoins</span></header>
+<header><h1>🛒 Skins3D Shop</h1><span class="coins" id="coins">🐾 300 PawCoins</span></header>
 <p class="note">Katalog Osaki do pawverse (swarm #1098): dane i reguły w
 <a href="catalog.paw" style="color:#fbcfe8">catalog.paw</a> (PawLang), własne nazwy i assety,
 tylko kosmetyka. PawCoins zdobywa się graniem, nigdy nie kupuje. Bez lootboxów,
 bez pay-to-win, bez prawdziwych pieniędzy. Najedź albo dotknij karty, żeby obrócić podgląd;
-„szczegóły” otwiera opis bez JS.</p>
+„szczegóły” otwiera opis bez JS. Kupno działa tu na żywo: monety schodzą
+tylko przy udanym zakupie, a kupiona rzecz ląduje w szafce poniżej i da się założyć.</p>
+<p class="note" id="msg" role="status" aria-live="polite"></p>
 <main class="grid" id="grid"></main>
 <script>
 // Thin static renderer only: names/prices mirror catalog.paw 1:1 and are
@@ -56,22 +58,45 @@ const SKINS=[
 ["Cloud Nap Emote","rare",250,"#c0c8ff","#ffffff","#f472b6","drzemka w chmurze"],
 ["Aurora Paw","pass",0,"#0e7c86","#a855f7","#4ade80","BR Pass tier 10"],
 ["Neon Beat","pass",0,"#111827","#22d3ee","#f0abfc","Music Pass tier 10"]];
-const COINS=300;
-document.getElementById('grid').innerHTML=SKINS.map((s,i)=>{
- const owned=i===0,pass=s[1]==='pass',missing=Math.max(0,s[2]-COINS);
- const why=owned?'już twój':pass?'odblokuj: '+s[6]:missing?'brakuje '+missing+' PawCoins':'stać cię, zdobyte graniem';
- const label=owned?'Założony ✓':pass?s[6]:missing?'Kup - '+s[2]+' 🐾':'Kup - '+s[2]+' 🐾';
- return `<article class="card"><div class="preview" aria-hidden="true"><div class="model" style="--dress:${s[3]};--hair:${s[4]};--accent:${s[5]}"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
- <h2>${s[0]}</h2><span class="chip ${s[1]}">${s[1]}</span>
- <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div>
- <button ${owned||pass||missing?'disabled':''}>${label}</button>
- <details><summary>szczegóły</summary><p>${s[6]}. Kolory podglądu 3D: dress ${s[3]}, accent ${s[5]}. Tylko kosmetyka.</p></details></article>`}).join('');
+let coins=300;const owned=new Set([0]);const equipped={outfit:0};
+const SLOT_OF=i=>i===7?"pickaxe":i===8?"glider":i===9?"emote":"outfit";
+function render(){
+ document.getElementById('coins').textContent='🐾 '+coins+' PawCoins';
+ document.getElementById('grid').innerHTML=SKINS.map((s,i)=>{
+  const pass=s[1]==='pass',isOwned=owned.has(i),missing=Math.max(0,s[2]-coins);
+  const slot=SLOT_OF(i),isEq=equipped[slot]===i;
+  const why=isEq?'założony w szafce':isOwned?'twój, w szafce':pass?'🔒 odblokuj: '+s[6]:missing?'🔒 brakuje '+missing+' PawCoins':'stać cię, zdobyte graniem';
+  const label=isEq?'Założony ✓':isOwned?'Załóż':'Kup - '+s[2]+' 🐾';
+  const dis=isEq||pass||(!isOwned&&missing>0);
+  return `<article class="card"><div class="preview" aria-hidden="true"><div class="model" style="--dress:${s[3]};--hair:${s[4]};--accent:${s[5]}"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
+  <h2>${s[0]}</h2><span class="chip ${s[1]}">${s[1]}</span>
+  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div>
+  <button data-i="${i}" ${dis?'disabled':''}>${label}</button>
+  <details><summary>szczegóły</summary><p>${s[6]}. Kolory podglądu 3D: dress ${s[3]}, accent ${s[5]}. Tylko kosmetyka.</p></details></article>`}).join('');
+ document.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>act(+b.dataset.i));
+ renderSlots();
+}
+function act(i){
+ const s=SKINS[i],msg=document.getElementById('msg');
+ if(owned.has(i)){equipped[SLOT_OF(i)]=i;msg.textContent='założone: '+s[0]+' ✓ (slot '+SLOT_OF(i)+')';}
+ else if(coins>=s[2]){coins-=s[2];owned.add(i);equipped[SLOT_OF(i)]=i;
+  msg.textContent='kupione i założone: '+s[0]+' za '+s[2]+' 🐾, zostało '+coins+' PawCoins';}
+ else{msg.textContent='🔒 brakuje '+(s[2]-coins)+' PawCoins na '+s[0];}
+ render();
+}
 </script><section class="locker" aria-label="Szafka locker"><h2>🧺 Szafka (locker)</h2>
 <p class="note" style="padding:0">Jeden przedmiot na slot, zakładasz tylko to, co masz.
 Strój zawsze wraca do startera Sata Cloud Nap, model nigdy nie jest goły.
 Puste sloty mówią uczciwie „wkrótce”, bez udawanego przedmiotu.</p>
 <div class="slots" id="slots"></div></section>
 <script>
-const SLOTS=[["outfit","Sata Cloud Nap ✓ założony"],["pickaxe","puste — Bone Pickaxe 150 🐾"],["glider","puste — Antler Glider 350 🐾"],["emote","puste — Cloud Nap Emote 250 🐾"],["wrap","wkrótce, graj dalej"],["trail","wkrótce, graj dalej"],["banner","wkrótce, graj dalej"],["car","wkrótce, graj dalej"],["build","wkrótce, graj dalej"],["song","wkrótce, graj dalej"],["style","wkrótce, graj dalej"]];
-document.getElementById('slots').innerHTML=SLOTS.map(s=>`<div class="slot"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+const SLOT_NAMES=["outfit","pickaxe","glider","emote","wrap","trail","banner","car","build","song","style"];
+const SLOT_HINT={pickaxe:"puste — Bone Pickaxe 150 🐾",glider:"puste — Antler Glider 350 🐾",emote:"puste — Cloud Nap Emote 250 🐾"};
+function renderSlots(){
+ document.getElementById('slots').innerHTML=SLOT_NAMES.map(n=>{
+  const i=equipped[n];
+  const v=i!==undefined?SKINS[i][0]+' ✓ założony':(SLOT_HINT[n]||"wkrótce, graj dalej");
+  return `<div class="slot"><b>${n}</b><span>${v}</span></div>`}).join('');
+}
+render();
 </script></body></html>
