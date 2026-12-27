@@ -1,10 +1,12 @@
 # 🐾 Puppygirl vs Jelenie 3D 🦌
 
-[English](README.md) · **Polski**
+[English](README.md) · **Polski** · [SZ](README.sz.md)
+
+> Część **Pawverse** - jedna gra, wszystkie tryby: https://antlerpaw.github.io/pawverse/ (dzielnica Puppygirl: `puppy/`). Stare repo puppygirl-vs-jelenie jest zarchiwizowane, a jego Pages przekierowuje tutaj; nic nie usunięto.
 
 🏠 Strona główna Antler & Paw Labs: https://antlerpaw.github.io/
 
-Mała arena 3D od **Antler & Paw Labs** — puppygirl chce kości, stado jeleni
+Mała arena 3D od **Antler & Paw Labs** - puppygirl chce kości, stado jeleni
 broni łąki. Zbudowane na [three.js](https://threejs.org/) w jednym
 `index.html`, bez kroku budowania.
 
@@ -12,7 +14,7 @@ broni łąki. Zbudowane na [three.js](https://threejs.org/) w jednym
 
 ## Zagraj
 
-**Graj:** https://antlerpaw.github.io/puppygirl-vs-jelenie/
+**Graj:** https://antlerpaw.github.io/pawverse/puppy/
 
 Albo otwórz `index.html` w przeglądarce, albo serwuj folder:
 
@@ -26,15 +28,15 @@ python3 -m http.server 8000
 ## Jak grać
 
 - **Cel:** zbierz kości 🦴, zanim stado cię stratuje (serca i kości zależą od trybu).
-- **WASD / strzałki** — ruch
-- **Shift / Spacja** — dash (krótka nietykalność; dashuj *przez* szarżę, nie od niej)
-- **P** — pauza, **R** — restart
+- **WASD / strzałki** - ruch
+- **Shift / Spacja** - dash (krótka nietykalność; dashuj *przez* szarżę, nie od niej)
+- **P** - pauza, **R** - restart
 - Urządzenia dotykowe dostają joystick i przycisk dasha.
-- **Znalazłeś błąd?** Stuknij przycisk 🐞 (albo wciśnij **B**) i wyślij raport jednym stuknięciem — bez konta GitHub i bez issue.
+- **Znalazłeś błąd?** Stuknij przycisk 🐞 (albo wciśnij **B**) i wyślij raport jednym stuknięciem - bez konta GitHub i bez issue.
 
 Jelenie cię gonią, rozdzielają się jak stado i co jakiś czas **telegrafują
 szarżę** (głowa w dół, grzebanie kopytem), zanim ruszą prosto przed siebie.
-Po szarży chwilę się pasą — to twoje okno, żeby przebiec obok.
+Po szarży chwilę się pasą - to twoje okno, żeby przebiec obok.
 
 Dodaj `?seed=2026-12-25` do adresu, żeby dostać deterministyczny układ
 (domyślnie: dzisiejsza data), więc cała ekipa może kłócić się o tę samą łąkę.
@@ -50,8 +52,8 @@ Dodaj `?seed=2026-12-25` do adresu, żeby dostać deterministyczny układ
 
 ## Tryby: new era handcrafted
 
-**406 trybów łącznie, 24 przepisanych na new era, 382 jeszcze starych.**
-Przepisane tryby żyją w długich osobnych plikach zasad pod `modes/` — prawie
+**406 trybów łącznie, 132 przepisanych na new era, 274 jeszcze starych.**
+Przepisane tryby żyją w długich osobnych plikach zasad pod `modes/` - prawie
 osobna gra każdy, z własnymi zasadami, balansem, systemem specjalnym i
 prawdziwymi propsami 3D na łące. Stare tryby zostają widoczne w „Browse all
 modes” i nigdy nie są ukrywane ani usuwane w trakcie migracji. Zero nowych
@@ -59,12 +61,12 @@ trybów w starym stylu.
 
 Batch 2 (2026-12-26) przepisał pierwsze 12 trybów: classic, bone-rush,
 stampede, night-forest, golden-bone, survival, mirror, intern, blizzard,
-heatwave, zen-meadow i hardcore — dzwon pasienia, trop zapachowy, fala
+heatwave, zen-meadow i hardcore - dzwon pasienia, trop zapachowy, fala
 stampede, pierścienie księżycowe, złota kapliczka, baner wytrzymałości,
 lustrzane bramy, biurko stażysty, zaspy, baldachim cienia, krąg oddechu i
 baner ostatniego bastionu.
 
-Pełny katalog trybów jest w angielskim [README.md](README.md) — polska wersja
+Pełny katalog trybów jest w angielskim [README.md](README.md) - polska wersja
 stoi obok, nic angielskiego nie kasujemy (DAO #639).
 
 ## Rozwój
@@ -76,4 +78,4 @@ npm run catalog   # regeneracja katalogu trybów w README.md
 
 ## Licencja
 
-MIT — Antler & Paw Labs 🦌🐾
+MIT - Antler & Paw Labs 🦌🐾
