@@ -517,3 +517,24 @@ test('search slow confirm: PawLang state/count/cost, only reads', () => {
   assert.deepEqual([count(-1),count(0),count(3),count(99)],[12,3,4,0],
     'empty shows all, hidden cards still exist');
 });
+
+test('stage summary slow confirm: PawLang state/missing/after, only reads', () => {
+  for (const fn of ['shop_stage_summary_state','shop_stage_summary_missing',
+    'shop_stage_summary_after','shop_stage_summary_cost',
+    'shop_stage_say_summary'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="stage-summary"'), 'summary visible on stage');
+  assert.ok(page.includes('powolne podsumowanie przymierzalni'));
+  assert.ok(page.includes('podsumowanie tylko czyta, nie kupuje'));
+  assert.ok(page.includes('szafka '), 'locker count in summary');
+  // mirror: 0 invalid,1 equipped,2 owned,3 pass,4 affordable,5 missing
+  const price=[0,200,200,400,400,800,1200,150,350,250,0,0];
+  const st=(coins,mask,eq,i)=>i<0||i>11?0:eq===i&&(mask>>i)%2?1:
+    (mask>>i)%2?2:i>=10?3:coins>=price[i]?4:5;
+  assert.deepEqual([st(300,1,0,0),st(300,1,-1,0),st(300,1,-1,10),
+    st(300,1,-1,1),st(300,1,-1,3),st(300,1,-1,99)],[1,2,3,4,5,0]);
+  const missing=(coins,mask,i)=>st(coins,mask,-1,i)===5?price[i]-coins:0;
+  const after=(coins,mask,i)=>st(coins,mask,-1,i)===4?coins-price[i]:coins;
+  assert.deepEqual([missing(300,1,3),missing(300,1,10),after(300,1,1),
+    after(300,1,3)],[100,0,100,300],'summary moves no coins by itself');
+});

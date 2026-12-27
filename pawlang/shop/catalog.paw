@@ -974,6 +974,53 @@ fn shop_search_say_confirm(state: int) -> void {
     if (state == 4) { say("no matches, nothing lost, clear search brings cards back"); }
 }
 
+// Stage summary slow confirm (Osaka): one calm line gathering the
+// fitting room: equipped / owned in locker / pass locked /
+// affordable / still missing. Summary only reads: it never buys,
+// equips, stamps, hides or moves coins, whatever it says.
+// State: 0 no such skin, 1 equipped now, 2 owned, waits in locker,
+//        3 pass locked, try-on free, 4 affordable, no rush,
+//        5 still missing coins, try-on free.
+fn shop_stage_summary_state(coins: int, mask: int, equipped_i: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (equipped_i == i && shop_owned(mask, i) == 1) { return 1; }
+    if (shop_owned(mask, i) == 1) { return 2; }
+    if (shop_skin_pass(i) >= 0) { return 3; }
+    if (coins >= shop_skin_price(i)) { return 4; }
+    return 5;
+}
+
+// Coins still missing for this skin, 0 when owned/pass/affordable.
+fn shop_stage_summary_missing(coins: int, mask: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 0; }
+    if (shop_skin_pass(i) >= 0) { return 0; }
+    if (coins >= shop_skin_price(i)) { return 0; }
+    return shop_skin_price(i) - coins;
+}
+
+// Coins left if bought now; unchanged unless state 4 and bought.
+fn shop_stage_summary_after(coins: int, mask: int, i: int) -> int {
+    if (shop_stage_summary_state(coins, mask, -1, i) == 4) {
+        return coins - shop_skin_price(i);
+    }
+    return coins;
+}
+
+// Reading the summary itself costs nothing.
+fn shop_stage_summary_cost(i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_stage_say_summary(state: int) -> void {
+    if (state == 1) { say("equipped now, summary only reads"); }
+    if (state == 2) { say("owned, waits in locker, summary only reads"); }
+    if (state == 3) { say("pass locked, try-on free, summary only reads"); }
+    if (state == 4) { say("affordable, no rush, summary only reads"); }
+    if (state == 5) { say("still missing coins, try-on free, summary only reads"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
