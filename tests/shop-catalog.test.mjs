@@ -769,3 +769,15 @@ test('shop next stamp name: PawLang id, card daydreams ahead', () => {
   assert.deepEqual([nextId(1),nextId(3),nextId(6),nextId(9),nextId(12)],
     [0,1,2,3,-1],'cloud, sata andagi, deer, afternoon, then full');
 });
+
+test('shop stamps remaining: PawLang count, card looks ahead slowly', () => {
+  for (const fn of ['shop_all_summary_stamps_remaining',
+    'shop_all_say_stamps_remaining'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('zostało pieczątek: '), 'remaining on card');
+  assert.ok(page.includes('shop_all_summary_stamps_remaining'));
+  const stamps=n=>n>=12?4:n>=9?3:n>=6?2:n>=3?1:0;
+  const rem=n=>4-stamps(n);
+  assert.deepEqual([rem(0),rem(3),rem(6),rem(9),rem(12)],
+    [4,3,2,1,0],'four stamps sleep, then none, card full');
+});

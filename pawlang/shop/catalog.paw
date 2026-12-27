@@ -1342,6 +1342,17 @@ fn shop_all_say_next_stamp(id: int) -> void {
     if (id < 0) { say("no next stamp, card full, only celebrates"); }
 }
 
+// How many stamps still sleep on the card: 4 down to 0.
+// Counting them only looks ahead slowly, nothing expires.
+fn shop_all_summary_stamps_remaining(mask: int) -> int {
+    return 4 - shop_all_summary_stamp_count(mask);
+}
+
+fn shop_all_say_stamps_remaining(n: int) -> void {
+    if (n > 0) { say("stamps remaining sleep slowly, no hurry"); }
+    if (n == 0) { say("no stamps remaining, card full, only celebrates"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
