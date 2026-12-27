@@ -907,8 +907,20 @@ function feed(text){
   while($('feed').children.length>3)$('feed').lastChild.remove();
   setTimeout(()=>d.remove(),5200);
 }
+
+// Compass strip like Fortnite: cardinal + degree ticks, heading from yaw.
+// North is -z on the paw island (minimap N up), east is +x.
+const COMPASS_PX=2.2;
+(function buildCompass(){const strip=$('compassStrip');if(!strip)return;const names={0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'};
+ let h='';for(let d=-180;d<=540;d+=15){const n=((d%360)+360)%360;const x=(d+180)*COMPASS_PX;
+  h+=names[n]?`<span class="card" style="left:${x}px">${names[n]}</span>`:(n%45===0?`<span style="left:${x}px">${n}</span>`:`<span class="tick" style="left:${x}px"></span>`)}
+ strip.innerHTML=h})();
+function headingDeg(){return ((Math.atan2(Math.sin(yaw),-Math.cos(yaw))*180/Math.PI)+360)%360}
+function updateCompass(){const c=$('compass'),strip=$('compassStrip');if(!c||!strip)return;
+ strip.style.transform=`translateX(${c.clientWidth/2-(headingDeg()+180)*COMPASS_PX}px)`}
 function aliveCount(){return bots.filter(b=>b.alive).length+(player.alive?1:0)}
 function updateHUD(){
+  const sq=$('squad');if(sq)sq.innerHTML=bots.filter(b=>b.teammate).map(b=>`<div class="mate${b.downed?' down':''}">${b.downed?'⏳':''}${b.name}<i style="width:${clamp(b.shield,0,100)}%"></i><b style="width:${clamp(b.hp,0,100)}%"></b></div>`).join('');
   $('alive').textContent=`👥${aliveCount()} ☠${eliminations}`;
   $('storm').textContent=player.phase==='bus'?'⬇':`⛈${stormShrinking?'↓':''} ${Math.max(0,Math.ceil(stormTimer))}s`;
   $('storm').title=`storm phase ${stormPhase+1}, ${Math.round(stormR)}m, ${stormDps()} dps`;
@@ -1385,7 +1397,7 @@ requestAnimationFrame(frame);
   sun.position.set(player.pos.x+45,70,player.pos.z+25);sun.target.position.copy(player.pos);sun.target.updateMatrixWorld();
   if(Math.floor(elapsed*4)!==Math.floor((elapsed-dt)*4)){updateHUD();drawMap();updatePrompt()}
   for(const b of builds)if(b.buildT<b.buildDur){b.buildT+=dt;const f=clamp(b.buildT/b.buildDur,0,1);b.hp=Math.max(b.hp,b.maxHp*(.25+.75*f));b.mesh.scale.y=.25+.75*f}
-  updateWeak();renderer.render(scene,camera);
+  updateWeak();updateCompass();renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight?70:58;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
@@ -1445,4 +1457,4 @@ if(new URLSearchParams(location.search).get('demo')==='breakable'){
   $('prompt').textContent='⛏ PICK / H = harvest · ◎ weak x2 · strzał niszczy bez matów';updateHUD();
 }
 // Test hooks (also useful for DAO playtests).
-window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,WEAPONS,AMMO_TYPES,QUICKBAR_SLOTS,makeWeapon,giveWeapon,openChest,interact,nearestLoot,spawnWeaponLoot,spawnItemLoot,reserveOf,setWeapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v},get yaw(){return yaw},set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,get building(){return building},toggleBuildMode,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide},PARTY,ZERO_BUILD,RARITY,STORM_PHASES,stormDps,stormC,stormNextC,get stormPhase(){return stormPhase},inStorm,vehicles,rebootVans,toggleVehicle,get driving(){return driving},downTeammate,reviveBot,damagePlayer,registerBreakable,damageBreakable,breakObject,BREAKABLE_MATS,nearestHarvest,harvestDist,get over(){return over},get shotCd(){return shotCd},set shotCd(v){shotCd=v}};
+window.__br3d={player,bots,loot,builds,POIS,nearestPOI,ISLAND_R,platforms,interiorLootSpots,get districtBuildings(){return districtBuildings},districtBuildingList,COAST,coastR,onLand,BIOMES,RIVERS,GRID,snapGrid,buildKey,hasSupport,collapseUnsupported,placeBuild,harvestables,supplyDrops,spawnSupplyDrop,repairBuild,repairCost,closeEdit,shoot,buildWall,cycleBuild,editBuild,harvest,drop,cycleMat,MATS,MAT_CAP,BUILD_COST,get weak(){return weak},swapWeapon,reload,groundHeight,weapon,WEAPONS,AMMO_TYPES,QUICKBAR_SLOTS,makeWeapon,giveWeapon,openChest,interact,nearestLoot,spawnWeaponLoot,spawnItemLoot,reserveOf,setWeapon,get stormR(){return stormR},get buildMode(){return buildMode},set buildMode(v){buildMode=v},get yaw(){return yaw},headingDeg,updateCompass,set yaw(v){yaw=v},joy,get crouching(){return crouching},toggleCrouch,get building(){return building},toggleBuildMode,setPiece,renderSlots,lockLandscape,terrainHeight,inWater,riverDist,MOUNTAINS,RIVERS,LAKES,ZIPLINES,nearZipline,useZipline,get swimming(){return swimming},get zipRide(){return zipRide},PARTY,ZERO_BUILD,RARITY,STORM_PHASES,stormDps,stormC,stormNextC,get stormPhase(){return stormPhase},inStorm,vehicles,rebootVans,toggleVehicle,get driving(){return driving},downTeammate,reviveBot,damagePlayer,registerBreakable,damageBreakable,breakObject,BREAKABLE_MATS,nearestHarvest,harvestDist,get over(){return over},get shotCd(){return shotCd},set shotCd(v){shotCd=v}};

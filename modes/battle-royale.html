@@ -167,22 +167,52 @@ body.building #aim,body.building #buttons #reload{display:none!important}
 #paw-locker-badge{display:none!important}
 #crouch{left:150px}
 @media(max-height:500px){#crouch{left:140px}body.nearzip #zip{top:calc(108px + env(safe-area-inset-top))}}
+/* Fortnite HUD (wiki: HUD Controller / Settings Game UI): compass top-centre,
+   minimap + alive/elims + storm top-right, squad top-left, shield over health
+   bottom-left, hotbar + ammo + materials bottom-right. PC hides touch pads. */
+#compass{position:fixed;z-index:6;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(430px,42vw);height:30px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+#compassStrip{position:absolute;left:0;top:0;height:100%;white-space:nowrap;will-change:transform}
+#compassStrip span{position:absolute;top:2px;transform:translateX(-50%);font-weight:900;font-size:14px;text-shadow:0 2px 6px #000}
+#compassStrip span.tick{top:20px;width:2px;height:7px;background:#fffc}
+#compassStrip span.card{color:#fde047;font-size:16px}
+#compassMark{position:absolute;left:50%;top:0;transform:translateX(-50%);color:#fde047;font-size:11px;text-shadow:0 2px 6px #000}
+#squad{position:fixed;z-index:6;left:12px;top:calc(150px + env(safe-area-inset-top));display:grid;gap:5px;pointer-events:none}
+#squad:empty{display:none}
+#squad .mate{background:#101828b8;border:2px solid #ffffff44;border-radius:12px;padding:5px 9px;font-weight:900;font-size:12px;min-width:132px}
+#squad .mate i{display:block;height:5px;border-radius:99px;background:#38bdf8;margin-top:3px}
+#squad .mate b{display:block;height:5px;border-radius:99px;background:#4ade80;margin-top:2px}
+#squad .mate.down{border-color:#f87171;color:#fecaca}
+@media(pointer:fine) and (min-width:900px){
+#joy,#buttons button,#row button,#sprint,#weak,#paw-locker-badge{display:none!important}
+#bottom{left:18px;bottom:18px}
+#bars{width:280px}
+#slots{right:18px;bottom:18px}
+#slots button{width:84px;height:62px}
+#pieces{right:18px;bottom:18px}
+#weapon{display:block;position:fixed;right:18px;bottom:150px;background:none;border:0;padding:0;font-size:34px;text-shadow:0 3px 10px #000c}
+#weapon small{display:inline;font-size:18px}
+#mats,body.building #mats{position:fixed;right:18px;bottom:92px;margin:0;background:#101828b8;border:2px solid #ffffff55;border-radius:14px;padding:6px}
+#top>div{position:fixed;right:10px;top:calc(128px + env(safe-area-inset-top));margin:0}
+#feed{top:216px}
+#cross{font-size:20px}
+}
+@media(pointer:coarse){#compass{width:min(300px,36vw)}#squad{top:calc(112px + env(safe-area-inset-top))}#squad .mate{min-width:104px;font-size:11px}}
 </style></head><body>
 <div id="game"></div>
 <div class="hud" id="top"><button id="menu" aria-label="Menu" aria-haspopup="true">☰</button><div><div class="pill" id="alive" aria-label="alive / eliminations">👥20 ☠0</div><div class="pill" id="storm" style="margin-top:6px" aria-label="storm">⬇</div></div><canvas id="map" width="360" height="360"></canvas></div>
-<div class="hud" id="feed"></div><div class="hud" id="cross">+</div><div class="hud" id="banner"></div><div class="hud" id="dancelabel" hidden></div><div class="hud" id="prompt"></div>
+<div id="compass" aria-hidden="true"><div id="compassStrip"></div><div id="compassMark">▼</div></div><div id="squad"></div><div class="hud" id="feed"></div><div class="hud" id="cross">+</div><div class="hud" id="banner"></div><div class="hud" id="dancelabel" hidden></div><div class="hud" id="prompt"></div>
 <div id="joy"><div id="knob"></div></div>
 <button id="weak" aria-label="weak point">◎</button><div id="row"><button id="edit"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38l3-11L34 6l8 8-21 21zM30 10l8 8"/></svg><span class="sr">edit</span></button><button id="repair"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 8a9 9 0 0 0-11 11L8 30l10 10 11-11a9 9 0 0 0 11-11l-8 8-7-2-2-7z"/></svg><span class="sr">repair</span></button><button id="pick"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14c10-8 22-8 32 0M24 10v18M18 42l6-14 6 14"/></svg><span class="sr">pick</span></button><button id="zip"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l40 14M24 17v10M15 42l9-15 9 15M18 34h12"/></svg><span class="sr">zip</span></button></div><div id="edit3x3" role="dialog" aria-label="3x3 edit"><h2>EDIT 3x3</h2><div id="editGrid"></div><div class="edit-actions"><button id="editReset" aria-label="reset">↺</button><button id="editDone" aria-label="done">✓</button></div></div>
 <div id="rotate"><div>🔄<h1>Obróć telefon</h1><p>Battle Royale Paw gra się w poziomie, jak Fortnite Mobile.</p><button id="fs">PEŁNY EKRAN + POZIOM</button></div></div>
 <div id="slots" aria-label="quickbar: kilof i 5 slotów broni"></div><button id="interact">📦 OTWÓRZ</button>
 <div id="pieces"><button data-piece="wall"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="28"/><path d="M8 24h32M24 10v14M16 24v14M32 24v14"/></svg><span class="sr">wall</span></button><button data-piece="ramp"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40h32L8 12zM8 30h12M8 20h6"/></svg><span class="sr">ramp</span></button><button data-piece="floor"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14l16-7 16 7-16 7zM8 14v20l16 7V21M40 14v20l-16 7"/></svg><span class="sr">floor</span></button><button data-piece="roof"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 34L24 12l18 22M14 34v6h20v-6"/></svg><span class="sr">roof</span></button></div>
 <div id="buttons"><button id="aim"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="3" fill="#fff"/><path d="M24 3v10M24 35v10M3 24h10M35 24h10"/></svg><span class="sr">aim</span></button><button id="shoot"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30h24l4-8h8M14 30l3 10h8l-3-10M30 22l2-6h7"/></svg><span class="sr">shoot</span></button><button id="build"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40V18l16-10 16 10v22M8 28h32M24 28v12M16 18h16"/></svg><span class="sr">build</span></button><button id="jump"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40V12M12 22l12-12 12 12M10 42h28"/></svg><span class="sr">jump</span></button><button id="crouch"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v28M12 26l12 12 12-12M10 6h28"/></svg><span class="sr">crouch</span></button><button id="reload"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 18a15 15 0 1 0 2 12M40 6v12H28"/></svg><span class="sr">reload</span></button></div>
-
-<div class="hud" id="bottom"><div id="bars"><div class="bar" id="shield"><i></i></div><div class="bar" id="hp"><i></i></div><div id="stats"></div><div id="mats"></div></div><div id="weapon" title="Paw Rifle">30<small>/ 90</small></div></div>
+<div class="hud" id="bottom"><div id="bars"><div class="bar" id="shield"><i></i></div><div class="bar" id="hp"><i></i></div><div id="stats"></div><div id="mats"><span class="on" title="wood">🪵30</span><span title="brick">🧱0</span><span title="metal">🔩0</span></div></div><div id="weapon" title="Paw Rifle">30<small>/ 90</small></div></div>
 <div class="hud" id="help">WASD · drag camera · click fire · B build · F piece · Q swap · H harvest · tap ◎ weak x2 · X material · E edit 3x3 free · G repair · R reload · V emote wheel 💃 · Z zipline · swim rivers/lakes · Shift sprint</div>
 <div class="hud" id="end"><div class="card"><h1 id="endTitle">VICTORY</h1><p id="endStats"></p><button onclick="location.reload()">PLAY AGAIN</button></div></div>
+<script>(function(){var strip=document.getElementById('compassStrip');if(!strip)return;var names={0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'};var h='';for(var d=-180;d<=540;d+=15){var n=((d%360)+360)%360;var x=(d+180)*2.2;h+=names[n]?'<span class="card" style="left:'+x+'px">'+names[n]+'</span>':(n%45===0?'<span style="left:'+x+'px">'+n+'</span>':'<span class="tick" style="left:'+x+'px"></span>')}strip.innerHTML=h;var c=document.getElementById('compass');strip.style.transform='translateX('+(c.clientWidth/2-180*2.2)+'px)'})();</script>
 <script src="../rig.js?v=1"></script><script src="../emotes.js?v=2"></script>
-<script type="module" src="battle-royale-3d.js?v=weapons3"></script>
+<script type="module" src="battle-royale-3d.js?v=hudfn2"></script>
 
 
 <div id="menusheet"><a href="../">←🐾 Pawverse</a><button id="emote" aria-label="Emote wheel"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="9" r="5"/><path d="M24 15v12M10 20l14-3 12 7M24 27l-8 14M24 27l10 10"/></svg><span class="sr">emote</span></button><button id="bugbtn" aria-haspopup="dialog" aria-label="Zgłoś błąd" title="Zgłoś błąd">🐛</button></div>
