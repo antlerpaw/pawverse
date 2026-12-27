@@ -757,3 +757,15 @@ test('shop stamp distance: PawLang missing, card whispers slowly', () => {
   assert.deepEqual([miss(1),miss(3),miss(5),miss(9),miss(11),miss(12)],
     [2,3,1,3,1,0],'distance to next stamp, full card 0');
 });
+
+test('shop next stamp name: PawLang id, card daydreams ahead', () => {
+  for (const fn of ['shop_all_summary_next_stamp_id',
+    'shop_all_say_next_stamp'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('następna: '), 'next stamp named on card');
+  assert.ok(page.includes('shop_all_summary_next_stamp_id'));
+  const stamps=n=>n>=12?4:n>=9?3:n>=6?2:n>=3?1:0;
+  const nextId=n=>stamps(n)>=4?-1:stamps(n);
+  assert.deepEqual([nextId(1),nextId(3),nextId(6),nextId(9),nextId(12)],
+    [0,1,2,3,-1],'cloud, sata andagi, deer, afternoon, then full');
+});

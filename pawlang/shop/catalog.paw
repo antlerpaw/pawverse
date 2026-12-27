@@ -1326,6 +1326,22 @@ fn shop_all_say_stamp_missing(missing: int) -> void {
     if (missing > 0) { say("next stamp waits slowly, nothing expires"); }
 }
 
+// Which stamp waits next: 0 cloud, 1 sata andagi, 2 little deer,
+// 3 whole slow afternoon, -1 when the card is already full.
+// Naming it only daydreams ahead, it never stamps anything itself.
+fn shop_all_summary_next_stamp_id(mask: int) -> int {
+    if (shop_all_summary_stamp_count(mask) >= 4) { return -1; }
+    return shop_all_summary_stamp_count(mask);
+}
+
+fn shop_all_say_next_stamp(id: int) -> void {
+    if (id == 0) { say("next stamp: cloud, waits slowly"); }
+    if (id == 1) { say("next stamp: sata andagi, waits slowly"); }
+    if (id == 2) { say("next stamp: little deer, waits slowly"); }
+    if (id == 3) { say("next stamp: whole slow afternoon, waits slowly"); }
+    if (id < 0) { say("no next stamp, card full, only celebrates"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
