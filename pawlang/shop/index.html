@@ -36,7 +36,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;c
 @media(prefers-reduced-motion:reduce){.model{transition:none}.card:hover .model,.card:focus-within .model{transform:none}}
 .stage{max-width:1100px;margin:auto;padding:4px 14px}.stagebox{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.30);border-radius:20px;padding:14px}.stage .preview{height:170px;min-width:150px;flex:0 0 150px}.stage .model{transform:scale(1.45)}.card.selected{border-color:#f9a8d4;box-shadow:0 0 0 3px rgba(249,168,212,.55)}button.try{background:rgba(255,255,255,.16);margin-bottom:8px}button.try[aria-pressed="true"]{background:#f9a8d4;color:#500724}
 .filters{max-width:1100px;margin:auto;padding:10px 14px 0}.filters .row{display:flex;flex-wrap:wrap;gap:8px}.filters button{width:auto;background:rgba(255,255,255,.16)}.filters button[aria-pressed="true"]{background:#f9a8d4;color:#500724}.empty{grid-column:1/-1;text-align:center;padding:28px 14px;background:rgba(255,255,255,.10);border-radius:20px}
-.locker{max-width:1100px;margin:auto;padding:0 14px 28px}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:559px){.slots{grid-template-columns:repeat(2,1fr)}}.slot{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.45);border-radius:16px;padding:12px;min-height:64px}.slot b{display:block}.slot span{opacity:.92;font-size:14px}
+.locker{max-width:1100px;margin:auto;padding:0 14px 28px}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:559px){.slots{grid-template-columns:repeat(2,1fr)}}.slot{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.45);border-radius:16px;padding:12px;min-height:64px}.slot b{display:block}.slot span{opacity:.92;font-size:14px}.slot.filled{border-style:solid;border-color:#4ade80}.plate{background:rgba(254,243,199,.16);border:2px solid #f59e0b;border-radius:16px;padding:12px 14px;font-weight:800}
 </style></head><body>
 <header><h1>🛒 Skins3D Shop</h1><span class="coins" id="coins">🐾 300 PawCoins</span></header>
 <p class="note">Katalog Osaki do pawverse (swarm #1098): dane i reguły w
@@ -143,15 +143,22 @@ function act(i){ preview=i;
 <p class="note" style="padding:0">Jeden przedmiot na slot, zakładasz tylko to, co masz.
 Strój zawsze wraca do startera Sata Cloud Nap, model nigdy nie jest goły.
 Puste sloty mówią uczciwie „wkrótce”, bez udawanego przedmiotu.</p>
+<p class="plate" id="locker-plate" role="status" aria-live="polite"></p>
 <div class="slots" id="slots"></div></section>
 <script>
 const SLOT_NAMES=["outfit","pickaxe","glider","emote","wrap","trail","banner","car","build","song","style"];
 const SLOT_HINT={pickaxe:"puste — Bone Pickaxe 150 🐾",glider:"puste — Antler Glider 350 🐾",emote:"puste — Cloud Nap Emote 250 🐾"};
 function renderSlots(){
+ // Mirror of PawLang shop_locker_filled_count / shop_locker_plate_outfit:
+ // outfit always counts (starter fallback), filled slots are only the
+ // owned items really equipped, the plate itself buys/equips nothing.
+ const filled=SLOT_NAMES.filter(n=>equipped[n]!==undefined).length;
+ const o=SKINS[equipped.outfit];
+ document.getElementById('locker-plate').textContent='🏷️ tabliczka szafki: strój '+o[0]+' ('+o[1]+') · założone '+filled+'/11 slotów · puste sloty mówią „wkrótce”, tabliczka niczego nie kupuje ani nie zakłada sama (PawLang shop_locker_filled_count)';
  document.getElementById('slots').innerHTML=SLOT_NAMES.map(n=>{
   const i=equipped[n];
   const v=i!==undefined?SKINS[i][0]+' ✓ założony':(SLOT_HINT[n]||"wkrótce, graj dalej");
-  return `<div class="slot"><b>${n}</b><span>${v}</span></div>`}).join('');
+  return `<div class="slot${i!==undefined?' filled':''}"><b>${n}</b><span>${v}</span></div>`}).join('');
 }
 render();
 </script></body></html>

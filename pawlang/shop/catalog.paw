@@ -369,6 +369,46 @@ fn shop_wish_ready_count(coins: int, mask: int, wish: int) -> int {
     return n;
 }
 
+// Locker name plate (Osaka): one slow plate above the locker saying
+// which outfit is really on and how many of the 11 slots are filled.
+// The plate only reads state, it never buys and never equips by
+// itself. An unowned or wrong-kind pick is never shown as equipped:
+// outfit falls back to the starter, other slots stay honestly empty.
+// Slot state: 0 honest empty, 1 filled, 2 invalid, do not show.
+fn shop_locker_slot_state(slot: int, mask: int, i: int) -> int {
+    if (slot < 0 || slot > 10) { return 2; }
+    if (slot >= 4) { return 0; }
+    if (slot == 0) { return 1; }
+    if (i == -1) { return 0; }
+    if (i < 0 || i >= 12) { return 2; }
+    if (shop_skin_kind(i) != slot) { return 2; }
+    if (shop_owned(mask, i) == 0) { return 2; }
+    return 1;
+}
+
+fn shop_locker_filled_count(mask: int, outfit: int, pickaxe: int,
+                            glider: int, emote: int) -> int {
+    let n: int = 0;
+    if (shop_locker_slot_state(0, mask, outfit) == 1) { n = n + 1; }
+    if (shop_locker_slot_state(1, mask, pickaxe) == 1) { n = n + 1; }
+    if (shop_locker_slot_state(2, mask, glider) == 1) { n = n + 1; }
+    if (shop_locker_slot_state(3, mask, emote) == 1) { n = n + 1; }
+    return n;
+}
+
+// Outfit named on the plate: the owned chosen outfit, else starter.
+fn shop_locker_plate_outfit(mask: int, chosen: int) -> int {
+    return shop_equipped_outfit(mask, chosen);
+}
+
+fn shop_locker_plate_rarity(mask: int, chosen: int) -> int {
+    return shop_skin_rarity(shop_locker_plate_outfit(mask, chosen));
+}
+
+fn shop_locker_say_plate(mask: int, chosen: int) -> void {
+    shop_skin_say_name(shop_locker_plate_outfit(mask, chosen));
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

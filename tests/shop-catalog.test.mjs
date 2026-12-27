@@ -163,3 +163,24 @@ test('wishlist stamp: PawLang toggle/count/missing, stamp free, pass dreams', ()
   assert.equal(Math.max(0,total-300),1100);
   assert.equal([...wish].filter(i=>i<10&&300>=price[i]).length,1);
 });
+
+test('locker name plate: PawLang state/filled/plate, plate only reads', () => {
+  for (const fn of ['shop_locker_slot_state','shop_locker_filled_count',
+    'shop_locker_plate_outfit','shop_locker_plate_rarity','shop_locker_say_plate'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('id="locker-plate"'), 'plate visible, not only in paw');
+  assert.ok(page.includes('tabliczka szafki'), 'plate names the outfit');
+  assert.ok(page.includes('/11 slotów'), 'plate counts filled of 11');
+  assert.ok(page.includes('tabliczka niczego nie kupuje'), 'plate never buys/equips');
+  assert.ok(page.includes("slot${i!==undefined?' filled':''}"), 'filled slot outlined');
+  // mirror: starter only = 1/11; +pickaxe+emote owned = 3/11;
+  // unowned glider pick is invalid, never shown as filled
+  const kindOf = i => i===7?1:i===8?2:i===9?3:0;
+  const state = (slot, owned, i) => slot>=4?0:slot===0?1:i===-1?0:
+    (kindOf(i)!==slot||!owned.has(i))?2:1;
+  const filled = (owned,picks) => picks.filter((i,s)=>state(s,owned,i)===1).length;
+  assert.equal(filled(new Set([0]),[0,-1,-1,-1]),1);
+  assert.equal(filled(new Set([0,7,9]),[0,7,-1,9]),3);
+  assert.equal(state(2,new Set([0]),8),2);
+  assert.equal(state(4,new Set([0]),0),0);
+});
