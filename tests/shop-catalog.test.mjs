@@ -105,3 +105,14 @@ test('preview daily rotation visible: featured row mirrors PawLang, reduced moti
   assert.ok(page.includes('dziś w rotacji'), 'featured badge on cards');
   assert.ok(page.includes('prefers-reduced-motion'), 'slow shop respects reduced motion');
 });
+
+test('try-on stage: preview free for locked/pass, never buys or equips', () => {
+  for (const fn of ['shop_preview_result','shop_preview_is_owned'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('Przymierzalnia'), 'stage visible on page');
+  assert.ok(page.includes('id="stage-model"') && page.includes('renderStage()'));
+  assert.ok(page.includes('👀 Przymierz'), 'every card can be tried on');
+  assert.ok(page.includes('aria-pressed'), 'selected card announced');
+  assert.ok(page.includes('przymierzyć wolno, założyć jeszcze nie'), 'locked preview says why not equipped');
+  assert.ok(page.includes('nie kupuje'), 'preview does not buy');
+});

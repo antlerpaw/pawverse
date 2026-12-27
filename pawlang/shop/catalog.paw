@@ -236,6 +236,21 @@ fn shop_locker_say_slot(slot: int) -> void {
     if (slot == 10) { say("style"); }
 }
 
+// Try-on preview (Osaka): looking is free for every real skin, even
+// locked or pass-only, so a slow shopper can see the colours first.
+// Preview is NOT equip and NOT buy: it never touches coins or mask,
+// and shop_equip_result still refuses unowned skins.
+// 0 can preview, 2 no such skin.
+fn shop_preview_result(i: int) -> int {
+    if (i < 0 || i >= 12) { return 2; }
+    return 0;
+}
+
+fn shop_preview_is_owned(mask: int, i: int) -> int {
+    if (shop_preview_result(i) != 0) { return 0; }
+    return shop_owned(mask, i);
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
