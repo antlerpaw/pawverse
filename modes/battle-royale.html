@@ -1,2 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BattleRoyale - Pawverse</title><style>body{margin:0;background:#111;color:#fff;font-family:system-ui}header{height:90px;display:flex;gap:16px;align-items:center;padding:0 18px;box-sizing:border-box}a{color:#f9a8d4}#hud{font-weight:700}</style></head>
-<body data-mode="br"><header><a href="../">Pawverse lobby</a><b>BattleRoyale</b><span id="hud"></span></header><canvas id="cv"></canvas><script src="engine.js"></script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Battle Royale Paw 3D - Pawverse</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#79c7e3;font-family:system-ui,sans-serif;color:#fff;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+.hud{position:fixed;z-index:5;text-shadow:0 2px 8px #0009}
+#top{top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.pill{background:#101828b8;border:2px solid #ffffff55;border-radius:999px;padding:7px 12px;font-weight:900;backdrop-filter:blur(6px)}
+#top a{color:#fff;text-decoration:none;pointer-events:auto}
+#alive{font-size:18px}#storm{color:#e9d5ff}
+#feed{top:58px;right:10px;text-align:right;font-size:13px;font-weight:800;pointer-events:none}
+#feed div{background:#10182899;border-radius:10px;padding:5px 8px;margin-top:5px}
+#cross{left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;font-weight:300;pointer-events:none}
+#bottom{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#bars{width:min(300px,48vw);background:#101828b8;border:2px solid #ffffff55;border-radius:16px;padding:9px}
+.bar{height:13px;background:#0008;border-radius:99px;overflow:hidden;margin:4px 0}.bar i{display:block;height:100%;transition:width .15s}
+#shield i{background:#38bdf8}#hp i{background:#4ade80}
+#stats{font-weight:900;font-size:14px}
+#joy{position:fixed;z-index:6;left:18px;bottom:calc(122px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff77;touch-action:none}
+#knob{position:absolute;left:34px;top:34px;width:44px;height:44px;border-radius:50%;background:#ffffffe6;box-shadow:0 4px 14px #0008}
+#buttons{position:fixed;z-index:6;right:14px;bottom:calc(112px + env(safe-area-inset-bottom));display:grid;grid-template-columns:64px 64px;gap:10px}
+button{border:2px solid #ffffff88;color:#fff;font-weight:1000;border-radius:50%;height:64px;background:#ec4899dd;box-shadow:0 5px 16px #0007;touch-action:none}
+button:active{transform:scale(.93)}#build{background:#b45309dd}#jump{background:#0284c7dd}#aim{background:#7c3aeddd}
+#banner{left:50%;top:22%;transform:translateX(-50%);font-size:clamp(28px,8vw,64px);font-weight:1000;text-align:center;pointer-events:none}
+#help{left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12px;font-weight:800;background:#10182899;padding:5px 9px;border-radius:99px;white-space:nowrap}
+@media(max-width:640px){#help{display:none}#bars{width:44vw}.pill{padding:6px 9px;font-size:13px}#alive{font-size:15px}}
+</style></head><body>
+<div id="game"></div>
+<div class="hud" id="top"><a class="pill" href="../">← Pawverse</a><div class="pill" id="alive">20 alive</div><div class="pill" id="storm">storm 90m</div></div>
+<div class="hud" id="feed"></div><div class="hud" id="cross">+</div><div class="hud" id="banner"></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="buttons"><button id="aim">AIM</button><button id="shoot">FIRE</button><button id="build">BUILD</button><button id="jump">JUMP</button></div>
+<div class="hud" id="bottom"><div id="bars"><div class="bar" id="shield"><i></i></div><div class="bar" id="hp"><i></i></div><div id="stats"></div></div></div>
+<div class="hud" id="help">WASD move · drag camera · click / Space fire · B build · Shift sprint</div>
+<script type="module" src="battle-royale-3d.js"></script>
+</body></html>
