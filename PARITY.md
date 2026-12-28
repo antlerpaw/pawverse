@@ -449,3 +449,9 @@ hc-011418, caneweb, foredge, eglomise, quilling, lithostone, woodengrave), 11,41
 old. Puppygirl rewrite batch 51: campanology-rope-splicing-tower, carousel-horse-restoration-barn, portolan-chart-copying-desk, pretzel-twisting-bakery, oil-lamp-wick-trimming-closet, wind-chime-tuning-porch, 406 total, 390 new era, 16 still old.
 Manifest hashes refreshed for changed files and the twelve new mode
 files added.
+
+Swarm batch 56 2026-12-28: Snake +6 new mechanics (hc-011419 to
+hc-011424, drypoint, mezzotint, aquatint, softground, collagraph, monotype), 11,424 total, 397 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 52: willow-basket-soaking-pit, shakuhachi-flute-bore-workshop, mint-die-engraving-vault, kite-spar-bending-loft, cedar-shingle-splitting-yard, reed-organ-tuning-room, 406 total, 396 new era, 10 still old.
+Manifest hashes refreshed for changed files and the twelve new mode
+files added.
