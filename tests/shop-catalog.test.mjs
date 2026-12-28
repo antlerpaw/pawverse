@@ -882,3 +882,15 @@ test('shop stamp slot state: PawLang state/missing, card marks next', () => {
   assert.deepEqual([missing(1,0),missing(1,1),missing(6,2),
     missing(12,3),missing(1,4)],[2,5,3,0,0]);
 });
+
+test('shop stamp slot percent: PawLang fill, card shows slow percent', () => {
+  for (const fn of ['shop_all_summary_stamp_slot_percent',
+    'shop_all_say_stamp_slot_percent'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes("Math.min(100,Math.floor(owned.size*100/(i*3+3)))"),
+    'slot percent mirrored on card');
+  assert.ok(page.includes('shop_all_summary_stamp_slot_percent'));
+  const pct=(n,slot)=>slot<0||slot>3?0:Math.min(100,Math.floor(n*100/(slot*3+3)));
+  assert.deepEqual([pct(0,0),pct(1,0),pct(3,0),pct(6,2),pct(12,3),pct(1,4)],
+    [0,33,100,66,100,0],'empty, filling, full, no slot, slowly');
+});

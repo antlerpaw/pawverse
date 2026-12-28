@@ -1465,6 +1465,23 @@ fn shop_all_say_stamp_slot_state(state: int) -> void {
     if (state == 0) { say("stamp sleeps there, nothing expires"); }
 }
 
+// How full one stamp slot is, whole percent of its threshold,
+// capped at 100, 0 for no such slot. Only daydreaming over the
+// card; a partly full slot never expires and nothing is owed.
+fn shop_all_summary_stamp_slot_percent(mask: int, slot: int) -> int {
+    let thr: int = shop_all_summary_stamp_slot_threshold(slot);
+    if (thr == 0) { return 0; }
+    let pct: int = shop_all_summary_owned_count(mask) * 100 / thr;
+    if (pct > 100) { return 100; }
+    return pct;
+}
+
+fn shop_all_say_stamp_slot_percent(pct: int) -> void {
+    if (pct == 0) { say("slot empty, waits slowly"); }
+    if (pct > 0 && pct < 100) { say("slot filling slowly, nothing expires"); }
+    if (pct == 100) { say("slot full, stamp sits there, only celebrates"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
