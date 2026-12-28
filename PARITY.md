@@ -389,3 +389,13 @@ optical-illusion-gallery, free-data-labyrinth, llms-reading-room,
 porcelain-kiln-yard, night-ferry-terminal, 406 total, 342 new era,
 64 still old. Manifest hashes refreshed for changed files and the
 twelve new mode files added.
+
+Swarm batch 48 2026-12-28: Snake +6 new mechanics (hc-011371 to
+hc-011376, ikat, batik, lostwax, polelathe, sgraffito,
+encaustic), 11,376 total, 349 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 44: juniper-smokehouse,
+basalt-column-quarry, firefly-marsh-boardwalk,
+sourdough-starter-library, pearl-oyster-farm-raft,
+falconry-mews-courtyard, 406 total, 348 new era, 58 still old.
+Manifest hashes refreshed for changed files and the twelve new mode
+files added.
