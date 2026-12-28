@@ -467,3 +467,9 @@ hc-011436, pantograph, harmonograph, kaleidoscope, sliderule, stereoscope, zoetr
 old. Puppygirl unchanged at 406 total, 406 new era, rewrite complete.
 Manifest hashes refreshed for changed files and the six new mode
 files added.
+
+Swarm batch 52 2026-12-28: Snake +6 new mechanics (hc-011437 to
+hc-011442, thaumatrope, phenakistoscope, praxinoscope, cameraobscura, magiclantern, diorama), 11,442 total, 415 new era per-mode files, 11,027 still
+old. Puppygirl unchanged at 406 total, 406 new era, rewrite complete.
+Manifest hashes refreshed for changed files and the six new mode
+files added.
