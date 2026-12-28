@@ -419,3 +419,9 @@ pollinator-hotel-meadow, banjo-head-tension-workshop,
 magnet-fishing-river-dock, 406 total, 360 new era, 46 still old.
 Manifest hashes refreshed for changed files and the twelve new mode
 files added.
+
+Swarm batch 51 2026-12-28: Snake +6 new mechanics (hc-011389 to
+hc-011394, indigovat, bobbinlace, birchtar, rushseat, scythepeen, hornbook), 11,394 total, 367 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 47: willow-basket-weaving-barn, roller-derby-skate-library, chainsaw-carving-yard, fly-tying-cabin-porch, natural-dye-yarn-studio, dry-stone-walling-field-school, 406 total, 366 new era, 40 still old.
+Manifest hashes refreshed for changed files and the twelve new mode
+files added.
