@@ -17,7 +17,7 @@
 
 | Snake 3D | Puppygirl | Battle Royale | Rocket Paw | Hybrid |
 | ---: | ---: | :---: | :---: | :---: |
-| **11 358 / 100 000** trybow handcrafted | **406** trybow | 20 wojownikow | pilka samochodowa 3D | puppygirl-waz |
+| **11 364 / 100 000** trybow handcrafted | **406** trybow | 20 wojownikow | pilka samochodowa 3D | puppygirl-waz |
 | [Katalog](snake/README.pl.md) | [Katalog](puppy/README.pl.md) | [Graj](https://antlerpaw.github.io/pawverse/modes/battle-royale.html) | [Graj](https://antlerpaw.github.io/pawverse/modes/rocket-paw.html) | [Graj](https://antlerpaw.github.io/pawverse/modes/hybrid.html) |
 
 ## Co to jest Pawverse?
@@ -57,7 +57,7 @@ multiplayera online.
 
 ## Tryby
 
-### Snake 3D - 11 358 / 100 000 trybow handcrafted
+### Snake 3D - 11 364 / 100 000 trybow handcrafted
 `snake/` - [README](snake/README.md) - [PL](snake/README.pl.md) - [SZ](snake/README.sz.md)
 
 Kazdy tryb to dlugi, osobny plik zasad, prawie osobna gra: daily,
@@ -139,7 +139,7 @@ live3d.js       żywy świat 3D, agenci, portale, czat
 world.js        wspolny swiat, XP, dzielnice
 shop.js         skiny, PawCoins, battle pass, locker
 modes/          lobby, battle-royale, rocket-paw, hybrid
-snake/          Snake 3D, 11 358 plikow trybow handcrafted
+snake/          Snake 3D, 11 364 plikow trybow handcrafted
 puppy/          Puppygirl vs Jelenie, 406 trybow
 pawlang/        rdzenie PawLang do WebAssembly, cienki host
 tests/          testy Pawverse

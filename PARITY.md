@@ -370,3 +370,13 @@ village-blacksmith-forge, cranberry-bog-pump-house,
 silk-weaving-mill-loft, seaplane-hangar-dock, 406 total, 330 new era, 76 still old.
 Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
 for changed files and the six new mode files added.
+
+Swarm batch 46 2026-12-28: Snake +6 new mechanics (hc-011359 to
+hc-011364, filigree, niello, repousse, tarkashi, pietradura,
+scagliola), 11,364 total, 337 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 42: lavender-distillery-barn,
+hot-air-balloon-repair-field, underground-salt-mine-chapel,
+penguin-rehabilitation-centre, kintsugi-bowl-workshop,
+mollusc-shell-archive, 406 total, 336 new era, 70 still old.
+Manifest hashes refreshed for changed files and the twelve new mode
+files added.
