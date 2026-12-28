@@ -794,3 +794,16 @@ test('shop last stamp name: PawLang id, card remembers slowly', () => {
   assert.deepEqual([lastId(0),lastId(3),lastId(6),lastId(9),lastId(12)],
     [-1,0,1,2,3],'none, cloud, sata andagi, deer, afternoon');
 });
+
+
+test('shop stamp card percent: PawLang percent, card fills slowly', () => {
+  for (const fn of ['shop_all_summary_stamp_percent',
+    'shop_all_say_stamp_percent'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('karta: '), 'card percent shown');
+  assert.ok(page.includes('shop_all_summary_stamp_percent'));
+  const stamps=n=>n>=12?4:n>=9?3:n>=6?2:n>=3?1:0;
+  const pct=n=>stamps(n)*25;
+  assert.deepEqual([pct(0),pct(3),pct(6),pct(9),pct(12)],
+    [0,25,50,75,100],'card fills by quarters, slowly');
+});

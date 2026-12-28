@@ -1368,6 +1368,20 @@ fn shop_all_say_last_stamp(id: int) -> void {
     if (id == 3) { say("last stamp: whole slow afternoon, only celebrates"); }
 }
 
+// How full the stamp card is, whole percent: 0/25/50/75/100.
+// The percent only celebrates slowly, nothing expires or rushes.
+fn shop_all_summary_stamp_percent(mask: int) -> int {
+    return shop_all_summary_stamp_count(mask) * 25;
+}
+
+fn shop_all_say_stamp_percent(pct: int) -> void {
+    if (pct == 0) { say("stamp card 0 percent, waits slowly"); }
+    if (pct == 25) { say("stamp card 25 percent, only celebrates"); }
+    if (pct == 50) { say("stamp card 50 percent, half a slow afternoon"); }
+    if (pct == 75) { say("stamp card 75 percent, only celebrates"); }
+    if (pct == 100) { say("stamp card 100 percent, full, only celebrates"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
