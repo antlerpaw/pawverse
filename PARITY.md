@@ -380,3 +380,12 @@ penguin-rehabilitation-centre, kintsugi-bowl-workshop,
 mollusc-shell-archive, 406 total, 336 new era, 70 still old.
 Manifest hashes refreshed for changed files and the twelve new mode
 files added.
+
+Swarm batch 47 2026-12-28: Snake +6 new mechanics (hc-011365 to
+hc-011370, guilloche, champleve, pliqueajour, intaglio, cameo,
+damascene), 11,370 total, 343 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 43: old-robot-museum,
+optical-illusion-gallery, free-data-labyrinth, llms-reading-room,
+porcelain-kiln-yard, night-ferry-terminal, 406 total, 342 new era,
+64 still old. Manifest hashes refreshed for changed files and the
+twelve new mode files added.
