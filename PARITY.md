@@ -327,3 +327,10 @@ bell-foundry-yard, cartographer-studio, butterfly-house-dawn,
 406 total, 294 new era, 112 still old. Snake unchanged this slice:
 11,358 total. Manifest hashes refreshed for changed files and
 the six new mode files added.
+
+Swarm batch 40 2026-12-28: Puppygirl rewrite batch 36:
+sail-loft-attic, pickle-fermentation-cellar, bicycle-frame-workshop,
+roller-rink-maintenance-bay, alpine-weather-observatory,
+tapestry-restoration-studio, 406 total, 300 new era, 106 still old.
+Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
+for changed files and the six new mode files added.
