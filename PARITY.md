@@ -334,3 +334,10 @@ roller-rink-maintenance-bay, alpine-weather-observatory,
 tapestry-restoration-studio, 406 total, 300 new era, 106 still old.
 Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
 for changed files and the six new mode files added.
+
+Swarm batch 41 2026-12-28: Puppygirl rewrite batch 37:
+narrow-gauge-engine-shed, radio-telescope-control-room,
+cheese-aging-cave, canoe-steam-bending-barn, kite-making-atelier,
+ice-sculpture-freezer-hall, 406 total, 306 new era, 100 still old.
+Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
+for changed files and the six new mode files added.
