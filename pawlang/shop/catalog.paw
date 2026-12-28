@@ -1382,6 +1382,17 @@ fn shop_all_say_stamp_percent(pct: int) -> void {
     if (pct == 100) { say("stamp card 100 percent, full, only celebrates"); }
 }
 
+// How much of the stamp card still sleeps empty, whole percent:
+// 100/75/50/25/0. Empty space only waits slowly, nothing expires.
+fn shop_all_summary_stamp_percent_remaining(mask: int) -> int {
+    return 100 - shop_all_summary_stamp_percent(mask);
+}
+
+fn shop_all_say_stamp_percent_remaining(pct: int) -> void {
+    if (pct > 0) { say("stamp card empty part waits slowly, no hurry"); }
+    if (pct == 0) { say("no empty part left, card full, only celebrates"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
