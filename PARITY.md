@@ -341,3 +341,10 @@ cheese-aging-cave, canoe-steam-bending-barn, kite-making-atelier,
 ice-sculpture-freezer-hall, 406 total, 306 new era, 100 still old.
 Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
 for changed files and the six new mode files added.
+
+Swarm batch 42 2026-12-28: Puppygirl rewrite batch 38:
+orchid-greenhouse, bookbinding-press-room, ferry-engine-room,
+clock-tower-gear-loft, seaside-pier-arcade,
+harvest-threshing-barn, 406 total, 312 new era, 94 still old.
+Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
+for changed files and the six new mode files added.
