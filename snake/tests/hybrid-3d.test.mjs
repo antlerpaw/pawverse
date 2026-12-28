@@ -85,15 +85,15 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
      'fireflyjar','firstlayer','fishweir','flaxretting','fletcher','flintknap','floe','fogsignal','foredge',
      'foucault','frescogiornata','fresnel','fretsawpierce','frisketpress','fullingstocks','funicular','furoshiki','geargap',
      'gearmesh','gelbands','glassblow','goko','goldpan','graft','granulation','greenwave','grindstone',
-     'guilloche','gyotaku','hairpinlace','harmonics','headway','hedgelaying','heliograph','hiveframe','hopcure',
+     'guilloche','gyotaku','hairpinlace','harmonics','harmonograph','headway','hedgelaying','heliograph','hiveframe','hopcure',
      'hornbook','horncomb','hugelmound','hurdleweave','icecore','iceharvest','icehouse','ikat','ikebana',
-     'impossible','indigovat','intaglio','intarsia','irrigation','joker','katazome','kelpash','keumboo','kilncones','kintsugi','kipperhang',
+     'impossible','indigovat','intaglio','intarsia','irrigation','joker','kaleidoscope','katazome','kelpash','keumboo','kilncones','kintsugi','kipperhang',
      'kite','knitting','kogin','kumihimo','kumiko','ladderheights','lampwork','lastpeg','leadcame','levee',
      'lifostack','limekiln','linotype','lithostone','lockstitch','loom','lostwax','lunardistance','madderdips','magnet',
      'maltfloor','mapletap','marbling','marionette','marketscale','marquetry','mathkey','maze','mezzotint','micromosaic','millefiori',
      'millfurrow','mines','mistvents','mokuhanga','mokume','monotype','morsekey','mycebrick','mycelium',
      'nalbinding','nerikomi','netmend','niello','oakumdrive','oilpress','olla','onggi','organstops',
-     'origami','orrery','oven','oysterrelay','packetttl','parchmentherse','patedeverre','pcrcycle',
+     'origami','orrery','oven','oysterrelay','packetttl','pantograph','parchmentherse','patedeverre','pcrcycle',
      'peatbank','perspective','pewtermould','pianoroll','pianotune','pietradura','pigmentstop','pinball','pintumbler',
      'planetarium','planimeter','pliqueajour','plysplit','pocket','polelathe','pollinate','pong','portalboss','possess',
      'potatoridge','pottery','pouncecartoon','pressedflower','pressure','pushback','quench','quernstone',
@@ -101,16 +101,16 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
      'ropebridge','ropewalklay','roundabout','rushlight','rushseat','saddlestitch','saffron','saggarstack','saltpan',
      'sashiko','sawpit','scagliola','scrimshaw','scythepeen','seeddrill','seedstrat','seedtape','seedvaultgerm',
      'seismograph','semaphore','sextant','sgraffito','shadow','shearing','sheepdog','shibori','silkreeling',
-     'siphonhead','skateedges','slatesplit','slingshot','sluice','smoker','snowbridge','snowmaking',
+     'siphonhead','skateedges','slatesplit','sliderule','slingshot','sluice','smoker','snowbridge','snowmaking',
      'soapcure','softground','sokoban','solarstill','solderreflow','sonar','sorting','sourdoughfold','spawnrun','spotlight',
-     'sprangframe','staddlestones','steambend','stretch','suminagashi','sundialalign','switchyard','tabletweave','tacking','taiko','tapacloth','tarkashi','tatting',
+     'sprangframe','staddlestones','steambend','stereoscope','stretch','suminagashi','sundialalign','switchyard','tabletweave','tacking','taiko','tapacloth','tarkashi','tatting',
      'teaselnap','temari','thatchspar','theodolite','tidalbore','tidegauge','tidemill','tightrope',
      'timeloop','tinsolder','tomatostring','tower','trapunto','trebuchet','triangulate','tuganchor','turbineyaw',
      'turnstile','typewriter','urushi','vent','vermibin','vine','waggle','warrenmound',
      'washi','watergild','waxtablet','wheeltyre','wickbed','willowsoak','windmill','windpump','windveer',
-     'woodengrave','woolcard','zdrag'
+     'woodengrave','woolcard','zdrag','zoetrope'
     ]);
-  assert.equal(Object.keys(HYBRID_KINDS).length,400);
+  assert.equal(Object.keys(HYBRID_KINDS).length,406);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -480,6 +480,13 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011428-snake-pianoroll-perforation-tracking'),'pianoroll');
   assert.equal(kindOf('hc-011429-snake-armillary-ring-alignment'),'armillary');
   assert.equal(kindOf('hc-011430-snake-planimeter-area-tracing'),'planimeter');
+  // swarm batch 51 2026-12-28: six more new families, no variants
+  assert.equal(kindOf('hc-011431-snake-pantograph-scaling-copy'),'pantograph');
+  assert.equal(kindOf('hc-011432-snake-harmonograph-pendulum-drawing'),'harmonograph');
+  assert.equal(kindOf('hc-011433-snake-kaleidoscope-mirror-chamber'),'kaleidoscope');
+  assert.equal(kindOf('hc-011434-snake-sliderule-logarithm-scales'),'sliderule');
+  assert.equal(kindOf('hc-011435-snake-stereoscope-twin-cards'),'stereoscope');
+  assert.equal(kindOf('hc-011436-snake-zoetrope-drum-animation'),'zoetrope');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{

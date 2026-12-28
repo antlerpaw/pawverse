@@ -461,3 +461,9 @@ hc-011430, sextant, linotype, dryplate, pianoroll, armillary, planimeter), 11,43
 old. Puppygirl rewrite batch 53, the final 10: charcoal-kiln-watch-camp, seed-vault-germination-lab, hemp-ropewalk-loft, ice-carousel-carving-bay, bellfoundry-mould-pit, narrowboat-signwriting-dock, flax-retting-pond-bank, peat-bog-boardwalk-station, glass-bead-lampwork-bench, compass-needle-magnetising-shed, 406 total, 406 new era, 0 still old, rewrite complete.
 Manifest hashes refreshed for changed files and the sixteen new mode
 files added.
+
+Swarm batch 51 2026-12-28: Snake +6 new mechanics (hc-011431 to
+hc-011436, pantograph, harmonograph, kaleidoscope, sliderule, stereoscope, zoetrope), 11,436 total, 409 new era per-mode files, 11,027 still
+old. Puppygirl unchanged at 406 total, 406 new era, rewrite complete.
+Manifest hashes refreshed for changed files and the six new mode
+files added.
