@@ -409,3 +409,13 @@ samovar-repair-tea-house, snow-leopard-camera-ridge,
 antique-map-conservation-vault, 406 total, 354 new era, 52 still old.
 Manifest hashes refreshed for changed files and the twelve new mode
 files added.
+
+Swarm batch 50 2026-12-28: Snake +6 new mechanics (hc-011383 to
+hc-011388, brickmould, corkstrip, feltroll, goldpan, mapletap,
+soapcure), 11,388 total, 361 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 46: comet-photography-darkroom,
+walnut-oil-press-barn, hydrothermal-vent-observatory,
+pollinator-hotel-meadow, banjo-head-tension-workshop,
+magnet-fishing-river-dock, 406 total, 360 new era, 46 still old.
+Manifest hashes refreshed for changed files and the twelve new mode
+files added.

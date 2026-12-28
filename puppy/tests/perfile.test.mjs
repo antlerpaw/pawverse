@@ -5,8 +5,8 @@ import {PERFILE_MODES,NEW_ERA_IDS,NEW_ERA_LABEL,isNewEraMode} from '../modes-per
 import {PVJ_MODES} from '../pvj-modes.js';
 
 test('rewritten Puppygirl modes are long separate rules files',()=>{
-  assert.equal(PERFILE_MODES.length,354);
-  assert.equal(new Set(PERFILE_MODES.map(m=>m.system.kind)).size,354);
+  assert.equal(PERFILE_MODES.length,360);
+  assert.equal(new Set(PERFILE_MODES.map(m=>m.system.kind)).size,360);
   for(const m of PERFILE_MODES){
     assert.ok(PVJ_MODES.some(x=>x.id===m.id),m.id);
     assert.ok(m.rules.objective.length>40&&m.rules.win.length>40&&m.rules.lose.length>40&&m.rules.special.length>120,m.id);
@@ -56,7 +56,7 @@ test('new era category is exactly the rewritten modes, old stay in browse all',(
   assert.ok(isNewEraMode('narrow-gauge-engine-shed') && isNewEraMode('ice-sculpture-freezer-hall'));
   assert.ok(isNewEraMode('orchid-greenhouse') && isNewEraMode('harvest-threshing-barn'));
   assert.ok(isNewEraMode('apiary-honey-house') && isNewEraMode('alpine-rescue-dog-kennel'));
-  assert.ok(isNewEraMode('harbor-crane-cab') && isNewEraMode('desert-caravan-well-house') && isNewEraMode('bamboo-grove-tea-pavilion') && isNewEraMode('seaplane-hangar-dock') && isNewEraMode('lavender-distillery-barn') && isNewEraMode('mollusc-shell-archive') && isNewEraMode('old-robot-museum') && isNewEraMode('night-ferry-terminal') && isNewEraMode('juniper-smokehouse') && isNewEraMode('falconry-mews-courtyard') && isNewEraMode('ice-core-library-vault') && isNewEraMode('antique-map-conservation-vault') && !isNewEraMode('comet-photography-darkroom'));
+  assert.ok(isNewEraMode('harbor-crane-cab') && isNewEraMode('desert-caravan-well-house') && isNewEraMode('bamboo-grove-tea-pavilion') && isNewEraMode('seaplane-hangar-dock') && isNewEraMode('lavender-distillery-barn') && isNewEraMode('mollusc-shell-archive') && isNewEraMode('old-robot-museum') && isNewEraMode('night-ferry-terminal') && isNewEraMode('juniper-smokehouse') && isNewEraMode('falconry-mews-courtyard') && isNewEraMode('ice-core-library-vault') && isNewEraMode('antique-map-conservation-vault') && isNewEraMode('comet-photography-darkroom') && isNewEraMode('magnet-fishing-river-dock') && !isNewEraMode('willow-basket-weaving-barn'));
   assert.equal(PVJ_MODES.length,406);
   const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
   assert.ok(html.includes('value="all"'));
