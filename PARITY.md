@@ -363,3 +363,10 @@ mountain-bothy-stove-room, lantern-festival-workshop,
 desert-caravan-well-house, 406 total, 324 new era, 82 still old.
 Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
 for changed files and the six new mode files added.
+
+Swarm batch 45 2026-12-28: Puppygirl rewrite batch 41:
+bamboo-grove-tea-pavilion, mountain-fire-lookout-tower,
+village-blacksmith-forge, cranberry-bog-pump-house,
+silk-weaving-mill-loft, seaplane-hangar-dock, 406 total, 330 new era, 76 still old.
+Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
+for changed files and the six new mode files added.
