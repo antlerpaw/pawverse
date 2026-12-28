@@ -437,3 +437,9 @@ hc-011406, intarsia, micromosaic, tapacloth, katazome, furoshiki, kogin), 11,406
 old. Puppygirl rewrite batch 49: gyrocompass-calibration-bench, steelpan-tuning-yard, bobbin-lace-pillow-school, leaded-glass-came-workshop, funicular-counterweight-pit, salt-evaporation-pan-boardwalk, 406 total, 378 new era, 28 still old.
 Manifest hashes refreshed for changed files and the twelve new mode
 files added.
+
+Swarm batch 54 2026-12-28: Snake +6 new mechanics (hc-011407 to
+hc-011412, kumiko, keumboo, suminagashi, trapunto, steambend, hairpinlace), 11,412 total, 385 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 50: quill-pen-cutting-desk, concertina-reed-pan-bench, woodturning-bowl-lathe-shed, honeycomb-uncapping-room, coral-fragment-nursery, viola-da-gamba-string-bench, 406 total, 384 new era, 22 still old.
+Manifest hashes refreshed for changed files and the twelve new mode
+files added.
