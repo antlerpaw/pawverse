@@ -1509,6 +1509,22 @@ fn shop_all_say_stamp_slot_bar_remaining(blocks: int) -> void {
     if (blocks == 0) { say("no empty blocks, bar full, only celebrates"); }
 }
 
+// Filled blocks across all four stamp slot bars together,
+// 0..40. Only a slow look at the whole card; empty blocks
+// never expire, a full card only celebrates, nothing is owed.
+fn shop_all_summary_stamp_bar_total(mask: int) -> int {
+    return shop_all_summary_stamp_slot_bar(mask, 0)
+        + shop_all_summary_stamp_slot_bar(mask, 1)
+        + shop_all_summary_stamp_slot_bar(mask, 2)
+        + shop_all_summary_stamp_slot_bar(mask, 3);
+}
+
+fn shop_all_say_stamp_bar_total(blocks: int) -> void {
+    if (blocks == 0) { say("all bars empty, card waits slowly"); }
+    if (blocks > 0 && blocks < 40) { say("blocks gather slowly, nothing expires"); }
+    if (blocks == 40) { say("all bars full, card only celebrates"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

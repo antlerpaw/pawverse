@@ -921,3 +921,15 @@ test('shop stamp slot bar remaining: PawLang empty blocks, card counts sleep', (
   assert.deepEqual([rem(0,0),rem(1,0),rem(3,0),rem(6,2),rem(12,3),rem(1,4)],
     [10,7,0,4,0,0],'all empty, filling, full, no slot, slowly');
 });
+
+test('shop stamp bar total: PawLang all blocks, card sums slowly', () => {
+  for (const fn of ['shop_all_summary_stamp_bar_total',
+    'shop_all_say_stamp_bar_total'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('pełne bloki razem: '), 'total blocks on card');
+  assert.ok(page.includes('shop_all_summary_stamp_bar_total'));
+  const bar=(n,slot)=>Math.floor(Math.min(100,Math.floor(n*100/(slot*3+3)))/10);
+  const total=n=>[0,1,2,3].reduce((sum,slot)=>sum+bar(n,slot),0);
+  assert.deepEqual([total(0),total(1),total(3),total(6),total(12)],
+    [0,5,20,31,40],'empty, gathering, half, near, full, slowly');
+});
