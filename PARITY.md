@@ -399,3 +399,13 @@ sourdough-starter-library, pearl-oyster-farm-raft,
 falconry-mews-courtyard, 406 total, 348 new era, 58 still old.
 Manifest hashes refreshed for changed files and the twelve new mode
 files added.
+
+Swarm batch 49 2026-12-28: Snake +6 new mechanics (hc-011377 to
+hc-011382, millefiori, lampwork, hedgelaying, coppice, basketry,
+patedeverre), 11,382 total, 355 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 45: ice-core-library-vault,
+marionette-string-repair-loft, amber-polishing-beach-hut,
+samovar-repair-tea-house, snow-leopard-camera-ridge,
+antique-map-conservation-vault, 406 total, 354 new era, 52 still old.
+Manifest hashes refreshed for changed files and the twelve new mode
+files added.
