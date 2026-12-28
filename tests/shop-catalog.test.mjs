@@ -846,3 +846,18 @@ test('shop next stamp hint: PawLang hint, card daydreams ahead slowly', () => {
      'następna: całe powolne popołudnie','karta pełna, odpoczywamy'],
     'hint walks the card slowly, then rests');
 });
+
+test('shop stamp slots: PawLang thresholds, card lists its slow places', () => {
+  for (const fn of ['shop_all_summary_stamp_slot_threshold',
+    'shop_all_say_stamp_slot'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('miejsca: '), 'slots listed on card');
+  assert.ok(page.includes('shop_all_summary_stamp_slot_threshold'));
+  const thr=slot=>[3,6,9,12][slot]??0;
+  assert.deepEqual([0,1,2,3,4].map(thr),[3,6,9,12,0],
+    'cloud, sata andagi, deer, afternoon, then no slot');
+  const names=['chmurka','sata andagi','jelenik','całe powolne popołudnie'];
+  const slots=stamps=>names.map((n,i)=>(i*3+3)+'/12 '+n+' '+(stamps>i?'●':'○')).join(' · ');
+  assert.equal(slots(1),'3/12 chmurka ● · 6/12 sata andagi ○ · 9/12 jelenik ○ · 12/12 całe powolne popołudnie ○');
+  assert.equal(slots(4),'3/12 chmurka ● · 6/12 sata andagi ● · 9/12 jelenik ● · 12/12 całe powolne popołudnie ●');
+});

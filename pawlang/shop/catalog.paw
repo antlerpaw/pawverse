@@ -1419,6 +1419,25 @@ fn shop_all_say_next_stamp_hint(id: int) -> void {
     if (id < 0) { say("card full, we rest, only celebrates"); }
 }
 
+// Stamp card slots, in order: slot 0 cloud at 3 owned, 1 sata
+// andagi at 6, 2 little deer at 9, 3 whole slow afternoon at 12.
+// Listing the slots only daydreams over the card; it never stamps,
+// buys or equips anything, and no slot ever expires.
+fn shop_all_summary_stamp_slot_threshold(slot: int) -> int {
+    if (slot == 0) { return 3; }
+    if (slot == 1) { return 6; }
+    if (slot == 2) { return 9; }
+    if (slot == 3) { return 12; }
+    return 0;
+}
+
+fn shop_all_say_stamp_slot(slot: int) -> void {
+    if (slot == 0) { say("slot: cloud at 3, waits slowly"); }
+    if (slot == 1) { say("slot: sata andagi at 6, waits slowly"); }
+    if (slot == 2) { say("slot: little deer at 9, waits slowly"); }
+    if (slot == 3) { say("slot: whole slow afternoon at 12, waits slowly"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
