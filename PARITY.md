@@ -348,3 +348,11 @@ clock-tower-gear-loft, seaside-pier-arcade,
 harvest-threshing-barn, 406 total, 312 new era, 94 still old.
 Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
 for changed files and the six new mode files added.
+
+Swarm batch 43 2026-12-28: Puppygirl rewrite batch 39:
+apiary-honey-house, gondola-maintenance-depot,
+volcanic-ash-observatory, miniature-railway-club-hall,
+salt-marsh-boardwalk-hut, alpine-rescue-dog-kennel,
+406 total, 318 new era, 88 still old.
+Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
+for changed files and the six new mode files added.
