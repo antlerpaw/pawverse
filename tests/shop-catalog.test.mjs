@@ -832,3 +832,17 @@ test('shop stamp card state: PawLang mood, card names its slow state', () => {
   assert.deepEqual([0,3,6,9,12].map(n=>mood[stamps(n)]),
     mood,'empty, started, half, almost, full, slowly');
 });
+
+test('shop next stamp hint: PawLang hint, card daydreams ahead slowly', () => {
+  assert.ok(paw.includes('fn shop_all_say_next_stamp_hint'));
+  assert.ok(page.includes('następna: '), 'next stamp named on card');
+  assert.ok(page.includes('karta pełna'), 'full card rests');
+  assert.ok(page.includes('shop_all_say_next_stamp_hint'));
+  const stamps=n=>n>=12?4:n>=9?3:n>=6?2:n>=3?1:0;
+  const hint=n=>stamps(n)>=4?'karta pełna, odpoczywamy':
+    'następna: '+['chmurka','sata andagi','jelenik','całe powolne popołudnie'][stamps(n)];
+  assert.deepEqual([0,3,6,9,12].map(hint),
+    ['następna: chmurka','następna: sata andagi','następna: jelenik',
+     'następna: całe powolne popołudnie','karta pełna, odpoczywamy'],
+    'hint walks the card slowly, then rests');
+});

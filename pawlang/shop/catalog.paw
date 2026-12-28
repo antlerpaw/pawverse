@@ -1407,6 +1407,18 @@ fn shop_all_say_stamp_card_state(state: int) -> void {
     if (state == 4) { say("stamp card full, only celebrates"); }
 }
 
+// Next-stamp hint, said gently: names the stamp that waits next
+// (0 cloud, 1 sata andagi, 2 little deer, 3 whole slow afternoon),
+// or rests when the card is full (-1). Only daydreaming, no reward,
+// no penalty, nothing expires; pedal may rename in lore.
+fn shop_all_say_next_stamp_hint(id: int) -> void {
+    if (id == 0) { say("next stamp: cloud, waits slowly"); }
+    if (id == 1) { say("next stamp: sata andagi, waits slowly"); }
+    if (id == 2) { say("next stamp: little deer, waits slowly"); }
+    if (id == 3) { say("next stamp: whole slow afternoon, waits slowly"); }
+    if (id < 0) { say("card full, we rest, only celebrates"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
