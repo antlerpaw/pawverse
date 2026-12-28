@@ -1438,6 +1438,33 @@ fn shop_all_say_stamp_slot(slot: int) -> void {
     if (slot == 3) { say("slot: whole slow afternoon at 12, waits slowly"); }
 }
 
+// State of one stamp slot: -1 no such slot, 1 stamp already sits
+// there, 2 this is the next stamp waiting, 0 still sleeping after
+// the next one. Reading a slot only celebrates, never stamps,
+// buys or equips, and no slot expires while it sleeps.
+fn shop_all_summary_stamp_slot_state(mask: int, slot: int) -> int {
+    if (slot < 0 || slot > 3) { return -1; }
+    if (shop_all_summary_stamp_count(mask) > slot) { return 1; }
+    if (shop_all_summary_stamp_count(mask) == slot) { return 2; }
+    return 0;
+}
+
+// Owned things still missing for that slot, 0 when it already sits
+// there or the slot does not exist. Only counting, slowly.
+fn shop_all_summary_stamp_slot_missing(mask: int, slot: int) -> int {
+    let thr: int = shop_all_summary_stamp_slot_threshold(slot);
+    if (thr == 0) { return 0; }
+    let missing: int = thr - shop_all_summary_owned_count(mask);
+    if (missing < 0) { return 0; }
+    return missing;
+}
+
+fn shop_all_say_stamp_slot_state(state: int) -> void {
+    if (state == 1) { say("stamp sits there, only celebrates"); }
+    if (state == 2) { say("next stamp waits there slowly"); }
+    if (state == 0) { say("stamp sleeps there, nothing expires"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

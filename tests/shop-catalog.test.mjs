@@ -861,3 +861,24 @@ test('shop stamp slots: PawLang thresholds, card lists its slow places', () => {
   assert.equal(slots(1),'3/12 chmurka ● · 6/12 sata andagi ○ · 9/12 jelenik ○ · 12/12 całe powolne popołudnie ○');
   assert.equal(slots(4),'3/12 chmurka ● · 6/12 sata andagi ● · 9/12 jelenik ● · 12/12 całe powolne popołudnie ●');
 });
+
+test('shop stamp slot state: PawLang state/missing, card marks next', () => {
+  for (const fn of ['shop_all_summary_stamp_slot_state',
+    'shop_all_summary_stamp_slot_missing',
+    'shop_all_say_stamp_slot_state'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('◐ następne, jeszcze '), 'next slot marked on card');
+  assert.ok(page.includes('● stoi') && page.includes('○ śpi'),
+    'filled and sleeping slots named gently');
+  assert.ok(page.includes('shop_all_summary_stamp_slot_state'));
+  const stamps=n=>n>=12?4:n>=9?3:n>=6?2:n>=3?1:0;
+  const state=(n,slot)=>slot<0||slot>3?-1:stamps(n)>slot?1:stamps(n)===slot?2:0;
+  const missing=(n,slot)=>slot<0||slot>3?0:Math.max(0,(slot*3+3)-n);
+  assert.deepEqual([0,1,2,3,4].map(s=>state(1,s)),[2,0,0,0,-1],
+    'starter: cloud next, rest sleeping');
+  assert.deepEqual([0,1,2,3].map(s=>state(6,s)),[1,1,2,0]);
+  assert.deepEqual([0,1,2,3].map(s=>state(12,s)),[1,1,1,1],
+    'full card: every stamp sits, no next');
+  assert.deepEqual([missing(1,0),missing(1,1),missing(6,2),
+    missing(12,3),missing(1,4)],[2,5,3,0,0]);
+});
