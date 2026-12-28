@@ -114,8 +114,45 @@ export function createServer(opts = {}) {
       me.profile = me.profile || { display: me.name, icon: '🐾', level: 1 };
       if (body.display) me.profile.display = String(body.display).slice(0, 24);
       if (body.icon) me.profile.icon = String(body.icon).slice(0, 4);
-      if (body.level) me.profile.level = Math.max(1, body.level | 0);
+      // level is server-derived from records, never client-set
       store.save(); return send(res, 200, pub(me));
+    }
+    // Records + progression: server is the truth for Paw Rhythm scores,
+    // XP, coins and pass tiers. Client save blob stays cosmetic only.
+    me.records = me.records || [];
+    const progression = () => {
+      const xp = me.records.reduce((a, r) => a + r.xp, 0);
+      const best = {};
+      for (const r of me.records) {
+        const k = r.game + '/' + r.mode;
+        if (!best[k] || r.score > best[k].score) best[k] = r;
+      }
+      return { xp, coins: Math.floor(xp / 10), level: 1 + Math.floor(xp / 1000),
+        passTier: Math.min(100, Math.floor(xp / 500)), records: me.records.length, best };
+    };
+    if (m === 'GET' && joined === 'me/progression') return send(res, 200, progression());
+    if (m === 'GET' && joined === 'me/records') return send(res, 200, { records: me.records.slice(-100), ...progression() });
+    if (m === 'POST' && joined === 'me/records') {
+      const game = String(body.game || '').toLowerCase(), mode = String(body.mode || '').toLowerCase();
+      const score = body.score, acc = body.accuracy ?? null, combo = body.combo ?? 0;
+      const cid = String(body.id || '');
+      if (!/^[a-z0-9-]{2,32}$/.test(game) || !/^[a-z0-9-]{1,32}$/.test(mode))
+        return err(res, 400, 'game/mode: a-z0-9-');
+      if (!Number.isFinite(score) || score < 0 || score > 100000000)
+        return err(res, 400, 'score out of range');
+      if (acc !== null && (!Number.isFinite(acc) || acc < 0 || acc > 100))
+        return err(res, 400, 'accuracy 0-100');
+      if (!Number.isInteger(combo) || combo < 0 || combo > 100000)
+        return err(res, 400, 'combo out of range');
+      if (cid && me.records.some(r => r.id === cid))
+        return send(res, 200, { duplicate: true, ...progression() });
+      const xp = Math.min(1000, Math.floor(score / 1000) + Math.floor((acc || 0) / 2) + Math.min(100, combo));
+      me.records.push({ id: cid || id(8), game, mode, score, accuracy: acc, combo,
+        mods: Array.isArray(body.mods) ? body.mods.slice(0, 16).map(x => String(x).slice(0, 8)) : [],
+        xp, at: now() });
+      if (me.records.length > 500) me.records = me.records.slice(-500);
+      store.save();
+      return send(res, 201, { xp, ...progression() });
     }
     if (m === 'GET' && joined === 'me/save') return send(res, 200, { save: me.save });
     if ((m === 'PUT' || m === 'POST') && joined === 'me/save') { me.save = body.save ?? null; store.save(); return send(res, 200, { ok: true }); }
@@ -265,6 +302,9 @@ function openapi() {
   add('/api/v1/me', 'get', 'My profile + friends + requests');
   add('/api/v1/me/profile', 'patch', 'Patch {display,icon,level}');
   add('/api/v1/me/save', 'get', 'Cloud save'); add('/api/v1/me/save', 'put', 'Cloud save {save}');
+  add('/api/v1/me/records', 'get', 'My records + best + progression');
+  add('/api/v1/me/records', 'post', 'Submit record {id,game,mode,score,accuracy,combo,mods} idempotent by id');
+  add('/api/v1/me/progression', 'get', 'Server XP/coins/level/passTier from records');
   add('/api/v1/players/{name}', 'get', 'Public profile', false);
   add('/api/v1/friends', 'get', 'Friends + requests');
   for (const a of ['request', 'accept', 'decline', 'remove']) add('/api/v1/friends/' + a, 'post', 'Friend ' + a + ' {name}');

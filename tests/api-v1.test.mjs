@@ -33,3 +33,28 @@ test('pawverse api v1: konta friends party creative rooms', async () => {
   [c, j] = await call('GET', '/api/v1/me/save', null, ala); assert.equal(j.save.xp, 42);
   s.closeAllConnections(); s.close();
 });
+
+test('records + progression server truth, idempotent', async () => {
+  const s = createServer({ store: createStore(null) });
+  await new Promise(r => s.listen(0, r));
+  const B = `http://127.0.0.1:${s.address().port}`;
+  const call = async (m, p, body, tok) => {
+    const r = await fetch(B + p, { method: m, headers: { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    return [r.status, await r.json().catch(() => ({}))];
+  };
+  let [c, j] = await call('POST', '/api/v1/auth/register', { name: 'rhythmcat', password: 'secret123' });
+  const tok = j.token;
+  [c, j] = await call('POST', '/api/v1/me/records', { id: 'run-1', game: 'paw-rhythm', mode: 'mania', score: 950000, accuracy: 98.5, combo: 800, mods: ['HD'] }, tok);
+  assert.equal(c, 201); assert.ok(j.xp > 0); assert.equal(j.records, 1);
+  const xp1 = j.xp;
+  [c, j] = await call('POST', '/api/v1/me/records', { id: 'run-1', game: 'paw-rhythm', mode: 'mania', score: 950000, accuracy: 98.5, combo: 800 }, tok);
+  assert.equal(j.duplicate, true); assert.equal(j.xp, xp1); assert.equal(j.records, 1);
+  [c] = await call('POST', '/api/v1/me/records', { game: 'paw-rhythm', mode: 'mania', score: -5 }, tok);
+  assert.equal(c, 400);
+  [c, j] = await call('GET', '/api/v1/me/progression', null, tok);
+  assert.equal(j.best['paw-rhythm/mania'].score, 950000);
+  assert.equal(j.coins, Math.floor(j.xp / 10));
+  [c, j] = await call('PATCH', '/api/v1/me/profile', { level: 999 }, tok);
+  assert.notEqual(j.level, 999);
+  s.closeAllConnections(); s.close();
+});
