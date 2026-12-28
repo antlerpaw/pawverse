@@ -356,3 +356,10 @@ salt-marsh-boardwalk-hut, alpine-rescue-dog-kennel,
 406 total, 318 new era, 88 still old.
 Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
 for changed files and the six new mode files added.
+
+Swarm batch 44 2026-12-28: Puppygirl rewrite batch 40:
+harbor-crane-cab, seed-library-reading-room, tide-gauge-station,
+mountain-bothy-stove-room, lantern-festival-workshop,
+desert-caravan-well-house, 406 total, 324 new era, 82 still old.
+Snake unchanged this slice: 11,358 total. Manifest hashes refreshed
+for changed files and the six new mode files added.
