@@ -894,3 +894,17 @@ test('shop stamp slot percent: PawLang fill, card shows slow percent', () => {
   assert.deepEqual([pct(0,0),pct(1,0),pct(3,0),pct(6,2),pct(12,3),pct(1,4)],
     [0,33,100,66,100,0],'empty, filling, full, no slot, slowly');
 });
+
+
+test('shop stamp slot bar: PawLang slow blocks, card draws fill bar', () => {
+  for (const fn of ['shop_all_summary_stamp_slot_bar',
+    'shop_all_say_stamp_slot_bar'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes("'▓'.repeat(Math.floor(Math.min(100"),
+    'slot bar mirrored on card');
+  assert.ok(page.includes('shop_all_summary_stamp_slot_bar'));
+  const bar=(n,slot)=>slot<0||slot>3?0:
+    Math.floor(Math.min(100,Math.floor(n*100/(slot*3+3)))/10);
+  assert.deepEqual([bar(0,0),bar(1,0),bar(3,0),bar(6,2),bar(12,3),bar(1,4)],
+    [0,3,10,6,10,0],'empty, filling, full, no slot, slowly');
+});

@@ -1482,6 +1482,20 @@ fn shop_all_say_stamp_slot_percent(pct: int) -> void {
     if (pct == 100) { say("slot full, stamp sits there, only celebrates"); }
 }
 
+
+// Slow fill bar for one stamp slot: 0..10 filled blocks from its
+// percent, 0 for no such slot. Only looking at the card; an
+// empty bar never expires and a full one only celebrates.
+fn shop_all_summary_stamp_slot_bar(mask: int, slot: int) -> int {
+    return shop_all_summary_stamp_slot_percent(mask, slot) / 10;
+}
+
+fn shop_all_say_stamp_slot_bar(blocks: int) -> void {
+    if (blocks == 0) { say("bar empty, waits slowly"); }
+    if (blocks > 0 && blocks < 10) { say("bar filling slowly, nothing expires"); }
+    if (blocks == 10) { say("bar full, stamp sits there, only celebrates"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();
