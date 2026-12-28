@@ -297,3 +297,10 @@ tatting), 11,346 total, 319 new era per-mode files,
 11,027 still old. Puppygirl unchanged this batch: 406 total, 276 new
 era, 130 still old. Manifest hashes refreshed for changed files and
 the six new mode files added.
+
+Swarm batch 37 2026-12-28: Snake +6 new mechanics (hc-011347 to
+hc-011352, kumihimo, washi, gyotaku, mokuhanga, nerikomi,
+temari), 11,352 total, 325 new era per-mode files,
+11,027 still old. Puppygirl unchanged this batch: 406 total, 276 new
+era, 130 still old. Manifest hashes refreshed for changed files and
+the six new mode files added.

@@ -82,12 +82,12 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
      'elevator','escapement','espalier','espresso','etchbite','falconry','falling','fallow','ferryhaul',
      'firebreak','fireflyjar','firstlayer','fishweir','flaxretting','fletcher','flintknap','floe','fogsignal',
      'foucault','frescogiornata','fresnel','fretsawpierce','frisketpress','fullingstocks','funicular','geargap',
-     'gearmesh','gelbands','glassblow','goko','graft','greenwave','grindstone','harmonics',
+     'gearmesh','gelbands','glassblow','goko','graft','greenwave','grindstone','gyotaku','harmonics',
      'headway','heliograph','hiveframe','hopcure','horncomb','hugelmound','hurdleweave','icecore','iceharvest','icehouse',
-     'ikebana','impossible','irrigation','joker','kelpash','kilncones','kintsugi','kipperhang','kite','knitting',
+     'ikebana','impossible','irrigation','joker','kelpash','kilncones','kintsugi','kipperhang','kite','knitting','kumihimo',
      'ladderheights','lastpeg','leadcame','levee','lifostack','limekiln','lockstitch','loom','lunardistance',
      'madderdips','magnet','maltfloor','marbling','marionette','marketscale','mathkey','maze',
-     'millfurrow','mines','mistvents','morsekey','mycebrick','mycelium','netmend','oakumdrive','oilpress','olla','onggi',
+     'millfurrow','mines','mistvents','mokuhanga','morsekey','mycebrick','mycelium','nerikomi','netmend','oakumdrive','oilpress','olla','onggi',
      'organstops','origami','orrery','oven','oysterrelay','packetttl','parchmentherse','pcrcycle','peatbank',
      'perspective','pewtermould','pianotune','pigmentstop','pinball','pintumbler','planetarium','pocket',
      'pollinate','pong','portalboss','possess','potatoridge','pottery','pouncecartoon','pressedflower',
@@ -96,11 +96,11 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
      'sawpit','seeddrill','seedstrat','seedtape','seedvaultgerm','seismograph','semaphore','shadow','shearing',
      'sheepdog','shibori','silkreeling','siphonhead','skateedges','slatesplit','slingshot','sluice','smoker','snowbridge',
      'snowmaking','sokoban','solarstill','solderreflow','sonar','sorting','sourdoughfold','spawnrun','spotlight',
-     'staddlestones','stretch','sundialalign','switchyard','tacking','taiko','tatting','teaselnap','thatchspar','theodolite','tidalbore',
+     'staddlestones','stretch','sundialalign','switchyard','tacking','taiko','tatting','teaselnap','temari','thatchspar','theodolite','tidalbore',
      'tidegauge','tidemill','tightrope','timeloop','tinsolder','tomatostring','tower','trebuchet','triangulate',
-     'tuganchor','turbineyaw','turnstile','typewriter','vent','vermibin','vine','waggle','warrenmound',
+     'tuganchor','turbineyaw','turnstile','typewriter','vent','vermibin','vine','waggle','warrenmound','washi',
      'watergild','wheeltyre','wickbed','willowsoak','windmill','windpump','windveer','woolcard','zdrag']);
-  assert.equal(Object.keys(HYBRID_KINDS).length,316);
+  assert.equal(Object.keys(HYBRID_KINDS).length,322);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -372,6 +372,13 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011344-snake-cyanotype-sun-print'),'cyanotype');
   assert.equal(kindOf('hc-011345-snake-sashiko-running-stitch'),'sashiko');
   assert.equal(kindOf('hc-011346-snake-tatting-lace-ring'),'tatting');
+  // swarm batch 37 2026-12-28: six more new families, no variants
+  assert.equal(kindOf('hc-011347-snake-kumihimo-braid-stand'),'kumihimo');
+  assert.equal(kindOf('hc-011348-snake-washi-sheet-forming'),'washi');
+  assert.equal(kindOf('hc-011349-snake-gyotaku-fish-print'),'gyotaku');
+  assert.equal(kindOf('hc-011350-snake-mokuhanga-woodblock'),'mokuhanga');
+  assert.equal(kindOf('hc-011351-snake-nerikomi-clay-pattern'),'nerikomi');
+  assert.equal(kindOf('hc-011352-snake-temari-thread-ball'),'temari');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{
