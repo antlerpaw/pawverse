@@ -1,0 +1,1531 @@
+// Pawverse skins3d shop catalog - Osaka piece, swarm #1098/#1104.
+// Pure PawLang catalog logic: no JS, no copied assets, no real money.
+// PawCoins are earned by playing only. Cosmetic only, no lootboxes,
+// no pay-to-win, no penalties.
+//
+// The wasm backend has no arrays or records yet, so the catalog is
+// index-based functions over ints, same style as the other Pawverse
+// PawLang cores. Names are original cute-slow Pawverse names.
+// Rarity: 0 common, 1 rare, 2 epic, 3 legendary, 4 pass.
+// Kind:   0 outfit, 1 pickaxe, 2 glider, 3 emote, 4 wrap, 5 trail.
+// Pass:  -1 shop only, 0 br, 1 music, 2 brick, 3 snake, 4 puppy,
+//         5 rocket (pass skins unlock at tier 10 of that pass).
+
+fn shop_skin_count() -> int { return 12; }
+
+fn shop_skin_price(i: int) -> int {
+    if (i == 0) { return 0; }    // Sata Cloud Nap, starter
+    if (i == 1) { return 200; }  // Mofumofu Sky
+    if (i == 2) { return 200; }  // Mint Meadow Paw
+    if (i == 3) { return 400; }  // Novelist Violet
+    if (i == 4) { return 400; }  // Deer Scout Picnic
+    if (i == 5) { return 800; }  // Golden Bone Parade
+    if (i == 6) { return 1200; } // Kintsugi Night Tea
+    if (i == 7) { return 150; }  // Bone Pickaxe, slow wood
+    if (i == 8) { return 350; }  // Antler Glider, soft landing
+    if (i == 9) { return 250; }  // Cloud Nap Emote
+    if (i == 10) { return 0; }   // Aurora Paw, BR pass tier 10
+    if (i == 11) { return 0; }   // Neon Beat, Music pass tier 10
+    return -1;
+}
+
+fn shop_skin_rarity(i: int) -> int {
+    if (i == 0) { return 0; }
+    if (i == 1 || i == 2 || i == 7 || i == 9) { return 1; }
+    if (i == 3 || i == 4 || i == 8) { return 2; }
+    if (i == 5 || i == 6) { return 3; }
+    if (i == 10 || i == 11) { return 4; }
+    return -1;
+}
+
+fn shop_skin_kind(i: int) -> int {
+    if (i == 7) { return 1; }
+    if (i == 8) { return 2; }
+    if (i == 9) { return 3; }
+    if (i >= 0 && i < 12) { return 0; }
+    return -1;
+}
+
+fn shop_skin_pass(i: int) -> int {
+    if (i == 10) { return 0; }
+    if (i == 11) { return 1; }
+    if (i >= 0 && i < 12) { return -1; }
+    return -2;
+}
+
+// Colors as 0xRRGGBB ints for the 3D preview model: dress, hair, accent.
+fn shop_skin_dress(i: int) -> int {
+    if (i == 0) { return 16026878; } // soft pink
+    if (i == 1) { return 3716600; }  // sky
+    if (i == 2) { return 3432073; }  // mint
+    if (i == 3) { return 8273100; }  // violet
+    if (i == 4) { return 9622940; }  // deer brown
+    if (i == 5) { return 16096795; } // gold
+    if (i == 6) { return 1579040; }  // kintsugi night
+    if (i == 7) { return 15198183; } // bone white
+    if (i == 8) { return 3716600; }  // antler sky
+    if (i == 9) { return 12632319; } // cloud lavender
+    if (i == 10) { return 940841; }  // aurora teal
+    if (i == 11) { return 1128276; } // neon night
+    return 0;
+}
+
+fn shop_skin_accent(i: int) -> int {
+    if (i == 0) { return 16777045; } // sata gold
+    if (i == 1) { return 16777215; }
+    if (i == 2) { return 11053215; }
+    if (i == 3) { return 12833748; }
+    if (i == 4) { return 16096795; }
+    if (i == 5) { return 16635110; }
+    if (i == 6) { return 16096795; }
+    if (i == 7) { return 9622940; }
+    if (i == 8) { return 16635110; }
+    if (i == 9) { return 16026878; }
+    if (i == 10) { return 4926785; }
+    if (i == 11) { return 15735380; }
+    return 0;
+}
+
+fn shop_skin_say_name(i: int) -> void {
+    if (i == 0) { say("Sata Cloud Nap"); }
+    if (i == 1) { say("Mofumofu Sky"); }
+    if (i == 2) { say("Mint Meadow Paw"); }
+    if (i == 3) { say("Novelist Violet"); }
+    if (i == 4) { say("Deer Scout Picnic"); }
+    if (i == 5) { say("Golden Bone Parade"); }
+    if (i == 6) { say("Kintsugi Night Tea"); }
+    if (i == 7) { say("Bone Pickaxe"); }
+    if (i == 8) { say("Antler Glider"); }
+    if (i == 9) { say("Cloud Nap Emote"); }
+    if (i == 10) { say("Aurora Paw"); }
+    if (i == 11) { say("Neon Beat"); }
+}
+
+// Owned set as a bitmask, bit i = skin i owned. Starter always owned.
+fn shop_owned(mask: int, i: int) -> int {
+    if (i == 0) { return 1; }
+    if (i < 0 || i >= 12) { return 0; }
+    let bit: int = 1;
+    let k: int = 0;
+    while (k < i) { bit = bit * 2; k = k + 1; }
+    if ((mask / bit) % 2 == 1) { return 1; }
+    return 0;
+}
+
+// Buy result codes, so the UI can say WHY a button is locked instead
+// of only greying it out (playtest blocker, mobile 540x1170):
+//   0 can buy, 1 already owned, 2 pass tier 10 only,
+//   3 not enough PawCoins, 4 no such skin.
+fn shop_buy_result(coins: int, mask: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 4; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 2; }
+    if (coins < shop_skin_price(i)) { return 3; }
+    return 0;
+}
+
+// How many PawCoins are missing, 0 when affordable or not buyable.
+fn shop_missing_coins(coins: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_skin_pass(i) >= 0) { return 0; }
+    let missing: int = shop_skin_price(i) - coins;
+    if (missing < 0) { return 0; }
+    return missing;
+}
+
+// Daily rotation: a real permutation of the 12 skins per day, so the
+// featured row never repeats a skin and never leaves an empty slot.
+// slot 0..11, day = days since epoch. Step 7 is coprime with 12.
+fn shop_daily_skin(day: int, slot: int) -> int {
+    let start: int = day % 12;
+    if (start < 0) { start = start + 12; }
+    let s: int = slot % 12;
+    if (s < 0) { s = s + 12; }
+    return (start + s * 7) % 12;
+}
+
+// Readability rules from the Osaka shop playtest:
+// - card grid columns by viewport width, never a half-empty last row
+//   on phones when the count is even: 2 columns under 560px.
+// - touch targets at least 44px tall, edge buttons included.
+// - rarity is a colored chip, not only small grey text.
+fn shop_card_cols(width_px: int) -> int {
+    if (width_px < 560) { return 2; }
+    if (width_px < 900) { return 3; }
+    return 4;
+}
+
+fn shop_touch_ok(height_px: int) -> int {
+    if (height_px >= 44) { return 1; }
+    return 0;
+}
+
+fn shop_rarity_color(rarity: int) -> int {
+    if (rarity == 0) { return 9868950; }  // common grey, on dark chip
+    if (rarity == 1) { return 3716600; }  // rare sky
+    if (rarity == 2) { return 11393254; } // epic violet
+    if (rarity == 3) { return 16096795; } // legendary gold
+    if (rarity == 4) { return 16026878; } // pass pink
+    return 16777215;
+}
+
+
+// Applying a buy, pure: only result 0 changes anything. A locked,
+// pass-only, owned or unknown skin never takes coins and never
+// flips an owned bit, so the UI cannot silently eat PawCoins.
+fn shop_coins_after_buy(coins: int, mask: int, i: int) -> int {
+    if (shop_buy_result(coins, mask, i) != 0) { return coins; }
+    return coins - shop_skin_price(i);
+}
+
+fn shop_mask_after_buy(coins: int, mask: int, i: int) -> int {
+    if (shop_buy_result(coins, mask, i) != 0) { return mask; }
+    let bit: int = 1;
+    let k: int = 0;
+    while (k < i) { bit = bit * 2; k = k + 1; }
+    return mask + bit;
+}
+
+// Locker loadout (Osaka, after main got shared locker.js slots):
+// slot: 0 outfit, 1 pickaxe, 2 glider, 3 emote, 4 wrap, 5 trail,
+//       6 banner, 7 car, 8 build, 9 song, 10 style.
+// Catalog kinds map 1:1 onto slots 0..3; slots 4..10 have no catalog
+// item yet and must show an honest empty "wkrotce / graj dalej" state,
+// never a fake equipped item. Equip rule: owned only, one per slot,
+// outfit always falls back to starter 0 so the model is never naked.
+fn shop_locker_slot_count() -> int { return 11; }
+
+fn shop_locker_slot_of(i: int) -> int {
+    if (i < 0 || i >= 12) { return -1; }
+    return shop_skin_kind(i);
+}
+
+fn shop_locker_slot_has_item(slot: int) -> int {
+    if (slot >= 0 && slot <= 3) { return 1; }
+    return 0;
+}
+
+// 0 can equip, 1 not owned yet, 2 no such skin, 3 empty slot (no item)
+fn shop_equip_result(mask: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 2; }
+    if (shop_locker_slot_has_item(shop_locker_slot_of(i)) == 0) { return 3; }
+    if (shop_owned(mask, i) == 0) { return 1; }
+    return 0;
+}
+
+// Equipped outfit for a mask + chosen index: chosen if owned outfit,
+// else starter 0. Slow-cute default, never an unowned skin on model.
+fn shop_equipped_outfit(mask: int, chosen: int) -> int {
+    if (chosen < 0 || chosen >= 12) { return 0; }
+    if (shop_skin_kind(chosen) != 0) { return 0; }
+    if (shop_owned(mask, chosen) == 0) { return 0; }
+    return chosen;
+}
+
+fn shop_locker_say_slot(slot: int) -> void {
+    if (slot == 0) { say("outfit"); }
+    if (slot == 1) { say("pickaxe"); }
+    if (slot == 2) { say("glider"); }
+    if (slot == 3) { say("emote"); }
+    if (slot == 4) { say("wrap"); }
+    if (slot == 5) { say("trail"); }
+    if (slot == 6) { say("banner"); }
+    if (slot == 7) { say("car"); }
+    if (slot == 8) { say("build"); }
+    if (slot == 9) { say("song"); }
+    if (slot == 10) { say("style"); }
+}
+
+// Try-on preview (Osaka): looking is free for every real skin, even
+// locked or pass-only, so a slow shopper can see the colours first.
+// Preview is NOT equip and NOT buy: it never touches coins or mask,
+// and shop_equip_result still refuses unowned skins.
+// 0 can preview, 2 no such skin.
+fn shop_preview_result(i: int) -> int {
+    if (i < 0 || i >= 12) { return 2; }
+    return 0;
+}
+
+fn shop_preview_is_owned(mask: int, i: int) -> int {
+    if (shop_preview_result(i) != 0) { return 0; }
+    return shop_owned(mask, i);
+}
+
+// Shop filters (Osaka): a slow shopper on a phone should not scroll
+// past everything to find a glider. kind/rarity -1 means "any".
+// Filtering only hides cards, it never changes prices or ownership.
+fn shop_filter_match(i: int, kind: int, rarity: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (kind >= 0 && shop_skin_kind(i) != kind) { return 0; }
+    if (rarity >= 0 && shop_skin_rarity(i) != rarity) { return 0; }
+    return 1;
+}
+
+fn shop_filter_count(kind: int, rarity: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        n = n + shop_filter_match(i, kind, rarity);
+        i = i + 1;
+    }
+    return n;
+}
+
+// "Stac mnie" filter: already mine, or buyable right now. Pass-only
+// and too-expensive skins stay out, but try-on still shows them.
+fn shop_filter_can_get(coins: int, mask: int, i: int) -> int {
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_buy_result(coins, mask, i) == 0) { return 1; }
+    return 0;
+}
+
+// Shop sorting (Osaka): order only, never prices or ownership.
+// mode: 0 catalog, 1 cheapest first, 2 priciest first, 3 rarest first.
+// Pass skins have price 0 but are not "cheapest": they sort last in
+// price modes, so a slow shopper is not tricked by a fake 0.
+// Ties keep catalog order, so the grid never shuffles under a finger.
+fn shop_sort_key(i: int, mode: int) -> int {
+    if (i < 0 || i >= 12) { return 999999; }
+    if (mode == 1) {
+        if (shop_skin_pass(i) >= 0) { return 100000 + shop_skin_price(i); }
+        return shop_skin_price(i);
+    }
+    if (mode == 2) {
+        if (shop_skin_pass(i) >= 0) { return 100000; }
+        return 0 - shop_skin_price(i);
+    }
+    if (mode == 3) { return (0 - shop_skin_rarity(i)) * 100000 + shop_skin_price(i); }
+    return i;
+}
+
+fn shop_sort_before(a: int, b: int, mode: int) -> int {
+    let ka: int = shop_sort_key(a, mode);
+    let kb: int = shop_sort_key(b, mode);
+    if (ka < kb) { return 1; }
+    if (ka > kb) { return 0; }
+    if (a < b) { return 1; }
+    return 0;
+}
+
+// Wishlist stamp (Osaka): a slow shopper stamps what she dreams of.
+// Stamping is free and reversible, never buys, never touches coins
+// or ownership. Pass skins can be stamped (a dream is a dream) but
+// they add nothing to the missing-coins total, price 0 is not free.
+fn shop_wish_bit(i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    let bit: int = 1;
+    let k: int = 0;
+    while (k < i) { bit = bit * 2; k = k + 1; }
+    return bit;
+}
+
+fn shop_wish_has(wish: int, i: int) -> int {
+    let bit: int = shop_wish_bit(i);
+    if (bit == 0) { return 0; }
+    if ((wish / bit) % 2 == 1) { return 1; }
+    return 0;
+}
+
+fn shop_wish_toggle(wish: int, i: int) -> int {
+    let bit: int = shop_wish_bit(i);
+    if (bit == 0) { return wish; }
+    if (shop_wish_has(wish, i) == 1) { return wish - bit; }
+    return wish + bit;
+}
+
+fn shop_wish_count(wish: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) { n = n + shop_wish_has(wish, i); i = i + 1; }
+    return n;
+}
+
+// Coins still missing for every stamped, unowned, buyable skin
+// together, after the coins in the purse. Owned and pass add 0.
+fn shop_wish_missing_total(coins: int, mask: int, wish: int) -> int {
+    let total: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        if (shop_wish_has(wish, i) == 1 && shop_owned(mask, i) == 0
+            && shop_skin_pass(i) < 0) {
+            total = total + shop_skin_price(i);
+        }
+        i = i + 1;
+    }
+    let missing: int = total - coins;
+    if (missing < 0) { return 0; }
+    return missing;
+}
+
+// Stamped skins buyable right now, one by one.
+fn shop_wish_ready_count(coins: int, mask: int, wish: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        if (shop_wish_has(wish, i) == 1
+            && shop_buy_result(coins, mask, i) == 0) { n = n + 1; }
+        i = i + 1;
+    }
+    return n;
+}
+
+// Locker name plate (Osaka): one slow plate above the locker saying
+// which outfit is really on and how many of the 11 slots are filled.
+// The plate only reads state, it never buys and never equips by
+// itself. An unowned or wrong-kind pick is never shown as equipped:
+// outfit falls back to the starter, other slots stay honestly empty.
+// Slot state: 0 honest empty, 1 filled, 2 invalid, do not show.
+fn shop_locker_slot_state(slot: int, mask: int, i: int) -> int {
+    if (slot < 0 || slot > 10) { return 2; }
+    if (slot >= 4) { return 0; }
+    if (slot == 0) { return 1; }
+    if (i == -1) { return 0; }
+    if (i < 0 || i >= 12) { return 2; }
+    if (shop_skin_kind(i) != slot) { return 2; }
+    if (shop_owned(mask, i) == 0) { return 2; }
+    return 1;
+}
+
+fn shop_locker_filled_count(mask: int, outfit: int, pickaxe: int,
+                            glider: int, emote: int) -> int {
+    let n: int = 0;
+    if (shop_locker_slot_state(0, mask, outfit) == 1) { n = n + 1; }
+    if (shop_locker_slot_state(1, mask, pickaxe) == 1) { n = n + 1; }
+    if (shop_locker_slot_state(2, mask, glider) == 1) { n = n + 1; }
+    if (shop_locker_slot_state(3, mask, emote) == 1) { n = n + 1; }
+    return n;
+}
+
+// Outfit named on the plate: the owned chosen outfit, else starter.
+fn shop_locker_plate_outfit(mask: int, chosen: int) -> int {
+    return shop_equipped_outfit(mask, chosen);
+}
+
+fn shop_locker_plate_rarity(mask: int, chosen: int) -> int {
+    return shop_skin_rarity(shop_locker_plate_outfit(mask, chosen));
+}
+
+fn shop_locker_say_plate(mask: int, chosen: int) -> void {
+    shop_skin_say_name(shop_locker_plate_outfit(mask, chosen));
+}
+
+// Slow search (Osaka): PawLang has no strings to substring yet, so
+// search hints are token tags. The page maps typed words (Polish or
+// English, with or without diacritics) onto these tokens and also
+// matches names. Searching only hides cards: it never buys, equips,
+// stamps or changes a price, and an empty query shows everything.
+// Token: 0 cloud, 1 deer, 2 bone, 3 night, 4 nap, 5 sky, 6 tea,
+//        7 gold, 8 mint, 9 book, 10 antler, 11 beat.
+fn shop_search_tag_mask(i: int) -> int {
+    if (i == 0) { return 17; }   // cloud + nap
+    if (i == 1) { return 33; }   // cloud + sky
+    if (i == 2) { return 256; }  // mint
+    if (i == 3) { return 520; }  // night + book
+    if (i == 4) { return 2; }    // deer
+    if (i == 5) { return 132; }  // bone + gold
+    if (i == 6) { return 200; }  // night + tea + gold
+    if (i == 7) { return 4; }    // bone
+    if (i == 8) { return 1056; } // sky + antler
+    if (i == 9) { return 17; }   // cloud + nap
+    if (i == 10) { return 40; }  // night + sky
+    if (i == 11) { return 2056; } // night + beat
+    return 0;
+}
+
+// token -1 means empty query: every real skin matches.
+fn shop_search_match(i: int, token: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (token == -1) { return 1; }
+    if (token < 0 || token > 11) { return 0; }
+    let bit: int = 1;
+    let k: int = 0;
+    while (k < token) { bit = bit * 2; k = k + 1; }
+    if ((shop_search_tag_mask(i) / bit) % 2 == 1) { return 1; }
+    return 0;
+}
+
+fn shop_search_count(token: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) { n = n + shop_search_match(i, token); i = i + 1; }
+    return n;
+}
+
+fn shop_search_say_token(token: int) -> void {
+    if (token == 0) { say("cloud"); }
+    if (token == 1) { say("deer"); }
+    if (token == 2) { say("bone"); }
+    if (token == 3) { say("night"); }
+    if (token == 4) { say("nap"); }
+    if (token == 5) { say("sky"); }
+    if (token == 6) { say("tea"); }
+    if (token == 7) { say("gold"); }
+    if (token == 8) { say("mint"); }
+    if (token == 9) { say("book"); }
+    if (token == 10) { say("antler"); }
+    if (token == 11) { say("beat"); }
+}
+
+// Empty-state slow guide (Osaka): an empty grid must say WHY it is
+// empty and offer the one slow way back, never a dead end and never
+// a fake item. The guide only clears search/filter: it never buys,
+// equips, stamps or changes a price.
+// Reason: 0 not empty, 1 search only, 2 filter only,
+//         3 search + filter, 4 wishlist has no stamps yet,
+//         5 catalog itself empty (should not happen, say so honestly).
+fn shop_empty_reason(shown: int, query_words: int,
+                     filter_active: int, filter_is_wish: int) -> int {
+    if (shown > 0) { return 0; }
+    if (filter_is_wish == 1 && query_words == 0) { return 4; }
+    if (query_words > 0 && filter_active == 1) { return 3; }
+    if (query_words > 0) { return 1; }
+    if (filter_active == 1) { return 2; }
+    return 5;
+}
+
+// Guide action for a reason:
+// 0 none, 1 clear search, 2 show all, 3 clear search + show all,
+// 4 show all so a stamp can be placed, 5 wait, nothing to clear.
+fn shop_empty_guide_action(reason: int) -> int {
+    if (reason == 1) { return 1; }
+    if (reason == 2) { return 2; }
+    if (reason == 3) { return 3; }
+    if (reason == 4) { return 4; }
+    if (reason == 5) { return 5; }
+    return 0;
+}
+
+fn shop_empty_say_reason(reason: int) -> void {
+    if (reason == 1) { say("search empty"); }
+    if (reason == 2) { say("filter empty"); }
+    if (reason == 3) { say("search and filter empty"); }
+    if (reason == 4) { say("no wish stamps yet"); }
+    if (reason == 5) { say("catalog empty"); }
+}
+
+// Daily-featured slow note (Osaka): the rotation only highlights,
+// it never hides the catalog, changes a price or rushes anyone.
+// The note says honestly where each featured thing stands for you,
+// and tomorrow's trio is visible too, so nothing "disappears".
+// State: 0 no such featured slot, 1 already yours, 2 affordable now,
+//        3 missing PawCoins, 4 pass tier 10 only.
+fn shop_daily_note_state(day: int, slot: int, coins: int, mask: int) -> int {
+    if (slot < 0 || slot > 2) { return 0; }
+    let i: int = shop_daily_skin(day, slot);
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 4; }
+    if (shop_missing_coins(coins, i) > 0) { return 3; }
+    return 2;
+}
+
+fn shop_daily_note_missing(day: int, slot: int, coins: int) -> int {
+    if (slot < 0 || slot > 2) { return 0; }
+    return shop_missing_coins(coins, shop_daily_skin(day, slot));
+}
+
+// Tomorrow is not a secret and not a threat: same catalog, same
+// prices, only the highlight moves one slow step.
+fn shop_daily_tomorrow_skin(day: int, slot: int) -> int {
+    return shop_daily_skin(day + 1, slot);
+}
+
+fn shop_daily_say_state(state: int) -> void {
+    if (state == 1) { say("already yours"); }
+    if (state == 2) { say("affordable, no hurry"); }
+    if (state == 3) { say("missing PawCoins, play slowly"); }
+    if (state == 4) { say("pass tier 10"); }
+}
+
+// Try-on slow badge (Osaka): the badge on the big stage and on the
+// previewed card says honestly where this thing stands for you,
+// so looking never feels like owning and never rushes a buy.
+// equipped is the skin index equipped in this slot, or -1.
+// State: 0 no such skin, 1 equipped now, 2 yours in locker,
+//        3 affordable, no hurry, 4 missing PawCoins, 5 pass tier 10.
+// Badge only reads: never buys, equips, stamps or moves coins.
+fn shop_tryon_badge_state(i: int, coins: int, mask: int, equipped: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (equipped == i) { return 1; }
+    if (shop_owned(mask, i) == 1) { return 2; }
+    if (shop_skin_pass(i) >= 0) { return 5; }
+    if (shop_missing_coins(coins, i) > 0) { return 4; }
+    return 3;
+}
+
+fn shop_tryon_badge_missing(i: int, coins: int) -> int {
+    return shop_missing_coins(coins, i);
+}
+
+fn shop_tryon_say_state(state: int) -> void {
+    if (state == 1) { say("equipped now"); }
+    if (state == 2) { say("yours in locker"); }
+    if (state == 3) { say("affordable, look slowly"); }
+    if (state == 4) { say("missing PawCoins, preview is free"); }
+    if (state == 5) { say("pass tier 10, preview is free"); }
+}
+
+// Price slow breakdown (Osaka): every card and the stage show the
+// whole sum before any tap: what you have, the price, and what is
+// left after -- or honestly that nothing is taken. No hidden fee,
+// no discount timer, PawCoins only from playing.
+// State: 0 no such skin, 1 yours, 0 to pay, 2 pass, no coins at all,
+//        3 affordable, after = coins - price, 4 missing, nothing taken.
+// Breakdown only reads: never buys, equips, stamps or moves coins.
+fn shop_price_breakdown_state(i: int, coins: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 2; }
+    if (shop_missing_coins(coins, i) > 0) { return 4; }
+    return 3;
+}
+
+fn shop_price_breakdown_after(i: int, coins: int, mask: int) -> int {
+    return shop_coins_after_buy(coins, mask, i);
+}
+
+fn shop_price_breakdown_missing(i: int, coins: int) -> int {
+    return shop_missing_coins(coins, i);
+}
+
+fn shop_price_say_state(state: int) -> void {
+    if (state == 1) { say("yours, nothing to pay"); }
+    if (state == 2) { say("pass tier 10, no PawCoins"); }
+    if (state == 3) { say("have, price, left after, no hurry"); }
+    if (state == 4) { say("missing PawCoins, nothing taken"); }
+}
+
+// Coin-earn slow hint (Osaka): when PawCoins are missing, the card
+// and stage say how far it is in small 50-coin steps and that coins
+// come only from playing (XP, bones, free pass tiers). No timer,
+// no real money, no grind pressure: preview stays free meanwhile.
+// State: 0 no such skin, 1 yours, 2 pass, no coins at all,
+//        3 affordable already, 4 missing one small step (<=50),
+//        5 missing more, take as many slow afternoons as you like.
+// Hint only reads: never buys, equips, stamps or moves coins.
+fn shop_coin_earn_state(i: int, coins: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 2; }
+    if (shop_missing_coins(coins, i) == 0) { return 3; }
+    if (shop_missing_coins(coins, i) <= 50) { return 4; }
+    return 5;
+}
+
+fn shop_coin_earn_missing(i: int, coins: int) -> int {
+    return shop_missing_coins(coins, i);
+}
+
+// Small steps of 50 PawCoins, rounded up; 0 when nothing missing.
+fn shop_coin_earn_steps(i: int, coins: int) -> int {
+    let missing: int = shop_missing_coins(coins, i);
+    if (missing == 0) { return 0; }
+    return (missing + 49) / 50;
+}
+
+fn shop_coin_earn_say_state(state: int) -> void {
+    if (state == 1) { say("yours already"); }
+    if (state == 2) { say("pass tier 10, no PawCoins"); }
+    if (state == 3) { say("affordable, no hurry"); }
+    if (state == 4) { say("one small step of playing"); }
+    if (state == 5) { say("play slowly, coins only from playing"); }
+}
+
+// Pass slow path (Osaka): pass skins say their whole road plainly:
+// free tiers, XP from playing, tier 10 unlock, no PawCoins and no
+// real money, preview free the whole way. No timer, no FOMO.
+// State: 0 no such skin, 1 yours, 2 pass path, 3 coins path instead.
+// Path only reads: never buys, equips, stamps or moves coins.
+fn shop_pass_path_state(i: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 2; }
+    return 3;
+}
+
+fn shop_pass_path_tier(i: int) -> int {
+    if (shop_skin_pass(i) >= 0) { return 10; }
+    return 0;
+}
+
+// Tiers still to go from current tier, clamped; 0 off the pass path.
+fn shop_pass_path_left(i: int, tier: int) -> int {
+    if (shop_skin_pass(i) < 0) { return 0; }
+    if (tier >= 10) { return 0; }
+    if (tier < 0) { return 10; }
+    return 10 - tier;
+}
+
+fn shop_pass_say_state(state: int) -> void {
+    if (state == 1) { say("yours already"); }
+    if (state == 2) { say("free tiers, XP only, tier 10, preview free"); }
+    if (state == 3) { say("coins path, not a pass skin"); }
+}
+
+// Locker slow return (Osaka): what you own waits in the locker below,
+// nothing expires, no timer, come back and equip whenever. What you
+// do not own yet is honestly not in the locker; after buying or the
+// pass tier it lands there. Return note only reads: never buys,
+// equips, stamps or moves coins.
+// State: 0 no such skin, 1 equipped now, 2 yours in the locker,
+//        3 pass, not in locker yet, 4 coins, not in locker yet.
+fn shop_locker_return_state(i: int, mask: int, chosen: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1 && chosen == i) { return 1; }
+    if (shop_owned(mask, i) == 1) { return 2; }
+    if (shop_skin_pass(i) >= 0) { return 3; }
+    return 4;
+}
+
+// Slot the item returns to in the locker; -1 off catalog.
+fn shop_locker_return_slot(i: int) -> int {
+    return shop_locker_slot_of(i);
+}
+
+// 1 when the locker already holds it (equipped or waiting), else 0.
+fn shop_locker_return_waits(i: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return shop_owned(mask, i);
+}
+
+fn shop_locker_say_return(state: int) -> void {
+    if (state == 1) { say("equipped now, locker keeps it"); }
+    if (state == 2) { say("yours in the locker, equip whenever"); }
+    if (state == 3) { say("not in locker yet, pass tier 10 first"); }
+    if (state == 4) { say("not in locker yet, lands there after buying"); }
+}
+
+// Equip slow confirm (Osaka): before tapping Zaloz, say plainly what
+// happens. Equipping owned things is free, no coins move, only the
+// same slot changes and the old thing waits in the locker. Not owned
+// cannot equip yet, preview stays free. Confirm note only reads:
+// never buys, equips, stamps or moves coins.
+// State: 0 no such skin, 1 equipped now, 2 yours, can equip free,
+//        3 pass, not yours yet, 4 coins, not yours yet.
+fn shop_equip_confirm_state(i: int, mask: int, chosen: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1 && chosen == i) { return 1; }
+    if (shop_owned(mask, i) == 1) { return 2; }
+    if (shop_skin_pass(i) >= 0) { return 3; }
+    return 4;
+}
+
+// Slot that would change; -1 off catalog.
+fn shop_equip_confirm_slot(i: int) -> int {
+    return shop_locker_slot_of(i);
+}
+
+// Equipping what you own costs nothing, ever: 0 coins.
+fn shop_equip_confirm_cost(i: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_equip_say_confirm(state: int) -> void {
+    if (state == 1) { say("equipped now, nothing to confirm"); }
+    if (state == 2) { say("yours, equip free, old waits in locker"); }
+    if (state == 3) { say("not yours yet, pass tier 10 first"); }
+    if (state == 4) { say("not yours yet, buy first, preview free"); }
+}
+
+// Buy slow confirm (Osaka): before tapping Kup, say plainly what
+// happens. Affordable: exactly the price leaves, the rest stays,
+// the thing lands in the locker and equipping later is separate
+// and free. Owned never buys twice, pass takes no coins, missing
+// takes nothing. Confirm note only reads: never buys, equips,
+// stamps or moves coins.
+// State: 0 no such skin, 1 yours, no second buy, 2 pass tier 10,
+//        3 affordable, confirm price, 4 missing, nothing taken.
+fn shop_buy_confirm_state(i: int, coins: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 2; }
+    if (shop_missing_coins(coins, i) > 0) { return 4; }
+    return 3;
+}
+
+// Coins left if bought; unchanged unless state 3.
+fn shop_buy_confirm_after(i: int, coins: int, mask: int) -> int {
+    return shop_coins_after_buy(coins, mask, i);
+}
+
+// Still missing before any buy; 0 when affordable, owned or pass.
+fn shop_buy_confirm_missing(i: int, coins: int, mask: int) -> int {
+    if (shop_buy_confirm_state(i, coins, mask) != 4) { return 0; }
+    return shop_missing_coins(coins, i);
+}
+
+fn shop_buy_say_confirm(state: int) -> void {
+    if (state == 1) { say("yours already, no second buy"); }
+    if (state == 2) { say("pass tier 10, no PawCoins taken"); }
+    if (state == 3) { say("confirm price, lands in locker, equip free later"); }
+    if (state == 4) { say("missing PawCoins, nothing taken, preview free"); }
+}
+
+// Wish slow confirm (Osaka): a stamp only dreams. Stamping and
+// unstamping are both free, never buy, equip or move coins; owned
+// needs no stamp, pass stamp still takes no coins. Confirm note
+// only reads: it never stamps anything by itself.
+// State: 0 no such skin, 1 yours, no stamp needed,
+//        2 stamped now, tap removes free,
+//        3 not stamped, tap stamps free,
+//        4 pass not stamped, tap stamps free.
+fn shop_wish_confirm_state(i: int, wish: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_wish_has(wish, i) == 1) { return 2; }
+    if (shop_skin_pass(i) >= 0) { return 4; }
+    return 3;
+}
+
+// Stamps after a tap; unchanged off catalog.
+fn shop_wish_confirm_count_after(i: int, wish: int) -> int {
+    if (i < 0 || i >= 12) { return shop_wish_count(wish); }
+    return shop_wish_count(shop_wish_toggle(wish, i));
+}
+
+// A stamp costs nothing, ever: 0 coins.
+fn shop_wish_confirm_cost(i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_wish_say_confirm(state: int) -> void {
+    if (state == 1) { say("yours already, no stamp needed"); }
+    if (state == 2) { say("stamped, tap removes free, coins unchanged"); }
+    if (state == 3) { say("tap stamps free, stamp only dreams"); }
+    if (state == 4) { say("pass stamp free, no PawCoins taken"); }
+}
+
+// Daily slow confirm (Osaka): rotation only highlights three skins,
+// it never hides the rest, changes a price or makes anything vanish
+// tomorrow. Confirm note only reads: never buys, equips or stamps.
+// State: 0 no such skin, 1 featured and yours, 2 featured affordable,
+//        3 featured missing PawCoins, 4 featured pass,
+//        5 not featured today, still in catalog at same price.
+fn shop_daily_confirm_slot(day: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return -1; }
+    if (shop_daily_skin(day, 0) == i) { return 0; }
+    if (shop_daily_skin(day, 1) == i) { return 1; }
+    if (shop_daily_skin(day, 2) == i) { return 2; }
+    return -1;
+}
+
+fn shop_daily_confirm_state(day: int, i: int, coins: int, mask: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_daily_confirm_slot(day, i) < 0) { return 5; }
+    if (shop_owned(mask, i) == 1) { return 1; }
+    if (shop_skin_pass(i) >= 0) { return 4; }
+    if (shop_missing_coins(coins, i) > 0) { return 3; }
+    return 2;
+}
+
+// Same price featured or not; pass skins take no PawCoins.
+fn shop_daily_confirm_price(i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_skin_pass(i) >= 0) { return 0; }
+    return shop_skin_price(i);
+}
+
+fn shop_daily_say_confirm(state: int) -> void {
+    if (state == 1) { say("featured today, already yours"); }
+    if (state == 2) { say("featured today, same price, no hurry"); }
+    if (state == 3) { say("featured today, missing PawCoins, nothing vanishes tomorrow"); }
+    if (state == 4) { say("featured today, pass tier 10, no PawCoins taken"); }
+    if (state == 5) { say("not featured today, still in catalog, same price"); }
+}
+
+// Sort slow confirm (Osaka): sorting only sets the order of cards.
+// It never changes a price, coins, the locker or what is owned, and
+// a pass skin price 0 is not free and not cheapest: in price modes
+// pass skins wait at the end. Confirm note only reads.
+// State: 0 no such skin, 1 catalog order, 2 cheapest first,
+//        3 priciest first, 4 rarest first,
+//        5 pass in a price mode, last, not fake-cheapest.
+fn shop_sort_confirm_state(mode: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if ((mode == 1 || mode == 2) && shop_skin_pass(i) >= 0) { return 5; }
+    if (mode == 1) { return 2; }
+    if (mode == 2) { return 3; }
+    if (mode == 3) { return 4; }
+    return 1;
+}
+
+// Place 1..12 among all twelve in this order, ties catalog order.
+fn shop_sort_confirm_position(mode: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    let pos: int = 1;
+    let j: int = 0;
+    while (j < 12) {
+        if (j != i && shop_sort_before(j, i, mode) == 1) { pos = pos + 1; }
+        j = j + 1;
+    }
+    return pos;
+}
+
+// Sorting itself costs nothing and the price stays the same.
+fn shop_sort_confirm_cost(mode: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_sort_say_confirm(state: int) -> void {
+    if (state == 1) { say("catalog order, prices and locker unchanged"); }
+    if (state == 2) { say("cheapest first, order only, prices unchanged"); }
+    if (state == 3) { say("priciest first, order only, prices unchanged"); }
+    if (state == 4) { say("rarest first, order only, prices unchanged"); }
+    if (state == 5) { say("pass waits at end in price sort, 0 is not free"); }
+}
+
+// Filter slow confirm (Osaka): a filter only hides cards for now.
+// Hidden is not gone: same catalog, same price, locker and coins
+// unchanged, and "show all" brings every card back. Confirm reads.
+// Mode: 0 all, 1..4 kind outfit/pickaxe/glider/emote, 5 can-get,
+//       6 today rotation, 7 wishlist stamps.
+// State: 0 no such skin, 1 all shown, 2 shown by this filter,
+//        3 hidden by this filter, still in catalog, same price,
+//        4 wishlist filter with no stamps yet, nothing is lost.
+fn shop_filter_confirm_match(mode: int, i: int, coins: int,
+                             mask: int, wish: int, day: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (mode == 0) { return 1; }
+    if (mode >= 1 && mode <= 4) {
+        return shop_filter_match(i, mode - 1, 0 - 1);
+    }
+    if (mode == 5) { return shop_filter_can_get(coins, mask, i); }
+    if (mode == 6) {
+        if (shop_daily_confirm_slot(day, i) >= 0) { return 1; }
+        return 0;
+    }
+    if (mode == 7) { return shop_wish_has(wish, i); }
+    return 1;
+}
+
+fn shop_filter_confirm_state(mode: int, i: int, coins: int,
+                             mask: int, wish: int, day: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (mode == 7 && shop_wish_count(wish) == 0) { return 4; }
+    if (mode == 0) { return 1; }
+    if (shop_filter_confirm_match(mode, i, coins, mask, wish, day) == 1) {
+        return 2;
+    }
+    return 3;
+}
+
+// How many of the twelve this filter shows, 0..12.
+fn shop_filter_confirm_count(mode: int, coins: int, mask: int,
+                             wish: int, day: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        n = n + shop_filter_confirm_match(mode, i, coins, mask, wish, day);
+        i = i + 1;
+    }
+    return n;
+}
+
+// Filtering itself costs nothing and the price stays the same.
+fn shop_filter_confirm_cost(mode: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_filter_say_confirm(state: int) -> void {
+    if (state == 1) { say("all shown, prices and locker unchanged"); }
+    if (state == 2) { say("shown by this filter, filter only hides cards"); }
+    if (state == 3) { say("hidden by filter, still in catalog, same price"); }
+    if (state == 4) { say("no stamps yet, nothing lost, show all brings cards back"); }
+}
+
+// Search slow confirm (Osaka): searching only hides cards for now.
+// Hidden is not gone: same catalog, same price, locker and coins
+// unchanged, clearing the search brings every card back, and a
+// search with no matches lost nothing. Confirm note only reads.
+// Token: -1 empty query, 0..11 as shop_search_tag_mask, else unknown.
+// State: 0 no such skin, 1 empty search, all shown,
+//        2 shown by this search, 3 hidden by this search, still
+//        in catalog, same price, 4 no matches, nothing is lost.
+fn shop_search_confirm_match(i: int, token: int) -> int {
+    return shop_search_match(i, token);
+}
+
+fn shop_search_confirm_state(token: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (token == 0 - 1) { return 1; }
+    if (shop_search_count(token) == 0) { return 4; }
+    if (shop_search_confirm_match(i, token) == 1) { return 2; }
+    return 3;
+}
+
+// How many of the twelve this search shows, 0..12.
+fn shop_search_confirm_count(token: int) -> int {
+    return shop_search_count(token);
+}
+
+// Searching itself costs nothing and the price stays the same.
+fn shop_search_confirm_cost(token: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_search_say_confirm(state: int) -> void {
+    if (state == 1) { say("empty search, all shown, prices unchanged"); }
+    if (state == 2) { say("shown by this search, search only hides cards"); }
+    if (state == 3) { say("hidden by search, still in catalog, same price"); }
+    if (state == 4) { say("no matches, nothing lost, clear search brings cards back"); }
+}
+
+// Stage summary slow confirm (Osaka): one calm line gathering the
+// fitting room: equipped / owned in locker / pass locked /
+// affordable / still missing. Summary only reads: it never buys,
+// equips, stamps, hides or moves coins, whatever it says.
+// State: 0 no such skin, 1 equipped now, 2 owned, waits in locker,
+//        3 pass locked, try-on free, 4 affordable, no rush,
+//        5 still missing coins, try-on free.
+fn shop_stage_summary_state(coins: int, mask: int, equipped_i: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (equipped_i == i && shop_owned(mask, i) == 1) { return 1; }
+    if (shop_owned(mask, i) == 1) { return 2; }
+    if (shop_skin_pass(i) >= 0) { return 3; }
+    if (coins >= shop_skin_price(i)) { return 4; }
+    return 5;
+}
+
+// Coins still missing for this skin, 0 when owned/pass/affordable.
+fn shop_stage_summary_missing(coins: int, mask: int, i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    if (shop_owned(mask, i) == 1) { return 0; }
+    if (shop_skin_pass(i) >= 0) { return 0; }
+    if (coins >= shop_skin_price(i)) { return 0; }
+    return shop_skin_price(i) - coins;
+}
+
+// Coins left if bought now; unchanged unless state 4 and bought.
+fn shop_stage_summary_after(coins: int, mask: int, i: int) -> int {
+    if (shop_stage_summary_state(coins, mask, -1, i) == 4) {
+        return coins - shop_skin_price(i);
+    }
+    return coins;
+}
+
+// Reading the summary itself costs nothing.
+fn shop_stage_summary_cost(i: int) -> int {
+    if (i < 0 || i >= 12) { return 0; }
+    return 0;
+}
+
+fn shop_stage_say_summary(state: int) -> void {
+    if (state == 1) { say("equipped now, summary only reads"); }
+    if (state == 2) { say("owned, waits in locker, summary only reads"); }
+    if (state == 3) { say("pass locked, try-on free, summary only reads"); }
+    if (state == 4) { say("affordable, no rush, summary only reads"); }
+    if (state == 5) { say("still missing coins, try-on free, summary only reads"); }
+}
+
+// Locker summary slow confirm (Osaka): one calm line above the
+// locker: how many of 12 are yours, how many wait un-equipped,
+// how many of 11 slots are still honestly empty. Summary only
+// reads: it never buys, equips, stamps, hides or moves coins,
+// and nothing in the locker expires while you read it.
+// State: 0 only what is equipped (starter at least),
+//        1 some owned things wait in the locker,
+//        2 whole catalog owned, still no rush.
+fn shop_locker_summary_owned_count(mask: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        if (shop_owned(mask, i) == 1) { n = n + 1; }
+        i = i + 1;
+    }
+    return n;
+}
+
+// Owned but not equipped right now; never below zero.
+fn shop_locker_summary_waiting(mask: int, equipped_count: int) -> int {
+    let w: int = shop_locker_summary_owned_count(mask) - equipped_count;
+    if (w < 0) { return 0; }
+    return w;
+}
+
+// Empty of the 11 slots; empty slots say wkrotce, never fake.
+fn shop_locker_summary_empty_slots(filled: int) -> int {
+    if (filled < 0) { return 11; }
+    if (filled > 11) { return 0; }
+    return 11 - filled;
+}
+
+fn shop_locker_summary_state(mask: int, equipped_count: int) -> int {
+    if (shop_locker_summary_owned_count(mask) >= 12) { return 2; }
+    if (shop_locker_summary_waiting(mask, equipped_count) > 0) { return 1; }
+    return 0;
+}
+
+// Reading the locker summary itself costs nothing.
+fn shop_locker_summary_cost(mask: int) -> int {
+    if (mask < 0) { return 0; }
+    return 0;
+}
+
+fn shop_locker_say_summary(state: int) -> void {
+    if (state == 0) { say("locker calm, equipped only, summary only reads"); }
+    if (state == 1) { say("owned things wait in locker, nothing expires, summary only reads"); }
+    if (state == 2) { say("whole catalog owned, no rush, summary only reads"); }
+}
+
+// Coins summary slow confirm (Osaka): one calm line by the coin
+// purse: how many coin things you can afford now, and the next
+// dearer price still ahead. Summary only reads: it never buys,
+// equips, stamps, hides or moves coins, and coins never expire.
+// Pass things have no coin price and never count here.
+// State: 0 nothing affordable yet, play slowly,
+//        1 some coin things affordable now, no rush,
+//        2 every coin thing owned, pass stays separate.
+fn shop_coins_summary_affordable_count(coins: int, mask: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        if (shop_owned(mask, i) == 0 && shop_skin_pass(i) < 0 && coins >= shop_skin_price(i)) { n = n + 1; }
+        i = i + 1;
+    }
+    return n;
+}
+
+// Cheapest un-owned coin price still above the purse, 0 if none.
+fn shop_coins_summary_next_price(coins: int, mask: int) -> int {
+    let best: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        if (shop_owned(mask, i) == 0 && shop_skin_pass(i) < 0 && shop_skin_price(i) > coins) {
+            if (best == 0 || shop_skin_price(i) < best) { best = shop_skin_price(i); }
+        }
+        i = i + 1;
+    }
+    return best;
+}
+
+// Coins still missing for that next price, 0 when there is none.
+fn shop_coins_summary_next_missing(coins: int, mask: int) -> int {
+    let next: int = shop_coins_summary_next_price(coins, mask);
+    if (next == 0) { return 0; }
+    return next - coins;
+}
+
+fn shop_coins_summary_state(coins: int, mask: int) -> int {
+    if (shop_coins_summary_affordable_count(coins, mask) > 0) { return 1; }
+    if (shop_coins_summary_next_price(coins, mask) == 0) { return 2; }
+    return 0;
+}
+
+// Reading the coins summary itself costs nothing.
+fn shop_coins_summary_cost(coins: int) -> int {
+    if (coins < 0) { return 0; }
+    return 0;
+}
+
+fn shop_coins_say_summary(state: int) -> void {
+    if (state == 0) { say("nothing affordable yet, play slowly, summary only reads"); }
+    if (state == 1) { say("some coin things affordable, no rush, summary only reads"); }
+    if (state == 2) { say("every coin thing owned, pass separate, summary only reads"); }
+}
+
+// Wish summary slow confirm (Osaka): one calm line gathering all
+// stamps: how many dreams, how many ready now, how much missing
+// together, how many are pass dreams. Summary only reads: it never
+// buys, equips, stamps, hides or moves coins, stamps never expire.
+// State: 0 no stamps yet, 1 stamps waiting, play slowly,
+//        2 some stamped thing ready now, no rush,
+//        3 only pass dreams stamped, coins cannot buy them.
+fn shop_wish_summary_pass_count(wish: int) -> int {
+    let n: int = 0;
+    let i: int = 0;
+    while (i < 12) {
+        if (shop_wish_has(wish, i) == 1 && shop_skin_pass(i) >= 0) { n = n + 1; }
+        i = i + 1;
+    }
+    return n;
+}
+
+fn shop_wish_summary_state(coins: int, mask: int, wish: int) -> int {
+    if (shop_wish_count(wish) == 0) { return 0; }
+    if (shop_wish_ready_count(coins, mask, wish) > 0) { return 2; }
+    if (shop_wish_summary_pass_count(wish) == shop_wish_count(wish)) { return 3; }
+    return 1;
+}
+
+// Reading the wish summary itself costs nothing.
+fn shop_wish_summary_cost(wish: int) -> int {
+    if (wish < 0) { return 0; }
+    return 0;
+}
+
+fn shop_wish_say_summary(state: int) -> void {
+    if (state == 0) { say("no wish stamps yet, summary only reads"); }
+    if (state == 1) { say("wish stamps waiting, play slowly, summary only reads"); }
+    if (state == 2) { say("some wish ready now, no rush, summary only reads"); }
+    if (state == 3) { say("only pass dreams stamped, summary only reads"); }
+}
+
+// Daily summary slow confirm (Osaka): one calm line gathering
+// today's 3 highlighted things: how many already yours, how many
+// affordable now, how many are pass things, cheapest missing.
+// Summary only reads: rotation highlights, never hides, never
+// changes price, nothing expires tomorrow, catalog stays whole.
+// State: 0 all three yours, 1 some affordable now, no rush,
+//        2 none affordable yet, play slowly (pass counted apart).
+// Uses shop_daily_skin / shop_owned / shop_skin_pass / shop_skin_price.
+fn shop_daily_summary_owned_count(day: int, mask: int) -> int {
+    let n: int = 0;
+    let k: int = 0;
+    while (k < 3) {
+        if (shop_owned(mask, shop_daily_skin(day, k)) == 1) { n = n + 1; }
+        k = k + 1;
+    }
+    return n;
+}
+
+fn shop_daily_summary_pass_count(day: int) -> int {
+    let n: int = 0;
+    let k: int = 0;
+    while (k < 3) {
+        if (shop_skin_pass(shop_daily_skin(day, k)) >= 0) { n = n + 1; }
+        k = k + 1;
+    }
+    return n;
+}
+
+fn shop_daily_summary_ready_count(day: int, coins: int, mask: int) -> int {
+    let n: int = 0;
+    let k: int = 0;
+    while (k < 3) {
+        let i: int = shop_daily_skin(day, k);
+        if (shop_owned(mask, i) == 0 && shop_skin_pass(i) < 0 && coins >= shop_skin_price(i)) { n = n + 1; }
+        k = k + 1;
+    }
+    return n;
+}
+
+// Cheapest missing among today's non-pass, not-owned things; 0 if none.
+fn shop_daily_summary_next_missing(day: int, coins: int, mask: int) -> int {
+    let best: int = 0;
+    let k: int = 0;
+    while (k < 3) {
+        let i: int = shop_daily_skin(day, k);
+        if (shop_owned(mask, i) == 0 && shop_skin_pass(i) < 0 && shop_skin_price(i) > coins) {
+            let m: int = shop_skin_price(i) - coins;
+            if (best == 0 || m < best) { best = m; }
+        }
+        k = k + 1;
+    }
+    return best;
+}
+
+fn shop_daily_summary_state(day: int, coins: int, mask: int) -> int {
+    if (shop_daily_summary_owned_count(day, mask) == 3) { return 0; }
+    if (shop_daily_summary_ready_count(day, coins, mask) > 0) { return 1; }
+    return 2;
+}
+
+// Reading the daily summary itself costs nothing.
+fn shop_daily_summary_cost(day: int) -> int {
+    if (day < 0) { return 0; }
+    return 0;
+}
+
+fn shop_daily_say_summary(state: int) -> void {
+    if (state == 0) { say("all of today yours, summary only reads"); }
+    if (state == 1) { say("some of today affordable, no rush, summary only reads"); }
+    if (state == 2) { say("today waiting, play slowly, nothing expires, summary only reads"); }
+}
+
+// All summary plate slow confirm (Osaka): one calm plate above the
+// whole shop gathering locker, purse, wish stamps and today: how
+// much is yours, what is ready now, cheapest missing ahead.
+// Summary only reads: it never buys, never equips, never stamps,
+// never moves coins; pass things counted apart, nothing expires.
+// State: 0 whole catalog yours, 1 something ready now, no rush,
+//        2 nothing ready yet, play slowly.
+// Reuses the locker/coins/wish/daily summaries, no new rules.
+fn shop_all_summary_owned_count(mask: int) -> int {
+    return shop_locker_summary_owned_count(mask);
+}
+
+fn shop_all_summary_ready_count(coins: int, mask: int) -> int {
+    return shop_coins_summary_affordable_count(coins, mask);
+}
+
+fn shop_all_summary_wish_ready_count(coins: int, mask: int, wish: int) -> int {
+    return shop_wish_ready_count(coins, mask, wish);
+}
+
+fn shop_all_summary_daily_ready_count(day: int, coins: int, mask: int) -> int {
+    return shop_daily_summary_ready_count(day, coins, mask);
+}
+
+fn shop_all_summary_next_missing(coins: int, mask: int) -> int {
+    return shop_coins_summary_next_missing(coins, mask);
+}
+
+fn shop_all_summary_state(day: int, coins: int, mask: int, wish: int) -> int {
+    if (shop_all_summary_owned_count(mask) >= 12) { return 0; }
+    if (shop_all_summary_ready_count(coins, mask) > 0) { return 1; }
+    if (shop_all_summary_wish_ready_count(coins, mask, wish) > 0) { return 1; }
+    if (shop_all_summary_daily_ready_count(day, coins, mask) > 0) { return 1; }
+    return 2;
+}
+
+// Reading the all summary plate itself costs nothing.
+fn shop_all_summary_cost(day: int) -> int {
+    if (day < 0) { return 0; }
+    return 0;
+}
+
+fn shop_all_say_summary(state: int) -> void {
+    if (state == 0) { say("whole catalog yours, summary only reads"); }
+    if (state == 1) { say("something ready now, no rush, summary only reads"); }
+    if (state == 2) { say("nothing ready yet, play slowly, nothing expires, summary only reads"); }
+}
+
+// Collection progress bar: owned share of the whole 12, whole
+// percent, remaining count. Bar only reads, never buys or rushes.
+fn shop_all_summary_owned_percent(mask: int) -> int {
+    return shop_all_summary_owned_count(mask) * 100 / 12;
+}
+
+fn shop_all_summary_remaining_count(mask: int) -> int {
+    if (shop_all_summary_owned_count(mask) >= 12) { return 0; }
+    return 12 - shop_all_summary_owned_count(mask);
+}
+
+// Collection stamps at 3/6/9/12 owned: a slow stamp card under
+// the progress bar. Stamps only celebrate, no reward, no penalty,
+// nothing expires, and reading them never buys anything.
+fn shop_all_summary_stamp_count(mask: int) -> int {
+    if (shop_all_summary_owned_count(mask) >= 12) { return 4; }
+    if (shop_all_summary_owned_count(mask) >= 9) { return 3; }
+    if (shop_all_summary_owned_count(mask) >= 6) { return 2; }
+    if (shop_all_summary_owned_count(mask) >= 3) { return 1; }
+    return 0;
+}
+
+fn shop_all_summary_next_stamp_at(mask: int) -> int {
+    if (shop_all_summary_owned_count(mask) >= 12) { return 0; }
+    if (shop_all_summary_owned_count(mask) >= 9) { return 12; }
+    if (shop_all_summary_owned_count(mask) >= 6) { return 9; }
+    if (shop_all_summary_owned_count(mask) >= 3) { return 6; }
+    return 3;
+}
+
+// How many more owned things until the next stamp; 0 when the
+// card is full. Distance only whispers, never rushes or expires.
+fn shop_all_summary_stamp_missing(mask: int) -> int {
+    if (shop_all_summary_next_stamp_at(mask) == 0) { return 0; }
+    return shop_all_summary_next_stamp_at(mask) - shop_all_summary_owned_count(mask);
+}
+
+fn shop_all_say_stamp_missing(missing: int) -> void {
+    if (missing == 0) { say("stamp card full, only celebrates"); }
+    if (missing > 0) { say("next stamp waits slowly, nothing expires"); }
+}
+
+// Which stamp waits next: 0 cloud, 1 sata andagi, 2 little deer,
+// 3 whole slow afternoon, -1 when the card is already full.
+// Naming it only daydreams ahead, it never stamps anything itself.
+fn shop_all_summary_next_stamp_id(mask: int) -> int {
+    if (shop_all_summary_stamp_count(mask) >= 4) { return -1; }
+    return shop_all_summary_stamp_count(mask);
+}
+
+fn shop_all_say_next_stamp(id: int) -> void {
+    if (id == 0) { say("next stamp: cloud, waits slowly"); }
+    if (id == 1) { say("next stamp: sata andagi, waits slowly"); }
+    if (id == 2) { say("next stamp: little deer, waits slowly"); }
+    if (id == 3) { say("next stamp: whole slow afternoon, waits slowly"); }
+    if (id < 0) { say("no next stamp, card full, only celebrates"); }
+}
+
+// How many stamps still sleep on the card: 4 down to 0.
+// Counting them only looks ahead slowly, nothing expires.
+fn shop_all_summary_stamps_remaining(mask: int) -> int {
+    return 4 - shop_all_summary_stamp_count(mask);
+}
+
+fn shop_all_say_stamps_remaining(n: int) -> void {
+    if (n > 0) { say("stamps remaining sleep slowly, no hurry"); }
+    if (n == 0) { say("no stamps remaining, card full, only celebrates"); }
+}
+
+// Which stamp already sits on the card last: -1 none yet,
+// 0 cloud, 1 sata andagi, 2 little deer, 3 whole slow afternoon.
+// Remembering it only celebrates, it never stamps anything itself.
+fn shop_all_summary_last_stamp_id(mask: int) -> int {
+    return shop_all_summary_stamp_count(mask) - 1;
+}
+
+fn shop_all_say_last_stamp(id: int) -> void {
+    if (id < 0) { say("no stamp yet, card waits slowly"); }
+    if (id == 0) { say("last stamp: cloud, only celebrates"); }
+    if (id == 1) { say("last stamp: sata andagi, only celebrates"); }
+    if (id == 2) { say("last stamp: little deer, only celebrates"); }
+    if (id == 3) { say("last stamp: whole slow afternoon, only celebrates"); }
+}
+
+// How full the stamp card is, whole percent: 0/25/50/75/100.
+// The percent only celebrates slowly, nothing expires or rushes.
+fn shop_all_summary_stamp_percent(mask: int) -> int {
+    return shop_all_summary_stamp_count(mask) * 25;
+}
+
+fn shop_all_say_stamp_percent(pct: int) -> void {
+    if (pct == 0) { say("stamp card 0 percent, waits slowly"); }
+    if (pct == 25) { say("stamp card 25 percent, only celebrates"); }
+    if (pct == 50) { say("stamp card 50 percent, half a slow afternoon"); }
+    if (pct == 75) { say("stamp card 75 percent, only celebrates"); }
+    if (pct == 100) { say("stamp card 100 percent, full, only celebrates"); }
+}
+
+// How much of the stamp card still sleeps empty, whole percent:
+// 100/75/50/25/0. Empty space only waits slowly, nothing expires.
+fn shop_all_summary_stamp_percent_remaining(mask: int) -> int {
+    return 100 - shop_all_summary_stamp_percent(mask);
+}
+
+fn shop_all_say_stamp_percent_remaining(pct: int) -> void {
+    if (pct > 0) { say("stamp card empty part waits slowly, no hurry"); }
+    if (pct == 0) { say("no empty part left, card full, only celebrates"); }
+}
+
+// Stamp card mood in one word-id: 0 empty, 1 started, 2 half,
+// 3 almost full, 4 full. The mood only celebrates, no reward/penalty.
+fn shop_all_summary_stamp_card_state(mask: int) -> int {
+    return shop_all_summary_stamp_count(mask);
+}
+
+fn shop_all_say_stamp_card_state(state: int) -> void {
+    if (state == 0) { say("stamp card empty, waits slowly"); }
+    if (state == 1) { say("stamp card started, only celebrates"); }
+    if (state == 2) { say("stamp card half, half a slow afternoon"); }
+    if (state == 3) { say("stamp card almost full, only celebrates"); }
+    if (state == 4) { say("stamp card full, only celebrates"); }
+}
+
+// Next-stamp hint, said gently: names the stamp that waits next
+// (0 cloud, 1 sata andagi, 2 little deer, 3 whole slow afternoon),
+// or rests when the card is full (-1). Only daydreaming, no reward,
+// no penalty, nothing expires; pedal may rename in lore.
+fn shop_all_say_next_stamp_hint(id: int) -> void {
+    if (id == 0) { say("next stamp: cloud, waits slowly"); }
+    if (id == 1) { say("next stamp: sata andagi, waits slowly"); }
+    if (id == 2) { say("next stamp: little deer, waits slowly"); }
+    if (id == 3) { say("next stamp: whole slow afternoon, waits slowly"); }
+    if (id < 0) { say("card full, we rest, only celebrates"); }
+}
+
+// Stamp card slots, in order: slot 0 cloud at 3 owned, 1 sata
+// andagi at 6, 2 little deer at 9, 3 whole slow afternoon at 12.
+// Listing the slots only daydreams over the card; it never stamps,
+// buys or equips anything, and no slot ever expires.
+fn shop_all_summary_stamp_slot_threshold(slot: int) -> int {
+    if (slot == 0) { return 3; }
+    if (slot == 1) { return 6; }
+    if (slot == 2) { return 9; }
+    if (slot == 3) { return 12; }
+    return 0;
+}
+
+fn shop_all_say_stamp_slot(slot: int) -> void {
+    if (slot == 0) { say("slot: cloud at 3, waits slowly"); }
+    if (slot == 1) { say("slot: sata andagi at 6, waits slowly"); }
+    if (slot == 2) { say("slot: little deer at 9, waits slowly"); }
+    if (slot == 3) { say("slot: whole slow afternoon at 12, waits slowly"); }
+}
+
+// State of one stamp slot: -1 no such slot, 1 stamp already sits
+// there, 2 this is the next stamp waiting, 0 still sleeping after
+// the next one. Reading a slot only celebrates, never stamps,
+// buys or equips, and no slot expires while it sleeps.
+fn shop_all_summary_stamp_slot_state(mask: int, slot: int) -> int {
+    if (slot < 0 || slot > 3) { return -1; }
+    if (shop_all_summary_stamp_count(mask) > slot) { return 1; }
+    if (shop_all_summary_stamp_count(mask) == slot) { return 2; }
+    return 0;
+}
+
+// Owned things still missing for that slot, 0 when it already sits
+// there or the slot does not exist. Only counting, slowly.
+fn shop_all_summary_stamp_slot_missing(mask: int, slot: int) -> int {
+    let thr: int = shop_all_summary_stamp_slot_threshold(slot);
+    if (thr == 0) { return 0; }
+    let missing: int = thr - shop_all_summary_owned_count(mask);
+    if (missing < 0) { return 0; }
+    return missing;
+}
+
+fn shop_all_say_stamp_slot_state(state: int) -> void {
+    if (state == 1) { say("stamp sits there, only celebrates"); }
+    if (state == 2) { say("next stamp waits there slowly"); }
+    if (state == 0) { say("stamp sleeps there, nothing expires"); }
+}
+
+// How full one stamp slot is, whole percent of its threshold,
+// capped at 100, 0 for no such slot. Only daydreaming over the
+// card; a partly full slot never expires and nothing is owed.
+fn shop_all_summary_stamp_slot_percent(mask: int, slot: int) -> int {
+    let thr: int = shop_all_summary_stamp_slot_threshold(slot);
+    if (thr == 0) { return 0; }
+    let pct: int = shop_all_summary_owned_count(mask) * 100 / thr;
+    if (pct > 100) { return 100; }
+    return pct;
+}
+
+fn shop_all_say_stamp_slot_percent(pct: int) -> void {
+    if (pct == 0) { say("slot empty, waits slowly"); }
+    if (pct > 0 && pct < 100) { say("slot filling slowly, nothing expires"); }
+    if (pct == 100) { say("slot full, stamp sits there, only celebrates"); }
+}
+
+
+// Slow fill bar for one stamp slot: 0..10 filled blocks from its
+// percent, 0 for no such slot. Only looking at the card; an
+// empty bar never expires and a full one only celebrates.
+fn shop_all_summary_stamp_slot_bar(mask: int, slot: int) -> int {
+    return shop_all_summary_stamp_slot_percent(mask, slot) / 10;
+}
+
+fn shop_all_say_stamp_slot_bar(blocks: int) -> void {
+    if (blocks == 0) { say("bar empty, waits slowly"); }
+    if (blocks > 0 && blocks < 10) { say("bar filling slowly, nothing expires"); }
+    if (blocks == 10) { say("bar full, stamp sits there, only celebrates"); }
+}
+
+// Empty blocks still sleeping in one stamp slot bar: 10 minus
+// its filled blocks, 0 for no such slot or a full bar. Empty
+// blocks only wait slowly; nothing expires and nothing is owed.
+fn shop_all_summary_stamp_slot_bar_remaining(mask: int, slot: int) -> int {
+    if (shop_all_summary_stamp_slot_threshold(slot) == 0) { return 0; }
+    return 10 - shop_all_summary_stamp_slot_bar(mask, slot);
+}
+
+fn shop_all_say_stamp_slot_bar_remaining(blocks: int) -> void {
+    if (blocks > 0) { say("empty blocks sleep slowly, nothing expires"); }
+    if (blocks == 0) { say("no empty blocks, bar full, only celebrates"); }
+}
+
+// Filled blocks across all four stamp slot bars together,
+// 0..40. Only a slow look at the whole card; empty blocks
+// never expire, a full card only celebrates, nothing is owed.
+fn shop_all_summary_stamp_bar_total(mask: int) -> int {
+    return shop_all_summary_stamp_slot_bar(mask, 0)
+        + shop_all_summary_stamp_slot_bar(mask, 1)
+        + shop_all_summary_stamp_slot_bar(mask, 2)
+        + shop_all_summary_stamp_slot_bar(mask, 3);
+}
+
+fn shop_all_say_stamp_bar_total(blocks: int) -> void {
+    if (blocks == 0) { say("all bars empty, card waits slowly"); }
+    if (blocks > 0 && blocks < 40) { say("blocks gather slowly, nothing expires"); }
+    if (blocks == 40) { say("all bars full, card only celebrates"); }
+}
+
+fn main() -> int {
+    say("Pawverse skins3d shop catalog, PawLang, Osaka");
+    return shop_skin_count();
+}

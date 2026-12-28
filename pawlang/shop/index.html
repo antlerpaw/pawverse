@@ -1,0 +1,409 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pawverse Skins3D Shop - katalog Osaki</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(160deg,#1a0b2e,#14532d);color:#fff;min-height:100vh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+:focus-visible{outline:3px solid #fde68a;outline-offset:2px;border-radius:8px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:14px}
+h1{margin:0;font-size:clamp(24px,6vw,42px);overflow-wrap:anywhere}
+.coins{background:#f59e0b;color:#451a03;border-radius:999px;padding:8px 14px;font-weight:900;min-height:44px;display:inline-flex;align-items:center}
+.note{padding:0 14px 10px;opacity:.92;max-width:760px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px 14px 24px;max-width:1100px;margin:auto}
+@media(max-width:899px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:559px){.grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}.stage .preview{flex-basis:120px;min-width:120px}.card{padding:10px 8px}}@media(max-width:359px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(10,6,24,.72);border:2px solid rgba(255,255,255,.28);border-radius:20px;padding:12px;text-align:center;min-width:0}
+.card h2{font-size:17px;margin:8px 0 4px;overflow-wrap:anywhere}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:900;color:#14101f}
+.rare{background:#38bdf8}.epic{background:#c084fc}.legendary{background:#f59e0b}.common{background:#d1d5db}.pass{background:#f472b6}
+.price{font-weight:900;margin:8px 0 2px;overflow-wrap:anywhere}.why{font-size:13px;opacity:.95;min-height:2.4em;overflow-wrap:anywhere}
+button{min-height:44px;width:100%;border:0;border-radius:999px;padding:10px 12px;font-weight:900;background:#ec4899;color:#fff;cursor:pointer}
+button:disabled{background:#4b4458;color:#e7e2f2;cursor:default}
+details{margin-top:8px;text-align:left;font-size:14px}
+summary{min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:800}
+/* Handmade CSS 3D-ish preview: layered shapes, tilts on hover/focus.
+   Original asset, no copied art. Real model hooks into dress/accent
+   colors from catalog.paw when cwel wires the 3D scene. */
+.preview{height:118px;display:grid;place-items:center;perspective:420px}
+.model{position:relative;width:74px;height:104px;transform-style:preserve-3d;transition:transform .35s}
+.card:hover .model,.card:focus-within .model{transform:rotateY(-24deg) rotateX(4deg)}
+.head{position:absolute;left:12px;top:8px;width:50px;height:50px;border-radius:50%;background:#ffd9b3;box-shadow:inset -10px -6px 0 rgba(0,0,0,.14)}
+.ear{position:absolute;top:0;width:18px;height:34px;border-radius:60% 60% 40% 40%;background:var(--hair,#7c2d12)}
+.ear.l{left:8px;transform:rotate(-14deg)}.ear.r{right:8px;transform:rotate(14deg)}
+.dress{position:absolute;left:7px;bottom:0;width:60px;height:52px;background:var(--dress,#f472b6);clip-path:polygon(50% 0,100% 100%,0 100%);box-shadow:inset -12px 0 0 rgba(0,0,0,.16)}
+.gem{position:absolute;left:29px;top:58px;width:16px;height:16px;border-radius:50%;background:var(--accent,#fde68a);border:2px solid #fff}
+.face{position:absolute;left:0;top:24px;width:100%;text-align:center;font-size:15px;color:#181020;font-weight:900}
+.trybadge{display:inline-block;background:#fce7f3;color:#500724;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:900;margin:6px 0}.today{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:900;margin-bottom:6px}
+.card.featured{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.45)}
+.daily{max-width:1100px;margin:auto;padding:0 14px 4px}.daily ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0;padding:0}.daily li{background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:800}
+@media(prefers-reduced-motion:reduce){.model{transition:none}.card:hover .model,.card:focus-within .model{transform:none}}
+.stage{max-width:1100px;margin:auto;padding:4px 14px}.stagebox{display:flex;flex-wrap:wrap;gap:14px;overflow-wrap:anywhere;align-items:center;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.30);border-radius:20px;padding:14px}.stagebox>div:last-child{flex:1 1 220px;min-width:0}.stage .preview{height:170px;min-width:150px;flex:0 0 150px}.stage .model{transform:scale(1.45)}.card.selected{border-color:#f9a8d4;box-shadow:0 0 0 3px rgba(249,168,212,.55)}button.try{background:rgba(255,255,255,.16);margin-bottom:8px}button.try[aria-pressed="true"]{background:#f9a8d4;color:#500724}
+.filters{max-width:1100px;margin:auto;padding:10px 14px 0}.filters .row{display:flex;flex-wrap:wrap;gap:8px}.filters button{width:auto;background:rgba(255,255,255,.16)}.filters button[aria-pressed="true"]{background:#f9a8d4;color:#500724}.empty{grid-column:1/-1;text-align:center;padding:28px 14px;background:rgba(255,255,255,.10);border-radius:20px}.empty button{width:auto;margin:10px 4px 0;background:rgba(255,255,255,.16)}.empty button.guide{background:#f9a8d4;color:#500724}
+.searchrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.searchrow label{font-weight:900}.searchrow input{flex:1 1 200px;min-height:44px;border-radius:999px;border:2px solid #f9a8d4;padding:10px 16px;font-size:16px;background:rgba(255,255,255,.96);color:#181020}.searchrow button{width:auto}.locker{max-width:1100px;margin:auto;padding:0 14px 28px}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:559px){.slots{grid-template-columns:repeat(2,1fr)}}.slot{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.45);border-radius:16px;padding:12px;min-height:64px}.slot b{display:block}.slot span{opacity:.92;font-size:14px}.slot.filled{border-style:solid;border-color:#4ade80}.progress{max-width:1100px;margin:0 auto 10px;padding:0 14px}.progress .track{height:18px;border:2px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12)}.progress .fill{height:100%;background:linear-gradient(90deg,#f9a8d4,#fde68a);border-radius:999px;transition:width .35s}@media(prefers-reduced-motion:reduce){.progress .fill{transition:none}}.plate{background:rgba(254,243,199,.16);border:2px solid #f59e0b;border-radius:16px;padding:12px 14px;font-weight:800}
+</style></head><body>
+<header><h1>🛒 Skins3D Shop</h1><span class="coins" id="coins">🐾 300 PawCoins</span></header>
+<p class="note">Katalog Osaki do pawverse (swarm #1098): dane i reguły w
+<a href="catalog.paw" style="color:#fbcfe8">catalog.paw</a> (PawLang), własne nazwy i assety,
+tylko kosmetyka. PawCoins zdobywa się graniem, nigdy nie kupuje. Bez lootboxów,
+bez pay-to-win, bez prawdziwych pieniędzy. Najedź albo dotknij karty, żeby obrócić podgląd;
+„szczegóły” otwiera opis bez JS. Klawisz Tab pokazuje żółtą ramkę fokusu, a brzegi strony omijają wycięcie ekranu telefonu. Kupno działa tu na żywo: monety schodzą
+tylko przy udanym zakupie, a kupiona rzecz ląduje w szafce poniżej i da się założyć.</p>
+<p class="note" id="msg" role="status" aria-live="polite"></p>
+<p class="note" id="all-summary" role="status" aria-live="polite" style="font-weight:800"></p>
+<div class="progress"><div class="track" id="collection-bar" role="progressbar" aria-label="Postęp kolekcji sklepu" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1"><div class="fill" id="collection-fill" style="width:8%"></div></div><p class="note" id="collection-note" role="status" aria-live="polite" style="padding:6px 0 0;font-weight:800"></p><p class="note" id="collection-stamps" role="status" aria-live="polite" style="padding:2px 0 0;font-weight:800"></p></div>
+<p class="note" id="coins-summary" role="status" aria-live="polite" style="font-weight:800"></p>
+<p class="note" id="wish-summary" role="status" aria-live="polite" style="font-weight:800"></p>
+<section class="daily" aria-label="Dzisiejsza rotacja"><h2>☀️ Dzisiejsza rotacja</h2>
+<p class="note" style="padding:0">Trzy wyróżnione rzeczy na dziś, liczone w PawLang
+(<code>shop_daily_skin</code>): co dzień inna kolejność, bez powtórek i bez pustych slotów.
+Ceny te same co zawsze, rotacja niczego nie ukrywa.</p><ol id="daily"></ol><p class="note" style="padding:0;font-weight:800" id="daily-summary" role="status" aria-live="polite"></p><p class="note" style="padding:0" id="daily-note" role="status" aria-live="polite"></p></section>
+<section class="stage" aria-label="Przymierzalnia"><h2>👀 Przymierzalnia</h2>
+<div class="stagebox"><div class="preview" aria-hidden="true"><div class="model" id="stage-model"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
+<div><h3 id="stage-name" style="margin:4px 0"></h3><p><span class="trybadge" id="stage-badge" role="status" aria-live="polite"></span></p><p id="stage-why" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-price" role="status" aria-live="polite" style="margin:4px 0;font-weight:800"></p><p id="stage-earn" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-pass" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-locker" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-equip" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-buy" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-wish" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-daily" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-sort" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-filter" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-search" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-summary" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-locker-summary" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-coins-summary" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-wish-summary" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-daily-summary" role="status" aria-live="polite" style="margin:4px 0"></p><p id="stage-all-summary" role="status" aria-live="polite" style="margin:4px 0"></p>
+<p class="note" style="padding:0">Przymiarka tylko pokazuje kolory na dużym modelu: nie kupuje,
+nie zakłada i nie zdejmuje monet. Założyć da się tylko to, co masz w szafce
+(PawLang <code>shop_preview_result</code> vs <code>shop_equip_result</code>).</p></div></div></section>
+<section class="filters" aria-label="Filtry sklepu"><h2>🧭 Filtruj powoli</h2>
+<div class="searchrow"><label for="shop-search">🔎 Szukaj powoli</label><input id="shop-search" type="search" inputmode="search" autocomplete="off" placeholder="np. chmura, jelen, noc herbata, kosc"><button id="search-clear" type="button">✕ wyczyść</button></div>
+<div class="row" id="search-chips" style="margin-top:8px" aria-label="Podpowiedzi szukania"></div>
+<div class="row" id="filters" style="margin-top:8px"></div>
+<div class="row" id="sorts" style="margin-top:8px" aria-label="Sortowanie"></div>
+<p class="note" style="padding:8px 0 0" id="filter-count" role="status" aria-live="polite"></p>
+<p class="note" style="padding:0" id="wish-count" role="status" aria-live="polite"></p></section>
+<main class="grid" id="grid"></main>
+<script>
+// Thin static renderer only: names/prices mirror catalog.paw 1:1 and are
+// checked by tests/shop-catalog.test.mjs. Logic (buy result, missing
+// coins, daily rotation, readability) lives in PawLang.
+const SKINS=[
+["Sata Cloud Nap","common",0,"#f472b6","#7c2d12","#fde68a","starter, już twój"],
+["Mofumofu Sky","rare",200,"#38bdf8","#e0f2fe","#ffffff","chmura pani popołudnie"],
+["Mint Meadow Paw","rare",200,"#34d399","#064e3b","#a7f3d0","łąka po deszczu"],
+["Novelist Violet","epic",400,"#7e22ce","#1e1b4b","#c084fc","książka pod schodami"],
+["Deer Scout Picnic","epic",400,"#92400e","#451a03","#f59e0b","piknik jeleni"],
+["Golden Bone Parade","legendary",800,"#f59e0b","#78350f","#fde68a","parada kości"],
+["Kintsugi Night Tea","legendary",1200,"#181020","#f59e0b","#f59e0b","nocna herbata, złote pęknięcia"],
+["Bone Pickaxe","rare",150,"#e7e5e4","#92400e","#92400e","kilof, powolne drewno"],
+["Antler Glider","epic",350,"#38bdf8","#92400e","#fde68a","miękkie lądowanie"],
+["Cloud Nap Emote","rare",250,"#c0c8ff","#ffffff","#f472b6","drzemka w chmurze"],
+["Aurora Paw","pass",0,"#0e7c86","#a855f7","#4ade80","BR Pass tier 10"],
+["Neon Beat","pass",0,"#111827","#22d3ee","#f0abfc","Music Pass tier 10"]];
+// Mirror of PawLang shop_daily_skin(day, slot): (day%12 + slot*7) % 12.
+const DAY=Math.floor(Date.now()/86400000);
+const dailySkin=slot=>(((DAY%12)+12)%12+slot*7)%12;
+const FEATURED=new Set([0,1,2].map(dailySkin));
+let coins=300;const owned=new Set([0]);const wish=new Set();const equipped={outfit:0};let preview=0;let filter='all';let sortMode=0;let query='';
+const SORTS=[[0,'☁️ katalog'],[1,'🐾 najtaniej'],[2,'✨ najdrożej'],[3,'🌙 najrzadsze']];
+const RARITY={common:0,rare:1,epic:2,legendary:3,pass:4};
+// Mirror of PawLang shop_sort_key: pass price 0 sorts last, ties catalog.
+const sortKey=i=>{const s=SKINS[i],pass=s[1]==='pass';return sortMode===1?(pass?100000+s[2]:s[2]):sortMode===2?(pass?100000:-s[2]):sortMode===3?(-RARITY[s[1]]*100000+s[2]):i;};
+const FILTERS=[['all','🌈 wszystko'],['kind0','👗 stroje'],['kind1','⛏️ kilof'],['kind2','🪂 glider'],['kind3','💤 emote'],['can','🐾 stać mnie / moje'],['today','☀️ dziś w rotacji'],['wish','♥ pieczątki']];
+const KIND_OF=i=>i===7?1:i===8?2:i===9?3:0;
+const matchFilter=i=>filter==='all'?true:filter==='today'?FEATURED.has(i):filter==='wish'?wish.has(i):filter==='can'?(owned.has(i)||(SKINS[i][1]!=='pass'&&coins>=SKINS[i][2])):KIND_OF(i)===+filter.slice(4);
+// Mirror of PawLang shop_search_tag_mask tokens, as Polish/English
+// aliases: typed words match names, rarity, notes and these hints,
+// with or without diacritics. Every word must match (slow AND).
+const ALIASES=["chmura cloud drzemka nap sata","chmura cloud niebo sky mofumofu","mieta mint laka meadow","ksiazka book noc night fiolet violet","jelen deer piknik picnic","kosc bone zloto gold parada parade","noc night herbata tea zloto gold","kosc bone kilof pickaxe drewno wood","poroze antler glider niebo sky ladowanie","chmura cloud drzemka nap emote","zorza aurora niebo sky noc night pass","neon noc night beat rytm pass"];
+const norm=t=>t.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const matchSearch=i=>{const words=norm(query).trim().split(/\s+/).filter(Boolean);
+ if(!words.length)return true;
+ const hay=norm(SKINS[i][0]+' '+SKINS[i][1]+' '+SKINS[i][6]+' '+ALIASES[i]);
+ return words.every(w=>hay.includes(w));};
+const SEARCH_CHIPS=['chmura','jeleń','kość','noc','drzemka','herbata','złoto'];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SLOT_OF=i=>i===7?"pickaxe":i===8?"glider":i===9?"emote":"outfit";
+// Mirror of PawLang shop_empty_reason / shop_empty_guide_action:
+// empty grid says why and offers the slow way back. Guide buttons
+// only clear search/filter, never buy, equip, stamp or change price.
+const emptyReason=shown=>{const qw=norm(query).trim().split(/\s+/).filter(Boolean).length;
+ if(shown>0)return 0; if(filter==='wish'&&!qw)return 4;
+ if(qw&&filter!=='all')return 3; if(qw)return 1;
+ if(filter!=='all')return 2; return 5;};
+const emptyGuide=()=>{const r=emptyReason(0);
+ if(r===1)return '<div class="empty">🔎 nic nie znalazłam dla „'+esc(query.trim())+'”... jedno słowo działa powolniej, np. chmura<br><button class="guide" data-empty="search">✕ wyczyść szukanie</button><button data-q="chmura">🔎 chmura</button><button data-q="noc">🔎 noc</button></div>';
+ if(r===3)return '<div class="empty">☁️ szukanie „'+esc(query.trim())+'” i filtr razem schowały wszystko... zdejmijmy jedno naraz, powoli<br><button class="guide" data-empty="both">🌈 pokaż wszystko</button><button data-empty="search">✕ tylko szukanie</button><button data-empty="all">🧭 tylko filtr</button></div>';
+ if(r===4)return '<div class="empty">♡ brak pieczątek... pieczątka tylko marzy, nie kupuje<br><button class="guide" data-empty="all">🌈 pokaż wszystko i postaw ♡</button></div>';
+ if(r===2)return '<div class="empty">☁️ ten filtr teraz nic nie pokazuje... rzeczy dalej tu są, tylko schowane<br><button class="guide" data-empty="all">🌈 pokaż wszystko</button></div>';
+ return '<div class="empty">☁️ katalog jest pusty... to nie twoja wina, poczekaj chwilę i odśwież powoli</div>';};
+// Mirror of PawLang shop_tryon_badge_state / shop_tryon_badge_missing:
+// badge only reads, never buys, equips, stamps or moves coins.
+const tryBadge=i=>{const s=SKINS[i];
+ if(equipped[SLOT_OF(i)]===i)return 'założony teraz ✓';
+ if(owned.has(i))return 'twój, w szafce';
+ if(s[1]==='pass')return '🔒 '+s[6]+', przymiarka za darmo';
+ if(coins<s[2])return 'brakuje '+(s[2]-coins)+' 🐾, przymiarka za darmo';
+ return 'stać cię, patrz powoli bez pośpiechu';};
+// Mirror of PawLang shop_price_breakdown_state/after/missing:
+// the whole sum before any tap, breakdown only reads, never buys.
+const priceBreak=i=>{const s=SKINS[i];
+ if(owned.has(i))return '🧮 powolny rozkład ceny: już twój, 0 🐾 do zapłaty, masz '+coins+' 🐾 i tyle zostaje';
+ if(s[1]==='pass')return '🧮 powolny rozkład ceny: '+s[6]+', bez PawCoins, masz '+coins+' 🐾 i nic nie schodzi';
+ if(coins<s[2])return '🧮 powolny rozkład ceny: masz '+coins+' 🐾 · cena '+s[2]+' 🐾 · brakuje '+(s[2]-coins)+' 🐾, nic nie schodzi, graj powoli';
+ return '🧮 powolny rozkład ceny: masz '+coins+' 🐾 · cena '+s[2]+' 🐾 · po kupnie zostanie '+(coins-s[2])+' 🐾, bez pośpiechu';};
+// Mirror of PawLang shop_coin_earn_state/missing/steps: coins only
+// from playing, small 50-coin steps, hint only reads, never buys.
+const coinEarn=i=>{const s=SKINS[i];
+ if(owned.has(i))return '🐾 powolna podpowiedź monet: już twój, nic nie trzeba zarabiać';
+ if(s[1]==='pass')return '🐾 powolna podpowiedź monet: '+s[6]+', PawCoins nie są potrzebne, graj dla tieru';
+ const miss=Math.max(0,s[2]-coins);
+ if(!miss)return '🐾 powolna podpowiedź monet: stać cię już teraz, bez pośpiechu';
+ const steps=Math.ceil(miss/50);
+ return '🐾 powolna podpowiedź monet: brakuje '+miss+' 🐾, to '+steps+' małych kroków po 50; monetki tylko z grania (XP, kości, darmowe tiery passów), bez timera i bez prawdziwych pieniędzy, przymiarka dalej za darmo';};
+// Mirror of PawLang shop_pass_path_state/tier/left: free tiers, XP
+// only, tier 10 unlock, no PawCoins, preview free, path only reads.
+const passPath=i=>{const s=SKINS[i];
+ if(owned.has(i))return '🌸 powolna ścieżka passa: już twój, nic nie trzeba przechodzić';
+ if(s[1]==='pass')return '🌸 powolna ścieżka passa: '+s[6]+' · darmowe tiery, tylko XP z grania, odblokowanie na tierze 10, bez PawCoins i bez prawdziwych pieniędzy, bez timera, przymiarka za darmo całą drogę';
+ return '🌸 powolna ścieżka passa: to nie jest rzecz z passa, tu działa ścieżka monetek';};
+// Mirror of PawLang shop_locker_return_state/slot/waits: owned waits
+// in the locker below, nothing expires, no timer; not owned is
+// honestly not there yet. Return note only reads, never equips.
+const lockerReturn=i=>{const s=SKINS[i],slot=SLOT_OF(i);
+ if(equipped[slot]===i)return '🧺 powolny powrót do szafki: założony teraz, szafka trzyma go dla ciebie, nic nie znika';
+ if(owned.has(i))return '🧺 powolny powrót do szafki: twój, czeka w szafce poniżej (slot '+slot+'), załóż kiedy chcesz, bez timera';
+ if(s[1]==='pass')return '🧺 powolny powrót do szafki: jeszcze nie w szafce, najpierw '+s[6]+', potem ląduje w szafce (slot '+slot+')';
+ return '🧺 powolny powrót do szafki: jeszcze nie w szafce, po kupnie ląduje w szafce poniżej (slot '+slot+'), przymiarka za darmo';};
+// Mirror of PawLang shop_equip_confirm_state/slot/cost: equipping
+// owned is free, only same slot changes, old waits in locker.
+// Confirm note only reads, never equips or buys.
+const equipConfirm=i=>{const s=SKINS[i],slot=SLOT_OF(i);
+ if(equipped[slot]===i)return '☁️ powolne potwierdzenie założenia: założony teraz, nic nie trzeba potwierdzać';
+ if(owned.has(i))return '☁️ powolne potwierdzenie założenia: twój, załóż za darmo (0 PawCoins), zmieni się tylko slot '+slot+', poprzednia rzecz poczeka w szafce';
+ if(s[1]==='pass')return '☁️ powolne potwierdzenie założenia: jeszcze nie twój, najpierw '+s[6]+', przymiarka za darmo';
+ return '☁️ powolne potwierdzenie założenia: jeszcze nie twój, najpierw kupno za '+s[2]+' 🐾, przymiarka za darmo';};
+// Mirror of PawLang shop_buy_confirm_state/after/missing: exact
+// price leaves, rest stays, lands in locker, equip free later.
+// Confirm note only reads, never buys.
+const buyConfirm=i=>{const s=SKINS[i];
+ if(owned.has(i))return '🐾 powolne potwierdzenie kupna: twój już, drugi raz nie kupujesz, 0 PawCoins znika';
+ if(s[1]==='pass')return '🐾 powolne potwierdzenie kupna: '+s[6]+', żadne PawCoins nie znikają, przymiarka za darmo';
+ if(s[2]>coins)return '🐾 powolne potwierdzenie kupna: brakuje '+(s[2]-coins)+' PawCoins, nic nie znika, przymiarka za darmo';
+ return '🐾 powolne potwierdzenie kupna: zapłacisz dokładnie '+s[2]+' PawCoins, zostanie '+(coins-s[2])+', rzecz ląduje w szafce, założenie potem osobno i za darmo';};
+// Mirror of PawLang shop_wish_confirm_state/count_after/cost:
+// stamp only dreams, stamping and unstamping free, never buys.
+const wishConfirm=i=>{const s=SKINS[i];
+ if(owned.has(i))return '♡ powolne potwierdzenie pieczątki: twój już, pieczątka nie jest potrzebna, 0 PawCoins';
+ if(wish.has(i))return '♥ powolne potwierdzenie pieczątki: pieczątka stoi, dotknięcie zdejmuje ją za darmo, monety bez zmian, pieczątka tylko marzy';
+ if(s[1]==='pass')return '♡ powolne potwierdzenie pieczątki: dotknięcie stawia pieczątkę za darmo (0 PawCoins), '+s[6]+' bez monet, pieczątka tylko marzy';
+ return '♡ powolne potwierdzenie pieczątki: dotknięcie stawia pieczątkę za darmo (0 PawCoins), zdjęcie też za darmo, pieczątka tylko marzy i nie kupuje';};
+// Mirror of PawLang shop_daily_confirm_state/slot/price: rotation
+// only highlights, never hides, same price, nothing vanishes tomorrow.
+const dailyConfirm=i=>{const s=SKINS[i];
+ if(!FEATURED.has(i))return '☁️ powolne potwierdzenie rotacji: dziś nie podświetlona, dalej jest w katalogu w tej samej cenie '+(s[1]==='pass'?s[6]:s[2]+' PawCoins')+', nic nie znika';
+ if(owned.has(i))return '☀️ powolne potwierdzenie rotacji: dziś podświetlona i już twoja, rotacja niczego nie zmienia';
+ if(s[1]==='pass')return '☀️ powolne potwierdzenie rotacji: dziś podświetlona, '+s[6]+', żadne PawCoins nie znikają, jutro dalej w katalogu';
+ if(s[2]>coins)return '☀️ powolne potwierdzenie rotacji: dziś podświetlona, brakuje '+(s[2]-coins)+' PawCoins, cena ta sama i jutro nic nie znika, bez pośpiechu';
+ return '☀️ powolne potwierdzenie rotacji: dziś podświetlona, cena ta sama '+s[2]+' PawCoins, stać cię bez pośpiechu, jutro dalej w katalogu';};
+
+// Mirror of PawLang shop_sort_confirm_state/position/cost: sort only
+// sets card order, prices/coins/locker unchanged, pass 0 not free.
+const sortConfirm=i=>{const s=SKINS[i];
+ const pos=1+SKINS.map((_,j)=>j).filter(j=>j!==i&&(sortKey(j)<sortKey(i)||(sortKey(j)===sortKey(i)&&j<i))).length;
+ const place='miejsce '+pos+'/12 w tej kolejności';
+ if((sortMode===1||sortMode===2)&&s[1]==='pass')return '🧭 powolne potwierdzenie sortu: '+place+', pass czeka na końcu, 0 nie znaczy za darmo ani najtaniej, ceny i szafka bez zmian';
+ if(sortMode===1)return '🧭 powolne potwierdzenie sortu: najtaniej najpierw, '+place+', sort tylko ustawia kolejność, cena dalej '+s[2]+' PawCoins, monety i szafka bez zmian';
+ if(sortMode===2)return '🧭 powolne potwierdzenie sortu: najdrożej najpierw, '+place+', sort tylko ustawia kolejność, cena dalej '+s[2]+' PawCoins, monety i szafka bez zmian';
+ if(sortMode===3)return '🧭 powolne potwierdzenie sortu: najrzadsze najpierw, '+place+', sort tylko ustawia kolejność, cena dalej '+(s[1]==='pass'?s[6]:s[2]+' PawCoins')+', monety i szafka bez zmian';
+ return '🧭 powolne potwierdzenie sortu: kolejność katalogu, '+place+', sort tylko ustawia kolejność, ceny, monety i szafka bez zmian';};
+// Mirror of PawLang shop_filter_confirm_state/count/cost: a filter
+// only hides cards for now, hidden is not gone, same price, and
+// "show all" brings every card back. Confirm note only reads.
+const filterConfirm=i=>{const s=SKINS[i];
+ const n=SKINS.map((_,j)=>j).filter(j=>matchFilter(j)).length;
+ const shown='filtr pokazuje '+n+'/12';
+ const price=s[1]==='pass'?s[6]:s[2]+' PawCoins';
+ if(filter==='wish'&&!wish.size)return '🧭 powolne potwierdzenie filtra: '+shown+', brak pieczątek, nic nie zginęło, 🌈 pokaż wszystko wraca do katalogu';
+ if(filter==='all')return '🧭 powolne potwierdzenie filtra: '+shown+', wszystko widać, ceny, monety i szafka bez zmian';
+ if(matchFilter(i))return '🧭 powolne potwierdzenie filtra: '+shown+', ta karta widnieje w tym filtrze, cena dalej '+price+', filtr tylko chowa karty';
+ return '🧭 powolne potwierdzenie filtra: '+shown+', ta karta jest schowana tylko przez filtr, dalej jest w katalogu w tej samej cenie '+price+', nic nie znika, 🌈 pokaż wszystko ją wraca';};
+// Mirror of PawLang shop_search_confirm_state/count/cost: a search
+// only hides cards for now, hidden is not gone, same price, and
+// clearing the search brings every card back. Confirm only reads.
+const searchConfirm=i=>{const s=SKINS[i];
+ const n=SKINS.map((_,j)=>j).filter(j=>matchSearch(j)).length;
+ const shown='szukanie pokazuje '+n+'/12';
+ const price=s[1]==='pass'?s[6]:s[2]+' PawCoins';
+ if(!query.trim())return '🔎 powolne potwierdzenie szukania: '+shown+', puste szukanie pokazuje wszystko, ceny, monety i szafka bez zmian';
+ if(!n)return '🔎 powolne potwierdzenie szukania: '+shown+', nic nie pasuje do „'+query.trim()+'”, nic nie zginęło, jedno słowo działa powolniej, ✕ wyczyść wraca do katalogu';
+ if(matchSearch(i))return '🔎 powolne potwierdzenie szukania: '+shown+', ta karta pasuje do „'+query.trim()+'”, cena dalej '+price+', szukanie tylko chowa karty';
+ return '🔎 powolne potwierdzenie szukania: '+shown+', ta karta jest schowana tylko przez szukanie, dalej jest w katalogu w tej samej cenie '+price+', nic nie znika, ✕ wyczyść ją wraca';};
+// Mirror of PawLang shop_stage_summary_state/missing/after: one
+// calm line gathering the fitting room. Summary only reads.
+const stageSummary=i=>{const s=SKINS[i];
+ const base='monety '+coins+' 🐾 · szafka '+owned.size+'/12 · pieczątki życzeń '+wish.size;
+ if(equipped[SLOT_OF(i)]===i&&owned.has(i))return '☁️ powolne podsumowanie przymierzalni: założony teraz ✓ · '+base+', nic nie trzeba robić';
+ if(owned.has(i))return '☁️ powolne podsumowanie przymierzalni: twój, czeka w szafce · '+base+', załóż kiedy chcesz';
+ if(s[1]==='pass')return '☁️ powolne podsumowanie przymierzalni: 🔒 '+s[6]+', przymiarka za darmo · '+base+', monety bez zmian';
+ if(coins>=s[2])return '☁️ powolne podsumowanie przymierzalni: stać cię ('+s[2]+' 🐾, po kupnie '+(coins-s[2])+' 🐾), bez pośpiechu · '+base;
+ return '☁️ powolne podsumowanie przymierzalni: brakuje '+(s[2]-coins)+' 🐾, przymiarka za darmo · '+base+', graj powoli';};
+// Mirror of PawLang shop_locker_summary_owned_count/waiting/
+// empty_slots/state: one calm locker line. Summary only reads,
+// nothing in the locker expires while you read it.
+const lockerSummary=()=>{const eq=Object.keys(equipped).length;
+ const waiting=Math.max(0,owned.size-eq),empty=Math.max(0,11-eq);
+ const head=owned.size>=12?'cały katalog twój, bez pośpiechu':waiting?'rzeczy czekają w szafce, nic nie wygasa':'spokojnie, założone to co masz';
+ return '🧺 powolne podsumowanie szafki: '+head+' · masz '+owned.size+'/12 · założone '+eq+'/11 slotów · czeka '+waiting+' · puste sloty '+empty+' mówią „wkrótce”';};
+// Mirror of PawLang shop_coins_summary_affordable_count/
+// next_price/next_missing/state: one calm purse line. Summary
+// only reads, coins only come from playing and never expire,
+// pass things have no coin price and never count here.
+const coinsSummary=()=>{const open=SKINS.map((s,i)=>i).filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass');
+ const afford=open.filter(i=>coins>=SKINS[i][2]).length;
+ const dearer=open.filter(i=>SKINS[i][2]>coins).map(i=>SKINS[i][2]);
+ const next=dearer.length?Math.min(...dearer):0;
+ const head=!open.length?'wszystkie rzeczy za monety twoje, pass osobno':afford?'stać cię teraz na '+afford+' rzeczy, bez pośpiechu':'jeszcze nic za monety, graj powoli';
+ const tail=next?' · najbliższa droższa '+next+' 🐾, brakuje '+(next-coins):'';
+ return '🐾 powolne podsumowanie monet: masz '+coins+' PawCoins · '+head+tail+' · monety tylko z grania, nic nie wygasa';};
+
+// Mirror of PawLang shop_wish_summary_pass_count/state plus
+// shop_wish_count/ready_count/missing_total: one calm stamp line.
+// Summary only reads, stamps only dream and never expire, pass
+// dreams have no coin price and never count as missing coins.
+const wishSummary=()=>{const stamped=[...wish];
+ const ready=stamped.filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass'&&coins>=SKINS[i][2]).length;
+ const passN=stamped.filter(i=>SKINS[i][1]==='pass').length;
+ const total=stamped.filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass').reduce((a,i)=>a+SKINS[i][2],0);
+ const missing=Math.max(0,total-coins);
+ const head=!stamped.length?'brak pieczątek, dotknij ♡ na karcie, za darmo':ready?'gotowe teraz '+ready+', bez pośpiechu':passN===stamped.length?'tylko marzenia pass, monety ich nie kupują':'pieczątki czekają, graj powoli';
+ return '♥ powolne podsumowanie pieczątek: '+head+' · pieczątki '+stamped.length+' · gotowe '+ready+' · brakuje razem '+missing+' PawCoins · pass marzenia '+passN+' · pieczątka tylko marzy, nic nie wygasa';};
+// Mirror of PawLang shop_daily_summary_owned_count/pass_count/
+// ready_count/next_missing/state: one calm line gathering today's
+// 3 highlighted things. Summary only reads: rotation highlights,
+// never hides, prices same, nothing expires tomorrow, catalog whole.
+const dailySummary=()=>{const idx=[0,1,2].map(dailySkin);
+ const mine=idx.filter(i=>owned.has(i)).length;
+ const passN=idx.filter(i=>SKINS[i][1]==='pass').length;
+ const ready=idx.filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass'&&coins>=SKINS[i][2]).length;
+ const miss=idx.filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass'&&SKINS[i][2]>coins).map(i=>SKINS[i][2]-coins);
+ const next=miss.length?Math.min(...miss):0;
+ const head=mine===3?'cała dzisiejsza trójka twoja, bez pośpiechu':ready?'gotowe teraz '+ready+', bez pośpiechu':'dzisiejsza trójka czeka, graj powoli';
+ return '☀️ powolne podsumowanie dnia: '+head+' · twoje '+mine+'/3 · gotowe '+ready+' · pass '+passN+(next?' · najbliżej brakuje '+next+' PawCoins':'')+' · rotacja tylko podświetla, ceny te same, nic jutro nie znika, cały katalog dalej tu jest';};
+// Mirror of PawLang shop_all_summary_owned_count/ready_count/
+// wish_ready_count/daily_ready_count/next_missing/state: one calm
+// plate above the whole shop. Summary only reads: never buys,
+// never equips, never stamps, never moves coins, nothing expires.
+const allSummary=()=>{const open=SKINS.map((s,i)=>i).filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass');
+ const ready=open.filter(i=>coins>=SKINS[i][2]).length;
+ const wishReady=[...wish].filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass'&&coins>=SKINS[i][2]).length;
+ const dailyReady=[0,1,2].map(dailySkin).filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass'&&coins>=SKINS[i][2]).length;
+ const dearer=open.filter(i=>SKINS[i][2]>coins).map(i=>SKINS[i][2]-coins);
+ const next=dearer.length?Math.min(...dearer):0;
+ const head=owned.size>=12?'cały katalog twój, bez pośpiechu':(ready||wishReady||dailyReady)?'coś gotowe teraz, bez pośpiechu':'jeszcze nic gotowe, graj powoli';
+ return '☁️ powolna tabliczka całego sklepu: '+head+' · twoje '+owned.size+'/12 · gotowe za monety '+ready+' · gotowe pieczątki '+wishReady+' · gotowe dziś '+dailyReady+(next?' · najbliżej brakuje '+next+' PawCoins':'')+' · tabliczka tylko czyta, nic nie wygasa';};
+function render(){
+ document.getElementById('coins').textContent='🐾 '+coins+' PawCoins';
+ document.getElementById('all-summary').textContent=allSummary()+' · tabliczka całego sklepu tylko czyta, nie kupuje, nie zakłada, nie stawia pieczątki samo ani nie zdejmuje monet (PawLang shop_all_summary_state)';
+ const pct=Math.floor(owned.size*100/12),left=Math.max(0,12-owned.size);
+ document.getElementById('collection-fill').style.width=pct+'%';
+ document.getElementById('collection-bar').setAttribute('aria-valuenow',owned.size);
+ document.getElementById('collection-note').textContent='🌸 powolny pasek kolekcji: twoje '+owned.size+'/12 ('+pct+'%) · zostało '+left+' · pasek tylko czyta, nie kupuje i nie pogania, nic nie wygasa (PawLang shop_all_summary_owned_percent / shop_all_summary_remaining_count)';
+ const stamps=owned.size>=12?4:owned.size>=9?3:owned.size>=6?2:owned.size>=3?1:0;
+ const nextStamp=owned.size>=12?0:owned.size>=9?12:owned.size>=6?9:owned.size>=3?6:3;
+ const stampNames=['chmurka','sata andagi','jelenik','całe powolne popołudnie'];
+ document.getElementById('collection-stamps').textContent='🌸 pieczątki kolekcji: '+'●'.repeat(stamps)+'○'.repeat(4-stamps)+' '+stamps+'/4 · stan karty: '+['pusta','zaczęta','w połowie','prawie pełna','pełna'][stamps]+' · karta: '+(stamps*25)+'% · do pełnej: '+(100-stamps*25)+'%'+(stamps?' · ostatnia: '+stampNames[stamps-1]+' (pieczątka nr '+(stamps-1)+')':' · ostatnia: jeszcze żadna')+(nextStamp?' · następna: '+stampNames[stamps]+' przy '+nextStamp+'/12, jeszcze '+(nextStamp-owned.size)+' powoli · zostało pieczątek: '+(4-stamps):' · karta pełna · zostało pieczątek: 0')+' · miejsca: '+stampNames.map((n,i)=>(i*3+3)+'/12 '+n+' '+(stamps>i?'● stoi':stamps===i?'◐ następne, jeszcze '+((i*3+3)-owned.size):'○ śpi')+' '+Math.min(100,Math.floor(owned.size*100/(i*3+3)))+'% '+'▓'.repeat(Math.floor(Math.min(100,Math.floor(owned.size*100/(i*3+3)))/10))+'░'.repeat(10-Math.floor(Math.min(100,Math.floor(owned.size*100/(i*3+3)))/10))+' puste bloki: '+(10-Math.floor(Math.min(100,Math.floor(owned.size*100/(i*3+3)))/10)).join(' · ')+' · pełne bloki razem: '+stampNames.reduce((sum,_,i)=>sum+Math.floor(Math.min(100,Math.floor(owned.size*100/(i*3+3)))/10),0)+'/40 · pieczątki tylko się cieszą, bez nagrody, bez kary, nic nie wygasa (PawLang shop_all_summary_stamp_count / shop_all_summary_next_stamp_at / shop_all_summary_stamp_missing / shop_all_summary_next_stamp_id / shop_all_summary_stamps_remaining / shop_all_summary_last_stamp_id / shop_all_summary_stamp_percent / shop_all_summary_stamp_percent_remaining / shop_all_summary_stamp_card_state / shop_all_say_next_stamp_hint / shop_all_summary_stamp_slot_threshold / shop_all_summary_stamp_slot_state / shop_all_summary_stamp_slot_missing / shop_all_summary_stamp_slot_percent / shop_all_summary_stamp_slot_bar / shop_all_summary_stamp_slot_bar_remaining / shop_all_summary_stamp_bar_total)';
+ document.getElementById('coins-summary').textContent=coinsSummary()+' · podsumowanie monet tylko czyta, nie kupuje ani nie zdejmuje monet (PawLang shop_coins_summary_state)';
+ document.getElementById('wish-summary').textContent=wishSummary()+' · podsumowanie pieczątek tylko czyta, nie kupuje, nie stawia pieczątki samo ani nie zdejmuje monet (PawLang shop_wish_summary_state)';
+ const shown=SKINS.map((s,i)=>i).filter(i=>matchFilter(i)&&matchSearch(i)).sort((a,b)=>sortKey(a)-sortKey(b)||a-b);
+ document.getElementById('sorts').innerHTML=SORTS.map(f=>`<button data-s="${f[0]}" aria-pressed="${sortMode===f[0]}">${f[1]}</button>`).join('');
+ document.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{sortMode=+b.dataset.s;render();});
+ document.getElementById('filters').innerHTML=FILTERS.map(f=>`<button data-f="${f[0]}" aria-pressed="${filter===f[0]}">${f[1]}</button>`).join('');
+ document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render();});
+ document.getElementById('search-chips').innerHTML=SEARCH_CHIPS.map(w=>`<button data-q="${w}" aria-pressed="${norm(query)===norm(w)}">🔎 ${w}</button>`).join('');
+ document.querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{query=b.dataset.q;document.getElementById('shop-search').value=query;render();});
+ document.getElementById('filter-count').textContent='pokazuję '+shown.length+' z 12 rzeczy'+(query.trim()?' dla szukania „'+query.trim()+'”':'')+' · szukanie tylko chowa karty, filtr tylko chowa karty, sort tylko ustawia kolejność, ceny i szafka bez zmian (PawLang shop_search_match / shop_filter_match / shop_sort_key)';
+ const wishTotal=[...wish].filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass').reduce((a,i)=>a+SKINS[i][2],0);
+ const wishReady=[...wish].filter(i=>!owned.has(i)&&SKINS[i][1]!=='pass'&&coins>=SKINS[i][2]).length;
+ document.getElementById('wish-count').textContent=wish.size?('♥ pieczątki życzeń: '+wish.size+' · gotowe do kupna teraz: '+wishReady+' · brakuje razem '+Math.max(0,wishTotal-coins)+' PawCoins (pass bez ceny, pieczątka tylko marzy, nie kupuje; PawLang shop_wish_missing_total)'):'♡ pieczątka życzeń: dotknij ♡ na karcie, żeby zapamiętać marzenie, za darmo i bez kupna';
+ document.getElementById('grid').innerHTML=shown.length?shown.map(i=>{const s=SKINS[i];
+  const pass=s[1]==='pass',isOwned=owned.has(i),missing=Math.max(0,s[2]-coins);
+  const slot=SLOT_OF(i),isEq=equipped[slot]===i;
+  const why=isEq?'założony w szafce':isOwned?'twój, w szafce':pass?'🔒 odblokuj: '+s[6]:missing?'🔒 brakuje '+missing+' PawCoins':'stać cię, zdobyte graniem';
+  const label=isEq?'Założony ✓':isOwned?'Załóż':'Kup - '+s[2]+' 🐾';
+  const dis=isEq||pass||(!isOwned&&missing>0);
+  return `<article class="card${FEATURED.has(i)?' featured':''}${preview===i?' selected':''}">${FEATURED.has(i)?'<span class="today">☀️ dziś w rotacji</span>':''}${preview===i?'<span class="trybadge">👀 przymierzasz powoli · '+tryBadge(i)+'</span><br>':''}<div class="preview" aria-hidden="true"><div class="model" style="--dress:${s[3]};--hair:${s[4]};--accent:${s[5]}"><span class="ear l"></span><span class="ear r"></span><span class="head"></span><span class="face">•‿•</span><span class="dress"></span><span class="gem"></span></div></div>
+  <h2>${s[0]}</h2><span class="chip ${s[1]}">${s[1]}</span>
+  <div class="price">${pass?s[6]:s[2]+' PawCoins'}</div><div class="why">${why}</div><div class="why">${priceBreak(i)}</div><div class="why">${coinEarn(i)}</div><div class="why">${passPath(i)}</div><div class="why">${lockerReturn(i)}</div><div class="why">${equipConfirm(i)}</div><div class="why">${buyConfirm(i)}</div><div class="why">${wishConfirm(i)}</div><div class="why">${dailyConfirm(i)}</div><div class="why">${sortConfirm(i)}</div><div class="why">${filterConfirm(i)}</div><div class="why">${searchConfirm(i)}</div><div class="why">${stageSummary(i)}</div><div class="why">${lockerSummary()}</div><div class="why">${coinsSummary()}</div><div class="why">${wishSummary()}</div><div class="why">${dailySummary()}</div><div class="why">${allSummary()}</div>
+  <button class="try" data-p="${i}" aria-pressed="${preview===i}">👀 Przymierz</button>
+  <button class="try" data-w="${i}" aria-pressed="${wish.has(i)}">${wish.has(i)?'♥ na liście życzeń':'♡ pieczątka życzeń'}</button>
+  <button data-i="${i}" ${dis?'disabled':''}>${label}</button>
+  <details><summary>szczegóły</summary><p>${s[6]}. Kolory podglądu 3D: dress ${s[3]}, accent ${s[5]}. Tylko kosmetyka.</p></details></article>`}).join(''):emptyGuide();
+ document.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>act(+b.dataset.i));
+ document.querySelectorAll('button[data-w]').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;wish.has(i)?wish.delete(i):wish.add(i);document.getElementById('msg').textContent=wish.has(i)?'♥ pieczątka: '+SKINS[i][0]+' na liście życzeń, monety bez zmian':'♡ zdjęta pieczątka: '+SKINS[i][0];render();});
+ document.querySelectorAll('.empty button[data-q]').forEach(b=>b.onclick=()=>{query=b.dataset.q;document.getElementById('shop-search').value=query;render();});
+ document.querySelectorAll('button[data-empty]').forEach(b=>b.onclick=()=>{const a=b.dataset.empty;
+  if(a==='search'||a==='both'){query='';document.getElementById('shop-search').value='';}
+  if(a==='all'||a==='both')filter='all';
+  document.getElementById('msg').textContent='☁️ przewodnik pustego stanu: pokazuję znowu, monety i szafka bez zmian (PawLang shop_empty_guide_action)';
+  render(); if(a==='search')document.getElementById('shop-search').focus();});
+ document.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{preview=+b.dataset.p;render();});
+ renderStage();
+ renderSlots();
+ // Mirror of PawLang shop_daily_note_state / shop_daily_note_missing /
+ // shop_daily_tomorrow_skin: rotation only highlights, never hides,
+ // never changes price, never rushes. Tomorrow is visible too.
+ const dailyState=i=>owned.has(i)?'twój ✓':SKINS[i][1]==='pass'?'🔒 '+SKINS[i][6]:coins>=SKINS[i][2]?'stać cię, bez pośpiechu':'brakuje '+(SKINS[i][2]-coins)+' 🐾, graj powoli';
+ document.getElementById('daily').innerHTML=[0,1,2].map(k=>{const i=dailySkin(k);
+  return `<li>☀️ ${SKINS[i][0]} · ${SKINS[i][1]==='pass'?SKINS[i][6]:SKINS[i][2]+' 🐾'} · ${dailyState(i)}</li>`}).join('');
+ const tomorrow=[0,1,2].map(k=>SKINS[((((DAY+1)%12)+12)%12+k*7)%12][0]).join(' · ');
+ document.getElementById('daily-summary').textContent=dailySummary()+' · podsumowanie dnia tylko czyta, nie kupuje ani nie zdejmuje monet (PawLang shop_daily_summary_state)';
+ document.getElementById('daily-note').textContent='☁️ powolna notatka dnia: rotacja tylko podświetla, ceny te same, cały katalog dalej tu jest i nic jutro nie znika. jutro podświetlą się: '+tomorrow+' (PawLang shop_daily_note_state / shop_daily_tomorrow_skin)';
+}
+function renderStage(){
+ const s=SKINS[preview],m=document.getElementById('stage-model');
+ m.style.setProperty('--dress',s[3]);m.style.setProperty('--hair',s[4]);m.style.setProperty('--accent',s[5]);
+ document.getElementById('stage-name').textContent='👀 '+s[0]+' · '+s[1];
+ const state=equipped[SLOT_OF(preview)]===preview?'założony w szafce ✓':owned.has(preview)?'twój, w szafce':s[1]==='pass'?'🔒 '+s[6]+' — przymierzyć wolno, założyć jeszcze nie':'🔒 jeszcze nie twój ('+s[2]+' 🐾) — przymierzyć wolno, założyć jeszcze nie';
+ document.getElementById('stage-badge').textContent='👀 powolna plakietka przymiarki: '+tryBadge(preview)+' · plakietka tylko czyta, nie kupuje ani nie zakłada (PawLang shop_tryon_badge_state)';
+ document.getElementById('stage-why').textContent=state+' · '+s[6];
+ document.getElementById('stage-price').textContent=priceBreak(preview)+' · rozkład tylko czyta, nie kupuje (PawLang shop_price_breakdown_state)';
+ document.getElementById('stage-earn').textContent=coinEarn(preview)+' · podpowiedź tylko czyta, nie kupuje (PawLang shop_coin_earn_state)';
+ document.getElementById('stage-pass').textContent=passPath(preview)+' · ścieżka tylko czyta, nie kupuje (PawLang shop_pass_path_state)';
+ document.getElementById('stage-locker').textContent=lockerReturn(preview)+' · powrót tylko czyta, nie zakłada ani nie kupuje (PawLang shop_locker_return_state)';
+ document.getElementById('stage-equip').textContent=equipConfirm(preview)+' · potwierdzenie tylko czyta, nie zakłada ani nie kupuje (PawLang shop_equip_confirm_state)';
+ document.getElementById('stage-buy').textContent=buyConfirm(preview)+' · potwierdzenie tylko czyta, nie kupuje ani nie zdejmuje monet (PawLang shop_buy_confirm_state)';
+ document.getElementById('stage-wish').textContent=wishConfirm(preview)+' · potwierdzenie tylko czyta, nie stawia pieczątki samo ani nie kupuje (PawLang shop_wish_confirm_state)';
+ document.getElementById('stage-daily').textContent=dailyConfirm(preview)+' · potwierdzenie tylko czyta, rotacja nie ukrywa ani nie kupuje (PawLang shop_daily_confirm_state)';
+ document.getElementById('stage-sort').textContent=sortConfirm(preview)+' · potwierdzenie tylko czyta, sort nie kupuje ani nie zmienia ceny (PawLang shop_sort_confirm_state)';
+ document.getElementById('stage-filter').textContent=filterConfirm(preview)+' · potwierdzenie tylko czyta, filtr nie kupuje ani nie usuwa rzeczy (PawLang shop_filter_confirm_state)';
+ document.getElementById('stage-search').textContent=searchConfirm(preview)+' · potwierdzenie tylko czyta, szukanie nie kupuje ani nie usuwa rzeczy (PawLang shop_search_confirm_state)';
+ document.getElementById('stage-summary').textContent=stageSummary(preview)+' · podsumowanie tylko czyta, nie kupuje, nie zakłada ani nie zdejmuje monet (PawLang shop_stage_summary_state)';
+ document.getElementById('stage-locker-summary').textContent=lockerSummary()+' · podsumowanie szafki tylko czyta, nie kupuje, nie zakłada ani nie zdejmuje monet (PawLang shop_locker_summary_state)';
+ document.getElementById('stage-coins-summary').textContent=coinsSummary()+' · podsumowanie monet tylko czyta, nie kupuje ani nie zdejmuje monet (PawLang shop_coins_summary_state)';
+ document.getElementById('stage-wish-summary').textContent=wishSummary()+' · podsumowanie pieczątek tylko czyta, nie kupuje, nie stawia pieczątki samo ani nie zdejmuje monet (PawLang shop_wish_summary_state)';
+ document.getElementById('stage-daily-summary').textContent=dailySummary()+' · podsumowanie dnia tylko czyta, nie kupuje ani nie zdejmuje monet (PawLang shop_daily_summary_state)';
+ document.getElementById('stage-all-summary').textContent=allSummary()+' · tabliczka całego sklepu tylko czyta, nie kupuje, nie zakłada, nie stawia pieczątki samo ani nie zdejmuje monet (PawLang shop_all_summary_state)';
+}
+function act(i){ preview=i;
+ const s=SKINS[i],msg=document.getElementById('msg');
+ if(owned.has(i)){equipped[SLOT_OF(i)]=i;msg.textContent='założone: '+s[0]+' ✓ (slot '+SLOT_OF(i)+')';}
+ else if(coins>=s[2]){coins-=s[2];owned.add(i);wish.delete(i);equipped[SLOT_OF(i)]=i;
+  msg.textContent='kupione i założone: '+s[0]+' za '+s[2]+' 🐾, zostało '+coins+' PawCoins';}
+ else{msg.textContent='🔒 brakuje '+(s[2]-coins)+' PawCoins na '+s[0];}
+ render();
+}
+</script><section class="locker" aria-label="Szafka locker"><h2>🧺 Szafka (locker)</h2>
+<p class="note" style="padding:0">Jeden przedmiot na slot, zakładasz tylko to, co masz.
+Strój zawsze wraca do startera Sata Cloud Nap, model nigdy nie jest goły.
+Puste sloty mówią uczciwie „wkrótce”, bez udawanego przedmiotu.</p>
+<p class="plate" id="locker-plate" role="status" aria-live="polite"></p>
+<p class="plate" id="locker-summary" role="status" aria-live="polite"></p>
+<div class="slots" id="slots"></div></section>
+<script>
+const SLOT_NAMES=["outfit","pickaxe","glider","emote","wrap","trail","banner","car","build","song","style"];
+const SLOT_HINT={pickaxe:"puste — Bone Pickaxe 150 🐾",glider:"puste — Antler Glider 350 🐾",emote:"puste — Cloud Nap Emote 250 🐾"};
+function renderSlots(){
+ // Mirror of PawLang shop_locker_filled_count / shop_locker_plate_outfit:
+ // outfit always counts (starter fallback), filled slots are only the
+ // owned items really equipped, the plate itself buys/equips nothing.
+ const filled=SLOT_NAMES.filter(n=>equipped[n]!==undefined).length;
+ const o=SKINS[equipped.outfit];
+ document.getElementById('locker-plate').textContent='🏷️ tabliczka szafki: strój '+o[0]+' ('+o[1]+') · założone '+filled+'/11 slotów · puste sloty mówią „wkrótce”, tabliczka niczego nie kupuje ani nie zakłada sama (PawLang shop_locker_filled_count)';
+ document.getElementById('locker-summary').textContent=lockerSummary()+' · podsumowanie szafki tylko czyta, nic nie wygasa (PawLang shop_locker_summary_state)';
+ document.getElementById('slots').innerHTML=SLOT_NAMES.map(n=>{
+  const i=equipped[n];
+  const v=i!==undefined?SKINS[i][0]+' ✓ założony':(SLOT_HINT[n]||"wkrótce, graj dalej");
+  return `<div class="slot${i!==undefined?' filled':''}"><b>${n}</b><span>${v}</span></div>`}).join('');
+}
+const searchInput=document.getElementById('shop-search');
+searchInput.addEventListener('input',()=>{query=searchInput.value;render();});
+document.getElementById('search-clear').onclick=()=>{query='';searchInput.value='';render();searchInput.focus();};
+render();
+</script></body></html>
