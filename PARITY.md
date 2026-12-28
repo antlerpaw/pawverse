@@ -311,3 +311,12 @@ circus-rigging-loft, textile-mill-floor, shell-museum-archive,
 406 total, 282 new era, 124 still old. Snake unchanged this slice:
 11,352 total. Manifest hashes refreshed for changed files and
 the six new mode files added.
+
+Swarm batch 38 2026-12-28: Snake +6 new mechanics (hc-011353 to
+hc-011358, urushi, cloisonne, marquetry, scrimshaw, mokume,
+granulation), 11,358 total, 331 new era per-mode files,
+11,027 still old. Puppygirl rewrite batch 34: rocket-assembly-hangar,
+vineyard-terrace-rows, canoe-portage-trail, piano-tuning-salon,
+tidepool-field-station, puppet-theatre-backstage, 406 total, 288 new
+era, 118 still old. Manifest hashes refreshed for changed files and
+the twelve new mode files added.
