@@ -4,6 +4,7 @@
 const PORTALS = [
   { id:'snake',    name:'Snake 3D',            icon:'S3', url:'snake/',                 color:'#22c55e', roof:'#14532d', desc:{en:'11,442 / 100,000 handcrafted modes', pl:'11 442 / 100 000 ręcznych trybów', sz:'c:S3 MD=11442'} },
   { id:'puppy',    name:'Puppygirl vs Jelenie',icon:'PJ', url:'puppy/',                 color:'#f472b6', roof:'#831843', desc:{en:'406 modes, bones vs the herd', pl:'406 trybów, kości kontra stado', sz:'c:PJ MD=406'} },
+  { id:'bakery', name:'Bakery',              icon:'BK', url:'puppy/?mode=bakery-dawn-shift', color:'#f59e0b', roof:'#92400e', desc:{en:'Bakery Dawn Shift: croissants, bones, herd at the counter', pl:'Bakery Dawn Shift: croissanty, kości, stado przy ladzie', sz:'c:BK MD=NW'} },
   { id:'hybrid',   name:'Hybrid',              icon:'HY', url:'modes/hybrid.html',      color:'#a78bfa', roof:'#4c1d95', desc:{en:'Puppygirl snake: eat bones, grow', pl:'Puppygirl-wąż: jedz kości, rośnij', sz:'c:HY MD=NW'} },
   { id:'br',       name:'Battle Royale Paw',   icon:'BR', url:'modes/battle-royale.html',color:'#38bdf8',roof:'#0c4a6e', desc:{en:'20 fighters, loot, shrinking zone, build', pl:'20 zawodników, loot, strefa, budowanie', sz:'c:BR MD=NW'} },
   { id:'rocket',   name:'Rocket Paw',          icon:'RP', url:'modes/rocket-paw.html',  color:'#fb923c', roof:'#7c2d12', desc:{en:'Car soccer vs deer AI, first to 5', pl:'Samochodowa piłka, pierwszy do 5', sz:'c:RP MD=NW'} },
