@@ -5,8 +5,8 @@ import {PERFILE_MODES,NEW_ERA_IDS,NEW_ERA_LABEL,isNewEraMode} from '../modes-per
 import {PVJ_MODES} from '../pvj-modes.js';
 
 test('rewritten Puppygirl modes are long separate rules files',()=>{
-  assert.equal(PERFILE_MODES.length,288);
-  assert.equal(new Set(PERFILE_MODES.map(m=>m.system.kind)).size,288);
+  assert.equal(PERFILE_MODES.length,294);
+  assert.equal(new Set(PERFILE_MODES.map(m=>m.system.kind)).size,294);
   for(const m of PERFILE_MODES){
     assert.ok(PVJ_MODES.some(x=>x.id===m.id),m.id);
     assert.ok(m.rules.objective.length>40&&m.rules.win.length>40&&m.rules.lose.length>40&&m.rules.special.length>120,m.id);
@@ -51,7 +51,8 @@ test('new era category is exactly the rewritten modes, old stay in browse all',(
   assert.ok(isNewEraMode('signal-box-night') && isNewEraMode('violin-maker-workshop'));
   assert.ok(isNewEraMode('cable-car-depot') && isNewEraMode('shell-museum-archive'));
   assert.ok(isNewEraMode('rocket-assembly-hangar') && isNewEraMode('puppet-theatre-backstage'));
-  assert.ok(!isNewEraMode('wool-dyeing-shed'));
+  assert.ok(isNewEraMode('wool-dyeing-shed') && isNewEraMode('butterfly-house-dawn'));
+  assert.ok(!isNewEraMode('sail-loft-attic'));
   assert.equal(PVJ_MODES.length,406);
   const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
   assert.ok(html.includes('value="all"'));

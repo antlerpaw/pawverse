@@ -320,3 +320,10 @@ vineyard-terrace-rows, canoe-portage-trail, piano-tuning-salon,
 tidepool-field-station, puppet-theatre-backstage, 406 total, 288 new
 era, 118 still old. Manifest hashes refreshed for changed files and
 the twelve new mode files added.
+
+Swarm batch 39 2026-12-28: Puppygirl rewrite batch 35:
+wool-dyeing-shed, gondola-repair-dock, sunflower-oil-mill,
+bell-foundry-yard, cartographer-studio, butterfly-house-dawn,
+406 total, 294 new era, 112 still old. Snake unchanged this slice:
+11,358 total. Manifest hashes refreshed for changed files and
+the six new mode files added.
