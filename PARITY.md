@@ -304,3 +304,10 @@ temari), 11,352 total, 325 new era per-mode files,
 11,027 still old. Puppygirl unchanged this batch: 406 total, 276 new
 era, 130 still old. Manifest hashes refreshed for changed files and
 the six new mode files added.
+
+Swarm batch 37b 2026-12-28: Puppygirl rewrite batch 33:
+cable-car-depot, olive-press-grove, satellite-ground-station,
+circus-rigging-loft, textile-mill-floor, shell-museum-archive,
+406 total, 282 new era, 124 still old. Snake unchanged this slice:
+11,352 total. Manifest hashes refreshed for changed files and
+the six new mode files added.
