@@ -1393,6 +1393,20 @@ fn shop_all_say_stamp_percent_remaining(pct: int) -> void {
     if (pct == 0) { say("no empty part left, card full, only celebrates"); }
 }
 
+// Stamp card mood in one word-id: 0 empty, 1 started, 2 half,
+// 3 almost full, 4 full. The mood only celebrates, no reward/penalty.
+fn shop_all_summary_stamp_card_state(mask: int) -> int {
+    return shop_all_summary_stamp_count(mask);
+}
+
+fn shop_all_say_stamp_card_state(state: int) -> void {
+    if (state == 0) { say("stamp card empty, waits slowly"); }
+    if (state == 1) { say("stamp card started, only celebrates"); }
+    if (state == 2) { say("stamp card half, half a slow afternoon"); }
+    if (state == 3) { say("stamp card almost full, only celebrates"); }
+    if (state == 4) { say("stamp card full, only celebrates"); }
+}
+
 fn main() -> int {
     say("Pawverse skins3d shop catalog, PawLang, Osaka");
     return shop_skin_count();

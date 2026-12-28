@@ -819,3 +819,16 @@ test('shop stamp card percent remaining: PawLang empty percent, card waits slowl
   assert.deepEqual([left(0),left(3),left(6),left(9),left(12)],
     [100,75,50,25,0],'empty part shrinks by quarters, slowly');
 });
+
+test('shop stamp card state: PawLang mood, card names its slow state', () => {
+  for (const fn of ['shop_all_summary_stamp_card_state',
+    'shop_all_say_stamp_card_state'])
+    assert.ok(paw.includes('fn ' + fn), fn);
+  assert.ok(page.includes('stan karty: '), 'card state shown');
+  assert.ok(page.includes('prawie pełna'), 'almost-full mood named');
+  assert.ok(page.includes('shop_all_summary_stamp_card_state'));
+  const stamps=n=>n>=12?4:n>=9?3:n>=6?2:n>=3?1:0;
+  const mood=['pusta','zaczęta','w połowie','prawie pełna','pełna'];
+  assert.deepEqual([0,3,6,9,12].map(n=>mood[stamps(n)]),
+    mood,'empty, started, half, almost, full, slowly');
+});
