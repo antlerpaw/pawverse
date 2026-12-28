@@ -431,3 +431,9 @@ hc-011400, waxtablet, sprangframe, nalbinding, tabletweave, dropspindle, plyspli
 old. Puppygirl rewrite batch 48: rowing-shell-boathouse-loft, stunt-kite-repair-hangar, bell-tuning-foundry-annex, cider-orchard-press-house, theremin-antenna-tuning-loft, marquetry-veneer-press-room, 406 total, 372 new era, 34 still old.
 Manifest hashes refreshed for changed files and the twelve new mode
 files added.
+
+Swarm batch 53 2026-12-28: Snake +6 new mechanics (hc-011401 to
+hc-011406, intarsia, micromosaic, tapacloth, katazome, furoshiki, kogin), 11,406 total, 379 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 49: gyrocompass-calibration-bench, steelpan-tuning-yard, bobbin-lace-pillow-school, leaded-glass-came-workshop, funicular-counterweight-pit, salt-evaporation-pan-boardwalk, 406 total, 378 new era, 28 still old.
+Manifest hashes refreshed for changed files and the twelve new mode
+files added.
