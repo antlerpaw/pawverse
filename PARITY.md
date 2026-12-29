@@ -501,3 +501,8 @@ Swarm batch 57 2026-12-29: Snake +6 new mechanics (hc-011467 to
 hc-011472, polarimeter, viscometer, calorimeter, magnetometer, nephelometer, bolometer), 11,472 total, 445 new era per-mode files, 11,027 still
 old. Puppygirl +1 new mode ondes-martenot-wave-loft: 408 total, 408 new era.
 Manifest hashes refreshed for changed files and the new mode files added.
+
+Swarm batch 58 2026-12-29: Snake +6 new mechanics (hc-011473 to
+hc-011478, densimeter, ebulliometer, osmometer, tensiometer, dilatometer, rheometer), 11,478 total, 451 new era per-mode files, 11,027 still
+old. Puppygirl +1 new mode trautonium-wire-loft: 409 total, 409 new era.
+Manifest hashes refreshed for changed files and the new mode files added.

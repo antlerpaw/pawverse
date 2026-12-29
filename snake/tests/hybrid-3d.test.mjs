@@ -78,9 +78,9 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
      'canalpaddles','candledippairs','caneweb','canopyflare','capstan','centrifuge','chainmeasure','champleve','changering','charcoalclamp',
      'chess','chocolatetemper','choir','ciderpress','clepsydra','cloisonne','coldframe','collagraph','comet',
      'compostheat','constellation','cooperadze','coppice','coraclepitch','corkstrip','cottongin','coxswain','crevasse','curlingsweep',
-     'current','cyanotype','damascene','darkroom','deadreckon','deck','dice','digbrush','diorama',
+     'current','cyanotype','damascene','darkroom','deadreckon','deck','densimeter','dice','digbrush','dilatometer','diorama',
      'divingbell','diviningfork','docking','domeslit','dominotopple','dovecote','dreamcatcher','dropspindle','drydockpump','dryplate','drypoint',
-     'drystone','dyemix','echomoth','eglomise','electroplate','elevator','encaustic','escapement','espalier',
+     'drystone','dyemix','ebulliometer','echomoth','eglomise','electroplate','elevator','encaustic','escapement','espalier',
      'espresso','etchbite','falconry','falling','fallow','feltroll','ferryhaul','filigree','firebreak',
      'fireflyjar','firstlayer','fishweir','flaxretting','fletcher','flintknap','floe','fogsignal','foredge',
      'foucault','frescogiornata','fresnel','fretsawpierce','frisketpress','fullingstocks','funicular','furoshiki','galvanometer','geargap',
@@ -93,24 +93,24 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
      'magnetometer','maltfloor','manometer','mapletap','marbling','marionette','marketscale','marquetry','mathkey','maze','metronome','mezzotint','micromosaic','millefiori',
      'millfurrow','mines','mistvents','mokuhanga','mokume','monotype','morsekey','mycebrick','mycelium',
      'nalbinding','nephelometer','nerikomi','netmend','niello','oakumdrive','odometer','oilpress','olla','onggi','organstops',
-     'origami','orrery','oscilloscope','oven','oysterrelay','packetttl','pantograph','parchmentherse','patedeverre','pcrcycle',
+     'origami','orrery','oscilloscope','osmometer','oven','oysterrelay','packetttl','pantograph','parchmentherse','patedeverre','pcrcycle',
      'peatbank','periscope','perspective','pewtermould','phenakistoscope','pianoroll','pianotune','pietradura','pigmentstop','pinball','pintumbler',
      'planetarium','planimeter','pliqueajour','pluviometer','plysplit','pocket','polarimeter','polelathe','pollinate','pong','portalboss','possess',
      'potatoridge','pottery','pouncecartoon','praxinoscope','pressedflower','pressure','pushback','pyrometer','quench','quernstone',
-     'quilling','quillvoice','quipu','rainbarrel','raingarden','reedthatching','reefing','refractometer','reheatwindow','repousse','resurfacer',
+     'quilling','quillvoice','quipu','rainbarrel','raingarden','reedthatching','reefing','refractometer','reheatwindow','repousse','resurfacer','rheometer',
      'ropebridge','ropewalklay','roundabout','rushlight','rushseat','saddlestitch','saffron','saggarstack','saltpan',
      'sashiko','sawpit','scagliola','scrimshaw','scythepeen','seeddrill','seedstrat','seedtape','seedvaultgerm',
      'seismograph','semaphore','sextant','sgraffito','shadow','shaduf','shearing','sheepdog','shibori','silkreeling',
      'siphonhead','skateedges','slatesplit','sliderule','slingshot','sluice','smoker','snowbridge','snowmaking',
      'soapcure','softground','sokoban','solarstill','solderreflow','sonar','sorting','sourdoughfold','spawnrun','spectrometer','spotlight',
      'sprangframe','staddlestones','steambend','stereoscope','stretch','suminagashi','sundialalign','switchyard','tabletweave','tachometer','tacking','taiko','tapacloth','tarkashi','tatting',
-     'teaselnap','temari','thatchspar','thaumatrope','theodolite','theremin','tidalbore','tidegauge','tidemill','tightrope',
+     'teaselnap','temari','tensiometer','thatchspar','thaumatrope','theodolite','theremin','tidalbore','tidegauge','tidemill','tightrope',
      'timeloop','tinsolder','tomatostring','tower','trapunto','treadwheel','trebuchet','triangulate','tuganchor','tuningfork','turbineyaw',
      'turnstile','typewriter','urushi','vent','vermibin','vine','viscometer','waggle','warrenmound',
      'washi','watergild','waxtablet','wheeltyre','wickbed','willowsoak','windmill','windpump','windveer','winnowing',
      'woodengrave','woolcard','zdrag','zoetrope'
     ]);
-  assert.equal(Object.keys(HYBRID_KINDS).length,442);
+  assert.equal(Object.keys(HYBRID_KINDS).length,448);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -529,6 +529,13 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011470-snake-magnetometer-torsion-fibre'),'magnetometer');
   assert.equal(kindOf('hc-011471-snake-nephelometer-cloud-scatter'),'nephelometer');
   assert.equal(kindOf('hc-011472-snake-bolometer-heat-strip'),'bolometer');
+  // swarm batch 58 2026-12-29: six more new families, no variants
+  assert.equal(kindOf('hc-011473-snake-densimeter-float-stem'),'densimeter');
+  assert.equal(kindOf('hc-011474-snake-ebulliometer-boiling-point'),'ebulliometer');
+  assert.equal(kindOf('hc-011475-snake-osmometer-membrane-cell'),'osmometer');
+  assert.equal(kindOf('hc-011476-snake-tensiometer-ring-pull'),'tensiometer');
+  assert.equal(kindOf('hc-011477-snake-dilatometer-expansion-bulb'),'dilatometer');
+  assert.equal(kindOf('hc-011478-snake-rheometer-shear-plate'),'rheometer');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{

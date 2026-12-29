@@ -18,7 +18,7 @@
 
 | Snake 3D | Puppygirl | Battle Royale | Rocket Paw | Hybrid |
 | ---: | ---: | :---: | :---: | :---: |
-| **11,472 / 100,000** handcrafted modes | **408** modes | 20 fighters | 3D car soccer | puppygirl-snake |
+| **11,478 / 100,000** handcrafted modes | **409** modes | 20 fighters | 3D car soccer | puppygirl-snake |
 | [Catalog](snake/README.md) | [Catalog](puppy/README.md) | [Play](https://antlerpaw.github.io/pawverse/modes/battle-royale.html) | [Play](https://antlerpaw.github.io/pawverse/modes/rocket-paw.html) | [Play](https://antlerpaw.github.io/pawverse/modes/hybrid.html) |
 
 ## What is Pawverse?
@@ -57,6 +57,10 @@ from schedules. There is no live backend or online multiplayer yet.
 
 ## News
 
+- 2026-12-29 Swarm batch 58: Snake +6 handcrafted modes (11,478 / 100,000,
+  densimeter, ebulliometer, osmometer, tensiometer, dilatometer,
+  rheometer), Puppygirl +1 (409, trautonium-wire-loft). Catalogs
+  regenerated, README News and counts updated EN/PL/SZ.
 - 2026-12-29 Accounts and progress server-side: lobby register/login
   against api.antlerpaw.dynv6.net by default, cloud save sync with
   revision conflicts and local backup, one-time capped migration of
@@ -72,7 +76,7 @@ from schedules. There is no live backend or online multiplayer yet.
 
 ## Modes
 
-### Snake 3D - 11,472 / 100,000 handcrafted modes
+### Snake 3D - 11,478 / 100,000 handcrafted modes
 `snake/` - [README](snake/README.md) - [PL](snake/README.pl.md) - [SZ](snake/README.sz.md)
 
 Every mode is a long, separate rules file that plays almost like its
@@ -80,10 +84,10 @@ own game: daily, versus, rhythm, portals, bosses, and thousands more.
 Infinite or parametric modes are cheating and never count toward the
 100,000. Old modes are rewritten as new-era files and stay visible.
 
-### Puppygirl vs Jelenie - 408 modes
+### Puppygirl vs Jelenie - 409 modes
 `puppy/` - [README](puppy/README.md) - [PL](puppy/README.pl.md) - [SZ](puppy/README.sz.md)
 
-Bones versus the herd, 408 modes, new-era rewrites in progress.
+Bones versus the herd, 409 modes, new-era rewrites in progress.
 
 ### Battle Royale Paw
 `modes/battle-royale.html`
@@ -155,8 +159,8 @@ live3d.js       live 3D metaverse world, agents, portals, chat
 world.js        shared world, XP, districts
 shop.js         skins, PawCoins, battle pass, locker
 modes/          lobby, battle-royale, rocket-paw, hybrid
-snake/          Snake 3D, 11,472 handcrafted mode files
-puppy/          Puppygirl vs Jelenie, 408 modes
+snake/          Snake 3D, 11,478 handcrafted mode files
+puppy/          Puppygirl vs Jelenie, 409 modes
 pawlang/        PawLang cores compiled to WebAssembly, thin host
 tests/          Pawverse test suite
 tools/          SHA-256 parity manifests
@@ -197,7 +201,7 @@ procedural; AI graphics are banned.
 - No online multiplayer, accounts or live backend yet (static Pages)
 - Battle Royale bots are local; one island, no vehicles or reboot vans
 - PawLang cores are grid-based under the 3D scene
-- Snake is at 11,472 of 100,000 handcrafted modes - the swarm continues
+- Snake is at 11,478 of 100,000 handcrafted modes - the swarm continues
 
 ## License
 
