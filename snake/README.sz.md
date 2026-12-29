@@ -1,5 +1,5 @@
 c:S3 LV https://antlerpaw.github.io/pawverse/snake/
-c!S3 MD=11454/100000
+c!S3 MD=11460/100000
 c!PV +S3;c:RM PL;RM EN;RM SZ
 c:S3 UI SZ https://antlerpaw.github.io/pawverse/snake/?lang=sz
 c.S3 T=114/114
