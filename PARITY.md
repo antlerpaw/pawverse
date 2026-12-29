@@ -496,3 +496,8 @@ Swarm batch 56 2026-12-29: Snake +6 new mechanics (hc-011461 to
 hc-011466, theremin, oscilloscope, spectrometer, refractometer, pyrometer, tachometer), 11,466 total, 439 new era per-mode files, 11,027 still
 old. Puppygirl +1 new mode glass-armonica-bowl-loft: 407 total, 407 new era.
 Manifest hashes refreshed for changed files and the new mode files added.
+
+Swarm batch 57 2026-12-29: Snake +6 new mechanics (hc-011467 to
+hc-011472, polarimeter, viscometer, calorimeter, magnetometer, nephelometer, bolometer), 11,472 total, 445 new era per-mode files, 11,027 still
+old. Puppygirl +1 new mode ondes-martenot-wave-loft: 408 total, 408 new era.
+Manifest hashes refreshed for changed files and the new mode files added.
