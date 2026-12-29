@@ -13,3 +13,7 @@ c:PL/EN/SZ UI
 c:T=47/47+114/114+21/21
 c:DAO 3/4;-AI-gfx
 c:gap -MP;-backend
+
+## News
+
+- 2026-12-29 c:PP LV, KL bilet, PC GRN, DK, DL, SK, UP, XP+$, PawOS+Temple, lobby+hub3D

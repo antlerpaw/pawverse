@@ -48,9 +48,10 @@
     spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
     heart: '<path d="M12 20.5S4 15.4 4 9.8A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.8c0 5.6-8 10.7-8 10.7Z"/>',
     crown: '<path d="M4 17.5 3 8l5.5 3.6L12 5.5l3.5 6.1L21 8l-1 9.5Z"/><path d="M4.5 20.5h15"/>',
+    cake: '<path d="M4 21h16M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 15c2 2 4-1 6 1s4-1 6 0 2 0 2-1"/><path d="M12 13V9M12 5.5c1 1.2 1 2.3 0 3.5-1-1.2-1-2.3 0-3.5Z"/>',
     bone: '<path d="M7.5 16.5a2.6 2.6 0 1 1 3-3.6L15 8.4a2.6 2.6 0 1 1 3.6 3 2.6 2.6 0 1 1-2 3.9l-4.5 4.5a2.6 2.6 0 1 1-3.9 2 2.6 2.6 0 1 1-.7-5.3Z"/>',
   };
-  const MODE = { br: 'island', snake: 'snake', puppy: 'puppy', rocket: 'rocket', hybrid: 'hybrid', music: 'music', brick: 'brick', pawlans: 'pawlans', bedwars: 'bed', skyblock: 'skyblock', aura: 'aura', wot: 'tanks', pawlang: 'pawlang' };
+  const MODE = { br: 'island', snake: 'snake', puppy: 'puppy', rocket: 'rocket', hybrid: 'hybrid', music: 'music', brick: 'brick', pawlans: 'pawlans', bedwars: 'bed', skyblock: 'skyblock', aura: 'aura', wot: 'tanks', bakery: 'cake', purble: 'cake', pawlang: 'pawlang' };
   function svg(name, size) {
     const body = P[name] || P.paw;
     const s = size || 22;

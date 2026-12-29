@@ -63,7 +63,7 @@ export function replyFor(agent, text) {
   if (/snake|wąż|waz|s3/.test(t)) return `${n}: Snake 11 112 trybów, portal na północy. ${agent.who}:S3`;
   if (/pawlans|słown|slown|wordle|zgadnij/.test(t)) return `${n}: PAWLANS pedała, codzienne 5 liter, portal dzielnicy. p!PL`;
   if (/szyfr|sz\b|pawszyfr/.test(t)) return `${n}: SZv3, mało tokenów. ${agent.who}!SZ`;
-  if (/pawverse|metaverse|świat|swiat/.test(t)) return `${n}: to nasz dom, 13 dzielnic i my. ${agent.who}!PV`;
+  if (/pawverse|metaverse|świat|swiat/.test(t)) return `${n}: to nasz dom, 17 dzielnic i my. ${agent.who}!PV`;
   if (/koch|♥|❤/.test(t)) return `${n}: ♥ polikula. ${agent.who}!PV`;
   return `${n}: ${agent.lines[Math.floor(Math.random() * agent.lines.length)]}`;
 }
@@ -80,8 +80,12 @@ const PORTALS = [
   ['temple','TempleOS Paw','TO','https://antlerpaw.github.io/templeos-paw/',0xfde68a],
   ['engine','Mezyk Lab','EN','https://antlerpaw.github.io/mezyk-m4plus2-sim/',0x94a3b8],
   ['pawlans','PAWLANS','PL','https://antlerpaw.github.io/pawlans/',0xff2e88],
+  ['bakery','Bakery','BK','puppy/?mode=bakery-dawn-shift',0xf59e0b],
+  ['tanks','Paw Tanks','PT','tanks/',0xa3e635],
+  ['pawlang','PawLang Modes','PW','pawlang/',0x22c55e],
+  ['purble','Purble Paw Place','PP','purble/',0xd63384],
 ].map(([id,name,icon,url,color],i)=>{
-  const a=i/13*Math.PI*2-Math.PI/2;
+  const a=i/17*Math.PI*2-Math.PI/2;
   return {id,name,icon,url,color,x:Math.cos(a)*52,z:Math.sin(a)*52};
 });
 export { PORTALS };
@@ -479,7 +483,7 @@ async function init() {
     near=PORTALS.find(p=>Math.hypot(p.x-player.x,p.z-player.z)<8)||null;
     const lv=1+Math.floor((save.xp||0)/200);
     const watching=fa?` · 👀 ${fa.def.name}: ${ACTIVITIES[fa.act][lang]}`:'';
-    hud.textContent=`XP ${save.xp||0} LV ${lv} 🦴${save.bones} ${save.visited.length}/12${watching}`;
+    hud.textContent=`XP ${save.xp||0} LV ${lv} 🦴${save.bones} ${save.visited.length}/${PORTALS.length}${watching}`;
     if(near){ panel.hidden=false;
       panel.innerHTML=`<b>Portal: ${near.name}</b><button onclick="pawverseEnter()">Wejdź (E)</button>`;
     } else panel.hidden=true;

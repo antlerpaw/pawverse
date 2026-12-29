@@ -189,3 +189,7 @@ Oryginalny kod i assety Antler & Paw Labs. Pliku licencji jeszcze
 nie ma; przed ponownym uzyciem zapytaj DAO. Nazwy firm trzecich
 należą do właścicieli; Pawverse nie jest powiazane z Epic Games
 ani Psyonix.
+
+## News
+
+- 2026-12-29 Purble Paw Place: cukiernia, klienci i bilety, forma i smak, piec na czas, polewa, dodatki, swieczki, posypka, dostawa skuterem, sklep skladnikow, ulepszenia, gwiazdki dnia, wspolne PawCoins i XP. Skorki Purble, PawOS, TempleOS, PL/EN/SZ, telefon poziomo. Lobby READY i portal w hubie 3D.

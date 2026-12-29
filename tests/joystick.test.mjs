@@ -15,7 +15,7 @@ test('BR right vector is screen right, not inverted', () => {
 });
 test('lobby/rocket/hybrid axes + cache-bust versions', () => {
   assert.ok(read('live3d.js').includes('mz=-joyVec.y'));
-  assert.ok(read('index.html').includes('live3d.js?v=9'));
+  assert.ok(read('index.html').includes('live3d.js?v=11'));
   const r = read('modes/rocket-3d.js');
   assert.ok(r.includes('throttle = -joy.y') && r.includes('steer = joy.x'));
   assert.ok(read('modes/rocket-paw.html').includes('rocket-3d.js?v=joy2'));

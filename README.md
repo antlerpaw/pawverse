@@ -11,6 +11,7 @@
 [Battle Royale Paw](https://antlerpaw.github.io/pawverse/modes/battle-royale.html) -
 [Rocket Paw](https://antlerpaw.github.io/pawverse/modes/rocket-paw.html) -
 [Hybrid 3D](https://antlerpaw.github.io/pawverse/modes/hybrid.html) -
+[Purble Paw Place](https://antlerpaw.github.io/pawverse/purble/) -
 [PawLang modes](https://antlerpaw.github.io/pawverse/pawlang/)
 
 ![Pawverse lobby](docs/img/lobby-desktop.png)
@@ -46,13 +47,22 @@ the polikula wedding at the chapel. They talk to each other in SZ.
   buttons to follow any agent
 - Chat at the bottom: the nearest agent, or one called by name, answers
 - Player puppygirl with a snake companion that grows from bones
-- 13 portal districts ring the plaza
+- 17 portal districts ring the plaza, incl. Bakery, Paw Tanks and Purble Paw Place
 - WASD / arrows / phone joystick, drag to orbit, scroll to zoom,
   E to enter a portal, 1-4 emotes, Enter to chat
 - Shared XP, level, bones, visited districts and skin in localStorage
 
 Honest limit: static hosting, so agent life is simulated in-browser
 from schedules. There is no live backend or online multiplayer yet.
+
+## News
+
+- 2026-12-29 Purble Paw Place: cake shop district, customers and order
+  tickets, pan shape and flavor, oven timing, frosting, toppers, candles,
+  tap sprinkles, scooter delivery, ingredient shop, upgrades, day stars,
+  shared PawCoins and XP. Purble, PawOS and TempleOS skins, PL/EN/SZ,
+  landscape phone. Lobby READY plus 3D hub portal. Bakery and Paw Tanks
+  portals joined the 3D hub ring too (17 portals).
 
 ## Modes
 
