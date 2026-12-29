@@ -21,6 +21,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#17102b;font-family:sy
 #dpad button:active{transform:scale(.93);background:rgba(249,168,212,.95)}
 #help{left:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:46vw;font-size:12px;font-weight:800;background:#10182899;padding:6px 9px;border-radius:14px;line-height:1.35}
 @media(max-width:640px){.pill{padding:6px 9px;font-size:13px}#stats{font-size:14px}#banner{top:7.5%}}
+@media(max-width:640px){
+ #top{align-items:center}#stats{font-size:12px;text-align:center}#deer{display:none}
+ #banner{top:calc(68px + env(safe-area-inset-top))}
+ #help{display:none}
+ #paw-locker-badge{max-width:calc(100vw - 210px)!important}
+}
+@media(max-height:430px){
+ #help{display:none}#banner{top:60px;width:calc(100vw - 230px);left:12px;transform:none}
+ #banner h1{font-size:21px}#banner p{font-size:13px}
+}
 </style></head><body>
 <div id="game"></div>
 <div class="hud" id="top"><a class="pill" href="../">← Pawverse</a><div class="pill" id="stats">score 0 · len 6</div><div class="pill" id="deer">deer 2</div></div>

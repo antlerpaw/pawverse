@@ -1,3 +1,8 @@
+import { awardProgress } from '../shop.js';
+import { language } from '../save.js';
+const pl = language() === 'pl';
+document.documentElement.lang = pl ? 'pl' : 'en';
+const fast = new URLSearchParams(location.search).get('speed') === 'fast';
 // Hybrid 3D: puppygirl-snake vs deer chasers in a real Three.js arena.
 // Direction is camera-relative and fixed: up = away (-z), down = toward
 // camera (+z), left = -x, right = +x. The run waits for the first input,
@@ -139,15 +144,9 @@ function deerMesh(){
 // Game state.
 let body=[],dir={x:1,z:0},queue=[],targetLen=6,score=0,bones=0;
 let bone={x:4,z:-1},deer=[],started=false,over='',acc=0,elapsed=0;
-const stepTime=()=>Math.max(.09,.17-bones*.004);
+const stepTime=()=>Math.max(.09,.17-bones*.004)/(fast?1.25:1);
 const deerSpeed=()=>Math.min(3.2,1.5+bones*.07);
 
-function xp(n){
-  try{
-    const s=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');
-    s.xp=(s.xp||0)+n;localStorage.setItem('pawverse',JSON.stringify(s));
-  }catch(e){/* storage can be unavailable, the game still runs */}
-}
 function freeCell(minHeadDist){
   for(let i=0;i<80;i++){
     const p={x:Math.round(rand(-HALF,HALF)),z:Math.round(rand(-HALF,HALF))};
@@ -171,23 +170,36 @@ function reset(){
   bone={x:4,z:-1};                                   // first bone in plain sight
   syncMeshes(1);updateHUD();showBanner();
 }
+function statsText(){
+  return pl ? `wynik ${score} · długość ${targetLen} · kości ${bones}` : `score ${score} · len ${targetLen} · bones ${bones}`;
+}
+if(pl){
+  $('help').textContent='Przesuń palcem lub użyj strzałek. R zaczyna od nowa.';
+  $('dpad').setAttribute('aria-label','Sterowanie');
+  $('dpad').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',['Góra','Lewo','Dół','Prawo'][i]));
+}
 function showBanner(){
   const b=$('banner');b.hidden=false;
   if(over){
-    b.innerHTML=`<h1>${over}</h1><p>score ${score} · len ${targetLen} · bones ${bones}</p>`+
-      `<p class="small">Tap or press R to restart</p>`;
+    const reason=pl?({'WALL!':'ŚCIANA!', 'TAIL!':'OGON!', 'DEER GOT YOU!':'JELEŃ CIĘ ZŁAPAŁ!'})[over]:over;
+    b.innerHTML=`<h1>${reason||over}</h1><p>${statsText()}</p>`+
+      `<p class="small">${pl?'Dotknij ekranu lub wciśnij R, żeby zagrać ponownie':'Tap or press R to restart'}</p>`;
   }else{
+    if(pl){
+      b.innerHTML='<h1>HYBRID 3D</h1><p>Przesuń palcem lub użyj strzałek albo WASD.</p><p class="small">Zbieraj kości i rośnij. Omijaj jelenie, ściany i własny ogon. Kości zasilają karnet Puppygirl.</p>';
+      return;
+    }
     b.innerHTML=`<h1>HYBRID 3D</h1><p>Swipe, D-pad or WASD to start</p>`+
       `<p class="small">Eat bones to grow. Dodge the deer, walls and your own tail.<br>Up on screen = away from the camera.</p>`;
   }
 }
 function updateHUD(){
-  $('stats').textContent=`score ${score} · len ${targetLen} · bones ${bones}`;
-  $('deer').textContent=`deer ${deer.length}`;
+  $('stats').textContent=statsText();
+  $('deer').textContent=`${pl?'jelenie':'deer'} ${deer.length}`;
 }
 function die(reason){
   if(over)return;
-  over=reason;xp(Math.floor(score/10));showBanner();updateHUD();
+  over=reason;if(score)awardProgress('puppy',Math.floor(score/10));showBanner();updateHUD();
 }
 
 // First input starts the run and rebuilds the tail behind the chosen
@@ -214,7 +226,7 @@ function step(){
   if(solid.some(s=>s.x===head.x&&s.z===head.z))return die('TAIL!');
   body.unshift(head);
   if(eating){
-    bones++;score+=50;targetLen+=3;xp(5);            // eat bone, grow by 3
+    bones++;score+=50;targetLen+=3;awardProgress('puppy',5,{bones:1});            // eat bone, grow by 3
     bone=freeCell(4);
     if(bones%4===0&&deer.length<6){const p=freeCell(9);addDeer(p.x,p.z)}
   }
@@ -310,7 +322,7 @@ addEventListener('resize',()=>{
 });
 
 window.hybridState=()=>({
-  started,over:over||null,score,len:targetLen,bones,deer:deer.length,
+  started,fast,over:over||null,score,len:targetLen,bones,deer:deer.length,
   head:{...body[0]},dir:{...dir},bone:{...bone},
   deerPos:deer.map(d=>({x:d.x,z:d.z})),
 });
@@ -339,5 +351,3 @@ function frame(now){
   renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
-
-window.hybridState=()=>({started,over,dir:{...dir},head:body[0]?{...body[0]}:null});

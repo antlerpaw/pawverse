@@ -14,7 +14,7 @@
   try { token = root.localStorage.getItem('pawverse.api.token'); } catch (e) {}
   async function call(method, path, body) {
     var b = base(); if (!b) throw new Error('no api base (set ?api=https://...)');
-    var r = await root.fetch(b + path, { method: method, headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    var r = await root.fetch(b + path, { method: method, keepalive: method === 'PUT' && path === '/api/v1/me/save', headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: body ? JSON.stringify(body) : undefined });
     var j = await r.json().catch(function () { return {}; });
     if (!r.ok) throw new Error(j.error || ('api ' + r.status));
     return j;

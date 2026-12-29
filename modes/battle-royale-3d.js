@@ -1,3 +1,5 @@
+import { awardProgress } from '../shop.js';
+import { readSave } from '../save.js';
 // Battle Royale Paw 3D: original island, characters and assets.
 // Third-person shooter loop: land, loot, harvest/build, storm, eliminations.
 import * as THREE from '../snake/vendor/three.module.js';
@@ -591,9 +593,9 @@ const QUICKBAR_SLOTS=5;
 const RARITY=[['Common',0x9ca3af,1],['Uncommon',0x4ade80,1.08],['Rare',0x38bdf8,1.18],['Epic',0xa855f7,1.32],['Legendary',0xf59e0b,1.5],['Mythic',0xef4444,1.75]]; // Fortnite rarity ladder
 function makeWeapon(type,rarity=0){const w=WEAPONS[type];return{type,...w,rarity,rarityName:RARITY[rarity][0],color:RARITY[rarity][1],dmg:Math.round(w.dmg*RARITY[rarity][2]),ammo:w.mag}}
 const reserveOf=w=>player.ammo[w.ammoType]||0;
-const _save=JSON.parse(localStorage.getItem('pawverse')||'{}');
+const _save=readSave();
 const _hex=(c,d)=>{const n=parseInt(String(c||'').replace('#',''),16);return Number.isFinite(n)?n:d};
-const _q=new URLSearchParams(location.search);const PARTY=Math.min(4,Math.max(1,parseInt(_q.get('party'))||({solo:1,duo:2,duos:2,trio:3,trios:3,squad:4,squads:4}[_q.get('party')]||1)));const ZERO_BUILD=_q.get('build')==='zero'||_q.get('mode')==='zero';
+const _q=new URLSearchParams(location.search);const PARTY=Math.min(4,Math.max(1,parseInt(_q.get('party'))||({solo:1,duo:2,duos:2,trio:3,trios:3,squad:4,squads:4}[_q.get('party')]||1)));const ZERO_BUILD=_q.get('build')==='0'||_q.get('build')==='zero'||_q.get('mode')==='zero';
 const player={mesh:character('puppy',_hex(_save.skin,0xec4899),_hex(_save.hair,0x7c2d12)),pos:V3(-165,58,-165),velY:0,hp:100,shield:0,overshield:ZERO_BUILD?50:0,lastHurt:-99,downed:false,bleed:0,mats:{wood:30,brick:0,metal:0},mat:'wood',alive:true,phase:'bus',weapons:[makeWeapon('rifle',0)],wi:0,reloading:0,ammo:{light:72,medium:90,heavy:16,shells:16}};
 const weapon=()=>player.weapons[player.wi];
 const _lo=window.PawLocker?PawLocker.colors():{};const _load=window.PawLocker?PawLocker.loadout():{};
@@ -697,7 +699,7 @@ function hasSupport(x,y,z){if(y<LEVEL*.5)return true; // ground support
 function collapseUnsupported(){let fell=0,again=true;while(again){again=false;
  for(let i=builds.length-1;i>=0;i--){const b=builds[i];if(!hasSupport(b.x,b.y,b.z)){scene.remove(b.mesh);builds.splice(i,1);fell++;again=true}}}
  if(fell)banner('unsupported build collapsed x'+fell,900);return fell}
-function placeBuild(owner,pos,yawv,mode,matName='wood'){const M=MATS[matName];
+function placeBuild(owner,pos,yawv,mode,matName='wood'){if(ZERO_BUILD)return null;const M=MATS[matName];
   const f=V3(Math.sin(yawv),0,Math.cos(yawv));
   const raw=pos.clone().addScaledVector(f,3.4);
   const p=V3(snapGrid(raw.x),Math.round(pos.y/LEVEL)*LEVEL,snapGrid(raw.z)); // grid-snap builds
@@ -731,7 +733,7 @@ function buildWall(){if(ZERO_BUILD)return banner('ZERO BUILD - no building, over
   if(player.mats[player.mat]<BUILD_COST)return banner('need '+player.mat+' - harvest!',900);
   const placed=placeBuild('cwel',player.pos,yaw,buildMode,player.mat);
   if(!placed)return banner('blocked / unsupported / duplicate cell',700);
-  player.mats[player.mat]-=BUILD_COST;beep(180,.07,'square');updateHUD();return placed;
+  player.mats[player.mat]-=BUILD_COST;xp(0,{build:1});beep(180,.07,'square');updateHUD();return placed;
 }
 function nearestOwnBuild(maxD=8,damagedOnly=false){
   let best=null,bd=maxD;
@@ -859,12 +861,12 @@ function damageBreakable(h,dmg,harvestIt=false,crit=false){
   return gain;
 }
 function harvest(crit=false){
-  if(player.phase!=='ground')return;
+  if(over||!player.alive||player.phase!=='ground')return;
   const best=crit&&weak.h&&weak.h.hp>0?weak.h:nearestHarvest();
   if(!best)return banner('podejdź do drzewa, domu, skrzyni albo auta',650);
-  damageBreakable(best,crit?100:50,true,crit); // pickaxe 50 world, weak point x2
+  const gain=damageBreakable(best,crit?100:50,true,crit); // pickaxe 50 world, weak point x2
   beep(crit?880:120,.08,'square');
-  xp(crit?2:1);updateHUD();
+  xp(crit?2:1,{harvest:gain,weak:crit?1:0});updateHUD();
 }
 function updateWeak(){
   const el=$('weak');if(!el)return;
@@ -987,10 +989,14 @@ function updateHUD(){
   document.querySelector('#shield i').style.width=clamp(player.shield,0,100)+'%';
   if(typeof renderSlots==='function')renderSlots();$('stats').textContent=`❤${Math.ceil(player.hp)} 🛡${Math.ceil(player.shield)}${ZERO_BUILD?' +'+Math.ceil(player.overshield):''}${player.downed?' ⏳'+Math.ceil(player.bleed):''}`;document.body.classList.toggle('lowammo',w.ammo<w.mag&&w.reserve>0&&player.reloading<=0);document.body.classList.toggle('nearzip',!!nearZipline(player.pos)||!!zipRide);const me=$('mats');if(me){me.title='tap: material';me.onclick=()=>cycleMat();me.innerHTML=`<span data-mat="wood" class="${player.mat==='wood'?'on':''}" title="wood">🪵${player.mats.wood}</span><span data-mat="brick" class="${player.mat==='brick'?'on':''}" title="brick">🧱${player.mats.brick}</span><span data-mat="metal" class="${player.mat==='metal'?'on':''}" title="metal">🔩${player.mats.metal}</span>`;}}
 let eliminations=0,over=false;
-function showEnd(win,place){$('endTitle').textContent=win?'VICTORY ROYALE PAW!':'#'+place+' ELIMINATED';
+function showEnd(win,place){
+  if(place<=5)xp(win?100:25,{top5:1});
+  $('endTitle').textContent=win?'VICTORY ROYALE PAW!':'#'+place+' ELIMINATED';
   $('endStats').textContent=`${eliminations} eliminations · ${Math.round(elapsed)}s survived`;
   setTimeout(()=>$('end').style.display='grid',win?600:1200);beep(win?880:220,.4)}
-function xp(n){try{const s=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');s.xp=(s.xp||0)+n;localStorage.setItem('pawverse',JSON.stringify(s))}catch(e){}}
+function xp(n,stats){
+  if(!_q.has('demo'))awardProgress('br',n,{stats});
+}
 function damagePlayer(n,from){
   if(!player.alive||over||player.downed)return;
   player.lastHurt=elapsed;
@@ -1000,7 +1006,7 @@ function damagePlayer(n,from){
   if(player.hp<=0){player.hp=0;
     if(bots.some(b=>b.teammate&&b.alive&&!b.downed)){ // DBNO: crawl, bleed out, teammate revives
       player.downed=true;player.bleed=45;player.mesh.rotation.z=.9;banner('DOWNED! teammate reviving...',2500);feed('cwel is downed');
-    }else{player.alive=false;over=true;feed(`${from} eliminated cwel`);showEnd(false,aliveCount()+1)}}
+    }else{player.alive=false;over=true;feed(`${from} eliminated cwel`);showEnd(false,1+bots.filter(b=>b.alive&&!b.teammate).length)}}
   updateHUD();
 }
 // Teammate DBNO / revive / reboot card + reboot van (Fortnite squad loop).
@@ -1025,7 +1031,7 @@ function eliminate(bot,by='cwel'){
   if(!bot.alive)return;if(bot.teammate&&!bot.downed)return downTeammate(bot,by);bot.alive=false;bot.mesh.rotation.z=Math.PI/2;bot.mesh.position.y=.45;
   feed(`${by} eliminated ${bot.name}`);
   if(by==='cwel'){eliminations++;xp(15);banner(`eliminated ${bot.name}!`,1100)}
-  if(!bots.some(b=>b.alive)&&player.alive&&player.phase==='ground'){over=true;xp(100);showEnd(true,1);if(window.PawEmotes&&PawEmotes.play('victory-howl',{force:true}).ok)startEmote('victory-howl')}
+  if(!over&&!bots.some(b=>b.alive&&!b.teammate)&&player.alive&&player.phase==='ground'){over=true;showEnd(true,1);if(window.PawEmotes&&PawEmotes.play('victory-howl',{force:true}).ok)startEmote('victory-howl')}
   updateHUD();
 }
 
@@ -1403,7 +1409,7 @@ requestAnimationFrame(frame);
   if(player.downed){player.bleed-=dt;const t=bots.find(b=>b.teammate&&b.alive&&!b.downed);
     if(t){t.target.copy(player.pos);if(Math.hypot(t.pos.x-player.pos.x,t.pos.z-player.pos.z)<3.4){t.reviveT+=dt;banner('reviving... '+Math.ceil(4-t.reviveT),300);
       if(t.reviveT>=4){player.downed=false;player.hp=30;player.mesh.rotation.z=0;t.reviveT=0;banner('REVIVED +30 HP',1600);feed(t.name+' revived cwel')}}}
-    if(player.bleed<=0){player.downed=false;player.alive=false;over=true;showEnd(false,aliveCount()+1)}}
+    if(player.bleed<=0){player.downed=false;player.alive=false;over=true;showEnd(false,1+bots.filter(b=>b.alive&&!b.teammate).length)}}
   for(const b of bots){if(!b.teammate||!b.alive)continue;
     if(b.downed){b.bleed-=dt;
       if(Math.hypot(player.pos.x-b.pos.x,player.pos.z-b.pos.z)<3.4&&player.alive&&!player.downed){b.reviveT+=dt;banner('reviving '+b.name+'... '+Math.ceil(4-b.reviveT),300);if(b.reviveT>=4)reviveBot(b)}

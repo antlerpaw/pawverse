@@ -350,8 +350,41 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
  #friendsbtn{font-size:0;padding:7px 9px}#friendsbtn::after{content:none}
  .logo{font-size:15px;margin-right:2px}.coins{padding:4px 8px;font-size:13px}header{gap:2px;padding:0 6px}
 }
+#lang{background:#1e293b;color:white;border:1px solid #fff5;border-radius:12px;font-weight:bold;height:40px;min-width:40px}
+#save-warning{position:fixed;bottom:0;z-index:100;background:#871d36;padding:6px}
+#panel{z-index:11;inset:64px 0 0;overscroll-behavior:contain;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+#panelbody{overflow-wrap:anywhere}
+#panelbody :is(button,.card,.pass-preview>*,.rw-tile,.pass-hero>*,.shop-layout>*,.featured>*,.daily>*){min-width:0;max-width:100%;overflow-wrap:anywhere}
+#panelbody .card::before,#panelbody .card::after{display:none}
+#panelbody .pass-tools button{margin:0;white-space:normal}
+#panelbody .card>*{position:relative}
+body:has(#panel:not([hidden])) #modesheet{visibility:hidden}
+@media(max-width:760px){
+ #panel{inset:60px 0 0;padding-inline:10px}
+ header .logo,header .sp{display:none}
+ #homebar,#level{bottom:auto}
+ #homebar{max-width:96vw;height:44px;top:115px}
+ #homebar a{flex:none}
+ .pass-grid,.daily,.featured{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pass-preview,.pass-hero,.shop-layout{grid-template-columns:minmax(0,1fr);padding:12px}
+ .pass-page,.rw-tile{padding:8px}
+ .pass-tools button,.rw-tile button,.pass-tabs button{padding:8px;min-height:44px}
+ #skin3d-wrap canvas{max-width:100%;object-fit:contain}
+ #tabs button{flex:none}
+}
+@media(max-width:760px) and (max-height:720px){
+ #homebar,#party{display:none}
+ #mode .panel{padding:9px}
+ #mode h2{font-size:16px}#mode .sub{display:none}
+ #change{margin-top:5px;padding:4px;font-size:13px}
+ #change .thumb{flex:none}
+ #mode .chips{gap:4px}
+ #mode .selbtn{padding:5px}
+ #mode .selbtn b{font-size:13px}
+}
 </style></head><body class="pv-lobby">
 <div id="scene">
+<div hidden id="save-warning" role="alert" data-pl="Zapis działa tylko do zamknięcia strony." data-en="Progress is only available until this page closes."></div>
 <svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
 <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></linearGradient></defs>
@@ -365,11 +398,11 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 <g fill="#fda4af"><circle cx="360" cy="760" r="9"/><circle cx="1240" cy="780" r="9"/><circle cx="520" cy="820" r="8"/><circle cx="1080" cy="825" r="8"/></g>
 </svg>
 <header><div class="logo">PAW<b>VERSE</b></div>
-<nav id="tabs">
+<button type="button" id="lang" aria-label="PL / EN">PL</button><nav id="tabs">
 <button data-tab="discover" aria-label="Search modes"></button><button data-tab="play" class="on">PLAY</button><button data-tab="discover">DISCOVER</button><button data-tab="library">LIBRARY</button><button data-tab="browse">BROWSE</button><button data-tab="season">SEASON</button><button data-tab="shop">SHOP</button><button data-tab="locker">LOCKER</button><button data-tab="pass">PASSES</button><button data-tab="crew">CREW</button><button data-tab="quests">QUESTS</button><button data-tab="compete">COMPETE</button><button data-tab="career">CAREER</button><button data-tab="create">CREATE</button><button data-tab="account">ACCOUNT</button>
 </nav><div class="sp"></div><span class="coins" id="coins" title="PawCoins - earned only, no real money" onclick="show('shop')"></span><button id="friendsbtn" onclick="show('friends')" aria-label="Friends"></button><div class="avatar" id="profilebtn" role="button" tabindex="0" aria-label="Profile" onclick="show('career')" title="cwel puppygirl dog floppy ears collar bone"><svg viewBox="0 0 64 64" width="34" height="34" role="img" aria-label="cwel puppygirl dog floppy ears collar bone tag" style="vertical-align:middle"><path d="M17 14 C5 16 4 40 11 50 C17 56 22 46 21 32 C20 23 19 17 17 14Z" fill="#7c4a21"/><path d="M47 14 C59 16 60 40 53 50 C47 56 42 46 43 32 C44 23 45 17 47 14Z" fill="#7c4a21"/><circle cx="32" cy="31" r="17" fill="#ffd7ec"/><circle cx="25" cy="29" r="2.2" fill="#222"/><circle cx="39" cy="29" r="2.2" fill="#222"/><ellipse cx="32" cy="39" rx="8" ry="6" fill="#fff"/><ellipse cx="32" cy="36.5" rx="3.4" ry="2.4" fill="#222"/><path d="M32 39v3M27 44Q32 48 37 44" stroke="#9f1239" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 49Q32 57 46 49" stroke="#ff2e88" stroke-width="5" fill="none"/><g fill="#ffd97d"><circle cx="26" cy="54" r="3"/><circle cx="26" cy="59" r="3"/><circle cx="38" cy="54" r="3"/><circle cx="38" cy="59" r="3"/><rect x="26" y="54" width="12" height="5" rx="2.5"/></g></svg></div></header>
 
-<aside id="news"><div class="art"></div><div><b>SEASON PAW</b><p>Snake 11,220 modes. New lobby, shop and pass live.</p></div></aside>
+<aside id="news"><div class="art"></div><div><b>SEASON PAW</b><p>Snake 11,424 modes. New lobby, shop and pass live.</p></div></aside>
 
 <main id="party" aria-label="party podium"></main><div id="dancelabel" hidden></div><button id="emotebtn" onclick="toggleEmotes()" aria-haspopup="true" aria-label="EMOTE [B]" title="EMOTE [B]">💃</button><div id="emotewheel" hidden role="menu" aria-label="Emote wheel"></div>
 
@@ -384,46 +417,93 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 <section id="mode"><div class="panel">
 <h2 id="modename">BATTLE ROYALE PAW</h2><p class="sub" id="modesub">Build - Solo - Fill</p>
 <div class="chips" id="chips"><button class="on">Build</button><button>Zero Build</button><button class="on">Solo</button><button>Squad</button><button class="on">Fill</button></div>
-<button id="change"><span class="thumb" id="changethumb"></span><span><small>CHANGE MODE</small><b id="changename"></b></span><b>›</b></button>
+<button id="change"><span class="thumb" id="changethumb"></span><span><small data-en="CHANGE MODE" data-pl="ZMIEŃ TRYB">CHANGE MODE</small><b id="changename"></b></span><b>›</b></button>
 </div><button id="ready">READY!</button></section>
 
 <aside id="chat" aria-label="party chat"><div id="chatlog"><div><b>party</b> chat</div></div><form id="chatform"><input id="chatin" placeholder="Party chat..." maxlength="120" aria-label="Party chat"><button>›</button></form></aside>
 <section id="modesheet" aria-label="Wybór trybu - swipe i tapnij obrazek">
 <div id="sheethead">
-<button id="sheettoggle" aria-expanded="false" aria-controls="sheetbody"><span class="grab"></span><b>TRYBY</b><span class="chev">⌃</span><small>SWIPE DOWN / TAP OBRAZEK</small></button>
+<button id="sheettoggle" aria-expanded="false" aria-controls="sheetbody"><span class="grab"></span><b data-en="MODES" data-pl="TRYBY">TRYBY</b><span class="chev">⌃</span><small data-en="SWIPE OR TAP" data-pl="PRZESUŃ LUB DOTKNIJ">SWIPE DOWN / TAP OBRAZEK</small></button>
 <div id="sheetpeek" aria-label="Tryby - obrazki"></div>
 </div>
-<div id="sheetbody"><h2>WYBIERZ TRYB</h2><p>Tapnij obrazek: otworzą się szczegóły wyspy jak w Fortnite. Dopiero żółty WYBIERZ zmienia tryb. Swipe down na uchwycie zamyka.</p><div class="sheet-grid" id="sheetgrid"></div></div>
+<div id="sheetbody"><h2 data-en="PICK A MODE" data-pl="WYBIERZ TRYB">WYBIERZ TRYB</h2><p data-en="Tap a tile to see details, then select the mode. Swipe down on the handle to close." data-pl="Dotknij kafelka, aby zobaczyć szczegóły i wybrać tryb. Przeciągnij uchwyt w dół, aby zamknąć.">Tapnij obrazek: otworzą się szczegóły wyspy jak w Fortnite. Dopiero żółty WYBIERZ zmienia tryb. Swipe down na uchwycie zamyka.</p><div class="sheet-grid" id="sheetgrid"></div></div>
 </section>
 <section id="islanddetails" hidden aria-label="Szczegóły wyspy"><div class="wrap" id="detailsbody"></div></section>
 <section id="queue" hidden aria-label="Matchmaking"><div><div class="qart" id="qart"></div><h2 id="qtitle">MATCHMAKING</h2><div class="qphase" id="qphase">Searching for players</div><div class="qdots" id="qdots"><span></span><span></span><span></span></div><p class="qsub" id="qsub"></p><div class="qbar"><i id="qfill"></i></div><p class="qtip" id="qtip"></p><button class="qcancel" id="qcancel">CANCEL</button></div></section>
 <section id="panel" hidden><div id="panelbody"></div></section>
 </div>
-<script src="../icons.js?v=1"></script><script src="accounts.js?v=1"></script><script src="api-client.js?v=1"></script><script src="social.js?v=2"></script><script src="matchmaking.js?v=1"></script><script>
-const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins??300;S.owned=S.owned||['pink'];S.equipped=S.equipped||'pink';S.claimed=S.claimed||[];
+<script src="../icons.js?v=1"></script><script src="accounts.js?v=1"></script><script src="api-client.js?v=1"></script><script src="social.js?v=2"></script><script src="matchmaking.js?v=1"></script><script type="module">
+import * as m from '../shop.js';
+import * as assets from '../assets.js';
+import { language, setLanguage, writeSave, readSave, isRecord } from '../save.js';
+window.PawShop=m;
+window.PawAssets=assets;
+window.show=show;
+const S=m.loadProgress();
+const lang=language();
+setLanguage(lang);
+const pl=lang==='pl';
+const tr=(en,polish)=>pl?polish:en;
+const langButton=document.getElementById('lang');
+langButton.textContent=pl?'EN':'PL';
+langButton.onclick=()=>{
+ const url=new URL(location.href);
+ url.searchParams.set('lang',pl?'en':'pl');
+ url.searchParams.set('tab',activeTab);
+ url.searchParams.delete('pass');
+ location.replace(url);
+};
+let activeTab='play';
 let ME=null; // PawAccounts profile, null = guest
 // Account save, not link state: every save() also writes cosmetics,
 // passes and songs onto the logged-in account (local registry now,
 // Pawverse API cloud save when a VPS token exists). Leaving the page
 // or opening a plain link never loses progress.
 let apiSaveTimer=null;
-const save=()=>{S.savedAt=new Date().toISOString();localStorage.setItem('pawverse',JSON.stringify(S));
+function flushCloud(){
+ if(apiSaveTimer===null)return;
+ clearTimeout(apiSaveTimer);
+ apiSaveTimer=null;
+ PawAPI.putSave(S).catch(()=>{});
+}
+const save=()=>{
+ m.ensureShop(S);
+ const saved=writeSave(S);
+ document.getElementById('save-warning').hidden=saved;
  if(ME&&window.PawAccounts){try{PawAccounts.putSave(ME.name,S)}catch(e){}}
- if(window.PawAPI&&PawAPI.base()&&PawAPI.hasToken()){clearTimeout(apiSaveTimer);
-  apiSaveTimer=setTimeout(()=>PawAPI.putSave(S).catch(()=>{}),800)}};
+ if(window.PawAPI&&PawAPI.base()&&PawAPI.hasToken()){
+  clearTimeout(apiSaveTimer);
+  apiSaveTimer=setTimeout(flushCloud,800);
+ }
+};
+function adopt(data){
+ Object.assign(S,m.ensureShop(data));
+ SOC=PawSocial.ensure(S);
+}
 // On login/session restore: account progress merges into the game
 // (union, nothing claimed is lost) and becomes the live save.
 function loadAccountSave(){if(!ME||!window.PawAccounts)return;
- const merged=PawAccounts.syncSave(ME.name,S);if(merged)Object.assign(S,merged);
- localStorage.setItem('pawverse',JSON.stringify(S));
+ const merged=PawAccounts.syncSave(ME.name,S);if(merged)adopt(merged);
  if(window.PawAPI&&PawAPI.base()&&PawAPI.hasToken())
-  PawAPI.getSave().then(j=>{if(j&&j.save){Object.assign(S,PawAccounts.mergeSave(S,j.save));save();render();renderMode()}}).catch(()=>{})}
-addEventListener('beforeunload',()=>save());
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-const SOC=PawSocial.ensure(S);
+  PawAPI.getSave().then(j=>{if(j&&j.save){adopt(PawAccounts.mergeSave(S,j.save));render();renderMode();show(activeTab)}}).catch(()=>{})}
+// Mutations save immediately. A hidden or restored lobby must never overwrite a newer match.
+addEventListener('beforeunload',flushCloud);
+addEventListener('pagehide',flushCloud);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushCloud()});
+let SOC=PawSocial.ensure(S);
+function refreshProgress(){
+ const fresh=m.loadProgress();
+ if(JSON.stringify(fresh)===JSON.stringify(S))return;
+ adopt(fresh);
+ render(false);
+ if(['pass','locker','shop','quests','career'].includes(activeTab))show(activeTab);
+}
+addEventListener('storage',e=>{if(e.key==='pawverse')refreshProgress()});
+addEventListener('pageshow',e=>{if(e.persisted)refreshProgress()});
 // Drawn icons, not emoji/text walls (Fortnite top bar + homebar lesson).
 const TABICON={play:'play',discover:'discover',library:'library',browse:'browse',season:'season',shop:'shop',locker:'locker',pass:'pass',crew:'crew',quests:'quests',compete:'compete',career:'career',create:'create',account:'account'};
-document.querySelectorAll('#tabs button').forEach(b=>{const t=b.textContent.trim();const ic=b.getAttribute('aria-label')==='Search modes'?'search':(TABICON[b.dataset.tab]||'paw');b.innerHTML=PawIcons.svg(ic,19)+(t&&t.length>1?`<span class="tablabel">${t}</span>`:'');if(t&&t.length>1)b.setAttribute('aria-label',t)});
+document.querySelectorAll('#tabs button').forEach(b=>{const names={play:'GRAJ',discover:'ODKRYJ',library:'BIBLIOTEKA',browse:'PRZEGLĄDAJ',season:'SEZON',shop:'SKLEP',locker:'SZAFKA',pass:'KARNETY',quests:'ZADANIA',compete:'ZAWODY',career:'KARIERA',create:'TWÓRZ',account:'KONTO'};
+ const t=pl&&b.textContent?names[b.dataset.tab]||b.textContent:b.textContent.trim();const ic=b.getAttribute('aria-label')==='Search modes'?'search':(TABICON[b.dataset.tab]||'paw');b.innerHTML=PawIcons.svg(ic,19)+(t&&t.length>1?`<span class="tablabel">${t}</span>`:'');if(t&&t.length>1)b.setAttribute('aria-label',t)});
 document.querySelectorAll('#homebar a[data-mode]').forEach(a=>a.innerHTML=PawIcons.modeIcon(a.dataset.mode));
 const _pl=document.querySelector('#homebar a[href="../pawlang/"]');if(_pl)_pl.innerHTML=PawIcons.svg('pawlang',30);
 document.getElementById('friendsbtn').innerHTML=PawIcons.svg('friends',21);
@@ -431,7 +511,7 @@ document.getElementById('emotebtn').innerHTML=PawIcons.svg('emote',18);
 function syncMe(){if(!ME)return;const soc=PawAccounts.social(ME.name);
  const profs=[ME,...soc.friends,...soc.requestsIn,...soc.requestsOut].map(x=>typeof x==='string'?PawAccounts.profile(x):x).filter(Boolean);
  PawSocial.syncAccounts(SOC,ME.name,soc,profs);save();party()}
-PawAccounts.current().then(p=>{ME=p;loadAccountSave();syncMe();render();renderMode();const b=document.querySelector('[data-tab=account]');if(b)b.innerHTML=PawIcons.svg('account',19)+`<span class="tablabel">${p?p.display:'ACCOUNT'}</span>`}).catch(()=>{});
+PawAccounts.current().then(p=>{ME=p;loadAccountSave();syncMe();render();renderMode();const b=document.querySelector('[data-tab=account]');if(b)b.innerHTML=PawIcons.svg('account',19)+`<span class="tablabel">${p?p.display:tr('ACCOUNT','KONTO')}</span>`}).catch(()=>{});
 const art=(kind,name)=>window.PawAssets?`<span class="rw-art">${PawAssets.cosmeticSVG(kind,name)}</span>`:'🎁';
 const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0,'RARE OUTFIT','#7c2d12'],['mint','Mint Puppy','🐕','#34d399',200,'RARE OUTFIT','#064e3b'],['gold','Gold Deer','🦌','#f59e0b',500,'LEGENDARY OUTFIT','#78350f'],['void','Void Osaka, zdrajczyni DAO, która ustawiła profilowe AI','☁️','#7c3aed',800,'EPIC OUTFIT','#e0f2fe'],['bone','Bone Pickaxe','🦴','#e7e5e4',150,'RARE PICKAXE','#a8a29e'],['antler','Antler Glider','🪽','#38bdf8',350,'EPIC GLIDER','#92400e'],['kintsugi','Kintsugi Wrap','🏺','#d97706',400,'LEGENDARY WRAP','#181020'],['aura','Aura Emote','✨','#a855f7',250,'EPIC EMOTE','#f0abfc']];
 const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7+a[0].length*13)%9)-((day*7+b[0].length*13)%9)).slice(0,6);
@@ -440,7 +520,7 @@ const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7
 const MODES={
  br:{name:'BATTLE ROYALE PAW',icon:'🏝️',desc:'Drop, harvest wood/brick/metal, build, last paw standing.',url:o=>'battle-royale.html?build='+(o.build==='Zero Build'?0:1)+'&party='+o.party.toLowerCase()+'&fill='+(o.fill?1:0),
   groups:[['build','BUILD',['Build','Zero Build']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
- snake:{name:'SNAKE 3D',icon:'🐍',desc:'11,220 handcrafted modes to discover.',url:o=>'../snake/?party='+o.party.toLowerCase()+'&speed='+o.speed.toLowerCase(),
+ snake:{name:'SNAKE 3D',icon:'🐍',desc:'11,424 handcrafted modes to discover.',url:o=>'../snake/?party='+o.party.toLowerCase()+'&speed='+o.speed.toLowerCase(),
   groups:[['speed','SPEED',['Normal','Fast']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
  puppy:{name:'PUPPYGIRL VS JELENIE',icon:'🐶',desc:'406 modes, bones and deer.',url:o=>'../puppy/?party='+o.party.toLowerCase()+'&diff='+o.diff.toLowerCase(),
   groups:[['diff','DIFFICULTY',['Normal','Hard']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
@@ -460,8 +540,8 @@ const MODES={
  pawlang:{name:'PAWLANG MODES',icon:'⌨️',desc:'Games in PawLang, compiled to WASM, 3D voxel arena.',url:o=>'../pawlang/?game='+o.style.toLowerCase(),groups:[['style','GAME',['Snake','Puppy','Hybrid','Battle','Rocket']],['party','PARTY',['Solo','Duos','Trios','Squads']]],fill:true},
 };
 S.lobby=S.lobby||{};let modeId=new URLSearchParams(location.search).get('mode');
-if(!MODES[modeId])modeId=S.lobby.mode in MODES?S.lobby.mode:'br';
-function opts(id){const m=MODES[id];S.lobby[id]=S.lobby[id]||{};const o=S.lobby[id];
+if(!Object.hasOwn(MODES,modeId))modeId=Object.hasOwn(MODES,S.lobby.mode)?S.lobby.mode:'br';
+function opts(id){const m=MODES[id];if(!isRecord(S.lobby[id]))S.lobby[id]={};const o=S.lobby[id];
  for(const [g,,vals] of m.groups)if(!vals.includes(o[g]))o[g]=vals[0];
  if(o.fill===undefined)o.fill=true;return o}
 
@@ -481,12 +561,12 @@ function renderMode(){const m=MODES[modeId],o=opts(modeId);S.lobby.mode=modeId;
  document.getElementById('changethumb').innerHTML=tileArt(modeId);
  document.getElementById('changename').textContent=m.name;
  const ready=document.getElementById('ready');
- ready.disabled=!!m.soon;ready.textContent=m.soon?'SOON 🛡️':'READY!';
+ ready.disabled=!!m.soon;ready.textContent=m.soon?tr('SOON 🛡️','WKRÓTCE 🛡️'):tr('READY!','GRAJ!');
  document.querySelectorAll('#homebar a').forEach(a=>a.classList.toggle('on',a.dataset.mode===modeId));
  const news=document.querySelector('#news p');if(news)news.textContent=m.desc;
  document.body.dataset.mode=modeId;const na=document.querySelector('#news .art');if(na)na.innerHTML=PawIcons.modeIcon(modeId);party();renderSheet();save()}
 
-const ART={br:['SEASON PAW','20 in match','#38bdf8','#16a34a','island'],snake:['11,220 MODES','Solo / Versus','#14532d','#22c55e','snake'],puppy:['406 MODES','Solo','#ec4899','#7c3aed','puppy'],rocket:['CAR SOCCER','1v1-3v3','#0ea5e9','#f59e0b','rocket'],hybrid:['SNAKE x PUPPY','Solo','#a855f7','#ec4899','hybrid'],music:['MUSIC PASS','Solo / Score','#312e81','#ec4899','music'],brick:['BRICK PASS','Sandbox','#65a30d','#92400e','brick'],bedwars:['DISTRICT','Teams','#0369a1','#ef4444','bed'],skyblock:['DISTRICT','Island','#7dd3fc','#65a30d','sky'],aura:['DISTRICT','Solo','#4c1d95','#a855f7','aura'],pawlans:['DAILY WORD','Solo / Streak','#4a0e2e','#ff2e88','letters'],pawlang:['WASM','Solo','#111827','#22c55e','code'],wot:['DAO VOTE','Soon','#365314','#78716c','tank']};
+const ART={br:['SEASON PAW','20 in match','#38bdf8','#16a34a','island'],snake:['11,424 MODES','Solo / Versus','#14532d','#22c55e','snake'],puppy:['406 MODES','Solo','#ec4899','#7c3aed','puppy'],rocket:['CAR SOCCER','1v1-3v3','#0ea5e9','#f59e0b','rocket'],hybrid:['SNAKE x PUPPY','Solo','#a855f7','#ec4899','hybrid'],music:['MUSIC PASS','Solo / Score','#312e81','#ec4899','music'],brick:['BRICK PASS','Sandbox','#65a30d','#92400e','brick'],bedwars:['DISTRICT','Teams','#0369a1','#ef4444','bed'],skyblock:['DISTRICT','Island','#7dd3fc','#65a30d','sky'],aura:['DISTRICT','Solo','#4c1d95','#a855f7','aura'],pawlans:['DAILY WORD','Solo / Streak','#4a0e2e','#ff2e88','letters'],pawlang:['WASM','Solo','#111827','#22c55e','code'],wot:['DAO VOTE','Soon','#365314','#78716c','tank']};
 function tileArt(id){const m=MODES[id],[tag,players,c1,c2,art]=ART[id];const scene={
 island:'<circle cx="330" cy="55" r="34" fill="#fef9c3"/><path d="M0 190 Q120 110 230 165 T400 150 V260 H0Z" fill="#15803d"/><path d="M40 260 Q90 150 200 145 Q320 150 365 260Z" fill="#4ade80"/><g fill="#166534"><path d="M90 190 l28-80 28 80Z"/><path d="M285 185 l28-85 28 85Z"/></g><rect x="185" y="70" width="18" height="85" fill="#92400e"/><path d="M165 78 L194 28 L224 78Z" fill="#ec4899"/><circle cx="200" cy="205" r="17" fill="#ec4899"/><path d="M188 190 C176 194 176 214 184 220 M212 190 C224 194 224 214 216 220" stroke="#7c4a21" stroke-width="9" fill="none"/>',
 snake:'<g fill="none" stroke="#4ade80" stroke-width="30" stroke-linecap="round"><path d="M-10 205 C90 205 80 105 170 105 C260 105 245 190 330 175"/></g><circle cx="345" cy="172" r="27" fill="#86efac"/><circle cx="354" cy="164" r="5" fill="#111"/><circle cx="92" cy="62" r="24" fill="#ef4444"/><path d="M92 40 Q104 22 122 28" stroke="#16a34a" stroke-width="8" fill="none"/>',
@@ -596,7 +676,7 @@ window.toggleFav=(e,id)=>{e.stopPropagation();S.favs=S.favs||[];S.favs=S.favs.in
 let queueTimer=null;
 window.cancelQueue=()=>{if(queueTimer)clearInterval(queueTimer);queueTimer=null;document.getElementById('queue').hidden=true};
 window.readyMode=()=>{const m=MODES[modeId];if(!m.url)return;S.history=[{mode:m.name,when:new Date().toLocaleDateString()},...(S.history||[])].slice(0,20);S.recent=[modeId,...(S.recent||[]).filter(x=>x!==modeId)].slice(0,6);save();
- const dest=m.url(opts(modeId))+'&members='+encodeURIComponent([SOC.self,...SOC.party].join(','));
+ const dest=m.url(opts(modeId))+'&members='+(1+SOC.party.length)+'&lang='+lang;
  const q=document.getElementById('queue');q.hidden=false;
  document.getElementById('qart').innerHTML=tileArt(modeId);
  document.getElementById('qtitle').textContent=m.icon+' '+m.name;
@@ -653,10 +733,10 @@ function party(){
  if(S.emote){const em=S.emote;S.emote=null;setTimeout(()=>playEmote(em),30)}
  fb.innerHTML=PawIcons.svg('friends',18)+' FRIENDS'+(SOC.requestsIn.length?`<span class="dot">${SOC.requestsIn.length}</span>`:'');
 }
-function render(){const xp=S.xp||0,lv=1+Math.floor(xp/200);
+function render(persist=true){m.ensureShop(S);const xp=S.xp||0,lv=1+Math.floor(xp/200);
  lvl.textContent=lv;lvltext.textContent='LVL '+lv;coins.innerHTML=PawIcons.svg('coin',20)+'<span>'+S.coins+'</span>';
  xpfill.style.width=(xp%200)/2+'%';document.getElementById('lvlring').style.setProperty('--p',((xp%200)/2)+'%');
- xptext.textContent=(200-xp%200)+' XP to LVL '+(lv+1);party();save()}
+ xptext.textContent=(200-xp%200)+tr(' XP to LVL ',' XP do poziomu ')+(lv+1);party();if(persist)save()}
 function cards(list,btn){return '<div class="grid">'+list.map(i=>`<div class="card"><div class="art" style="background:${i[3]}">${i[2]}</div><h3>${i[1]}</h3>${btn(i)}</div>`).join('')+'</div>'}
 function creatorModes(){try{const a=JSON.parse(localStorage.getItem('pawverseCreativeV1')||'[]');return Array.isArray(a)?a:[]}catch{return[]}}
 function creatorShelf(){const all=creatorModes();const tiles=all.map(m=>`<button data-cat="Creators" data-search="${(m.title+' '+m.author+' creator').toLowerCase().replace(/"/g,'')}" class="tile" onclick="location.href='creative.html?play=${m.id}'"><span class="tag">BY CREATORS</span><span class="players">LOCAL</span><div class="art" style="background:linear-gradient(135deg,${m.color||'#ec4899'},#0b1226);display:grid;place-items:center;font-size:72px">${m.icon||'🐾'}</div><div class="meta"><b>${String(m.title).replace(/</g,'&lt;')}</b><span class="small">by ${String(m.author).replace(/</g,'&lt;')} · PawCreative</span></div></button>`).join('');
@@ -708,6 +788,23 @@ window.addFriendName=name=>{if(!ME){show('account');return}
   if(r==='requested')alert('Request sent to '+name+'. They accept from their ACCOUNT/FRIENDS.')}
  catch(e){alert(e.message)}};
 window.addFriendForm=e=>{e.preventDefault();const v=document.getElementById('addname').value;if(v.trim())addFriendName(v);return false};
+function questList(){
+ const st=S.stats;
+ return [['harvest','Harvest 100 mats',Math.min(100,st.harvest||0),100,50],['weak','Weak point x10',Math.min(10,st.weak||0),10,50],['top5','Top 5 in BR',st.top5?1:0,1,100],['build','Build 20 pieces',Math.min(20,st.build||0),20,50],['snake','Play Snake modes',Math.min(5,st.snake||0),5,50],['music','Clear a Music song',st.music?1:0,1,50]];
+}
+function questsHTML(qs){
+ const titles={harvest:'Zbierz 100 materiałów',weak:'Traf 10 słabych punktów',top5:'Zajmij miejsce w pierwszej piątce BR',build:'Zbuduj 20 elementów',snake:'Ukończ 5 rozgrywek Snake',music:'Ukończ utwór w Paw Rhythm'};
+ return `<h2>${tr('QUESTS','ZADANIA')}</h2>
+ <p>${tr('Pin up to 3 quests. Each reward can be claimed once.','Przypnij do 3 zadań. Każdą nagrodę odbierzesz raz.')}</p>
+ <div class="grid">${qs.map(([id,title,progress,target,xp])=>{
+  const done=progress>=target,got=S.questClaimed.includes(id),pinned=S.tracked?.includes(id);
+  return `<div class="card quest"><h3>${pl?titles[id]:title}</h3>
+   <div class="bar"><i style="width:${progress/target*100}%"></i></div>
+   <p class="small">${progress} / ${target} · +${xp} XP · +${Math.floor(xp/2)} PawCoins</p>
+   <button onclick="pinQuest('${id}')">${pinned?tr('UNPIN','ODEPNIJ'):tr('PIN','PRZYPNIJ')}</button>
+   <button ${done&&!got?'':'disabled'} onclick="claimQuest('${id}')">${got?tr('CLAIMED ✓','ODEBRANO ✓'):done?tr('CLAIM','ODBIERZ'):tr('IN PROGRESS','W TOKU')}</button></div>`;
+ }).join('')}</div>`;
+}
 const PANELS={
  friends:()=>friendsPanel(),
  discover:()=>{const m=MODES[modeId],[tag,players]=ART[modeId];
@@ -724,49 +821,56 @@ const PANELS={
  season:()=>`<h2>SEASON</h2><div class="season-hero"><span class="rarity">SEASON PAW · LIVE</span><h3>PAWVERSE<br>INFINITE</h3><p>Discover districts, claim pass rewards, equip them in every game. Cosmetic only, earned coins, no real money.</p><button class="disc-play" onclick="show('pass')">VIEW PASSES</button> <button class="disc-play" onclick="show('discover')">DISCOVER</button></div><div class="grid" style="margin-top:14px">${[['trophy','Battle Royale','Harvest, build, supply drops'],['music','Music','Songs unlock in Paw Rhythm'],['brick','Brick','Blueprints in PawCraft'],['tanks','Paw Tanks','DAO voted, workshop']].map(x=>`<div class="card"><div class="art">${PawIcons.svg(x[0],58)}</div><h3>${x[1]}</h3><p class="small">${x[2]}</p></div>`).join('')}</div>`,
  shop:()=>{const sel=ITEMS.find(i=>i[0]===S.selectedShop)||shop[0];const left=Math.max(0,86400-Math.floor(Date.now()/1000)%86400);const timer=String(Math.floor(left/3600)).padStart(2,'0')+':'+String(Math.floor(left%3600/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
   const card=(i,big)=>`<button class="skin3d-card ${sel[0]===i[0]?'sel':''}" onclick="selectSkin('${i[0]}')" style="background:linear-gradient(160deg,${i[3]},#0b1226 135%)"><div class="art">${art(i[5].toLowerCase().includes('pickaxe')?'pickaxe':i[5].toLowerCase().includes('glider')?'glider':i[5].toLowerCase().includes('wrap')?'wrap':i[5].toLowerCase().includes('emote')?'emote':'skin',i[1])}</div><span class="rarity">${i[5]}</span><h3>${i[1]}</h3><div class="price">${PawIcons.svg('coin',17)} ${i[4]} PawCoins ${S.owned.includes(i[0])?'· OWNED':''}</div></button>`;
-  return `<h2>ITEM SHOP <span class="small">new items in <span class="timer">${timer}</span> - day ${day}</span></h2>
+  return `<h2>${tr('ITEM SHOP','SKLEP')} <span class="small">${tr('new items in','zmiana oferty za')} <span class="timer">${timer}</span> - day ${day}</span></h2>
   <p class="small" style="max-width:1180px;margin:auto">Cosmetic only. Paw Coins earned in game, no real money, no lootboxes, no pay-to-win. Tap a skin: live 3D preview rotates.</p>
   <div class="shop-layout"><div><div class="disc-tools">${['All','OUTFIT','EMOTE','PICKAXE','GLIDER','WRAP'].map(f=>`<button class="cat" onclick="shopFilter(this,\'${f}\')">${f}</button>`).join('')}</div><p class="small">Refund: last purchase refundable within 24h. <button onclick="refundLast()">REFUND LAST</button></p><h3 class="shop-sec">⭐ FEATURED</h3><div class="featured">${shop.slice(0,2).map(i=>card(i,1)).join('')}</div>
   <h3 class="shop-sec">🎁 BUNDLE</h3><div class="card"><h3>Paw Starter Bundle</h3><p class="small">Mint Puppy + Bone Pickaxe + Aura Emote</p><p class="price"><s>${PawIcons.svg('coin',16)} 600</s> ${PawIcons.svg('coin',16)} 450 PawCoins</p><button onclick="buyBundle()">${['mint','bone','aura'].every(id=>S.owned.includes(id))?'OWNED ✓':'BUY BUNDLE'}</button></div><p class="small">Creator code: <b>PAW</b> · wishlist: <button onclick="toggleWish('${sel[0]}')">${(S.wishlist||[]).includes(sel[0])?'❤️ Wishlisted':'🤍 Wishlist '+sel[1]}</button></p><h3 class="shop-sec">DAILY</h3><div class="daily">${shop.slice(2,6).map(i=>card(i)).join('')}</div></div>
   <aside id="preview">${sel[5].includes('OUTFIT')?'':art(sel[5].toLowerCase().includes('pickaxe')?'pickaxe':sel[5].toLowerCase().includes('glider')?'glider':sel[5].toLowerCase().includes('wrap')?'wrap':'emote',sel[1])}<div id="skin3d-wrap" ${sel[5].includes('OUTFIT')?'':'style="display:none"'} data-dress="${sel[3]}" data-hair="${sel[6]}" aria-label="3D skin preview"></div><span class="rarity">${sel[5]}</span><h3>${sel[1]}</h3><p class="price">${PawIcons.svg('coin',17)} ${sel[4]} PawCoins</p>
   <button ${S.equipped===sel[0]?'disabled':''} onclick="${S.owned.includes(sel[0])?`equip('${sel[0]}')`:`buy('${sel[0]}')`}">${S.equipped===sel[0]?'EQUIPPED ✓':S.owned.includes(sel[0])?'EQUIP':'BUY - '+sel[4]+' PawCoins'}</button></aside></div>`},
  locker:()=>{const slots=['trail','emote','banner','wrap','pickaxe','glider','car','build','song','style'];const cos=S.cosmetics||[];const lo=S.loadout||{};
-  return '<h2>LOCKER</h2><div class="zerg-tools"><input type="search" placeholder="Search cosmetics..." aria-label="Search cosmetics" oninput="lockerFilter(this.value)"><button class="cat" onclick="randomLoadout()">🎲 RANDOMIZE</button>'+[1,2,3].map(n=>`<button class="cat" onclick="preset(${n})">PRESET ${n}${(S.presets||{})[n]?' ✓':''}</button>`).join('')+'</div><p class="small" style="max-width:1100px;margin:auto">Loadout applies in every Pawverse game and district.</p><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">LOADOUT SLOTS</h3><div class="slotgrid">'+slots.map(k=>{const mine=cos.filter(c=>window.PawLocker&&PawLocker.parseCos(c).kind===k);return `<div class="card">${art(k,lo[k]?lo[k].split(':').slice(1).join(':'):k)}<h3>${k.toUpperCase()}</h3><p class="small">${lo[k]?lo[k].split(':').slice(1).join(':'):'empty'}</p>${mine.map(c=>`<button onclick="equipCos('${c.replace(/'/g,"")}')">${lo[k]===c?'EQUIPPED':'EQUIP'} ${c.split(':').slice(1).join(':')}</button>`).join(' ')||'<span class="small">earn in passes</span>'}</div>`}).join('')+'</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">OUTFITS</h3>'+cards(ITEMS.filter(i=>S.owned.includes(i[0])),i=>`<button onclick="equip('${i[0]}')">${S.equipped===i[0]?'EQUIPPED':'EQUIP'}</button>`)},
+  return '<h2>'+tr('LOCKER','SZAFKA')+'</h2><div class="zerg-tools"><input type="search" placeholder="Search cosmetics..." aria-label="Search cosmetics" oninput="lockerFilter(this.value)"><button class="cat" onclick="randomLoadout()">🎲 RANDOMIZE</button>'+[1,2,3].map(n=>`<button class="cat" onclick="preset(${n})">PRESET ${n}${(S.presets||{})[n]?' ✓':''}</button>`).join('')+'</div><p class="small" style="max-width:1100px;margin:auto">Loadout applies in every Pawverse game and district.</p><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">LOADOUT SLOTS</h3><div class="slotgrid">'+slots.map(k=>{const mine=cos.filter(c=>window.PawLocker&&PawLocker.parseCos(c).kind===k);return `<div class="card">${art(k,lo[k]?lo[k].split(':').slice(1).join(':'):k)}<h3>${k.toUpperCase()}</h3><p class="small">${lo[k]?lo[k].split(':').slice(1).join(':'):'empty'}</p>${mine.map(c=>`<button onclick="equipCos('${c.replace(/'/g,"")}')">${lo[k]===c?'EQUIPPED':'EQUIP'} ${c.split(':').slice(1).join(':')}</button>`).join(' ')||'<span class="small">earn in passes</span>'}</div>`}).join('')+'</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">OUTFITS</h3>'+cards([...ITEMS.filter(i=>i[5].includes('OUTFIT')),...m.SKINS.filter(s=>!ITEMS.some(i=>i[0]===s.id)).map(s=>[s.id,s.name,art('skin',s.name),s.dress])].filter(i=>S.owned.includes(i[0])),i=>`<button onclick="equip('${i[0]}')">${S.equipped===i[0]?'EQUIPPED':'EQUIP'}</button>`)},
  pass:()=>{const PS=window.PawShop;if(!PS)return '<h2>PASSES</h2><p class="small">Loading passes...</p>';
-  PS.ensureShop(S);const pid=S.passTab||'br',p=PS.passById(pid),st=S.passes[p.id],cur=PS.passTier(S,p.id),into=PS.passXp(S,p.id)%PS.TIER_XP;
+  PS.ensureShop(S);const pid=PS.passById(S.passTab).id,p=PS.passById(pid),st=S.passes[p.id],cur=PS.passTier(S,p.id),into=PS.passXp(S,p.id)%PS.TIER_XP;
   const claimed=PS.claimedCount(S,p.id),skin=PS.skinById(p.skin);
   const ICON={skin:'👗','skin-style':'✨',emote:'💃',trail:'🌈',banner:'🚩',wrap:'🎁',pickaxe:'⛏️',glider:'🎈',coins:'🪙',song:'🎵',build:'🧱',car:'🚗',style:'⭐'};
   const RC={skin:'#b45309','skin-style':'#7e22ce',emote:'#be185d',glider:'#0369a1',song:'#6d28d9',build:'#65a30d',car:'#ea580c',coins:'#a16207'};
+  const trackName=track=>track==='free'?tr('FREE','DARMOWE'):track.toUpperCase();
+  const level=tr('LEVEL','POZIOM');
+  const kindName=kind=>pl?({banner:'sztandar',emote:'emotka',skin:'strój',trail:'ślad',style:'styl',wrap:'malowanie',car:'auto',pickaxe:'kilof',glider:'lotnia',build:'projekt',song:'utwór',coins:'monety','skin-style':'styl stroju'})[kind]:kind.replace('-',' ');
   const tile=(r,tier,track)=>{const got=(track==='premium'?st.claimedPremium:st.claimedFree).includes(tier),un=cur>=tier&&(track==='free'||st.premium);
    const sel=(S.passPreview||{}).track===track&&(S.passPreview||{}).tier===tier;
-   return `<div class="rw-tile ${got?'got':un?'':'lock'} ${sel?'sel':''}" style="--rc:${RC[r.kind]||'#334155'}" onclick="previewPass('${track}',${tier})" role="button" tabindex="0" aria-label="Preview ${r.name}"><span class="rw-kind">${track.toUpperCase()} · LEVEL ${tier}</span>${art(r.kind,r.name)}<b>${r.name}</b><span class="small">${r.kind.replace('-',' ')} · tap to preview</span><button ${un&&!got?'':'disabled'} onclick="event.stopPropagation();claimPass(${tier},'${track}')">${got?'CLAIMED ✓':un?'CLAIM':track==='premium'&&!st.premium?'🔒 PREMIUM':'🔒 LEVEL '+tier}</button></div>`};
+   return `<div class="rw-tile ${got?'got':un?'':'lock'} ${sel?'sel':''}" style="--rc:${RC[r.kind]||'#334155'}" onclick="previewPass('${track}',${tier})" role="button" tabindex="0" aria-label="${tr('Preview','Podgląd')} ${r.name}" ><span class="rw-kind">${trackName(track)} · ${level} ${tier}</span>${art(r.kind,r.name)}<b>${r.name}</b><span class="small">${kindName(r.kind)} · ${tr('tap to preview','zobacz podgląd')}</span><button ${un&&!got?'':'disabled'} onclick="event.stopPropagation();claimPass(${tier},'${track}')">${got?tr('CLAIMED ✓','ODEBRANO ✓'):un?tr('CLAIM','ODBIERZ'):track==='premium'&&!st.premium?'🔒 PREMIUM':'🔒 '+level+' '+tier}</button></div>`};
   const pages=PS.PASS_PAGES.map(pg=>{const un=PS.pageUnlocked(S,pg.page,p.id);
    const gotN=pg.tiers.reduce((a,t)=>a+(st.claimedFree.includes(t)?1:0)+(st.claimedPremium.includes(t)?1:0),0);
    const need=Math.max(0,pg.claimReq-claimed);
-   return `<section class="pass-page ${un?'':'locked'}"><h3>PAGE ${pg.page} <span class="rarity">${gotN} / 4 CLAIMED</span></h3>${un?'':`<p class="small">🔒 Claim <b>${need} more rewards</b> or reach <b>Level ${pg.levelReq}</b> to unlock page!</p>`}<div class="pass-grid">${pg.tiers.map(t=>tile(p.free[t-1],t,'free')+tile(p.premium[t-1],t,'premium')).join('')}</div></section>`}).join('');
+   return `<section class="pass-page ${un?'':'locked'}"><h3>${tr('PAGE ','STRONA ')}${pg.page} <span class="rarity">${gotN} / 4 ${tr('CLAIMED','ODEBRANO')}</span></h3>${un?'':`<p class="small">🔒 ${pl?`Odbierz jeszcze ${need} nagród lub osiągnij poziom ${pg.levelReq}, aby otworzyć stronę.`:`Claim ${need} more rewards or reach Level ${pg.levelReq} to unlock page!`}</p>`}<div class="pass-grid">${pg.tiers.map(t=>tile(p.free[t-1],t,'free')+tile(p.premium[t-1],t,'premium')).join('')}</div></section>`}).join('');
   const bonusUn=PS.bonusUnlocked(S,p.id);
-  const bonus=`<section class="pass-page ${bonusUn?'':'locked'}"><h3>BONUS REWARDS <span class="rarity">${(st.claimedBonus||[]).length} / 3 CLAIMED</span></h3>${bonusUn?'':`<p class="small">🔒 Claim <b>${20-claimed} more rewards</b> (all Battle Pass rewards) to unlock Bonus Rewards - Super Styles!</p>`}<div class="pass-grid">${PS.BONUS_REWARDS[p.id].map((r,i)=>{const got=(st.claimedBonus||[]).includes(i+1);return `<div class="rw-tile ${got?'got':bonusUn?'':'lock'}" style="--rc:#b45309" onclick="previewPass('bonus',${i+1})"><span class="rw-kind">BONUS · SUPER STYLE</span>${art(r.kind,r.name)}<b>${r.name}</b><span class="small">${r.kind} · tap to preview</span><button ${bonusUn&&!got?'':'disabled'} onclick="event.stopPropagation();claimBonus(${i+1})">${got?'CLAIMED ✓':bonusUn?'CLAIM':'🔒 BONUS'}</button></div>`}).join('')}</div></section>`;
-  const pv=S.passPreview&&((S.passPreview.track==='bonus'&&PS.BONUS_REWARDS[p.id][S.passPreview.tier-1])||(S.passPreview.tier>=1&&S.passPreview.tier<=10))?S.passPreview:{track:'free',tier:1};
+  const bonus=`<section class="pass-page ${bonusUn?'':'locked'}"><h3>${tr('BONUS REWARDS','DODATKOWE NAGRODY')} <span class="rarity">${(st.claimedBonus||[]).length} / 3 ${tr('CLAIMED','ODEBRANO')}</span></h3>${bonusUn?'':`<p class="small">🔒 ${tr('Rewards left to claim before the bonus','Do odblokowania bonusu pozostało do odebrania')} · ${20-claimed}</p>`}<div class="pass-grid">${PS.BONUS_REWARDS[p.id].map((r,i)=>{const got=(st.claimedBonus||[]).includes(i+1);return `<div class="rw-tile ${got?'got':bonusUn?'':'lock'}" style="--rc:#b45309" onclick="previewPass('bonus',${i+1})"><span class="rw-kind">BONUS · SUPER STYLE</span>${art(r.kind,r.name)}<b>${r.name}</b><span class="small">${kindName(r.kind)} · ${tr('tap to preview','zobacz podgląd')}</span><button ${bonusUn&&!got?'':'disabled'} onclick="event.stopPropagation();claimBonus(${i+1})">${got?tr('CLAIMED ✓','ODEBRANO ✓'):bonusUn?tr('CLAIM','ODBIERZ'):'🔒 BONUS'}</button></div>`}).join('')}</div></section>`;
+  const selected=S.passPreview;
+  const pv=selected&&Number.isInteger(selected.tier)&&selected.tier>=1&&
+   (selected.track==='bonus'?selected.tier<=3:['free','premium'].includes(selected.track)&&selected.tier<=10)
+   ?selected:{track:'free',tier:1};
   const pr=pv.track==='bonus'?PS.BONUS_REWARDS[p.id][pv.tier-1]:p[pv.track][pv.tier-1];
   const pgot=pv.track==='bonus'?(st.claimedBonus||[]).includes(pv.tier):(pv.track==='premium'?st.claimedPremium:st.claimedFree).includes(pv.tier);
   const pun=pv.track==='bonus'?bonusUn:(cur>=pv.tier&&(pv.track==='free'||st.premium));
   const DESC={banner:'Banner shown on your profile, podium and victory screen in every game.',emote:'Emote your rigged 3D skin dances in lobby, metaverse and BR.',trail:'Trail that follows your skin, car and snake in every district.',wrap:'Weapon wrap applied to your BR loadout.',pickaxe:'Harvesting tool for wood, brick and metal in BR.',glider:'Glider you drop in with from the Paw Balloon.',car:'Car style for Rocket Paw and Tanks.',build:'Blueprint you can build in PawCraft, Bedwars and Skyblock.',song:'Playable song unlocked in Paw Rhythm.',coins:'PawCoins earned in game, spend in shop and passes.',skin:'Full outfit skin for lobby, metaverse and every game.','skin-style':'Extra style for your outfit in locker.'};
-  const preview=`<section class="pass-preview" aria-label="Reward preview"><div class="big">${window.PawAssets?PawAssets.cosmeticSVG(pr.kind,pr.name):''}</div><div><span class="rarity">${pv.track.toUpperCase()} · ${pv.track==='bonus'?'SUPER STYLE':'LEVEL '+pv.tier} · ${pr.kind.replace('-',' ').toUpperCase()}</span><h3>${pr.name}</h3><p>${DESC[pr.kind]||'Cosmetic reward, equip in locker.'}</p><p class="small">From ${p.name} · cosmetic only · no real money · tap any reward below to preview it big like Fortnite.</p><button ${pun&&!pgot?'':'disabled'} onclick="${pv.track==='bonus'?`claimBonus(${pv.tier})`:`claimPass(${pv.tier},'${pv.track}')`}">${pgot?'CLAIMED ✓ - EQUIP IN LOCKER':pun?'CLAIM REWARD':pv.track==='premium'&&!st.premium?'🔒 PREMIUM PASS':'🔒 REACH LEVEL '+pv.tier}</button> ${pr.song&&pgot?`<a class="pass-play-song" href="../../paw-rhythm/?ui=select&song=${pr.song}"><button type="button">▶ GRAJ W PAW RHYTHM</button></a>`:''} <button onclick="show('locker')">LOCKER</button></div></section>`;
-  return `<h2>PASSES</h2><p class="small" style="max-width:1180px;margin:auto">Six mode passes like Fortnite BR / Music / Brick. Free + premium with earned Paw Coins, no real money. Rewards equip in every game.</p>
+  const preview=`<section class="pass-preview" aria-label="Reward preview"><div class="big">${window.PawAssets?PawAssets.cosmeticSVG(pr.kind,pr.name):''}</div><div><span class="rarity">${trackName(pv.track)} · ${pv.track==='bonus'?'SUPER STYLE':level+' '+pv.tier} · ${kindName(pr.kind).toUpperCase()}</span><h3>${pr.name}</h3><p>${tr(DESC[pr.kind]||'Equip this reward in the locker.',pr.coins?'PawCoins wydasz w sklepie lub na karnet premium.':pr.song?'Odebrany utwór znajdziesz w Paw Rhythm.':'Wyposażenie możesz zmienić w szafce.')}</p><p class="small">${p.name} · ${tr('Select any reward below for a preview.','Wybierz nagrodę poniżej, aby zobaczyć ją z bliska.')}</p><button ${pun&&!pgot?'':'disabled'} onclick="${pv.track==='bonus'?`claimBonus(${pv.tier})`:`claimPass(${pv.tier},'${pv.track}')`}">${pgot?tr('CLAIMED ✓','ODEBRANO ✓'):pun?tr('CLAIM REWARD','ODBIERZ NAGRODĘ'):pv.track==='premium'&&!st.premium?'🔒 PREMIUM PASS':pv.track==='bonus'?'🔒 BONUS':'🔒 '+level+' '+pv.tier}</button> ${pr.song&&pgot?`<a class="pass-play-song" href="../../paw-rhythm/?ui=select&song=${pr.song}"><button type="button">▶ ${tr('PLAY PAW RHYTHM','GRAJ W PAW RHYTHM')}</button></a>`:''} <button onclick="show('locker')">${tr('LOCKER','SZAFKA')}</button></div></section>`;
+  return `<h2>${tr('PASSES','KARNETY')}</h2><p class="small" style="max-width:1180px;margin:auto">${tr('Six mode passes. Unlock premium with earned PawCoins, no real money.','Sześć karnetów. Wersję premium odblokujesz za PawCoins zdobyte w grze.')}</p>
   <div class="pass-tabs">${PS.PASSES.map(x=>`<button class="${x.id===pid?'on':''}" onclick="passTab('${x.id}')">${PawIcons.svg({br:'island',music:'music',brick:'brick',snake:'snake',puppy:'puppy',rocket:'rocket'}[x.id]||'pass',19)} ${x.name.replace(' Pass','')}</button>`).join('')}</div>
   ${preview}
-  <div class="pass-hero"><div><span class="rarity">${p.icon} SEASON PAW · ${p.name.toUpperCase()}</span><h3>${skin.name}</h3><p>TIER ${cur} · Level ${cur} · ${claimed} / 20 rewards claimed · XP: ${p.xpSource}</p><p class="small">${into}/${PS.TIER_XP} XP to Level ${Math.min(10,cur+1)} · season rewards equip in every Pawverse game</p><div class="divbar"><i style="width:${into/PS.TIER_XP*100}%"></i></div>
-  <div class="pass-tools">${st.premium?'<b>PREMIUM ACTIVE ✓</b>':`<button class="disc-play" ${S.coins<PS.PASS_PRICE?'disabled':''} onclick="buyPass()">UNLOCK PREMIUM - ${PS.PASS_PRICE} PawCoins</button>`}<button onclick="claimAllPass()">CLAIM ALL</button><button class="${st.autoClaim?'on':''}" onclick="toggleAutoClaim()">AUTO-CLAIM ${st.autoClaim?'ON ✓':'OFF'}</button><button onclick="show('quests')">QUEST REWARDS</button><button onclick="show('compete')">VICTORY REWARDS</button></div></div>
-  <div class="pass-lvl"><span>LEVEL<b>${cur}</b>/ 10</span></div></div>
+  <div class="pass-hero"><div><span class="rarity">${p.icon} SEASON PAW · ${p.name.toUpperCase()}</span><h3>${skin.name}</h3><p>${tr('TIER ','POZIOM ')}${cur} · ${claimed} / 20 ${tr('rewards claimed','odebranych nagród')} · XP: ${PS.passSource(p,pl)}</p>
+  <p class="small">${cur===10?tr('Max level','Maksymalny poziom'):(PS.TIER_XP-into)+tr(' XP to level ',' XP do poziomu ')+(cur+1)}</p>
+  <div class="divbar"><i style="width:${cur===10?100:into/PS.TIER_XP*100}%"></i></div>
+  <div class="pass-tools">${st.premium?tr('<b>PREMIUM ACTIVE ✓</b>','<b>PREMIUM AKTYWNE ✓</b>'):`<button class="disc-play" ${S.coins<PS.PASS_PRICE?'disabled':''} onclick="buyPass()">${tr('UNLOCK PREMIUM','ODBLOKUJ PREMIUM')} - ${PS.PASS_PRICE} PawCoins</button>`}<button onclick="claimAllPass()">${tr('CLAIM ALL','ODBIERZ WSZYSTKO')}</button><button class="${st.autoClaim?'on':''}" onclick="toggleAutoClaim()">${tr('AUTO-CLAIM','AUTOODBIÓR')} ${st.autoClaim?tr('ON ✓','WŁ. ✓'):tr('OFF','WYŁ.')}</button><button onclick="show('quests')">${tr('QUEST REWARDS','ZADANIA')}</button><button onclick="show('compete')">${tr('VICTORY REWARDS','ZWYCIĘSTWA')}</button></div></div>
+  <div class="pass-lvl"><span>${level}<b>${cur}</b>/ 10</span></div></div>
   ${pages}${bonus}
-  <section class="pass-page"><h3>QUEST + VICTORY REWARDS</h3><p class="small">Daily / weekly / season quests feed pass XP in every mode. Victory Royale and Top 5 finishes grant bonus XP toward the next level. Cosmetic only, earned coins, no real money, no lootboxes.</p></section>`},
+  <section class="pass-page"><h3>${tr('QUEST + VICTORY REWARDS','ZADANIA I ZWYCIĘSTWA')}</h3><p class="small">${tr('Quests add XP to the relevant pass. In BR, a win earns 100 XP and places 2 to 5 earn 25 XP.','Zadania dają XP do odpowiedniego karnetu. W BR zwycięstwo daje 100 XP, a miejsca od 2 do 5 dają 25 XP.')}</p></section>`},
  crew:()=>{const month=new Date().toISOString().slice(0,7);const claimed=(S.crew||{}).month===month;
   return `<h2>PAW CREW</h2><div class="season-hero"><span class="rarity">CREW · FREE · NO REAL MONEY</span><h3>PAW CREW<br>${month}</h3><p>Monthly crew pack, earned in game: 500 PawCoins, crew banner and trail. Cosmetic only, no subscription, no real dollars.</p><button class="disc-play" ${claimed?'disabled':''} onclick="claimCrew()">${claimed?'CLAIMED ✓ THIS MONTH':'CLAIM CREW PACK'}</button></div><div class="grid" style="margin-top:14px">${[['coin','500 PawCoins','Spend in SHOP and PASSES'],['flag','Crew Banner','Equip in LOCKER, shows in every game'],['spark','Crew Trail','Equip in LOCKER, follows your skin'],['pass','All Passes','Crew members grind BR, Music, Brick, Snake, Puppy, Rocket passes']].map(x=>`<div class="card"><div class="art">${PawIcons.svg(x[0],58)}</div><h3>${x[1]}</h3><p class="small">${x[2]}</p></div>`).join('')}</div>`},
- quests:()=>{const st=S.stats||{};const qs=[['harvest','Harvest 100 mats',Math.min(100,st.harvest||0),100,50],['weak','Weak point x10',Math.min(10,st.weak||0),10,50],['top5','Top 5 in BR',st.top5?1:0,1,100],['build','Build 20 pieces',Math.min(20,st.build||0),20,50],['snake','Play Snake modes',Math.min(5,st.snake||0),5,50],['music','Clear a Music song',st.music?1:0,1,50]];
-  return '<h2>QUESTS</h2><p class="small">📌 Tracked (max 3 pinned to HUD): '+((S.tracked||[]).join(', ')||'none - pin a quest')+'</p><p class="small" style="max-width:1100px;margin:auto">DAILY resets each day · WEEKLY and SEASON quests feed pass XP in every mode.</p><h3 class="shop-sec" style="max-width:1100px;margin:10px auto">📅 DAILY / WEEKLY / SEASON</h3><div class="grid">'+qs.map(q=>{const done=q[2]>=q[3],got=(S.questClaimed||[]).includes(q[0]);return `<div class="card quest"><h3>${q[1]}</h3><div class="bar"><i style="width:${q[2]/q[3]*100}%"></i></div><p class="small">${q[2]} / ${q[3]} · +${q[4]} XP</p><button onclick="pinQuest('${q[0]}')">${(S.tracked||[]).includes(q[0])?'📌 PINNED':'PIN'}</button> <button ${done&&!got?'':'disabled'} onclick="claimQuest('${q[0]}',${q[4]})">${got?'CLAIMED ✓':done?'CLAIM':'IN PROGRESS'}</button></div>`}).join('')+'</div>'},
+ quests:()=>{const qs=questList();return questsHTML(qs)},
  compete:()=>{const rows=[[SOC.self,S.xp||0],...SOC.friends.map(id=>[id,(PawSocial.person(SOC,id).level||1)*200])].sort((a,b)=>b[1]-a[1]);
-  const div=S.xp>=4000?'CHAMPION':S.xp>=2000?'DIAMOND':S.xp>=500?'GOLD':'BRONZE';return `<h2>COMPETE</h2><div class="profile-hero"><div><span class="rarity">RANKED PAW</span><h3>${div} DIVISION</h3><p>${S.xp||0} XP · next division at ${S.xp>=4000?'MAX':S.xp>=2000?4000:S.xp>=500?2000:500} XP</p></div></div><div class="divbar"><i style="width:${Math.min(100,(S.xp||0)/40)}%"></i></div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">🏟️ EVENTS</h3><div class="grid">${[['Paw Cup Finals','BR Squads · weekly'],['Snake Mode Rush','11,220 modes · daily'],['Music Score Attack','Paw Rhythm · weekly'],['Brick Build Battle','PawCraft · weekend']].map((e,i)=>`<div class="card"><h3>${e[0]}</h3><p class="small">${e[1]}</p><button onclick="joinEvent(${i})">${(S.events||[]).includes(i)?'JOINED ✓':'JOIN'}</button></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">LEADERBOARD</h3><div class="lb">${rows.map((r,i)=>`<div class="${r[0]===SOC.self?'me':''}"><span>#${i+1}</span><b>${r[0]}</b><span>${r[1]} XP</span><span class="rarity">${r[1]>=4000?'CHAMPION':r[1]>=2000?'DIAMOND':r[1]>=500?'GOLD':'BRONZE'}</span></div>`).join('')}</div><div class="grid" style="margin-top:14px"><div class="card"><h3>Ranked Paw</h3><p class="small">XP + BR placement, local party board.</p><button onclick="pickMode('br',1)">PLAY RANKED</button></div><div class="card"><h3>Snake Cup</h3><p class="small">Handcrafted mode of the day.</p><button onclick="pickMode('snake',1)">PLAY</button></div><div class="card"><h3>Music Cup</h3><p class="small">Score attack in Paw Rhythm.</p><button onclick="pickMode('music',1)">PLAY</button></div></div>`},
- career:()=>{const st=S.stats||{};return `<h2>CAREER</h2><div class="profile-hero"><div class="avatar" style="width:74px;height:74px;display:grid;place-items:center">${PawIcons.svg('puppy',52)}</div><div><span class="rarity">PAWVERSE PROFILE</span><h3>${ME?ME.display:'guest - register in ACCOUNT'}</h3><p>LVL ${1+Math.floor((S.xp||0)/200)} · ${S.xp||0} XP · ${(S.cosmetics||[]).length} cosmetics · ${(S.favs||[]).length} favorite modes</p></div></div><div class="grid">${[ [SOC.self,'puppy',`${S.xp||0} XP · LVL ${1+Math.floor((S.xp||0)/200)}`],['Wins','trophy',st.wins||0],['Top 5','star',st.top5||0],['Harvested','pickaxe',st.harvest||0],['Built','brick',st.build||0],['Coins','coin',S.coins],['Cosmetics','backpack',(S.cosmetics||[]).length],['Snake modes','snake','11,220'],['Puppygirl modes','paw','406']].map(x=>`<div class="card"><div class="art">${PawIcons.svg(x[1],58)}</div><h3>${x[0]}</h3><p>${x[2]}</p></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">🏅 ACHIEVEMENTS</h3><div class="grid">${[['First Steps',(S.xp||0)>0],['Collector',(S.cosmetics||[]).length>=5],['Pass Grinder',Object.values(S.passes||{}).some(p=>(p.claimedFree||[]).length>=5)],['Explorer',(S.recent||[]).length>=4],['Champion',(S.xp||0)>=4000]].map(a=>`<div class="card"><div class="art">${PawIcons.svg(a[1]?'medal':'lock',58)}</div><h3>${a[0]}</h3><p class="small">${a[1]?'Unlocked':'Locked'}</p></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">RECENT MATCHES</h3><div class="lb">${(S.history||[]).slice(0,8).map(m=>`<div><b>${m.mode}</b><span>${m.when}</span></div>`).join('')||'<div><b>No matches yet</b><span>READY up in PLAY</span></div>'}</div>`},
+  const div=S.xp>=4000?'CHAMPION':S.xp>=2000?'DIAMOND':S.xp>=500?'GOLD':'BRONZE';return `<h2>COMPETE</h2><div class="profile-hero"><div><span class="rarity">RANKED PAW</span><h3>${div} DIVISION</h3><p>${S.xp||0} XP · next division at ${S.xp>=4000?'MAX':S.xp>=2000?4000:S.xp>=500?2000:500} XP</p></div></div><div class="divbar"><i style="width:${Math.min(100,(S.xp||0)/40)}%"></i></div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">🏟️ EVENTS</h3><div class="grid">${[['Paw Cup Finals','BR Squads · weekly'],['Snake Mode Rush','11,424 modes · daily'],['Music Score Attack','Paw Rhythm · weekly'],['Brick Build Battle','PawCraft · weekend']].map((e,i)=>`<div class="card"><h3>${e[0]}</h3><p class="small">${e[1]}</p><button onclick="joinEvent(${i})">${(S.events||[]).includes(i)?'JOINED ✓':'JOIN'}</button></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">LEADERBOARD</h3><div class="lb">${rows.map((r,i)=>`<div class="${r[0]===SOC.self?'me':''}"><span>#${i+1}</span><b>${r[0]}</b><span>${r[1]} XP</span><span class="rarity">${r[1]>=4000?'CHAMPION':r[1]>=2000?'DIAMOND':r[1]>=500?'GOLD':'BRONZE'}</span></div>`).join('')}</div><div class="grid" style="margin-top:14px"><div class="card"><h3>Ranked Paw</h3><p class="small">XP + BR placement, local party board.</p><button onclick="pickMode('br',1)">PLAY RANKED</button></div><div class="card"><h3>Snake Cup</h3><p class="small">Handcrafted mode of the day.</p><button onclick="pickMode('snake',1)">PLAY</button></div><div class="card"><h3>Music Cup</h3><p class="small">Score attack in Paw Rhythm.</p><button onclick="pickMode('music',1)">PLAY</button></div></div>`},
+ career:()=>{const st=S.stats||{};return `<h2>CAREER</h2><div class="profile-hero"><div class="avatar" style="width:74px;height:74px;display:grid;place-items:center">${PawIcons.svg('puppy',52)}</div><div><span class="rarity">PAWVERSE PROFILE</span><h3>${ME?ME.display:'guest - register in ACCOUNT'}</h3><p>LVL ${1+Math.floor((S.xp||0)/200)} · ${S.xp||0} XP · ${(S.cosmetics||[]).length} cosmetics · ${(S.favs||[]).length} favorite modes</p></div></div><div class="grid">${[ [SOC.self,'puppy',`${S.xp||0} XP · LVL ${1+Math.floor((S.xp||0)/200)}`],['Wins','trophy',st.wins||0],['Top 5','star',st.top5||0],['Harvested','pickaxe',st.harvest||0],['Built','brick',st.build||0],['Coins','coin',S.coins],['Cosmetics','backpack',(S.cosmetics||[]).length],['Snake modes','snake','11,424'],['Puppygirl modes','paw','406']].map(x=>`<div class="card"><div class="art">${PawIcons.svg(x[1],58)}</div><h3>${x[0]}</h3><p>${x[2]}</p></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">🏅 ACHIEVEMENTS</h3><div class="grid">${[['First Steps',(S.xp||0)>0],['Collector',(S.cosmetics||[]).length>=5],['Pass Grinder',Object.values(S.passes||{}).some(p=>(p.claimedFree||[]).length>=5)],['Explorer',(S.recent||[]).length>=4],['Champion',(S.xp||0)>=4000]].map(a=>`<div class="card"><div class="art">${PawIcons.svg(a[1]?'medal':'lock',58)}</div><h3>${a[0]}</h3><p class="small">${a[1]?'Unlocked':'Locked'}</p></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">RECENT MATCHES</h3><div class="lb">${(S.history||[]).slice(0,8).map(m=>`<div><b>${m.mode}</b><span>${m.when}</span></div>`).join('')||'<div><b>No matches yet</b><span>READY up in PLAY</span></div>'}</div>`},
  account:()=>ME?`<h2>👤 ${ME.display}</h2><p class="small" style="max-width:820px;margin:auto">@${ME.name} · LVL ${ME.level} · since ${ME.created.slice(0,10)} · friends ${SOC.friends.length}</p>
  <form class="addfriend" onsubmit="return saveProfile(event)"><input id="dispname" value="${ME.display}" maxlength="24" aria-label="Display name"><input id="dispicon" value="${ME.icon}" maxlength="4" aria-label="Icon" style="max-width:70px"><button>SAVE PROFILE</button></form>
  <h3 class="fsec">CLOUD SAVE</h3><p class="small" style="max-width:820px;margin:auto">AUTO-SAVE ON: XP, coins, cosmetics, passes and unlocked songs save onto your account on every claim, buy and equip - no link needed, leaving the page loses nothing. Export code moves it to another device; API cloud save syncs when the VPS is live.</p>
@@ -781,32 +885,46 @@ const PANELS={
  create:()=>`<h2>PAWCREATIVE</h2><div class="season-hero"><span class="rarity">CREATIVE · UEFN-LIKE</span><h3>MAKE YOUR<br>OWN MODE</h3><p>Paint an island, script rules in Verse-like PawLang, playtest and publish. Your modes appear in Discover under BY CREATORS.</p><button class="disc-play" onclick="location.href='creative.html'">OPEN EDITOR</button> <button class="disc-play" onclick="show('discover')">DISCOVER</button></div><div class="grid" style="margin-top:14px">${[['coin','Coin Run','Collect and race to goal'],['puppy','Deer Dash','Dodge deer, grab bones'],['bone','Bone Build','Build a path, score big'],['pawlang','PawLang Verse','when start: message, goal, score']].map(x=>`<div class="card"><div class="art">${PawIcons.svg(x[0],58)}</div><h3>${x[1]}</h3><p class="small">${x[2]}</p></div>`).join('')}</div>`
 };
 window.selectSkin=id=>{S.selectedShop=id;save();show('shop');const i=ITEMS.find(x=>x[0]===id);if(i&&window.__skin3d)window.__skin3d.set(i[3],i[6])};
-window.equip=id=>{S.equipped=id;S.selectedShop=id;const i=ITEMS.find(x=>x[0]===id);if(i){S.skin=i[3];S.hair=i[6]}render();show('shop')};
-window.buy=id=>{const i=ITEMS.find(x=>x[0]===id);S.selectedShop=id;if(S.coins>=i[4]&&!S.owned.includes(id)){S.coins-=i[4];S.lastBuy={id,at:Date.now(),price:i[4]};S.owned.push(id);S.equipped=id;S.skin=i[3];S.hair=i[6]}render();show('shop')};
-window.claim=t=>{S.claimed.push(t);S.coins+=50;render();show('pass')};
+window.equip=id=>{
+ if(!S.owned.includes(id))return;
+ const item=ITEMS.find(x=>x[0]===id);
+ if(m.SKINS.some(s=>s.id===id))m.equipSkin(S,id);
+ else if(item&&item[5].includes('OUTFIT')){S.equipped=id;S.skin=item[3];S.hair=item[6]}
+ if(item)S.selectedShop=id;
+ render();show(activeTab==='locker'?'locker':'shop');
+};
+window.buy=id=>{const i=ITEMS.find(x=>x[0]===id);S.selectedShop=id;if(S.coins>=i[4]&&!S.owned.includes(id)){S.coins-=i[4];S.lastBuy={id,at:Date.now(),price:i[4]};S.owned.push(id);return equip(id)}render();show('shop')};
+
 window.discFilter=()=>{const raw=(document.getElementById('discq')?.value||'').trim().toUpperCase();const code={'PAW-BR':'br','PAW-SNAKE':'snake','PAW-MUSIC':'music','PAW-BRICK':'brick','PAW-LANS':'pawlans'}[raw];if(code){pickMode(code,0);return}const q=(document.getElementById('discq')?.value||'').toLowerCase();const cat=document.querySelector('.cat.on')?.textContent||'For You';
  document.querySelectorAll('.tile').forEach(t=>{t.style.display=(!q||t.dataset.search.includes(q))&&(cat==='All'||cat==='For You'||t.dataset.cat===cat)?'':'none'})};
 window.discCat=(el,c)=>{document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===el));discFilter()};
-window.equipCos=c=>{if(window.PawLocker)PawLocker.equip(c);const s=JSON.parse(localStorage.getItem('pawverse')||'{}');S.loadout=s.loadout;show('locker')};
+window.equipCos=c=>{if(window.PawLocker)PawLocker.equip(c);const s=readSave();S.loadout=s.loadout;save();show('locker')};
 
-window.passTab=id=>{S.passTab=id;save();show('pass')};
+window.passTab=id=>{S.passTab=m.passById(id).id;save();show('pass')};
 window.previewPass=(track,tier)=>{S.passPreview={track,tier};save();render();show('pass')};
 window.claimPass=(tier,track)=>{if(window.PawShop){PawShop.claimTier(S,tier,track,S.passTab||'br');save();render();show('pass')}};
-window.claimAllPass=()=>{if(window.PawShop){for(let t=1;t<=10;t++){try{PawShop.claimTier(S,t,'free',S.passTab||'br')}catch{}try{PawShop.claimTier(S,t,'premium',S.passTab||'br')}catch{}}save();render();show('pass')}};
+window.claimAllPass=()=>{m.claimAll(S,S.passTab||'br');render();show('pass')};
 window.buyPass=()=>{if(window.PawShop){PawShop.buyPass(S,S.passTab||'br');save();render();show('pass')}};
 window.claimBonus=n=>{if(window.PawShop){PawShop.claimBonus(S,n,S.passTab||'br');save();render();show('pass')}};
 window.toggleAutoClaim=()=>{if(window.PawShop){const id=S.passTab||'br';PawShop.ensureShop(S);PawShop.setAutoClaim(S,id,!S.passes[id].autoClaim);PawShop.autoClaimPass(S,id);save();render();show('pass')}};
 window.buyBundle=()=>{const ids=['mint','bone','aura'];if(ids.every(id=>S.owned.includes(id)))return;if(S.coins>=450){S.coins-=450;ids.forEach(id=>{if(!S.owned.includes(id))S.owned.push(id)})}render();show('shop')};
 window.shopFilter=(el,f)=>{document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===el));document.querySelectorAll('.skin3d-card').forEach(c=>c.style.display=f==='All'||c.textContent.includes(f)?'':'none')};
-window.refundLast=()=>{const b=S.lastBuy;if(b&&Date.now()-b.at<864e5&&S.owned.includes(b.id)){S.owned=S.owned.filter(x=>x!==b.id);S.coins+=b.price;S.lastBuy=null;render();show('shop')}else alert('No refundable purchase in last 24h')};
+window.refundLast=()=>{const b=S.lastBuy;if(b&&Date.now()-b.at<864e5&&S.owned.includes(b.id)){S.owned=S.owned.filter(x=>x!==b.id);S.coins+=b.price;S.lastBuy=null;if(S.equipped===b.id)m.equipSkin(S,'pink');render();show('shop')}else alert('No refundable purchase in last 24h')};
 window.toggleWish=id=>{S.wishlist=S.wishlist||[];S.wishlist=S.wishlist.includes(id)?S.wishlist.filter(x=>x!==id):[...S.wishlist,id];save();show('shop')};
 window.lockerFilter=q=>{q=q.toLowerCase();document.querySelectorAll('#panelbody .card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')};
-window.randomLoadout=()=>{const cos=S.cosmetics||[];if(window.PawLocker&&cos.length){const kinds={};cos.forEach(c=>{const k=PawLocker.parseCos(c).kind;(kinds[k]=kinds[k]||[]).push(c)});Object.values(kinds).forEach(list=>PawLocker.equip(list[Math.floor(Math.random()*list.length)]));const s=JSON.parse(localStorage.getItem('pawverse')||'{}');S.loadout=s.loadout}show('locker')};
+window.randomLoadout=()=>{const cos=S.cosmetics||[];if(window.PawLocker&&cos.length){const kinds={};cos.forEach(c=>{const k=PawLocker.parseCos(c).kind;(kinds[k]=kinds[k]||[]).push(c)});Object.values(kinds).forEach(list=>PawLocker.equip(list[Math.floor(Math.random()*list.length)]));const s=readSave();S.loadout=s.loadout;save()}show('locker')};
 window.preset=n=>{S.presets=S.presets||{};if(S.presets[n]){S.loadout={...S.presets[n]};S.equipped=S.presets[n].__skin||S.equipped}else{S.presets[n]={...(S.loadout||{}),__skin:S.equipped}}save();render();show('locker')};
 window.joinEvent=i=>{S.events=S.events||[];if(!S.events.includes(i))S.events.push(i);save();show('compete')};
 window.pinQuest=id=>{S.tracked=S.tracked||[];S.tracked=S.tracked.includes(id)?S.tracked.filter(x=>x!==id):[...S.tracked,id].slice(-3);save();show('quests')};
 window.claimCrew=()=>{const month=new Date().toISOString().slice(0,7);if((S.crew||{}).month===month)return;S.crew={month};S.coins+=500;S.cosmetics=[...new Set([...(S.cosmetics||[]),'crew-banner','crew-trail'])];save();render();show('crew')};
-window.claimQuest=(id,xp)=>{S.questClaimed=S.questClaimed||[];if(!S.questClaimed.includes(id)){S.questClaimed.push(id);S.xp=(S.xp||0)+xp;S.coins+=Math.floor(xp/2)}render();show('quests')};
+window.claimQuest=id=>{
+ const quest=questList().find(q=>q[0]===id);
+ if(!quest||quest[2]<quest[3]||S.questClaimed.includes(id))return;
+ S.questClaimed.push(id);
+ m.addModeXp(S,id==='snake'||id==='music'?id:'br',quest[4]);
+ S.coins+=Math.floor(quest[4]/2);
+ render();show('quests');
+};
 
 window.doAuth=async(e,kind)=>{e.preventDefault();const n=document.getElementById(kind==='register'?'accname':'accname2').value;
  const pw=document.getElementById(kind==='register'?'accpass':'accpass2').value;
@@ -814,13 +932,19 @@ window.doAuth=async(e,kind)=>{e.preventDefault();const n=document.getElementById
 window.doLogout=()=>{PawAccounts.logout();ME=null;SOC.self='guest';SOC.friends=[];SOC.requestsIn=[];SOC.requestsOut=[];SOC.party=[];save();party();show('account')};
 window.saveProfile=e=>{e.preventDefault();ME=PawAccounts.setProfile(ME.name,{display:document.getElementById('dispname').value,icon:document.getElementById('dispicon').value});syncMe();show('account');return false};
 window.cloudPut=()=>{save();alert('Saved to @'+ME.name+' (auto-save is always on)')};
-window.cloudGet=()=>{const d=PawAccounts.getSave(ME.name);if(!d)return alert('No cloud save yet');Object.assign(S,d);save();render();renderMode();alert('Loaded')};
+window.cloudGet=()=>{const d=PawAccounts.getSave(ME.name);if(!d)return alert('No cloud save yet');adopt(d);render();renderMode();alert('Loaded')};
 window.cloudExport=()=>{PawAccounts.putSave(ME.name,S);document.getElementById('exportcode').value=PawAccounts.exportCode(ME.name)};
-window.cloudImport=e=>{e.preventDefault();try{PawAccounts.importCode(ME.name,document.getElementById('importcode').value);syncMe();cloudGet()}catch(err){alert(err.message)}return false};
-function show(tab){if(tab!=='play'&&window.setSheet)setSheet(false);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+window.cloudImport=e=>{e.preventDefault();try{PawAccounts.importCode(ME.name,document.getElementById('importcode').value);cloudGet();syncMe()}catch(err){alert(err.message)}return false};
+function show(tab){
+ if(tab!=='play'&&!Object.hasOwn(PANELS,tab))return;
+ const changed=activeTab!==tab;
+ activeTab=tab;
+ if(tab!=='play'&&window.setSheet)setSheet(false);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
  const panel=document.getElementById('panel');
- if(tab==='play'){panel.hidden=true;return}
- panel.hidden=false;document.getElementById('panelbody').innerHTML=PANELS[tab]()}
+ if(tab==='play'){panel.hidden=true;document.querySelector('#tabs .on')?.scrollIntoView({block:'nearest',inline:'nearest'});return}
+ panel.hidden=false;document.getElementById('panelbody').innerHTML=PANELS[tab]();
+ if(changed)panel.scrollTop=0;
+ document.querySelector('#tabs .on')?.scrollIntoView({block:'nearest',inline:'nearest'});}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 document.getElementById('change').onclick=()=>setSheet(true);
 document.getElementById('ready').onclick=()=>readyMode();
@@ -831,9 +955,14 @@ document.getElementById('chatform').onsubmit=e=>{e.preventDefault();const v=chat
 const qp=new URLSearchParams(location.search);const q=qp.get('tab');
 if(qp.get('party')){const o=opts(modeId);const m=MODES[modeId];const g=m.groups.find(([k])=>k==='party');
  if(g){const q=qp.get('party').toLowerCase(),alias={duo:'duos',trio:'trios',squad:'squads'}[q]||q;const v=g[2].find(x=>x.toLowerCase()===alias);if(v)o.party=v}}
-render();renderMode();initSheet();if(q&&PANELS[q])show(q);
-const NEWS=[['SEASON PAW','Snake 11,220 modes. Lobby, shop, passes live.'],['DISCOVER','Swipe down: homebar, shelves, island codes PAW-BR.'],['PASSES','Six passes, claim all, rewards in every game.'],['BR MAP','18 POI districts, interiors, rivers, mountains.']];let ni=0;setInterval(()=>{ni=(ni+1)%NEWS.length;const n=document.querySelector('#news');if(n){n.querySelector('b').textContent=NEWS[ni][0];n.querySelector('p').textContent=NEWS[ni][1]}},5000);document.querySelector('#news')?.addEventListener('click',()=>show('season'));
-</script><script src="../rig.js?v=1"></script><script type="module">Promise.all([import('../shop.js'),import('../assets.js')]).then(([m,a])=>{window.PawShop=m;window.PawAssets=a;const q=new URLSearchParams(location.search),t=q.get('tab');if(q.get('demo')==='pass'){m.ensureShop(S);S.coins=900;m.addModeXp(S,'br',900);m.buyPass(S,'br');[1,2,3].forEach(x=>{m.claimTier(S,x,'free','br');m.claimTier(S,x,'premium','br')});save()}const pass=q.get('pass');if(pass&&m.PASSES.some(x=>x.id===pass)){S.passTab=pass;save()}if(q.get('demo')==='musicpass'){m.ensureShop(S);S.coins=Math.max(S.coins,900);m.addModeXp(S,'music',900);m.buyPass(S,'music');m.claimTier(S,2,'premium','music');S.passTab='music';S.passPreview={track:'premium',tier:2};save()}if(q.get('preview')==='banner')S.passPreview={track:'free',tier:1};if(t&&PANELS[t])show(t);else if(pass&&m.PASSES.some(x=>x.id===pass))show('pass')}).catch(()=>{});
+const pass=qp.get('pass');
+if(pass&&m.PASSES.some(x=>x.id===pass))S.passTab=pass;
+if(!m.PASSES.some(x=>x.id===S.passTab))S.passTab='br';
+render();renderMode();initSheet();
+if(q&&Object.hasOwn(PANELS,q))show(q);
+else if(pass&&m.PASSES.some(x=>x.id===pass))show('pass');
+const NEWS=[['SEASON PAW','Snake 11,424 modes. Lobby, shop, passes live.'],['DISCOVER','Swipe down: homebar, shelves, island codes PAW-BR.'],['PASSES','Six passes, claim all, rewards in every game.'],['BR MAP','18 POI districts, interiors, rivers, mountains.']];let ni=0;setInterval(()=>{ni=(ni+1)%NEWS.length;const n=document.querySelector('#news');if(n){n.querySelector('b').textContent=NEWS[ni][0];n.querySelector('p').textContent=NEWS[ni][1]}},5000);document.querySelector('#news')?.addEventListener('click',()=>show('season'));
+</script><script src="../rig.js?v=1"></script><script type="module">
 // Live 3D skin preview (original procedural puppygirl, Three.js vendored).
 import * as THREE from '../snake/vendor/three.module.js';
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});

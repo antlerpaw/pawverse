@@ -178,13 +178,13 @@
     'music:Mofumofu Rave Song': 'mofumofu-rave',
     'music:Aurora Anthem': 'aurora-anthem' };
   function union(a, b) {
-    var out = (a || []).slice();
-    (b || []).forEach(function (x) { if (!out.includes(x)) out.push(x); });
+    var out = Array.isArray(a) ? a.slice() : [];
+    (Array.isArray(b) ? b : []).forEach(function (x) { if (!out.includes(x)) out.push(x); });
     return out;
   }
   function songsOf(save) {
     var songs = union([], (save && save.songs) || []);
-    ((save && save.cosmetics) || []).forEach(function (c) {
+    union([], save && save.cosmetics).forEach(function (c) {
       if (SONG_BY_COSMETIC[c] && !songs.includes(SONG_BY_COSMETIC[c]))
         songs.push(SONG_BY_COSMETIC[c]);
     });
@@ -192,12 +192,31 @@
   }
   function mergeSave(a, b) {
     a = a || {}; b = b || {};
-    var out = Object.assign({}, a, b);
-    ['cosmetics', 'owned', 'wishlist', 'favs', 'questClaimed', 'events']
+    // Balances and preferences can decrease. A fresh device's welcome grant
+    // must not undo a purchase when an existing account is restored.
+    function walletTime(s) {
+      if (!Number.isFinite(s.coins)) return -1;
+      if (s.coins === 300 && !s.xp && !s.bones && !s.coinsEarned &&
+          !s.crew && !union([],s.owned).some(function (id) { return id !== 'pink'; })) return 0;
+      return Date.parse(s.walletAt || s.savedAt) || 1;
+    }
+    var newer = walletTime(b) >= walletTime(a) ? b : a;
+    var older = newer === b ? a : b;
+    var out = Object.assign({}, older, newer);
+    if (Number.isFinite(newer.coins)) {
+      out.coins = newer.coins;
+      out.coinsEarned = newer.coinsEarned || 0;
+      out.walletAt = newer.walletAt || newer.savedAt;
+    }
+    ['cosmetics', 'owned', 'wishlist', 'favs', 'questClaimed', 'events', 'visited', 'claimedFree', 'claimedPremium']
       .forEach(function (k) { out[k] = union(a[k], b[k]); });
     out.songs = union(songsOf(a), songsOf(b));
-    ['xp', 'coins', 'bones', 'coinsEarned'].forEach(function (k) {
+    ['xp', 'bones'].forEach(function (k) {
       out[k] = Math.max(a[k] || 0, b[k] || 0);
+    });
+    out.stats = Object.assign({}, a.stats);
+    Object.keys(b.stats || {}).forEach(function (k) {
+      out.stats[k] = Math.max(out.stats[k] || 0, b.stats[k] || 0);
     });
     out.modeXp = Object.assign({}, a.modeXp);
     Object.keys(b.modeXp || {}).forEach(function (k) {
@@ -208,12 +227,13 @@
     ids.forEach(function (id) {
       var pa = (a.passes || {})[id] || {}, pb = (b.passes || {})[id] || {};
       out.passes[id] = { premium: !!(pa.premium || pb.premium),
-        autoClaim: !!(pa.autoClaim || pb.autoClaim),
+        autoClaim: !!(newer.passes && newer.passes[id] &&
+          newer.passes[id].autoClaim !== undefined ? newer.passes[id].autoClaim : pa.autoClaim || pb.autoClaim),
         claimedFree: union(pa.claimedFree, pb.claimedFree),
         claimedPremium: union(pa.claimedPremium, pb.claimedPremium),
         claimedBonus: union(pa.claimedBonus, pb.claimedBonus) };
     });
-    out.loadout = Object.assign({}, a.loadout, b.loadout);
+    out.loadout = Object.assign({}, older.loadout, newer.loadout);
     out.savedAt = new Date().toISOString();
     return out;
   }
