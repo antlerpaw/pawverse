@@ -17,7 +17,7 @@
 
 | Snake 3D | Puppygirl | Battle Royale | Rocket Paw | Hybrid |
 | ---: | ---: | :---: | :---: | :---: |
-| **11 424 / 100 000** trybow handcrafted | **406** trybow | 20 wojownikow | pilka samochodowa 3D | puppygirl-waz |
+| **11 472 / 100 000** trybow handcrafted | **408** trybow | 20 wojownikow | pilka samochodowa 3D | puppygirl-waz |
 | [Katalog](snake/README.pl.md) | [Katalog](puppy/README.pl.md) | [Graj](https://antlerpaw.github.io/pawverse/modes/battle-royale.html) | [Graj](https://antlerpaw.github.io/pawverse/modes/rocket-paw.html) | [Graj](https://antlerpaw.github.io/pawverse/modes/hybrid.html) |
 
 ## Co to jest Pawverse?
@@ -57,7 +57,7 @@ multiplayera online.
 
 ## Tryby
 
-### Snake 3D - 11 424 / 100 000 trybow handcrafted
+### Snake 3D - 11 472 / 100 000 trybow handcrafted
 `snake/` - [README](snake/README.md) - [PL](snake/README.pl.md) - [SZ](snake/README.sz.md)
 
 Kazdy tryb to dlugi, osobny plik zasad, prawie osobna gra: daily,
@@ -65,10 +65,10 @@ versus, rytm, portale, bossowie i tysiace innych. Tryby nieskonczone
 i parametryczne to oszustwo i nigdy nie licza sie do 100 000. Stare
 tryby przepisujemy jako new era i zostaja widoczne.
 
-### Puppygirl vs Jelenie - 406 trybow
+### Puppygirl vs Jelenie - 408 trybow
 `puppy/` - [README](puppy/README.md) - [PL](puppy/README.pl.md) - [SZ](puppy/README.sz.md)
 
-Kosci kontra stado, 406 trybow, przepisywanie new era w toku.
+Kosci kontra stado, 408 trybow, przepisywanie new era w toku.
 
 ### Battle Royale Paw
 `modes/battle-royale.html`
@@ -139,8 +139,8 @@ live3d.js       żywy świat 3D, agenci, portale, czat
 world.js        wspolny swiat, XP, dzielnice
 shop.js         skiny, PawCoins, battle pass, locker
 modes/          lobby, battle-royale, rocket-paw, hybrid
-snake/          Snake 3D, 11 424 plikow trybow handcrafted
-puppy/          Puppygirl vs Jelenie, 406 trybow
+snake/          Snake 3D, 11 472 plikow trybow handcrafted
+puppy/          Puppygirl vs Jelenie, 408 trybow
 pawlang/        rdzenie PawLang do WebAssembly, cienki host
 tests/          testy Pawverse
 tools/          manifesty SHA-256 parzystosci
@@ -189,3 +189,8 @@ Oryginalny kod i assety Antler & Paw Labs. Pliku licencji jeszcze
 nie ma; przed ponownym uzyciem zapytaj DAO. Nazwy firm trzecich
 należą do właścicieli; Pawverse nie jest powiazane z Epic Games
 ani Psyonix.
+
+## News
+
+- 2026-12-29 Konta i postepy server-side: rejestracja i logowanie w lobby na api.antlerpaw.dynv6.net, cloud save z rewizjami i lokalnym backupem, jednorazowa migracja lokalnych postepow z limitem, server wallet i inventory (coins, skiny, premium passy), zakup w sklepie i equip w lockerze na serwerze, sesje na wielu urzadzeniach, eksport danych i usuwanie konta.
+- 2026-12-29 Purble Paw Place: cukiernia, klienci i bilety, forma i smak, piec na czas, polewa, dodatki, swieczki, posypka, dostawa skuterem, sklep skladnikow, ulepszenia, gwiazdki dnia, wspolne PawCoins i XP. Skorki Purble, PawOS, TempleOS, PL/EN/SZ, telefon poziomo. Lobby READY i portal w hubie 3D.

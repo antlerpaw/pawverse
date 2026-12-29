@@ -9,7 +9,9 @@ test('agents live in Pawverse 3D: own models, homes, plans',()=>{
       assert.ok(PLACES.some(p=>p.id===cur.place),cur.place); assert.ok(ACTIVITIES[cur.act],cur.act); } }
   const places=PLACES.map(p=>p.id);
   for(const id of ['restaurant','chapel','park','lab','stage','plaza'])assert.ok(places.includes(id),id);
-  assert.equal(PORTALS.length,13);
+  assert.equal(PORTALS.length,17);
+  for(const id of ['bakery','tanks','pawlang','purble'])assert.ok(PORTALS.some(p=>p.id===id),id);
+  assert.equal(new Set(PORTALS.map(p=>p.id)).size,17);
   assert.ok(PORTALS.some(p=>p.id==='pawlans'&&p.url.includes('antlerpaw.github.io/pawlans/')),'pawlans portal');
 });
 test('agents answer chat and wedding/restaurant exist',()=>{

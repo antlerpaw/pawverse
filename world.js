@@ -2,8 +2,11 @@
 // Original hand-drawn canvas art. Zero copied assets. PL / EN / SZ.
 'use strict';
 const PORTALS = [
-  { id:'snake',    name:'Snake 3D',            icon:'S3', url:'snake/',                 color:'#22c55e', roof:'#14532d', desc:{en:'11,424 / 100,000 handcrafted modes', pl:'11 424 / 100 000 ręcznych trybów', sz:'c:S3 MD=11424'} },
+  { id:'snake',    name:'Snake 3D',            icon:'S3', url:'snake/',                 color:'#22c55e', roof:'#14532d', desc:{en:'11,472 / 100,000 handcrafted modes', pl:'11 472 / 100 000 ręcznych trybów', sz:'c:S3 MD=11472'} },
   { id:'puppy',    name:'Puppygirl vs Jelenie',icon:'PJ', url:'puppy/',                 color:'#f472b6', roof:'#831843', desc:{en:'406 modes, bones vs the herd', pl:'406 trybów, kości kontra stado', sz:'c:PJ MD=406'} },
+  { id:'bakery', name:'Bakery',              icon:'BK', url:'puppy/?mode=bakery-dawn-shift', color:'#f59e0b', roof:'#92400e', desc:{en:'Bakery Dawn Shift: croissants, bones, herd at the counter', pl:'Bakery Dawn Shift: croissanty, kości, stado przy ladzie', sz:'c:BK MD=NW'} },
+  { id:'tanks', name:'Paw Tanks', icon:'PT', url:'tanks/', color:'#a3e635', roof:'#365314', desc:{en:'Drive and blast 5 deer tanks, touch + WASD', pl:'Jedz i rozwal 5 czolgow jeleni, touch + WASD', sz:'c:PT LV'} },
+  { id:'purble', name:'Purble Paw Place', icon:'PP', url:'purble/', color:'#d63384', roof:'#831843', desc:{en:'Cake shop: orders, oven, decor, delivery, upgrades', pl:'Cukiernia: zamowienia, piec, dekor, dostawa, ulepszenia', sz:'c:PP LV'} },
   { id:'hybrid',   name:'Hybrid',              icon:'HY', url:'modes/hybrid.html',      color:'#a78bfa', roof:'#4c1d95', desc:{en:'Puppygirl snake: eat bones, grow', pl:'Puppygirl-wąż: jedz kości, rośnij', sz:'c:HY MD=NW'} },
   { id:'br',       name:'Battle Royale Paw',   icon:'BR', url:'modes/battle-royale.html',color:'#38bdf8',roof:'#0c4a6e', desc:{en:'20 fighters, loot, shrinking zone, build', pl:'20 zawodników, loot, strefa, budowanie', sz:'c:BR MD=NW'} },
   { id:'rocket',   name:'Rocket Paw',          icon:'RP', url:'modes/rocket-paw.html',  color:'#fb923c', roof:'#7c2d12', desc:{en:'Car soccer vs deer AI, first to 5', pl:'Samochodowa piłka, pierwszy do 5', sz:'c:RP MD=NW'} },
@@ -14,6 +17,7 @@ const PORTALS = [
   { id:'aura',     name:'Aura Monster',        icon:'AM', url:'https://antlerpaw.github.io/aura-monster/',color:'#8b5cf6', roof:'#2e1065', desc:{en:'Climb stairs, farm aura, beat Daniel', pl:'Wspinaj się, farm aurę, pokonaj Daniela', sz:'c:AM LV'} },
   { id:'temple',   name:'TempleOS Paw',        icon:'TO', url:'https://antlerpaw.github.io/templeos-paw/',color:'#fde68a', roof:'#92400e', desc:{en:'Boot screen, terminal, HolyC flavour', pl:'Boot, terminal, klimat HolyC', sz:'c:TO LV'} },
   { id:'pawlans',  name:'PAWLANS',             icon:'PL', url:'https://antlerpaw.github.io/pawlans/',color:'#ff2e88',roof:'#4a0e2e',desc:{en:'Daily 5-letter PawLang word challenge by pedał, streak and lans', pl:'Codzienne 5-literowe wyzwanie słowne PawLang pedała, streak i lans', sz:'p:PL MD=NW'} },
+  { id:'pawlang', name:'PawLang Modes', icon:'PW', url:'pawlang/', color:'#22c55e', roof:'#14532d', desc:{en:'PawLang to WASM 3D voxel arena', pl:'PawLang do WASM, arena 3D', sz:'c:PW LV'} },
   { id:'engine',   name:'Mezyk Engine Lab',    icon:'EN', url:'https://antlerpaw.github.io/mezyk-m4plus2-sim/',color:'#94a3b8',roof:'#1e293b',desc:{en:'M4+2 two-piston engine simulation', pl:'Symulacja silnika M4+2', sz:'c:EN LV'} },
 ];
 const NPCS = [

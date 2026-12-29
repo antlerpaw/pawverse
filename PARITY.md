@@ -455,3 +455,49 @@ hc-011424, drypoint, mezzotint, aquatint, softground, collagraph, monotype), 11,
 old. Puppygirl rewrite batch 52: willow-basket-soaking-pit, shakuhachi-flute-bore-workshop, mint-die-engraving-vault, kite-spar-bending-loft, cedar-shingle-splitting-yard, reed-organ-tuning-room, 406 total, 396 new era, 10 still old.
 Manifest hashes refreshed for changed files and the twelve new mode
 files added.
+
+Swarm batch 50 2026-12-28: Snake +6 new mechanics (hc-011425 to
+hc-011430, sextant, linotype, dryplate, pianoroll, armillary, planimeter), 11,430 total, 403 new era per-mode files, 11,027 still
+old. Puppygirl rewrite batch 53, the final 10: charcoal-kiln-watch-camp, seed-vault-germination-lab, hemp-ropewalk-loft, ice-carousel-carving-bay, bellfoundry-mould-pit, narrowboat-signwriting-dock, flax-retting-pond-bank, peat-bog-boardwalk-station, glass-bead-lampwork-bench, compass-needle-magnetising-shed, 406 total, 406 new era, 0 still old, rewrite complete.
+Manifest hashes refreshed for changed files and the sixteen new mode
+files added.
+
+Swarm batch 51 2026-12-28: Snake +6 new mechanics (hc-011431 to
+hc-011436, pantograph, harmonograph, kaleidoscope, sliderule, stereoscope, zoetrope), 11,436 total, 409 new era per-mode files, 11,027 still
+old. Puppygirl unchanged at 406 total, 406 new era, rewrite complete.
+Manifest hashes refreshed for changed files and the six new mode
+files added.
+
+Swarm batch 52 2026-12-28: Snake +6 new mechanics (hc-011437 to
+hc-011442, thaumatrope, phenakistoscope, praxinoscope, cameraobscura, magiclantern, diorama), 11,442 total, 415 new era per-mode files, 11,027 still
+old. Puppygirl unchanged at 406 total, 406 new era, rewrite complete.
+Manifest hashes refreshed for changed files and the six new mode
+files added.
+
+Swarm batch 53 2026-12-29: Snake +6 new mechanics (hc-011443 to
+hc-011448, quipu, barograph, galvanometer, odometer, shaduf, capstan), 11,448 total, 421 new era per-mode files, 11,027 still
+old. Puppygirl unchanged at 406 total, 406 new era, rewrite complete.
+Manifest hashes refreshed for changed files and the six new mode
+files added.
+
+Swarm batch 54 2026-12-29: Snake +6 new mechanics (hc-011449 to
+hc-011454, hygrometer, manometer, gyroscope, cottongin, winnowing, treadwheel), 11,454 total, 427 new era per-mode files, 11,027 still
+old. Puppygirl unchanged at 406 total, 406 new era, rewrite complete.
+Manifest hashes refreshed for changed files and the six new mode
+files added.
+
+Swarm batch 55 2026-12-29: Snake +6 new mechanics (hc-011455 to
+hc-011460, anemometer, pluviometer, heliostat, periscope, metronome, tuningfork), 11,460 total, 433 new era per-mode files, 11,027 still
+old. Puppygirl unchanged at 406 total, 406 new era, rewrite complete.
+Manifest hashes refreshed for changed files and the six new mode
+files added.
+
+Swarm batch 56 2026-12-29: Snake +6 new mechanics (hc-011461 to
+hc-011466, theremin, oscilloscope, spectrometer, refractometer, pyrometer, tachometer), 11,466 total, 439 new era per-mode files, 11,027 still
+old. Puppygirl +1 new mode glass-armonica-bowl-loft: 407 total, 407 new era.
+Manifest hashes refreshed for changed files and the new mode files added.
+
+Swarm batch 57 2026-12-29: Snake +6 new mechanics (hc-011467 to
+hc-011472, polarimeter, viscometer, calorimeter, magnetometer, nephelometer, bolometer), 11,472 total, 445 new era per-mode files, 11,027 still
+old. Puppygirl +1 new mode ondes-martenot-wave-loft: 408 total, 408 new era.
+Manifest hashes refreshed for changed files and the new mode files added.

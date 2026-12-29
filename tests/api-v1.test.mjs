@@ -33,3 +33,76 @@ test('pawverse api v1: konta friends party creative rooms', async () => {
   [c, j] = await call('GET', '/api/v1/me/save', null, ala); assert.equal(j.save.xp, 42);
   s.closeAllConnections(); s.close();
 });
+
+test('records + progression server truth, idempotent', async () => {
+  const s = createServer({ store: createStore(null) });
+  await new Promise(r => s.listen(0, r));
+  const B = `http://127.0.0.1:${s.address().port}`;
+  const call = async (m, p, body, tok) => {
+    const r = await fetch(B + p, { method: m, headers: { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    return [r.status, await r.json().catch(() => ({}))];
+  };
+  let [c, j] = await call('POST', '/api/v1/auth/register', { name: 'rhythmcat', password: 'secret123' });
+  const tok = j.token;
+  [c, j] = await call('POST', '/api/v1/me/records', { id: 'run-1', game: 'paw-rhythm', mode: 'mania', score: 950000, accuracy: 98.5, combo: 800, mods: ['HD'] }, tok);
+  assert.equal(c, 201); assert.ok(j.xp > 0); assert.equal(j.records, 1);
+  const xp1 = j.xp;
+  [c, j] = await call('POST', '/api/v1/me/records', { id: 'run-1', game: 'paw-rhythm', mode: 'mania', score: 950000, accuracy: 98.5, combo: 800 }, tok);
+  assert.equal(j.duplicate, true); assert.equal(j.xp, xp1); assert.equal(j.records, 1);
+  [c] = await call('POST', '/api/v1/me/records', { game: 'paw-rhythm', mode: 'mania', score: -5 }, tok);
+  assert.equal(c, 400);
+  [c, j] = await call('GET', '/api/v1/me/progression', null, tok);
+  assert.equal(j.best['paw-rhythm/mania'].score, 950000);
+  assert.equal(j.coins, 300 + Math.floor(j.xp / 10), 'welcome 300 + record coins');
+  [c, j] = await call('PATCH', '/api/v1/me/profile', { level: 999 }, tok);
+  assert.notEqual(j.level, 999);
+  s.closeAllConnections(); s.close();
+});
+
+test('accounts v2: sessions, validated save rev, wallet shop, export delete', async () => {
+  const s = createServer({ store: createStore(null) });
+  await new Promise(r => s.listen(0, r));
+  const B = `http://127.0.0.1:${s.address().port}`;
+  const call = async (m, p, body, tok, headers = {}) => {
+    const r = await fetch(B + p, { method: m, headers: { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined });
+    return [r.status, await r.json().catch(() => ({})), r.headers];
+  };
+  try {
+    let [c, j, h] = await call('GET', '/health', null, null, { origin: 'https://evil.example' });
+    assert.equal(h.get('access-control-allow-origin'), 'https://antlerpaw.github.io');
+    [c, j] = await call('POST', '/api/v1/auth/register', { name: 'kotka', password: 'secret123' });
+    assert.equal(c, 201); const tok1 = j.token;
+    [c, j] = await call('POST', '/api/v1/auth/login', { name: 'kotka', password: 'secret123' });
+    const tok2 = j.token; assert.notEqual(tok1, tok2);
+    [c] = await call('GET', '/api/v1/me', null, tok1); assert.equal(c, 200, 'old session survives new login');
+    // migration: inflated local coins capped, junk keys dropped
+    [c, j] = await call('PUT', '/api/v1/me/save', { baseRev: 0, save: { xp: 999999, coins: 999999, owned: ['pink', 'sky'], evil: '<script>', passes: { music: { premium: true, claimedFree: [1, 99] } } } }, tok1);
+    assert.equal(c, 200); assert.equal(j.rev, 1);
+    assert.equal(j.save.coins, 20000); assert.equal(j.save.evil, undefined);
+    assert.ok(j.save.owned.includes('sky')); assert.equal(j.save.passes.music.premium, true);
+    assert.deepEqual(j.save.passes.music.claimedFree, [1]);
+    // stale rev conflict, then server truth: client cannot inflate coins/owned
+    [c] = await call('PUT', '/api/v1/me/save', { baseRev: 0, save: { xp: 1 } }, tok1); assert.equal(c, 409);
+    [c, j] = await call('PUT', '/api/v1/me/save', { baseRev: 1, save: { xp: 5000, coins: 999999, owned: ['pink', 'kintsugi'], passes: { br: { premium: true } } } }, tok1);
+    assert.equal(j.save.coins, 20000); assert.ok(!j.save.owned.includes('kintsugi'));
+    assert.equal(j.save.passes.br.premium, false);
+    // shop buy catalog price + idempotent, equip owned only
+    [c, j] = await call('POST', '/api/v1/me/shop/buy', { item: 'skin:kintsugi', id: 'buy-1' }, tok1);
+    assert.equal(c, 201); assert.equal(j.coins, 18800);
+    [c, j] = await call('POST', '/api/v1/me/shop/buy', { item: 'skin:kintsugi', id: 'buy-1' }, tok1);
+    assert.equal(j.duplicate, true); assert.equal(j.coins, 18800);
+    [c] = await call('POST', '/api/v1/me/shop/buy', { item: 'skin:free-money' }, tok1); assert.equal(c, 400);
+    [c] = await call('POST', '/api/v1/me/locker/equip', { skin: 'kintsugi' }, tok1); assert.equal(c, 200);
+    [c] = await call('POST', '/api/v1/me/locker/equip', { skin: 'gold' }, tok1); assert.equal(c, 403);
+    // export has no secrets, delete needs password
+    [c, j] = await call('GET', '/api/v1/me/export', null, tok1);
+    assert.equal(c, 200); assert.ok(!JSON.stringify(j).includes('hash'));
+    assert.ok(!JSON.stringify(j).includes('secret123'));
+    [c] = await call('DELETE', '/api/v1/me', { password: 'wrong-pass' }, tok1); assert.equal(c, 401);
+    [c, j] = await call('POST', '/api/v1/auth/logout', {}, tok1); assert.equal(j.sessions, 1);
+    [c] = await call('GET', '/api/v1/me', null, tok1); assert.equal(c, 401);
+    [c] = await call('GET', '/api/v1/me', null, tok2); assert.equal(c, 200);
+    [c] = await call('DELETE', '/api/v1/me', { password: 'secret123' }, tok2); assert.equal(c, 200);
+    [c] = await call('GET', '/api/v1/me', null, tok2); assert.equal(c, 401);
+  } finally { s.closeAllConnections(); s.close(); }
+});

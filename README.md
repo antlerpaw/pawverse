@@ -11,13 +11,14 @@
 [Battle Royale Paw](https://antlerpaw.github.io/pawverse/modes/battle-royale.html) -
 [Rocket Paw](https://antlerpaw.github.io/pawverse/modes/rocket-paw.html) -
 [Hybrid 3D](https://antlerpaw.github.io/pawverse/modes/hybrid.html) -
+[Purble Paw Place](https://antlerpaw.github.io/pawverse/purble/) -
 [PawLang modes](https://antlerpaw.github.io/pawverse/pawlang/)
 
 ![Pawverse lobby](docs/img/lobby-desktop.png)
 
 | Snake 3D | Puppygirl | Battle Royale | Rocket Paw | Hybrid |
 | ---: | ---: | :---: | :---: | :---: |
-| **11,424 / 100,000** handcrafted modes | **406** modes | 20 fighters | 3D car soccer | puppygirl-snake |
+| **11,472 / 100,000** handcrafted modes | **408** modes | 20 fighters | 3D car soccer | puppygirl-snake |
 | [Catalog](snake/README.md) | [Catalog](puppy/README.md) | [Play](https://antlerpaw.github.io/pawverse/modes/battle-royale.html) | [Play](https://antlerpaw.github.io/pawverse/modes/rocket-paw.html) | [Play](https://antlerpaw.github.io/pawverse/modes/hybrid.html) |
 
 ## What is Pawverse?
@@ -46,7 +47,7 @@ the polikula wedding at the chapel. They talk to each other in SZ.
   buttons to follow any agent
 - Chat at the bottom: the nearest agent, or one called by name, answers
 - Player puppygirl with a snake companion that grows from bones
-- 13 portal districts ring the plaza
+- 17 portal districts ring the plaza, incl. Bakery, Paw Tanks and Purble Paw Place
 - WASD / arrows / phone joystick, drag to orbit, scroll to zoom,
   E to enter a portal, 1-4 emotes, Enter to chat
 - Shared XP, level, bones, visited districts and skin in localStorage
@@ -54,9 +55,24 @@ the polikula wedding at the chapel. They talk to each other in SZ.
 Honest limit: static hosting, so agent life is simulated in-browser
 from schedules. There is no live backend or online multiplayer yet.
 
+## News
+
+- 2026-12-29 Accounts and progress server-side: lobby register/login
+  against api.antlerpaw.dynv6.net by default, cloud save sync with
+  revision conflicts and local backup, one-time capped migration of
+  local progress, server wallet and inventory (coins, owned skins,
+  premium passes), catalog shop buy and locker equip on the server,
+  multi-device sessions, data export and account delete.
+- 2026-12-29 Purble Paw Place: cake shop district, customers and order
+  tickets, pan shape and flavor, oven timing, frosting, toppers, candles,
+  tap sprinkles, scooter delivery, ingredient shop, upgrades, day stars,
+  shared PawCoins and XP. Purble, PawOS and TempleOS skins, PL/EN/SZ,
+  landscape phone. Lobby READY plus 3D hub portal. Bakery and Paw Tanks
+  portals joined the 3D hub ring too (17 portals).
+
 ## Modes
 
-### Snake 3D - 11,424 / 100,000 handcrafted modes
+### Snake 3D - 11,472 / 100,000 handcrafted modes
 `snake/` - [README](snake/README.md) - [PL](snake/README.pl.md) - [SZ](snake/README.sz.md)
 
 Every mode is a long, separate rules file that plays almost like its
@@ -64,10 +80,10 @@ own game: daily, versus, rhythm, portals, bosses, and thousands more.
 Infinite or parametric modes are cheating and never count toward the
 100,000. Old modes are rewritten as new-era files and stay visible.
 
-### Puppygirl vs Jelenie - 406 modes
+### Puppygirl vs Jelenie - 408 modes
 `puppy/` - [README](puppy/README.md) - [PL](puppy/README.pl.md) - [SZ](puppy/README.sz.md)
 
-Bones versus the herd, 406 modes, new-era rewrites in progress.
+Bones versus the herd, 408 modes, new-era rewrites in progress.
 
 ### Battle Royale Paw
 `modes/battle-royale.html`
@@ -139,8 +155,8 @@ live3d.js       live 3D metaverse world, agents, portals, chat
 world.js        shared world, XP, districts
 shop.js         skins, PawCoins, battle pass, locker
 modes/          lobby, battle-royale, rocket-paw, hybrid
-snake/          Snake 3D, 11,424 handcrafted mode files
-puppy/          Puppygirl vs Jelenie, 406 modes
+snake/          Snake 3D, 11,472 handcrafted mode files
+puppy/          Puppygirl vs Jelenie, 408 modes
 pawlang/        PawLang cores compiled to WebAssembly, thin host
 tests/          Pawverse test suite
 tools/          SHA-256 parity manifests
@@ -181,7 +197,7 @@ procedural; AI graphics are banned.
 - No online multiplayer, accounts or live backend yet (static Pages)
 - Battle Royale bots are local; one island, no vehicles or reboot vans
 - PawLang cores are grid-based under the 3D scene
-- Snake is at 11,424 of 100,000 handcrafted modes - the swarm continues
+- Snake is at 11,472 of 100,000 handcrafted modes - the swarm continues
 
 ## License
 

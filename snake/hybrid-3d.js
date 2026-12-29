@@ -59,7 +59,9 @@ export const HYBRID_KINDS={
   'hc-011371':'ikat', 'hc-011372':'batik', 'hc-011373':'lostwax', 'hc-011374':'polelathe', 'hc-011375':'sgraffito', 'hc-011376':'encaustic',
   'hc-011377':'millefiori','hc-011378':'lampwork','hc-011379':'hedgelaying','hc-011380':'coppice','hc-011381':'basketry','hc-011382':'patedeverre',
   'hc-011383':'brickmould','hc-011384':'corkstrip','hc-011385':'feltroll','hc-011386':'goldpan','hc-011387':'mapletap','hc-011388':'soapcure',
-  'hc-011389':'indigovat', 'hc-011390':'bobbinlace', 'hc-011391':'birchtar', 'hc-011392':'rushseat', 'hc-011393':'scythepeen', 'hc-011394':'hornbook',  'hc-011395':'waxtablet', 'hc-011396':'sprangframe', 'hc-011397':'nalbinding', 'hc-011398':'tabletweave', 'hc-011399':'dropspindle', 'hc-011400':'plysplit',  'hc-011401':'intarsia', 'hc-011402':'micromosaic', 'hc-011403':'tapacloth', 'hc-011404':'katazome', 'hc-011405':'furoshiki', 'hc-011406':'kogin', 'hc-011407':'kumiko', 'hc-011408':'keumboo', 'hc-011409':'suminagashi', 'hc-011410':'trapunto', 'hc-011411':'steambend', 'hc-011412':'hairpinlace', 'hc-011413':'caneweb', 'hc-011414':'foredge', 'hc-011415':'eglomise', 'hc-011416':'quilling', 'hc-011417':'lithostone', 'hc-011418':'woodengrave', 'hc-011419':'drypoint', 'hc-011420':'mezzotint', 'hc-011421':'aquatint', 'hc-011422':'softground', 'hc-011423':'collagraph', 'hc-011424':'monotype',
+  'hc-011389':'indigovat', 'hc-011390':'bobbinlace', 'hc-011391':'birchtar', 'hc-011392':'rushseat', 'hc-011393':'scythepeen', 'hc-011394':'hornbook',  'hc-011395':'waxtablet', 'hc-011396':'sprangframe', 'hc-011397':'nalbinding', 'hc-011398':'tabletweave', 'hc-011399':'dropspindle', 'hc-011400':'plysplit',  'hc-011401':'intarsia', 'hc-011402':'micromosaic', 'hc-011403':'tapacloth', 'hc-011404':'katazome', 'hc-011405':'furoshiki', 'hc-011406':'kogin', 'hc-011407':'kumiko', 'hc-011408':'keumboo', 'hc-011409':'suminagashi', 'hc-011410':'trapunto', 'hc-011411':'steambend', 'hc-011412':'hairpinlace', 'hc-011413':'caneweb', 'hc-011414':'foredge', 'hc-011415':'eglomise', 'hc-011416':'quilling', 'hc-011417':'lithostone', 'hc-011418':'woodengrave', 'hc-011419':'drypoint', 'hc-011420':'mezzotint', 'hc-011421':'aquatint', 'hc-011422':'softground', 'hc-011423':'collagraph', 'hc-011424':'monotype', 'hc-011425':'sextant', 'hc-011426':'linotype', 'hc-011427':'dryplate', 'hc-011428':'pianoroll', 'hc-011429':'armillary', 'hc-011430':'planimeter', 'hc-011431':'pantograph', 'hc-011432':'harmonograph', 'hc-011433':'kaleidoscope', 'hc-011434':'sliderule', 'hc-011435':'stereoscope', 'hc-011436':'zoetrope', 'hc-011437':'thaumatrope', 'hc-011438':'phenakistoscope', 'hc-011439':'praxinoscope', 'hc-011440':'cameraobscura', 'hc-011441':'magiclantern', 'hc-011442':'diorama', 'hc-011443':'quipu', 'hc-011444':'barograph', 'hc-011445':'galvanometer', 'hc-011446':'odometer', 'hc-011447':'shaduf', 'hc-011448':'capstan', 'hc-011449':'hygrometer', 'hc-011450':'manometer', 'hc-011451':'gyroscope', 'hc-011452':'cottongin', 'hc-011453':'winnowing', 'hc-011454':'treadwheel', 'hc-011455':'anemometer', 'hc-011456':'pluviometer', 'hc-011457':'heliostat', 'hc-011458':'periscope', 'hc-011459':'metronome', 'hc-011460':'tuningfork',
+  'hc-011461':'theremin', 'hc-011462':'oscilloscope', 'hc-011463':'spectrometer', 'hc-011464':'refractometer', 'hc-011465':'pyrometer', 'hc-011466':'tachometer',
+  'hc-011467':'polarimeter', 'hc-011468':'viscometer', 'hc-011469':'calorimeter', 'hc-011470':'magnetometer', 'hc-011471':'nephelometer', 'hc-011472':'bolometer',
 };
 export const HYBRID_TEMPO={'hc-010533':1.18,'hc-010534':1.05,'hc-010535':1.22,'hc-010536':0.92,'hc-010537':1.25,'hc-010538':1.15,'hc-010539':1.12,'hc-010540':0.95,'hc-010541':1.0,'hc-010542':1.28,'hc-010543':1.1,'hc-010544':1.35, 'hc-011052':1.08, 'hc-011053':1.0, 'hc-011054':1.14, 'hc-011055':0.9, 'hc-011056':1.2, 'hc-011057':1.22, 'hc-011058':1.1, 'hc-011059':0.94, 'hc-011060':1.02, 'hc-011061':1.3, 'hc-011062':1.06, 'hc-011063':1.18, 'hc-011064':1.22, 'hc-011065':1.05, 'hc-011066':1.15, 'hc-011067':1.18, 'hc-011068':1.08, 'hc-011070':1.26, 'hc-011071':1.2, 'hc-011072':1.02, 'hc-011073':1.12, 'hc-011074':1.28, 'hc-011075':1.1, 'hc-011076':1.16, 'hc-011077':0.98, 'hc-011078':1.08, 'hc-011079':0.94, 'hc-011080':1.14, 'hc-011082':1.32, 'hc-011083':1.18, 'hc-011084':0.9, 'hc-011085':1.04, 'hc-011086':1.36, 'hc-011087':1.02, 'hc-011088':0.96, 'hc-011089':1.04, 'hc-011090':1.0, 'hc-011091':1.08, 'hc-011092':1.16, 'hc-011093':0.94, 'hc-011094':0.98, 'hc-011095':1.02, 'hc-011096':1.12, 'hc-011097':1.2, 'hc-011098':0.92, 'hc-011099':1.06, 'hc-011100':0.95, 'hc-011101':1.05, 'hc-011102':0.94, 'hc-011103':1.0, 'hc-011104':1.08, 'hc-011105':1.02, 'hc-011106':1.1, 'hc-011107':0.92, 'hc-011108':1.04, 'hc-011109':1.06, 'hc-011110':1.0, 'hc-011111':1.12, 'hc-011112':0.96, 'hc-011113':1.0, 'hc-011114':0.94, 'hc-011115':1.06, 'hc-011116':0.92, 'hc-011117':1.12, 'hc-011118':0.98, 'hc-011119':1.1, 'hc-011120':1.02, 'hc-011121':0.96, 'hc-011122':1.04, 'hc-011123':0.98, 'hc-011124':1.14, 'hc-011125':1, 'hc-011126':1.06, 'hc-011127':0.94, 'hc-011128':1.02, 'hc-011129':0.98, 'hc-011130':1.08, 'hc-011131':1.12, 'hc-011132':1.04, 'hc-011133':1.1, 'hc-011134':1, 'hc-011135':1.06, 'hc-011136':0.96, 'hc-011137':0.98, 'hc-011138':1.04, 'hc-011139':1, 'hc-011140':1.08, 'hc-011141':1.02, 'hc-011142':0.96, 'hc-011143':1, 'hc-011144':0.94, 'hc-011145':1.06, 'hc-011146':0.98, 'hc-011147':1.1, 'hc-011148':1.04, 'hc-011149':0.96, 'hc-011150':1.02, 'hc-011151':1.08, 'hc-011152':0.98, 'hc-011153':0.94, 'hc-011154':1, 'hc-011155':0.96, 'hc-011156':1, 'hc-011157':1.06, 'hc-011158':0.94, 'hc-011159':1.02, 'hc-011160':1.08, 'hc-011161':0.98, 'hc-011162':1.1, 'hc-011163':0.94, 'hc-011164':1.02, 'hc-011165':1.06, 'hc-011166':1.12, 'hc-011167':1, 'hc-011168':0.96, 'hc-011169':0.94, 'hc-011170':1.08, 'hc-011171':1.14, 'hc-011172':0.98, 'hc-011173':1.04, 'hc-011174':0.96, 'hc-011175':1, 'hc-011176':1.08, 'hc-011177':1.12, 'hc-011178':0.94, 'hc-011179':1.02, 'hc-011180':0.96, 'hc-011181':0.98, 'hc-011182':0.94, 'hc-011183':1.06, 'hc-011184':1, 'hc-011185':0.98, 'hc-011186':1, 'hc-011187':1.04, 'hc-011188':1.08, 'hc-011189':0.96, 'hc-011190':1.02, 'hc-011191':0.96, 'hc-011192':1.04, 'hc-011193':0.94, 'hc-011194':1.0, 'hc-011195':1.08, 'hc-011196':1.02, 'hc-011197':0.98, 'hc-011198':0.94, 'hc-011199':1.0, 'hc-011200':0.96, 'hc-011201':1.06, 'hc-011202':1.02, 'hc-011203':0.98, 'hc-011204':1.04, 'hc-011205':0.96, 'hc-011206':1.1, 'hc-011207':1.0, 'hc-011208':0.94, 'hc-011209':0.98, 'hc-011210':1.04, 'hc-011211':0.96, 'hc-011212':1.02, 'hc-011213':0.94, 'hc-011214':1.06, 'hc-011215':0.98, 'hc-011216':1.04, 'hc-011217':1.0, 'hc-011218':0.94, 'hc-011219':1.08, 'hc-011220':0.96, 'hc-011221':1.0, 'hc-011222':0.96, 'hc-011223':0.98, 'hc-011224':1.02, 'hc-011225':0.94, 'hc-011226':0.96, 'hc-011227':0.98, 'hc-011228':0.94, 'hc-011229':1.0, 'hc-011230':1.06, 'hc-011231':0.96, 'hc-011232':1.02, 'hc-011233':0.98, 'hc-011234':1.0, 'hc-011235':1.02, 'hc-011236':1.04, 'hc-011237':1.06, 'hc-011238':0.96, 'hc-011239':0.98, 'hc-011240':1.0, 'hc-011241':0.94, 'hc-011242':0.96, 'hc-011243':1.02, 'hc-011244':0.98, 'hc-011245':0.96, 'hc-011246':1.0, 'hc-011247':1.04, 'hc-011248':0.94, 'hc-011249':0.98, 'hc-011250':0.92, 'hc-011251':0.96, 'hc-011252':0.94, 'hc-011253':0.92, 'hc-011254':1.02, 'hc-011255':0.98, 'hc-011256':1.0, 'hc-011257':1.0, 'hc-011258':1.04, 'hc-011259':1.06, 'hc-011260':1.02, 'hc-011261':1.08, 'hc-011262':1.0, 'hc-011263':1.02, 'hc-011264':0.98, 'hc-011265':1.06, 'hc-011266':1.0, 'hc-011267':1.04, 'hc-011268':0.96, 'hc-011269':1.04, 'hc-011270':0.98, 'hc-011271':1.0, 'hc-011272':1.06, 'hc-011273':0.96, 'hc-011274':1.02, 'hc-011275':1.0, 'hc-011276':1.04, 'hc-011277':0.98, 'hc-011278':1.02, 'hc-011279':0.96, 'hc-011280':1.06, 'hc-011281':0.98, 'hc-011282':1.02, 'hc-011283':1.04, 'hc-011284':1.08, 'hc-011285':0.96, 'hc-011286':1.0, 'hc-011287':0.98, 'hc-011288':1.02, 'hc-011289':1.04, 'hc-011290':1.0, 'hc-011291':0.96, 'hc-011292':1.06, 'hc-011293':1.0, 'hc-011294':0.98, 'hc-011295':1.02, 'hc-011296':1.08, 'hc-011297':0.96, 'hc-011298':1.04, 'hc-011299':1.0, 'hc-011300':0.98, 'hc-011301':1.04, 'hc-011302':0.96, 'hc-011303':1.0, 'hc-011304':1.06, 'hc-011305':1.0, 'hc-011306':0.98, 'hc-011307':1.04, 'hc-011308':0.96, 'hc-011309':1.02, 'hc-011310':1.06, 'hc-011311':1.02, 'hc-011312':0.96, 'hc-011313':1.0, 'hc-011314':1.06, 'hc-011315':0.98, 'hc-011316':1.04, 'hc-011317':1.0, 'hc-011318':0.98, 'hc-011319':1.06, 'hc-011320':1.02, 'hc-011321':0.96, 'hc-011322':1.04, 'hc-011323':0.98, 'hc-011324':1.02, 'hc-011325':1.0, 'hc-011326':0.96, 'hc-011327':1.04, 'hc-011328':1.06, 'hc-011329':1.02, 'hc-011330':0.98, 'hc-011331':1.04, 'hc-011332':0.96, 'hc-011333':1.08, 'hc-011334':1.0, 'hc-011335':1.02, 'hc-011336':0.98, 'hc-011337':1.06, 'hc-011338':0.96, 'hc-011339':1.0, 'hc-011340':1.04, 'hc-011341':1.02, 'hc-011342':0.98, 'hc-011343':1.06, 'hc-011344':1.0, 'hc-011345':0.96, 'hc-011346':1.04, 'hc-011347':1.0, 'hc-011348':0.96, 'hc-011349':1.04, 'hc-011350':0.98, 'hc-011351':1.02, 'hc-011352':1.06, 'hc-011353':1.0, 'hc-011354':0.98, 'hc-011355':1.04, 'hc-011356':0.96, 'hc-011357':1.02, 'hc-011358':1.06, 'hc-011359':1.0, 'hc-011360':1.04, 'hc-011361':0.98, 'hc-011362':1.02, 'hc-011363':1.06, 'hc-011364':0.96, 'hc-011365':1, 'hc-011366':1.04, 'hc-011367':0.98, 'hc-011368':1.02, 'hc-011369':0.96, 'hc-011370':1.06, 'hc-011371':1.0, 'hc-011372':1.04, 'hc-011373':0.98, 'hc-011374':1.02, 'hc-011375':0.96, 'hc-011376':1.06, 'hc-011377':1.0, 'hc-011378':1.04, 'hc-011379':0.98, 'hc-011380':1.02, 'hc-011381':0.96, 'hc-011382':1.06, 'hc-011383':1.0, 'hc-011384':1.04, 'hc-011385':0.98, 'hc-011386':1.02, 'hc-011387':0.96, 'hc-011388':1.06, 'hc-011389':1.0, 'hc-011390':1.04, 'hc-011391':0.98, 'hc-011392':1.02, 'hc-011393':0.96, 'hc-011394':1.06, 'hc-011395':1.0, 'hc-011396':1.04, 'hc-011397':0.98, 'hc-011398':1.02, 'hc-011399':0.96, 'hc-011400':1.06, 'hc-011401':1.0, 'hc-011402':1.04, 'hc-011403':0.98, 'hc-011404':1.02, 'hc-011405':0.96, 'hc-011406':1.06, 'hc-011407':1.0, 'hc-011408':1.04, 'hc-011409':0.98, 'hc-011410':1.02, 'hc-011411':0.96, 'hc-011412':1.06, 'hc-011413':1.0, 'hc-011414':1.04, 'hc-011415':0.98, 'hc-011416':1.02, 'hc-011417':0.96, 'hc-011418':1.06};
 export const tempoOf=mode=>HYBRID_TEMPO[String(mode||'').slice(0,9)]||1;
@@ -11081,13 +11083,1357 @@ function buildIntarsia(){
       last=on};
     return st}
 
+  function buildSextant(){
+    const st=modernBase('sextant','Snake Sextant Sight Reduction','Swing the arc, rock the horizon, read the vernier, plot the fix.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x1565c0,{emissive:0x0d2f57,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<5;i++){ const seg=add(box(2.6,.5,.4,0x1565c0),-5.2+i*2.6,2.2+Math.abs(i-2)*.9,-4.2); seg.rotation.z=(i-2)*.32; add(cyl(.16,.16,2.6,0xc9a227),-5.2+i*2.6,3.6,-4.2); } add(sph(.55,0xffd54f,{emissive:0xff8f00,emissiveIntensity:.8}),4.8,6.4,-4.2); add(box(12,.35,1.6,0x4fc3f7),0,1.5,-4.2);
+    const pads=["SWING", "ROCK", "READ", "PLOT"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x0d2f57);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'SEXTANT TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'SEXTANT TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('SWING '+first+'/2 ROCK '+second+'/2 '+(ready?'READ':'UNREAD'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){if(first>second){first=0;second=0;events.push({type:'judge',label:'SWUNG TWICE, INDEX ERROR DRIFTS'})}else{first=Math.min(2,first+1);events.push({type:'judge',label:'INDEX ARM SWUNG '+first+'/2'})}}
+        else if(on===1){if(second<first){second++;events.push({type:'judge',label:'HORIZON ROCKED TRUE '+second+'/2'})}else events.push({type:'judge',label:'ROCK REFUSED - SWING THE ARM FIRST'})}
+        else if(on===2){if(first>=2&&second>=2){ready=true;events.push({type:'judge',label:'VERNIER READ TO THE MINUTE'})}else{second=0;events.push({type:'judge',label:'READ TOO SOON, SIGHT UNSETTLED'})}}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'POSITION LINE PLOTTED'});finish(info,events)}else{second=0;events.push({type:'judge',label:'PLOTTED BLIND, NO FIX'})}}
+      }
+      last=on};
+    return st}
+
+  function buildLinotype(){
+    const st=modernBase('linotype','Snake Linotype Slug Casting','Assemble matrices, cast the slug, trim the line, eject it true.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x6a1b9a,{emissive:0x2a0a3e,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<4;i++){ add(box(2.2,3.4,.5,0x6a1b9a),-4.5+i*3,3.8,-4.2); for(let j=0;j<3;j++) add(box(1.7,.5,.3,0xd7ccc8),-4.5+i*3,2.8+j*.9,-3.9); } add(cyl(.7,.9,2.2,0xb87333),6.2,2.6,-4.2); add(box(12,.4,2,0x2a0a3e),0,1.9,-4.2);
+    const pads=["MATRIX", "CAST", "TRIM", "EJECT"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x2a0a3e);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'LINOTYPE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'LINOTYPE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('MATRIX '+first+'/3 '+(second?'CAST':'UNCAST')+' '+(ready?'TRIMMED':'UNTRIMMED'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(3,first+1);events.push({type:'judge',label:'MATRIX DROPPED IN '+first+'/3'})}
+        else if(on===1){if(first>=3&&second<1){second=1;events.push({type:'judge',label:'SLUG CAST IN ONE SHOT'})}else{first=0;events.push({type:'judge',label:'CAST SHORT, METAL SQUIRTS'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'SLUG TRIMMED SQUARE'})}else events.push({type:'judge',label:'TRIM REFUSED - NOTHING CAST'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'LINE EJECTED TO GALLEY'});finish(info,events)}else{second=0;events.push({type:'judge',label:'UNTRIMMED SLUG JAMS ELEVATOR'})}}
+      }
+      last=on};
+    return st}
+
+  function buildDryplate(){
+    const st=modernBase('dryplate','Snake Dry Plate Emulsion Coating','Coat the glass, sensitise in silver, expose, develop the latent image.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x37474f,{emissive:0x10181d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<4;i++){ add(box(2.3,3.2,.25,0xb3e5fc),-4.5+i*3,3.9,-4.2); add(box(1.9,2.7,.15,0x37474f),-4.5+i*3,3.9,-4.0); } add(cyl(1,1.2,1.6,0xc0c8cc),6.4,2.4,-4.2); add(box(12,.4,2.2,0x10181d),0,2.1,-4.2);
+    const pads=["COAT", "SENSITISE", "EXPOSE", "DEVELOP"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x10181d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'DRYPLATE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'DRYPLATE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('COAT '+first+'/3 '+(second?'SENSITISED':'RAW')+' '+(ready?'EXPOSED':'DARK'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(3,first+1);events.push({type:'judge',label:'EMULSION COATED '+first+'/3'})}
+        else if(on===1){if(first>=3){second=1;events.push({type:'judge',label:'SILVER BROMIDE SENSITISED'})}else events.push({type:'judge',label:'SENSITISE REFUSED - COAT IS THIN'})}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'LATENT IMAGE EXPOSED'})}else{first=0;events.push({type:'judge',label:'EXPOSED BARE GLASS, NOTHING THERE'})}}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'NEGATIVE RISES IN TRAY'});finish(info,events)}else{second=0;events.push({type:'judge',label:'DEVELOPED BLANK, SILVER WASTED'})}}
+      }
+      last=on};
+    return st}
+
+  function buildPianoroll(){
+    const st=modernBase('pianoroll','Snake Piano Roll Perforation Tracking','Punch the holes, track the roll, set the tempo, rewind clean.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xad1457,{emissive:0x3e0a24,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<2;i++){ const roll=add(cyl(1,1,7,0xf5f0e1),-4+i*8,3.6,-4.2); roll.rotation.z=Math.PI/2; } add(box(8,3.4,.3,0xad1457),0,3.6,-4.6); for(let i=0;i<6;i++) add(box(.5,.9,.2,0x10181d),-3.6+i*1.45,3.4+(i%2)*.7,-4.35); add(box(12,.4,2,0x3e0a24),0,1.8,-4.2);
+    const pads=["PUNCH", "TRACK", "TEMPO", "REWIND"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x3e0a24);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'PIANOROLL TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'PIANOROLL TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('PUNCH '+first+'/4 TRACK '+second+'/2 '+(ready?'TEMPO SET':'DRIFTING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(4,first+1);events.push({type:'judge',label:'NOTE HOLE PUNCHED '+first+'/4'})}
+        else if(on===1){if(first>=4&&second<2){second++;events.push({type:'judge',label:'TRACKER PASS TRUE '+second+'/2'})}else events.push({type:'judge',label:'TRACK REFUSED - HOLES INCOMPLETE'})}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'TEMPO LEVER SET'})}else{second=0;events.push({type:'judge',label:'TEMPO ON DRIFTING PAPER'})}}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'ROLL REWOUND CLEAN'});finish(info,events)}else{second=0;events.push({type:'judge',label:'MISTRACKED REWIND TEARS HOLES'})}}
+      }
+      last=on};
+    return st}
+
+  function buildArmillary(){
+    const st=modernBase('armillary','Snake Armillary Ring Alignment','Align the meridian, tilt to latitude, spin the sphere, read the hour.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xc9a227,{emissive:0x4a3806,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(let i=0;i<3;i++){ const r=add(torus(2.2-i*.45,.14,0xc9a227),0,4.1,-4.2); r.rotation.set(i*.9,i*.6,0); } add(cyl(.14,.14,6.4,0x8d5a2b),0,4.1,-4.2).rotation.z=.6; add(sph(.5,0xffd54f,{emissive:0xff8f00,emissiveIntensity:.7}),0,4.1,-4.2); add(box(5,.5,3,0x4a3806),0,1.4,-4.2);
+    const pads=["ALIGN", "TILT", "SPIN", "READ"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x4a3806);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'ARMILLARY TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'ARMILLARY TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('ALIGN '+first+'/2 '+(second?'TILTED':'FLAT')+' '+(ready?'SPUN':'STILL'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'MERIDIAN ALIGNED '+first+'/2'})}
+        else if(on===1){if(first>=2){second=1;events.push({type:'judge',label:'AXIS TILTED TO LATITUDE'})}else events.push({type:'judge',label:'TILT REFUSED - MERIDIAN OFF NORTH'})}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'SPHERE SPUN TO THE SUN'})}else{second=0;events.push({type:'judge',label:'SPUN FLAT, WRONG TOWN SKY'})}}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'HOUR READ OFF HORIZON RING'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ UNALIGNED, PURE ASTROLOGY'})}}
+      }
+      last=on};
+    return st}
+
+  function buildPlanimeter(){
+    const st=modernBase('planimeter','Snake Planimeter Area Tracing','Anchor the pole, trace the boundary, roll the wheel, read the area.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x2e7d32,{emissive:0x0f3313,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(.5,.7,1.8,0x37474f),-5,2.6,-4.2); const arm=add(box(8,.35,.5,0xc9a227),-1,3.6,-4.2); arm.rotation.z=-.12; const wh=add(cyl(1.1,1.1,.45,0x2e7d32),2.6,2.7,-4.2); wh.rotation.x=Math.PI/2; add(box(11,.3,4.4,0xf5f0e1),0,1.7,-4.2); for(let i=0;i<4;i++) add(box(1.8,.18,.3,0x2e7d32),-3.6+i*2.4,1.95,-4.2+(i%2)*1.4);
+    const pads=["ANCHOR", "TRACE", "WHEEL", "AREA"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x0f3313);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'PLANIMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'PLANIMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('ANCHOR '+(first?'SET':'LOOSE')+' TRACE '+second+'/3 '+(ready?'CLOSED':'OPEN'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=1;events.push({type:'judge',label:'POLE ANCHORED ON SHEET'})}
+        else if(on===1){if(first>=1&&second<3){second++;events.push({type:'judge',label:'BOUNDARY WALKED '+second+'/3'})}else{second=0;events.push({type:'judge',label:'TRACED UNANCHORED, OFF THE SHEET'})}}
+        else if(on===2){if(second>=3){ready=true;events.push({type:'judge',label:'WHEEL ROLLED TRUE'})}else events.push({type:'judge',label:'WHEEL REFUSED - SHAPE STILL OPEN'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'AREA READ OFF VERNIER'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ AN OPEN SHAPE'})}}
+      }
+      last=on};
+    return st}
+
+  function buildPantograph(){
+    const st=modernBase('pantograph','Snake Pantograph Scaling Copy','Pin the fulcrum, set the ratio, trace the original, draw the copy.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x8d5a2b,{emissive:0x3e2723,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(.45,.6,1.6,0x37474f),-5,2.6,-4.2); for(let i=0;i<4;i++){const b=add(box(6.4,.28,.4,0x8d5a2b),-1.6+(i%2)*1.8,3.5,-5.2+Math.floor(i/2)*2); b.rotation.y=(i%2?.5:-.5);} add(cyl(.16,.16,2.2,0xc9a227),2.8,3,-4.2); add(box(4.6,.3,3.6,0xf5f0e1),3.2,1.8,-4.2); add(box(2.6,.3,2.2,0xf5f0e1),-3.8,1.8,-4.2);
+    const pads=["RATIO", "TRACE", "PEN", "LIFT"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x3e2723);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'PANTOGRAPH TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'PANTOGRAPH TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('RATIO '+first+'/2 TRACE '+second+'/3 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'RATIO PIVOT SET '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<3){second++;events.push({type:'judge',label:'ORIGINAL TRACED '+second+'/3'})}else{second=0;events.push({type:'judge',label:'TRACED BEFORE RATIO, WRONG SCALE'})}}
+        else if(on===2){if(second>=3){ready=true;events.push({type:'judge',label:'PEN DREW THE SCALED COPY'})}else events.push({type:'judge',label:'PEN REFUSED - ORIGINAL UNTRACED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'COPY LIFTED CLEAN'});finish(info,events)}else{second=0;events.push({type:'judge',label:'LIFTED MID-LINE, COPY OPEN'})}}
+      }
+      last=on};
+    return st}
+
+  function buildHarmonograph(){
+    const st=modernBase('harmonograph','Snake Harmonograph Pendulum Drawing','Tune both pendulums, swing the table, ink the spiral, lift the pen.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x283593,{emissive:0x10163f,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(const x of[-4,3.4]){add(cyl(.18,.18,5.4,0x37474f),x,4.2,-4.2); add(sph(.85,0xc9a227),x,1.9,-4.2);} add(box(5.4,.3,4,0xf5f0e1),-.4,2.2,-4.2); for(let i=0;i<3;i++) add(torus(1.5-i*.4,.07,0x283593),-.4,2.45,-4.2).rotation.x=Math.PI/2; add(box(6,.35,.5,0x283593),1.4,4.6,-4.2).rotation.z=.18;
+    const pads=["TUNE", "SWING", "INK", "LIFT"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x10163f);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'HARMONOGRAPH TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'HARMONOGRAPH TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('TUNE '+first+'/1 SWING '+second+'/3 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'BOTH PENDULUMS TUNED '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<3){second++;events.push({type:'judge',label:'TABLE SWUNG TRUE '+second+'/3'})}else{second=0;events.push({type:'judge',label:'SWUNG UNTUNED, PURE SCRIBBLE'})}}
+        else if(on===2){if(second>=3){ready=true;events.push({type:'judge',label:'PEN INKED THE SPIRAL'})}else events.push({type:'judge',label:'INK REFUSED - TABLE STILL'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'SPIRAL LIFTED CLEAN'});finish(info,events)}else{second=0;events.push({type:'judge',label:'LIFTED OFF A BLOT'})}}
+      }
+      last=on};
+    return st}
+
+  function buildKaleidoscope(){
+    const st=modernBase('kaleidoscope','Snake Kaleidoscope Mirror Chamber','Load the shards, turn the tube, catch the light, view the mandala.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x6a1b9a,{emissive:0x2a0a3f,emissiveIntensity:0.18}),0,2.4,-4.2);
+    const tube=add(cyl(1.15,1.15,8.4,0x6a1b9a),0,3.4,-4.2); tube.rotation.z=Math.PI/2; const cell=add(cyl(1.5,1.5,1.1,0xf9a825,{emissive:0x6d4c00,emissiveIntensity:.5}),4.6,3.4,-4.2); cell.rotation.z=Math.PI/2; for(let i=0;i<5;i++) add(box(.55,.55,.2,[0xe53935,0x1e88e5,0x43a047,0xfdd835,0x8e24aa][i]),4.6,2.7+(i%3)*.7,-4.9+Math.floor(i/3)*1.3); add(cyl(.9,.9,.5,0x212121),-4.5,3.4,-4.2).rotation.z=Math.PI/2;
+    const pads=["LOAD", "TURN", "LIGHT", "VIEW"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x2a0a3f);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'KALEIDOSCOPE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'KALEIDOSCOPE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('LOAD '+first+'/3 TURN '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(3,first+1);events.push({type:'judge',label:'SHARDS LOADED '+first+'/3'})}
+        else if(on===1){if(first>=3&&second<2){second++;events.push({type:'judge',label:'TUBE TURNED, SHARDS SETTLED '+second+'/2'})}else{second=0;events.push({type:'judge',label:'TURNED AN EMPTY CELL'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'CELL HELD TO THE LIGHT'})}else events.push({type:'judge',label:'LIGHT REFUSED - SHARDS STILL FLYING'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'MANDALA VIEWED'});finish(info,events)}else{second=0;events.push({type:'judge',label:'VIEWED IN THE DARK, GREY GLASS'})}}
+      }
+      last=on};
+    return st}
+
+  function buildSliderule(){
+    const st=modernBase('sliderule','Snake Slide Rule Logarithm Scales','Set the slide, align the cursor, read the product, check the decade.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xef6c00,{emissive:0x4e2600,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(11,.55,1.5,0xf5f0e1),0,3.9,-5.1); add(box(9.4,.5,1.3,0xffe0b2),-.6,3.25,-4.2); add(box(11,.55,1.5,0xf5f0e1),0,2.6,-3.3); for(let i=0;i<9;i++) add(box(.14,.2,1.1,0x212121),-4.8+i*1.2,4.25,-5.1); const cur=add(box(.35,2.6,3.4,0x90caf9,{emissive:0x1565c0,emissiveIntensity:.35}),1.8,3.25,-4.2);
+    const pads=["SLIDE", "CURSOR", "READ", "DECADE"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x4e2600);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'SLIDERULE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'SLIDERULE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('SLIDE '+first+'/2 CURSOR '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'SLIDE SET ON FACTOR '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'CURSOR HAIRLINE ALIGNED '+second+'/1'})}else{second=0;events.push({type:'judge',label:'CURSOR ON UNSET SCALES'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'PRODUCT READ OFF SCALES'})}else events.push({type:'judge',label:'READ REFUSED - HAIRLINE OFF THE MARK'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'DECADE CHECKED, POINT PLACED'});finish(info,events)}else{second=0;events.push({type:'judge',label:'POINT MISPLACED BY TEN'})}}
+      }
+      last=on};
+    return st}
+
+  function buildStereoscope(){
+    const st=modernBase('stereoscope','Snake Stereoscope Twin Cards','Mount the left card, mount the right, focus the lenses, fuse the depth.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x4e342e,{emissive:0x211310,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(10.6,.4,3.8,0x4e342e),0,1.9,-4.2); for(const x of[-2.7,2.7]){add(box(4.4,.25,3.2,0xf5f0e1),x,2.5,-4.2); add(box(2.6,.3,1.9,0x90a4ae),x,2.7,-4.2);} for(const x of[-1.6,1.6]){const l=add(cyl(.95,.95,.4,0x90caf9,{emissive:0x1565c0,emissiveIntensity:.4}),x,4.3,-4.2); l.rotation.x=Math.PI/2;} add(box(4.6,.4,.5,0x4e342e),0,4.3,-4.2);
+    const pads=["LEFT", "RIGHT", "FOCUS", "FUSE"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x211310);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'STEREOSCOPE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'STEREOSCOPE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('LEFT '+first+'/1 RIGHT '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'LEFT CARD MOUNTED '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<1){second++;events.push({type:'judge',label:'RIGHT CARD MOUNTED '+second+'/1'})}else{second=0;events.push({type:'judge',label:'RIGHT CARD BEFORE LEFT, SWAPPED'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'LENSES FOCUSED SHARP'})}else events.push({type:'judge',label:'FOCUS REFUSED - HOLDER EMPTY'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'DEPTH FUSED, SCENE STANDS UP'});finish(info,events)}else{second=0;events.push({type:'judge',label:'FUSED SWAPPED, DEPTH INVERTED'})}}
+      }
+      last=on};
+    return st}
+
+  function buildZoetrope(){
+    const st=modernBase('zoetrope','Snake Zoetrope Drum Animation','Draw the frames, slot the drum, spin it steady, watch through the slits.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x37474f,{emissive:0x10181d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    const drum=add(cyl(3.1,3.1,3.4,0x212121),0,3.6,-4.2); add(cyl(3.3,3.3,.35,0x37474f),0,1.95,-4.2); for(let i=0;i<8;i++){const a=i/8*Math.PI*2; const s=add(box(.32,1.5,.18,0xfdd835,{emissive:0x8d6e00,emissiveIntensity:.45}),Math.cos(a)*3.12,4.4,-4.2+Math.sin(a)*3.12); s.rotation.y=-a; const f=add(box(.9,1.1,.14,0xf5f0e1),Math.cos(a+.4)*3.05,2.9,-4.2+Math.sin(a+.4)*3.05); f.rotation.y=-a-.4;}
+    const pads=["DRAW", "SLOT", "SPIN", "WATCH"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x10181d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'ZOETROPE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'ZOETROPE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('DRAW '+first+'/4 SLOT '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(4,first+1);events.push({type:'judge',label:'FRAME DRAWN ON STRIP '+first+'/4'})}
+        else if(on===1){if(first>=4&&second<1){second++;events.push({type:'judge',label:'STRIP SEATED IN DRUM '+second+'/1'})}else{second=0;events.push({type:'judge',label:'SLOTTED AN UNFINISHED STRIP'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'DRUM SPUN STEADY'})}else events.push({type:'judge',label:'SPIN REFUSED - STRIP UNSEATED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'MOTION SEEN THROUGH SLITS'});finish(info,events)}else{second=0;events.push({type:'judge',label:'WATCHED A STILL DRUM'})}}
+      }
+      last=on};
+    return st}
+
+  function buildThaumatrope(){
+    const st=modernBase('thaumatrope','Snake Thaumatrope Two-Sided Disc','Draw the bird, draw the cage, string the disc, spin the pair into one.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xad1457,{emissive:0x4a0e2e,emissiveIntensity:0.18}),0,2.4,-4.2);
+    const disc=add(cyl(2.2,2.2,.22,0xf5f0e1),0,3.8,-4.2); disc.rotation.x=Math.PI/2; add(box(1.2,1.2,.3,0xe53935),0,3.8,-4.05); for(const x of[-4.4,4.4]){add(cyl(.07,.07,4.6,0xc9a227),x,3.8,-4.2).rotation.z=Math.PI/2; add(sph(.32,0x8d5a2b),x*1.25,3.8,-4.2);} add(box(3.4,.3,2.4,0x90caf9),0,1.9,-4.2);
+    const pads=["FRONT", "BACK", "STRING", "SPIN"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x4a0e2e);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'THAUMATROPE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'THAUMATROPE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('FRONT '+first+'/1 BACK '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'FRONT PICTURE DRAWN '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<1){second++;events.push({type:'judge',label:'BACK PICTURE DRAWN '+second+'/1'})}else{second=0;events.push({type:'judge',label:'BACK BEFORE FRONT, FLIP MISALIGNED'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'STRINGS WOUND EVEN'})}else events.push({type:'judge',label:'STRING REFUSED - A SIDE IS BLANK'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'BIRD SEEN IN THE CAGE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'SPUN UNWOUND, TWO PICTURES'})}}
+      }
+      last=on};
+    return st}
+
+  function buildPhenakistoscope(){
+    const st=modernBase('phenakistoscope','Snake Phenakistoscope Mirror Disc','Paint the ring of frames, cut the slits, face the mirror, spin and watch.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x283593,{emissive:0x10163f,emissiveIntensity:0.18}),0,2.4,-4.2);
+    const disc=add(cyl(3,3,.25,0x283593),-2.2,3.9,-4.2); disc.rotation.x=Math.PI/2; for(let i=0;i<8;i++){const a=i/8*Math.PI*2; add(box(.7,.9,.3,[0xe53935,0xfdd835,0x43a047,0xf5f0e1][i%4]),-2.2+Math.cos(a)*2.1,3.9+Math.sin(a)*2.1,-4.05); add(box(.16,.8,.32,0x10163f),-2.2+Math.cos(a+.39)*2.75,3.9+Math.sin(a+.39)*2.75,-4.05);} add(box(3.6,4.6,.3,0x90caf9,{emissive:0x1565c0,emissiveIntensity:.4}),3.6,3.9,-4.2); add(cyl(.18,.18,3,0x8d5a2b),-2.2,1.6,-4.2);
+    const pads=["PAINT", "SLIT", "MIRROR", "VIEW"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x10163f);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'PHENAKISTOSCOPE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'PHENAKISTOSCOPE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('PAINT '+first+'/4 SLIT '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(4,first+1);events.push({type:'judge',label:'FRAME PAINTED ON RING '+first+'/4'})}
+        else if(on===1){if(first>=4&&second<2){second++;events.push({type:'judge',label:'SLITS CUT TRUE '+second+'/2'})}else{second=0;events.push({type:'judge',label:'SLITS IN AN UNPAINTED RING'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'DISC FACED TO MIRROR'})}else events.push({type:'judge',label:'MIRROR REFUSED - DISC UNFINISHED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'FIGURE DANCES IN GLASS'});finish(info,events)}else{second=0;events.push({type:'judge',label:'VIEWED THE DISC, ONLY BLUR'})}}
+      }
+      last=on};
+    return st}
+
+  function buildPraxinoscope(){
+    const st=modernBase('praxinoscope','Snake Praxinoscope Mirror Drum','Lay the picture strip, build the mirror prism, spin the drum, watch it move.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x00695c,{emissive:0x0b2e2a,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(3.4,3.4,.4,0x4e342e),0,2,-4.2); for(let i=0;i<8;i++){const a=i/8*Math.PI*2; const f=add(box(1.1,1.4,.16,0xf5f0e1),Math.cos(a)*3.15,3.4,-4.2+Math.sin(a)*3.15); f.rotation.y=-a; const m=add(box(1,.9,.12,0x90caf9,{emissive:0x1565c0,emissiveIntensity:.45}),Math.cos(a+.39)*1.25,3.4,-4.2+Math.sin(a+.39)*1.25); m.rotation.y=-a-.39;} add(cyl(.3,.3,2.6,0xc9a227),0,3.2,-4.2);
+    const pads=["STRIP", "PRISM", "SPIN", "VIEW"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x0b2e2a);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'PRAXINOSCOPE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'PRAXINOSCOPE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('STRIP '+first+'/3 PRISM '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(3,first+1);events.push({type:'judge',label:'PICTURE STRIP LAID '+first+'/3'})}
+        else if(on===1){if(first>=3&&second<2){second++;events.push({type:'judge',label:'MIRROR FACETS SET '+second+'/2'})}else{second=0;events.push({type:'judge',label:'MIRRORS OVER AN EMPTY DRUM'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'DRUM SPUN SMOOTH'})}else events.push({type:'judge',label:'SPIN REFUSED - STRIP UNMATCHED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'REFLECTION MOVES BRIGHT'});finish(info,events)}else{second=0;events.push({type:'judge',label:'VIEWED A STILL DRUM'})}}
+      }
+      last=on};
+    return st}
+
+  function buildCameraobscura(){
+    const st=modernBase('cameraobscura','Snake Camera Obscura Dark Room','Darken the room, open the pinhole, catch the picture, trace it true.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x37474f,{emissive:0x10181d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(8,5,.4,0x212121),-3.4,3.9,-4.2); add(sph(.34,0xfdd835,{emissive:0x8d6e00,emissiveIntensity:.8}),-3.4,4.2,-3.9); add(box(5.6,.18,3.4,0xf5f0e1),2.8,2.6,-4.2); add(box(2.2,1.6,.3,0x43a047),2.8,3.6,-5.4); add(cyl(.5,.5,1.4,0x90caf9),2.8,4.8,-3.4); for(let i=0;i<3;i++){const r=add(box(5.4,.09,.09,0xfdd835,{emissive:0x8d6e00,emissiveIntensity:.5}),-.4,3.4+i*.7,-4.2); r.rotation.z=.22-i*.22;}
+    const pads=["DARKEN", "PINHOLE", "SCREEN", "TRACE"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x10181d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'CAMERAOBSCURA TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'CAMERAOBSCURA TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('DARKEN '+first+'/2 PINHOLE '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'ROOM SEALED DARK '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'PINHOLE OPENED SMALL '+second+'/1'})}else{second=0;events.push({type:'judge',label:'HOLE IN A LIT ROOM, PICTURE WASHED'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'SCENE PAINTED INVERTED'})}else events.push({type:'judge',label:'SCREEN REFUSED - ROOM UNSEALED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'TRACED TRUE, FLIP REMEMBERED'});finish(info,events)}else{second=0;events.push({type:'judge',label:'TRACED FROM MEMORY, WRONG WAY'})}}
+      }
+      last=on};
+    return st}
+
+  function buildMagiclantern(){
+    const st=modernBase('magiclantern','Snake Magic Lantern Slide Show','Paint the glass slide, light the lamp, focus the lens, throw the picture.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x6a1b9a,{emissive:0x2a0a3f,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(3.2,3.4,3.2,0x212121),-3.2,3.6,-4.2); add(sph(.7,0xffb300,{emissive:0x8d5a00,emissiveIntensity:.8}),-3.2,3.6,-4.2); const tube=add(cyl(.85,1.05,3.2,0xc9a227),-.2,3.6,-4.2); tube.rotation.z=Math.PI/2; add(box(1.6,2,.18,0x90caf9,{emissive:0x1565c0,emissiveIntensity:.35}),-1.7,3.6,-4.2); add(box(.3,4.8,4.6,0xf5f0e1),4.4,3.8,-4.2); add(box(.34,2.4,2.6,0xe53935),4.35,3.8,-4.2);
+    const pads=["SLIDE", "LAMP", "FOCUS", "SHOW"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x2a0a3f);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'MAGICLANTERN TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'MAGICLANTERN TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('SLIDE '+first+'/2 LAMP '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'GLASS SLIDE PAINTED '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'LAMP BURNING STEADY '+second+'/1'})}else{second=0;events.push({type:'judge',label:'LIT AN EMPTY LANTERN'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'LENS TUBE SHARP'})}else events.push({type:'judge',label:'FOCUS REFUSED - LAMP DARK'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'PICTURE THROWN ON WALL'});finish(info,events)}else{second=0;events.push({type:'judge',label:'SHOWED A SMEAR'})}}
+      }
+      last=on};
+    return st}
+
+  function buildDiorama(){
+    const st=modernBase('diorama','Snake Diorama Layered Scene','Paint the backdrop, stand the layers, shift the light, watch it change.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x2e7d32,{emissive:0x12351a,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(.3,5,7.4,0x90caf9,{emissive:0x1565c0,emissiveIntensity:.3}),-4.6,3.9,-4.2); add(box(.25,3.4,5.6,0x43a047),-2.4,3.1,-4.2); add(box(.25,2.4,4.2,0x8d5a2b),-.4,2.6,-4.2); add(box(.25,1.6,2.8,0xe53935),1.6,2.2,-4.2); add(sph(.55,0xfdd835,{emissive:0x8d6e00,emissiveIntensity:.7}),-5.6,5.6,-4.2); add(box(9,.35,8,0x4e342e),-.6,1.35,-4.2);
+    const pads=["BACKDROP", "LAYERS", "LIGHT", "VIEW"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x12351a);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'DIORAMA TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'DIORAMA TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('BACKDROP '+first+'/1 LAYERS '+second+'/3 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'BACKDROP PAINTED '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<3){second++;events.push({type:'judge',label:'CUT-OUT LAYER STOOD '+second+'/3'})}else{second=0;events.push({type:'judge',label:'LAYERS WITH NO BACKDROP'})}}
+        else if(on===2){if(second>=3){ready=true;events.push({type:'judge',label:'LIGHT MOVED BEHIND CLOTH'})}else events.push({type:'judge',label:'LIGHT REFUSED - SCENE INCOMPLETE'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'DAY TURNED TO NIGHT'});finish(info,events)}else{second=0;events.push({type:'judge',label:'VIEWED HALF THE TRICK'})}}
+      }
+      last=on};
+    return st}
+
+  function buildQuipu(){
+    const st=modernBase('quipu','Snake Quipu Knot Tally','Hang the main cord, tie the digit knots, leave the zero gap, read the tally.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x8d5a2b,{emissive:0x2a1a08,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(.14,.14,11,0x8d5a2b),0,5.6,-4.2).rotation.z=Math.PI/2; for(let i=0;i<6;i++){const x=-4.5+i*1.8; add(cyl(.06,.06,4.2,[0xe53935,0xfdd835,0x43a047,0x1e88e5,0x8e24aa,0xfb8c00][i]),x,3.4,-4.2); for(let k=0;k<3;k++) add(sph(.2,[0xe53935,0xfdd835,0x43a047,0x1e88e5,0x8e24aa,0xfb8c00][i]),x,4.6-k*.75,-4.2);} add(box(11,.3,1.4,0x4e342e),0,1.1,-4.2);
+    const pads=["CORD", "KNOTS", "GAP", "READ"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x2a1a08);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'QUIPU TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'QUIPU TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('CORD '+first+'/2 KNOTS '+second+'/3 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'MAIN CORD HUNG '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<3){second++;events.push({type:'judge',label:'KNOT CLUSTER TIED '+second+'/3'})}else{second=0;events.push({type:'judge',label:'KNOTS ON LOOSE CORDS, NO PLACE VALUE'})}}
+        else if(on===2){if(second>=3){ready=true;events.push({type:'judge',label:'ZERO GAP LEFT BARE'})}else events.push({type:'judge',label:'GAP REFUSED - CLUSTERS UNTIED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'TALLY READ TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ 47 FOR 407, ZERO LOST'})}}
+      }
+      last=on};
+    return st}
+
+  function buildBarograph(){
+    const st=modernBase('barograph','Snake Barograph Pressure Trace','Wrap the chart, stack the capsules, ink the pen, trace the falling pressure.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x546e7a,{emissive:0x16222a,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(1.9,1.9,3.4,0xc9a227),-3.2,3.4,-4.2); add(cyl(1.95,1.95,2.6,0xf5f0e1),-3.2,3.4,-4.2); for(let i=0;i<4;i++) add(cyl(1.15,1.15,.42,0xb87333),1.4,2+i*.55,-4.2); const arm=add(box(4.6,.14,.14,0x37474f),-.4,4.6,-4.2); arm.rotation.z=-.18; add(sph(.3,0x212121),-2.6,5,-4.2); add(box(10,.3,3.4,0x4e342e),0,1.1,-4.2);
+    const pads=["CHART", "CAPSULE", "PEN", "TRACE"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x16222a);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'BAROGRAPH TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'BAROGRAPH TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('CHART '+first+'/2 CAPSULE '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'CHART WRAPPED ON DRUM '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'ANEROID CAPSULES STACKED '+second+'/1'})}else{second=0;events.push({type:'judge',label:'CAPSULES WITH NO CHART TO WRITE ON'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'PEN TOUCHES PAPER'})}else events.push({type:'judge',label:'PEN REFUSED - DRUM STILL'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'PRESSURE FALL TRACED'});finish(info,events)}else{second=0;events.push({type:'judge',label:'TRACED A FLAT LIE'})}}
+      }
+      last=on};
+    return st}
+
+  function buildGalvanometer(){
+    const st=modernBase('galvanometer','Snake Galvanometer Mirror Spot','Wind the coil, hang the mirror, shunt the excess, read the light spot.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x6a1b9a,{emissive:0x20083a,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(1.5,1.5,2.2,0xb87333),-3.4,3.2,-4.2); for(let i=0;i<5;i++){const t=add(cyl(1.62,1.62,.18,0x8d5a2b),-3.4,2.4+i*.42,-4.2);} add(cyl(.05,.05,2.6,0xf5f0e1),-.6,4.6,-4.2); const mir=add(box(.12,1.3,1.3,0x90caf9,{emissive:0x1565c0,emissiveIntensity:.6}),-.6,3.2,-4.2); mir.rotation.y=.5; add(sph(.4,0xfdd835,{emissive:0x8d6e00,emissiveIntensity:.8}),-5.4,5.4,-4.2); add(box(.25,2.6,6.4,0xf5f0e1),4.6,3.4,-4.2); add(sph(.34,0xe53935,{emissive:0x7f0000,emissiveIntensity:.7}),4.4,3.9,-5.2);
+    const pads=["COIL", "MIRROR", "SHUNT", "READ"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x20083a);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'GALVANOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'GALVANOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('COIL '+first+'/2 MIRROR '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'COIL TURNS WOUND '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'MIRROR HUNG ON FIBRE '+second+'/1'})}else{second=0;events.push({type:'judge',label:'MIRROR OVER AN EMPTY COIL'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'SHUNT DIVERTS EXCESS'})}else events.push({type:'judge',label:'SHUNT REFUSED - NOTHING SUSPENDED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'LIGHT SPOT READ TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'SPOT SLAMMED OFF SCALE'})}}
+      }
+      last=on};
+    return st}
+
+  function buildOdometer(){
+    const st=modernBase('odometer','Snake Odometer Wheel Counter','Fit the road wheel, mesh the gear train, watch the carry, read the miles.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x37474f,{emissive:0x10181d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    const wh=add(cyl(1.9,1.9,.5,0x37474f),-4,3,-4.2); wh.rotation.x=Math.PI/2; for(let i=0;i<8;i++){const a=i/8*Math.PI*2; add(box(.24,1.7,.56,0x90a4ae),-4+Math.cos(a)*1.15,3+Math.sin(a)*1.15,-4.2);} for(let i=0;i<4;i++){const d=add(cyl(.95,.95,.8,0xc9a227),-.6+i*1.75,3.6,-4.2); d.rotation.z=Math.PI/2; add(box(.84,.5,.2,0x212121),-.6+i*1.75,4.45,-4.2);} add(box(11,.3,3.2,0x263238),0,1.05,-4.2);
+    const pads=["WHEEL", "GEARS", "CARRY", "COUNT"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x10181d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'ODOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'ODOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('WHEEL '+first+'/1 GEARS '+second+'/3 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'ROAD WHEEL FITTED '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<3){second++;events.push({type:'judge',label:'NUMBER DRUM MESHED '+second+'/3'})}else{second=0;events.push({type:'judge',label:'DRUMS MESHED TO NO WHEEL'})}}
+        else if(on===2){if(second>=3){ready=true;events.push({type:'judge',label:'CARRY ROLLED 9 TO 0'})}else events.push({type:'judge',label:'CARRY REFUSED - TRAIN UNMESHED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'MILES READ TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'COUNTED WITHOUT THE HUNDREDS'})}}
+      }
+      last=on};
+    return st}
+
+  function buildShaduf(){
+    const st=modernBase('shaduf','Snake Shaduf Counterweight Lift','Raise the frame, hang the clay weight, dip the bucket, pour the channel.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x2e7d32,{emissive:0x12351a,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(.4,4.6,.4,0x8d5a2b),-1.6,3.2,-4.2); add(box(.4,4.6,.4,0x8d5a2b),1.6,3.2,-4.2); const pole=add(cyl(.13,.13,11,0xa1887f),0,5.2,-4.2); pole.rotation.z=Math.PI/2-.16; add(sph(.95,0x6d4c41),-4.9,4.4,-4.2); add(cyl(.06,.06,2.2,0x4e342e),4.9,3.6,-4.2); add(cyl(.8,.55,1.1,0x1e88e5),4.9,2,-4.2); add(box(6,.25,3,0x1565c0,{emissive:0x0d2c54,emissiveIntensity:.4}),3.6,1,-4.2);
+    const pads=["FRAME", "WEIGHT", "BUCKET", "POUR"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x12351a);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'SHADUF TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'SHADUF TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('FRAME '+first+'/2 WEIGHT '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'PIVOT FRAME RAISED '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'CLAY WEIGHT HUNG '+second+'/1'})}else{second=0;events.push({type:'judge',label:'WEIGHT WITH NO FRAME TO HANG FROM'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'BUCKET DIPPED FULL'})}else events.push({type:'judge',label:'BUCKET REFUSED - POLE UNBALANCED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'CHANNEL POURED TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'POURED AIR, CHANNEL DRY'})}}
+      }
+      last=on};
+    return st}
+
+  function buildCapstan(){
+    const st=modernBase('capstan','Snake Capstan Rope Heave','Wrap the drum, set the pawl, heave the bars, hold the load fast.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xad1457,{emissive:0x33071c,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(1.6,1.9,3.6,0x6d4c41),0,3,-4.2); for(let i=0;i<3;i++){const t=add(cyl(1.78,1.78,.34,0xd7ccc8),0,2+i*.75,-4.2);} for(let i=0;i<4;i++){const a=i/4*Math.PI*2+.4; const b=add(cyl(.11,.11,4.6,0x8d5a2b),Math.cos(a)*2.6,4.6,-4.2+Math.sin(a)*2.6); b.rotation.z=Math.PI/2; b.rotation.y=-a;} add(cyl(2.3,2.3,.35,0x37474f),0,1.15,-4.2); add(box(.5,.8,.3,0xc9a227),2.2,1.6,-4.2);
+    const pads=["WRAP", "PAWL", "HEAVE", "HOLD"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x33071c);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'CAPSTAN TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'CAPSTAN TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('WRAP '+first+'/3 PAWL '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(3,first+1);events.push({type:'judge',label:'ROPE TURN WRAPPED '+first+'/3'})}
+        else if(on===1){if(first>=3&&second<1){second++;events.push({type:'judge',label:'PAWL IN THE RATCHET '+second+'/1'})}else{second=0;events.push({type:'judge',label:'PAWL LOCKED AN EMPTY DRUM'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'BARS HEAVED ROUND'})}else events.push({type:'judge',label:'HEAVE REFUSED - ROPE SLIPS'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'LOAD HELD FAST'});finish(info,events)}else{second=0;events.push({type:'judge',label:'LOAD RAN BACK DOWN'})}}
+      }
+      last=on};
+    return st}
+
+  function buildHygrometer(){
+    const st=modernBase('hygrometer','Snake Hygrometer Hair Stretch','Degrease the hair, tension the bundle, calibrate the dial, read the damp.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x00838f,{emissive:0x06333a,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(.35,4.4,.35,0x6d4c41),-3.6,3,-4.2); add(box(.35,4.4,.35,0x6d4c41),3.6,3,-4.2); add(box(7.6,.35,.35,0x8d5a2b),0,5.1,-4.2); for(let i=0;i<7;i++){add(cyl(.035,.035,3.6,0xd7ccc8),-2.4+i*.8,3.2,-4.2);} const dial=add(cyl(1.25,1.25,.28,0xf3e5cf),4.6,2.2,-4.2); dial.rotation.x=Math.PI/2; const needle=add(box(.12,1.5,.12,0xb71c1c),4.6,2.5,-3.95); needle.rotation.z=-.7; add(sph(.42,0xc9a227),0,1.25,-4.2); add(box(8,.25,2.6,0x37474f),0,.95,-4.2);
+    const pads=["HAIR", "TENSION", "CALIBRATE", "READ"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x06333a);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'HYGROMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'HYGROMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('HAIR '+first+'/2 TENSION '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'HAIR STRAND DEGREASED '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'COUNTERWEIGHT HUNG '+second+'/1'})}else{second=0;events.push({type:'judge',label:'TENSIONED GREASY HAIR'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'DIAL SET AT FULL DAMP'})}else events.push({type:'judge',label:'CALIBRATE REFUSED - HAIR SLACK'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'DAMPNESS READ TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ THE OIL, NOT THE AIR'})}}
+      }
+      last=on};
+    return st}
+
+  function buildManometer(){
+    const st=modernBase('manometer','Snake Manometer Liquid Column','Fill the U tube, zero the meniscus, open the tap, read the height.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x1565c0,{emissive:0x0a2a52,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(const sx of[-1,1]){add(cyl(.42,.42,4.6,0xb3e5fc,{transparent:true,opacity:.55}),sx*1.7,3.1,-4.2); add(cyl(.34,.34,sx<0?2.1:3.1,0x1e88e5,{emissive:0x0d47a1,emissiveIntensity:.35}),sx*1.7,sx<0?1.85:2.35,-4.2);} const bend=add(torus(1.7,.42,0xb3e5fc,{transparent:true,opacity:.55}),0,.95,-4.2); bend.rotation.z=Math.PI; add(box(.3,4.8,.3,0xc9a227),0,3.1,-4.7); for(let i=0;i<6;i++){add(box(1.1,.09,.09,0xf3e5cf),0,1.3+i*.72,-4.45);} const tap=add(cyl(.16,.16,2.4,0x8d5a2b),-3.4,5,-4.2); tap.rotation.z=Math.PI/2; add(sph(.34,0xb71c1c),-4.7,5,-4.2);
+    const pads=["FILL", "ZERO", "TAP", "READ"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x0a2a52);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'MANOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'MANOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('FILL '+first+'/1 ZERO '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'U TUBE FILLED '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'MENISCUS LEVELLED '+second+'/2'})}else{second=0;events.push({type:'judge',label:'ZEROED AN EMPTY TUBE'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'TAP OPEN, COLUMN MOVING'})}else events.push({type:'judge',label:'TAP REFUSED - NO ZERO'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'HEIGHT DIFFERENCE READ'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ A COLUMN AT REST'})}}
+      }
+      last=on};
+    return st}
+
+  function buildGyroscope(){
+    const st=modernBase('gyroscope','Snake Gyroscope Gimbal Precession','Spin the rotor, free the gimbals, tilt the frame, watch it precess.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x6a1b9a,{emissive:0x2a0a3d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(.28,.5,1.8,0x37474f),0,1.6,-4.2); const outer=add(torus(2.15,.17,0xc9a227),0,3.7,-4.2); const inner=add(torus(1.72,.15,0x90a4ae),0,3.7,-4.2); inner.rotation.y=Math.PI/2.6; const rotor=add(cyl(1.35,1.35,.55,0x6a1b9a,{emissive:0x2a0a3d,emissiveIntensity:.45}),0,3.7,-4.2); rotor.rotation.x=Math.PI/2.4; const axle=add(cyl(.11,.11,4.4,0xd7ccc8),0,3.7,-4.2); axle.rotation.z=Math.PI/2.25; add(sph(.3,0xb71c1c),2.05,4.55,-4.2); add(box(6.4,.3,3,0x263238),0,.85,-4.2);
+    const pads=["SPIN", "GIMBAL", "TILT", "PRECESS"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x2a0a3d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'GYROSCOPE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'GYROSCOPE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('SPIN '+first+'/3 GIMBAL '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(3,first+1);events.push({type:'judge',label:'ROTOR SPUN UP '+first+'/3'})}
+        else if(on===1){if(first>=3&&second<1){second++;events.push({type:'judge',label:'GIMBAL RINGS FREED '+second+'/1'})}else{second=0;events.push({type:'judge',label:'FREED A DEAD WHEEL'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'FRAME TORQUED SIDEWAYS'})}else events.push({type:'judge',label:'TILT REFUSED - ROTOR SLOW'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'PRECESSION TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'TOPPLED LIKE A TOP'})}}
+      }
+      last=on};
+    return st}
+
+  function buildCottongin(){
+    const st=modernBase('cottongin','Snake Cotton Gin Seed Comb','Feed the bolls, turn the saw drum, brush the lint, drop the seed.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xef6c00,{emissive:0x3d1e02,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(5.6,1.7,2.6,0x8d5a2b),-2.6,4.9,-4.2); for(let i=0;i<5;i++){add(sph(.48,0xf5f5f5),-4.4+i*.95,5.95,-4.2);} const drum=add(cyl(1.45,1.45,4.6,0x90a4ae),.4,3,-4.2); drum.rotation.z=Math.PI/2; for(let i=0;i<10;i++){const a=i/10*Math.PI*2; add(box(4.7,.16,.16,0x546e7a),.4,3+Math.cos(a)*1.5,-4.2+Math.sin(a)*1.5);} const brush=add(cyl(.8,.8,4.4,0xc9a227),3.1,4.3,-4.2); brush.rotation.z=Math.PI/2; add(box(3.4,.9,2.4,0x4e342e),.4,1.15,-4.2); for(let i=0;i<6;i++){add(sph(.17,0x3e2723),-.9+i*.5,1.75,-4.2);}
+    const pads=["FEED", "SAWS", "BRUSH", "SEED"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x3d1e02);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'COTTONGIN TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'COTTONGIN TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('FEED '+first+'/2 SAWS '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'HOPPER LOADED '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<2){second++;events.push({type:'judge',label:'SAW DRUM TURNING '+second+'/2'})}else{second=0;events.push({type:'judge',label:'SAWS BIT EMPTY AIR'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'BRUSH STRIPPED THE LINT'})}else events.push({type:'judge',label:'BRUSH REFUSED - SAWS STILL'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'SEED DROPPED CLEAN'});finish(info,events)}else{second=0;events.push({type:'judge',label:'SEED BALED BACK IN'})}}
+      }
+      last=on};
+    return st}
+
+  function buildWinnowing(){
+    const st=modernBase('winnowing','Snake Winnowing Fan Chaff Toss','Thresh the sheaves, toss the grain, fan the chaff, sack the clean seed.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x9e9d24,{emissive:0x33350a,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(9,.28,5.4,0xd7ccc8),0,.95,-4.2); for(let i=0;i<7;i++){const a=-.5+i*.17; const stalk=add(cyl(.05,.07,2.6,0xc9a227),-3.6,2.4,-5.4+i*.4); stalk.rotation.z=a; add(cone(.24,.85,0xe6c34a),-3.6-Math.sin(a)*1.35,3.75,-5.4+i*.4);} for(let i=0;i<14;i++){add(sph(.13,0xe6c34a),-.6+(i%5)*.55,2.2+((i*7)%4)*.55,-5.2+(i%3)*.9);} for(let i=0;i<8;i++){add(box(.55,.07,.14,0xf3e5cf),2.2+i*.42,2.6+((i*5)%3)*.5,-5+(i%4)*.7);} const sack=add(cyl(.95,1.2,2.1,0x8d5a2b),4.3,2,-3.4); add(torus(.95,.14,0x6d4c41),4.3,3.05,-3.4);
+    const pads=["THRESH", "TOSS", "FAN", "SACK"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x33350a);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'WINNOWING TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'WINNOWING TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('THRESH '+first+'/2 TOSS '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'SHEAVES THRESHED '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'GRAIN TOSSED HIGH '+second+'/1'})}else{second=0;events.push({type:'judge',label:'TOSSED WHOLE EARS'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'CHAFF BLOWN DOWNWIND'})}else events.push({type:'judge',label:'FAN REFUSED - GRAIN GROUNDED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'CLEAN SEED SACKED'});finish(info,events)}else{second=0;events.push({type:'judge',label:'SACKED THE CHAFF TOO'})}}
+      }
+      last=on};
+    return st}
+
+  function buildTreadwheel(){
+    const st=modernBase('treadwheel','Snake Treadwheel Crane Lift','Climb the wheel, wind the axle, dog the pawl, lower the stone.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x4e342e,{emissive:0x1d100b,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(const sx of[-1,1]){const rim=add(torus(2.35,.2,0x8d5a2b),sx*1.55,3.5,-4.2); rim.rotation.y=Math.PI/2; for(let i=0;i<6;i++){const a=i/6*Math.PI*2; const spoke=add(cyl(.09,.09,4.5,0xa1887f),sx*1.55,3.5,-4.2); spoke.rotation.x=a;}} for(let i=0;i<8;i++){const a=i/8*Math.PI*2; add(box(3.1,.22,.5,0x6d4c41),0,3.5+Math.cos(a)*2.35,-4.2+Math.sin(a)*2.35);} const axle2=add(cyl(.42,.42,5.6,0x546e7a),0,3.5,-4.2); axle2.rotation.z=Math.PI/2; add(cyl(.06,.06,2.6,0xd7ccc8),3.6,2.6,-4.2); add(box(1.5,1.1,1.5,0x9e9e9e),3.6,1.15,-4.2); add(box(.5,.7,.3,0xc9a227),2.5,4.6,-4.2);
+    const pads=["TREAD", "WIND", "PAWL", "LOWER"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x1d100b);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'TREADWHEEL TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'TREADWHEEL TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('TREAD '+first+'/3 WIND '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(3,first+1);events.push({type:'judge',label:'WHEEL TURNING UNDERFOOT '+first+'/3'})}
+        else if(on===1){if(first>=3&&second<1){second++;events.push({type:'judge',label:'HOIST ROPE WOUND '+second+'/1'})}else{second=0;events.push({type:'judge',label:'WOUND ONLY SLACK'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'PAWL DOGGED FAST'})}else events.push({type:'judge',label:'PAWL REFUSED - AXLE BARE'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'STONE LOWERED TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'STONE RAN AWAY DOWN'})}}
+      }
+      last=on};
+    return st}
+
+  function buildAnemometer(){
+    const st=modernBase('anemometer','Snake Anemometer Cup Rotor','Free the cups, face the vane, time the turns, read the wind.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x00838f,{emissive:0x06333a,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(.14,.2,3.4,0x546e7a),0,2.6,-4.2); for(let i=0;i<3;i++){const a=i/3*Math.PI*2; const arm=add(cyl(.06,.06,2.2,0x90a4ae),Math.cos(a)*1.1,4.35,-4.2+Math.sin(a)*1.1); arm.rotation.z=Math.PI/2; arm.rotation.y=-a; const cup=add(sph(.62,0xef5350),Math.cos(a)*2.2,4.35,-4.2+Math.sin(a)*2.2); cup.scale.set(1,.85,.7);} add(box(2.6,.12,.7,0xc9a227),-2.8,3.2,-4.2); add(box(.12,1.1,1.4,0x26a69a),-4,3.2,-4.2); add(cyl(.5,.7,.8,0x37474f),0,.9,-4.2);
+    const pads=["CUPS", "VANE", "TIME", "READ"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x06333a);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'ANEMOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'ANEMOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('CUPS '+first+'/2 VANE '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'CUP OILED AND FREE '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'VANE SWUNG TRUE '+second+'/1'})}else{second=0;events.push({type:'judge',label:'VANE ACROSS THE WIND'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'COUNTING WINDOW OPEN'})}else events.push({type:'judge',label:'TIME REFUSED - ROTOR SEIZED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'WIND SPEED TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ A GUESS, NOT A COUNT'})}}
+      }
+      last=on};
+    return st}
+
+  function buildPluviometer(){
+    const st=modernBase('pluviometer','Snake Pluviometer Rain Gauge','Level the funnel, empty the bottle, catch the rain, measure the depth.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x1565c0,{emissive:0x0a2a52,emissiveIntensity:0.18}),0,2.4,-4.2);
+    const fun=add(cyl(2.1,.55,1.5,0x90a4ae),0,4.6,-4.2); add(torus(2.1,.09,0xc9a227),0,5.35,-4.2).rotation.x=Math.PI/2; add(cyl(.5,.5,2.2,0xb3e5fc,{transparent:true,opacity:.55}),0,2.6,-4.2); add(cyl(.4,.4,1.3,0x1e88e5,{emissive:0x0d47a1,emissiveIntensity:.35}),0,2.15,-4.2); for(let i=0;i<5;i++){add(box(.8,.08,.08,0xf3e5cf),.75,1.7+i*.45,-4.2);} for(const sx of[-1,1]){add(cyl(.09,.09,3.2,0x6d4c41),sx*1.9,2.4,-4.2);} add(box(5,.3,2.4,0x37474f),0,.85,-4.2);
+    const pads=["LEVEL", "EMPTY", "CATCH", "MEASURE"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x0a2a52);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'PLUVIOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'PLUVIOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('LEVEL '+first+'/2 EMPTY '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'RIM LEVELLED TRUE '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'BOTTLE DRAINED DRY '+second+'/1'})}else{second=0;events.push({type:'judge',label:'EMPTIED A TILTED GAUGE'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'SHOWER CAUGHT CLEAN'})}else events.push({type:'judge',label:'CATCH REFUSED - BOTTLE FULL'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'RAINFALL DEPTH TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'MEASURED YESTERDAY TWICE'})}}
+      }
+      last=on};
+    return st}
+
+  function buildHeliostat(){
+    const st=modernBase('heliostat','Snake Heliostat Sun Mirror','Polish the mirror, bisect the angle, track the sun, hold the beam.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xf9a825,{emissive:0x4a3200,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(.3,.5,2,0x37474f),-1.6,1.8,-4.2); const mir=add(box(3.2,2.4,.16,0xeceff1,{emissive:0xfff59d,emissiveIntensity:.5}),-1.6,3.9,-4.2); mir.rotation.z=.5; mir.rotation.y=-.4; add(box(3.5,2.7,.1,0xc9a227),-1.75,3.9,-4.35).rotation.z=.5; const beam=add(cyl(.16,.3,5.4,0xffee58,{transparent:true,opacity:.65,emissive:0xf9a825,emissiveIntensity:.8}),1.4,3.4,-4.2); beam.rotation.z=1.25; add(sph(.85,0xffd54f,{emissive:0xf9a825,emissiveIntensity:.9}),-4.4,5.6,-4.2); add(box(1.6,1.6,.2,0xb71c1c),3.9,2.2,-4.2); add(cyl(.55,.55,.18,0xf3e5cf),3.9,2.2,-4.05).rotation.x=Math.PI/2;
+    const pads=["POLISH", "BISECT", "TRACK", "BEAM"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x4a3200);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'HELIOSTAT TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'HELIOSTAT TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('POLISH '+first+'/1 BISECT '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'MIRROR FACE CLEAR '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'HALF ANGLE SET '+second+'/2'})}else{second=0;events.push({type:'judge',label:'BISECTED A DULL MIRROR'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'CLOCKWORK TURNING HALF RATE'})}else events.push({type:'judge',label:'TRACK REFUSED - ANGLE WHOLE'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'BEAM HELD TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'BEAM WALKED OFF TARGET'})}}
+      }
+      last=on};
+    return st}
+
+  function buildPeriscope(){
+    const st=modernBase('periscope','Snake Periscope Mirror Tube','Align the top mirror, align the bottom, raise the tube, see over.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x455a64,{emissive:0x16232a,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(1.1,4.6,1.1,0x546e7a),0,3.4,-4.2); add(box(2.2,1.1,1.1,0x37474f),.55,5.9,-4.2); add(box(2.2,1.1,1.1,0x37474f),-.55,1.15,-4.2); const m1=add(box(1.5,.1,1,0xeceff1,{emissive:0x90caf9,emissiveIntensity:.5}),.55,5.9,-4.2); m1.rotation.z=.78; const m2=add(box(1.5,.1,1,0xeceff1,{emissive:0x90caf9,emissiveIntensity:.5}),-.55,1.15,-4.2); m2.rotation.z=.78; add(box(7,1.8,.6,0x8d5a2b),0,1.7,-6.4); for(let i=0;i<6;i++){add(box(.9,.7,.65,0xa1887f),-3+i*1.2,2.95,-6.4);} add(sph(.4,0x66bb6a),3.4,4.6,-6.4);
+    const pads=["TOP", "BOTTOM", "RAISE", "SEE"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x16232a);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'PERISCOPE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'PERISCOPE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('TOP '+first+'/1 BOTTOM '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'TOP MIRROR AT FORTY FIVE '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<1){second++;events.push({type:'judge',label:'MIRRORS PAIRED PARALLEL '+second+'/1'})}else{second=0;events.push({type:'judge',label:'BOTTOM PAIRED TO NOTHING'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'TUBE OVER THE PARAPET'})}else events.push({type:'judge',label:'RAISE REFUSED - VIEW TILTED'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'VIEW OVER TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'STARED AT THE WALL'})}}
+      }
+      last=on};
+    return st}
+
+  function buildMetronome(){
+    const st=modernBase('metronome','Snake Metronome Pendulum Beat','Wind the spring, slide the weight, release the rod, hold the tempo.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x6a1b9a,{emissive:0x2a0a3d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    const body=add(cyl(.4,2.1,4.4,0x6d4c41),0,3,-4.2); body.scale.z=.72; add(box(2.4,3.6,.18,0xf3e5cf),0,3.1,-3.35); const rod=add(cyl(.07,.07,3.6,0xc9a227),.5,3.6,-3.2); rod.rotation.z=-.32; add(box(.55,.8,.3,0xb71c1c),.95,4.6,-3.2).rotation.z=-.32; add(cyl(.3,.3,.25,0x37474f),0,1.5,-3.2).rotation.x=Math.PI/2; for(let i=0;i<5;i++){add(box(.7,.07,.07,0x4e342e),-.55,2.2+i*.65,-3.22);} add(box(4.6,.35,3,0x4e342e),0,.8,-4.2);
+    const pads=["WIND", "WEIGHT", "RELEASE", "TEMPO"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x2a0a3d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'METRONOME TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'METRONOME TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('WIND '+first+'/3 WEIGHT '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(3,first+1);events.push({type:'judge',label:'SPRING TURN WOUND '+first+'/3'})}
+        else if(on===1){if(first>=3&&second<1){second++;events.push({type:'judge',label:'WEIGHT AT THE MARK '+second+'/1'})}else{second=0;events.push({type:'judge',label:'WEIGHT SLID ON A DEAD ROD'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'ROD SWINGING EVEN'})}else events.push({type:'judge',label:'RELEASE REFUSED - NO SPRING'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'TEMPO HELD TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'COUNTED SILENCE AS TEMPO'})}}
+      }
+      last=on};
+    return st}
+
+  function buildTuningfork(){
+    const st=modernBase('tuningfork','Snake Tuning Fork Resonance Box','Strike the fork, seat it on the box, match the string, hear it ring.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xad1457,{emissive:0x3d0a24,emissiveIntensity:0.18}),0,2.4,-4.2);
+    for(const sx of[-1,1]){add(cyl(.17,.17,2.9,0x90a4ae),sx*.55,4.4,-4.2); add(sph(.24,0xb0bec5),sx*.55,5.9,-4.2);} add(torus(.55,.17,0x90a4ae),0,2.95,-4.2).rotation.z=Math.PI; add(cyl(.14,.2,1.1,0x546e7a),0,2.3,-4.2); add(box(3.6,1.5,2.2,0x8d5a2b),0,1.35,-4.2); add(cyl(.62,.62,.16,0x263238),0,1.35,-3.05).rotation.x=Math.PI/2; const str=add(cyl(.035,.035,4.6,0xf3e5cf),3.1,3.4,-4.2); add(cyl(.3,.3,.8,0xc9a227),3.1,1.3,-4.2); add(sph(.34,0xef5350),-3.2,2.2,-4.2);
+    const pads=["STRIKE", "BOX", "STRING", "RING"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x3d0a24);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'TUNINGFORK TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'TUNINGFORK TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('STRIKE '+first+'/1 BOX '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'FORK RINGING CLEAN '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'BOX SINGING WITH IT '+second+'/2'})}else{second=0;events.push({type:'judge',label:'SEATED A SILENT FORK'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'STRING CREPT TO PITCH'})}else events.push({type:'judge',label:'STRING REFUSED - NO REFERENCE'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'PITCH MATCHED TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'TUNED TO A GUESS'})}}
+      }
+      last=on};
+    return st}
+
+  function buildTheremin(){
+    const st=modernBase('theremin','Snake Theremin Antenna Field','Warm the tubes, raise the pitch hand, close the volume loop, sing untouched.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x5e35b1,{emissive:0x1e0a3d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(4.8,1.5,2.4,0x6d4c41),0,1.3,-4.2); add(cyl(.07,.07,3.8,0xc9a227),2.1,3.9,-4.2); add(sph(.2,0xffd54f,{emissive:0xf9a825,emissiveIntensity:.7}),2.1,5.9,-4.2); const loop=add(torus(.95,.09,0xc9a227),-2.6,3.4,-4.2); loop.rotation.y=Math.PI/2; for(let i=0;i<3;i++){add(cyl(.3,.36,.9,0xff8a65,{emissive:0xbf360c,emissiveIntensity:.55}),-1+i,2.4,-4.2);} add(box(6.4,.3,3,0x37474f),0,.65,-4.2);
+    const pads=["WARM", "PITCH", "VOLUME", "SING"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x1e0a3d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'THEREMIN TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'THEREMIN TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('WARM '+first+'/2 PITCH '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'TUBES GLOWING STEADY '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'PITCH HAND FOUND '+second+'/1'})}else{second=0;events.push({type:'judge',label:'WARM REFUSED - COLD TUBES DRIFT'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'VOLUME LOOP OPEN'})}else events.push({type:'judge',label:'TOUCHED THE ROD AND KILLED IT'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'NOTE SUNG UNTOUCHED'});finish(info,events)}else{second=0;events.push({type:'judge',label:'VOLUME BEFORE PITCH IS A HUM'})}}
+      }
+      last=on};
+    return st}
+
+  function buildOscilloscope(){
+    const st=modernBase('oscilloscope','Snake Oscilloscope Trace Graticule','Focus the beam, set the volts, lock the trigger, read the wave.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x2e7d32,{emissive:0x0a2a12,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(5.6,3.4,2.6,0x37474f),0,2.9,-4.2); add(box(3.6,2.6,.18,0x0d2818,{emissive:0x1b5e20,emissiveIntensity:.5}),-.7,3.1,-2.82); for(let i=0;i<5;i++){add(box(3.4,.05,.05,0x66bb6a),-.7,2.1+i*.5,-2.7); add(box(.05,2.4,.05,0x66bb6a),-2.2+i*.75,3.1,-2.7);} for(let i=0;i<9;i++){const w=add(box(.42,.09,.09,0xa5d6a7,{emissive:0x2e7d32,emissiveIntensity:.9}),-2.25+i*.4,3.1+Math.sin(i*1.1)*.75,-2.68); w.rotation.z=Math.cos(i*1.1)*.8;} for(let i=0;i<3;i++){add(cyl(.34,.34,.3,0xc9a227),1.9,4-i*1.05,-2.85).rotation.x=Math.PI/2;} add(box(6.6,.3,3.2,0x263238),0,.9,-4.2);
+    const pads=["FOCUS", "VOLTS", "TRIGGER", "READ"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x0a2a12);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'OSCILLOSCOPE TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'OSCILLOSCOPE TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('FOCUS '+first+'/1 VOLTS '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'BEAM SHARP ON THE GLASS '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'VOLTS PER DIVISION SET '+second+'/2'})}else{second=0;events.push({type:'judge',label:'FOCUS REFUSED - NO BEAM YET'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'TRIGGER LOCKED STILL'})}else events.push({type:'judge',label:'DIVISIONS COUNTED OFF A BLUR'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'WAVEFORM READ TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ A WALKING TRACE'})}}
+      }
+      last=on};
+    return st}
+
+  function buildSpectrometer(){
+    const st=modernBase('spectrometer','Snake Spectrometer Prism Bench','Light the slit, collimate the beam, turn the prism, name the lines.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x0277bd,{emissive:0x062a3d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(.9,1.1,1.6,0x37474f),-3.6,2.2,-4.2); add(sph(.42,0xffee58,{emissive:0xf9a825,emissiveIntensity:.9}),-3.6,3.3,-4.2); const col=add(cyl(.34,.5,2.6,0x546e7a),-1.7,3.1,-4.2); col.rotation.z=Math.PI/2; const pr=add(cyl(.05,1.15,1.9,0xb3e5fc,{transparent:true,opacity:.75,emissive:0x0277bd,emissiveIntensity:.35}),.4,3.1,-4.2); pr.rotation.y=.6; const cols=[0xef5350,0xffa726,0xffee58,0x66bb6a,0x42a5f5,0xab47bc]; cols.forEach((c,i)=>{const b=add(box(2.9,.13,.13,c,{emissive:c,emissiveIntensity:.7}),2.6,3.7-i*.24,-4.2); b.rotation.z=-.12-i*.05;}); add(box(8.6,.3,2.8,0x263238),0,1.1,-4.2);
+    const pads=["SLIT", "COLLIM", "PRISM", "LINES"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x062a3d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'SPECTROMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'SPECTROMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('SLIT '+first+'/1 COLLIM '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'SLIT LIT EVEN '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'BEAM PARALLEL AND TRUE '+second+'/2'})}else{second=0;events.push({type:'judge',label:'SLIT REFUSED - LAMP COLD'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'MINIMUM DEVIATION FOUND'})}else events.push({type:'judge',label:'PRISM TURNED ON A FAN OF LIGHT'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'ELEMENT NAMED BY ITS LINES'});finish(info,events)}else{second=0;events.push({type:'judge',label:'NAMED LINES THAT WERE NOT THERE'})}}
+      }
+      last=on};
+    return st}
+
+  function buildRefractometer(){
+    const st=modernBase('refractometer','Snake Refractometer Prism Drop','Clean the prism, lay the drop, close the lid, read the shadow line.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x00838f,{emissive:0x06333a,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(3.2,1.1,2.4,0x546e7a),-.8,1.5,-4.2); const lid=add(box(2.6,.28,1.9,0x90a4ae),-.8,2.9,-4.2); lid.rotation.z=.38; add(box(2.2,.16,1.6,0xb3e5fc,{transparent:true,opacity:.7,emissive:0x0277bd,emissiveIntensity:.3}),-.8,2.12,-4.2); add(sph(.4,0xffa726,{emissive:0xe65100,emissiveIntensity:.5}),-.8,2.35,-4.2); const eye=add(cyl(.42,.55,2.2,0x37474f),2.2,2.5,-4.2); eye.rotation.z=1.1; add(cyl(.5,.5,.22,0x263238),3.1,3.1,-4.2).rotation.z=1.1; add(box(6.8,.3,3,0x263238),0,.8,-4.2);
+    const pads=["CLEAN", "DROP", "LID", "SHADOW"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x06333a);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'REFRACTOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'REFRACTOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('CLEAN '+first+'/2 DROP '+second+'/1 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(2,first+1);events.push({type:'judge',label:'PRISM FACE CLEAN '+first+'/2'})}
+        else if(on===1){if(first>=2&&second<1){second++;events.push({type:'judge',label:'DROP SPREAD WITHOUT BUBBLES '+second+'/1'})}else{second=0;events.push({type:'judge',label:'CLEAN REFUSED - OLD SAMPLE DRY'})}}
+        else if(on===2){if(second>=1){ready=true;events.push({type:'judge',label:'LID CLOSED EVEN'})}else events.push({type:'judge',label:'LID CLOSED ON A BUBBLE'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'SHADOW LINE READ TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ THE BUBBLE AS SUGAR'})}}
+      }
+      last=on};
+    return st}
+
+  function buildPyrometer(){
+    const st=modernBase('pyrometer','Snake Pyrometer Filament Match','Sight the furnace, dim the filament, match the glow, read the heat.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xd84315,{emissive:0x3d1406,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(3.4,3.2,2.6,0x4e342e),-3.2,2.6,-4.2); add(cyl(.85,.85,.3,0xff7043,{emissive:0xd84315,emissiveIntensity:.95}),-3.2,2.9,-2.85).rotation.x=Math.PI/2; const tube=add(cyl(.5,.68,3.4,0x37474f),.9,3,-4.2); tube.rotation.z=Math.PI/2; add(torus(.55,.08,0xc9a227),2.7,3,-4.2).rotation.y=Math.PI/2; const fil=add(torus(.3,.05,0xffee58,{emissive:0xf9a825,emissiveIntensity:.9}),-.6,3,-3.55); add(box(1.8,1.2,1.6,0x546e7a),3.6,1.6,-4.2); add(box(9,.3,3,0x263238),0,.75,-4.2);
+    const pads=["SIGHT", "DIM", "MATCH", "HEAT"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x3d1406);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'PYROMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'PYROMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('SIGHT '+first+'/1 DIM '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'FURNACE IN THE SIGHTS '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'FILAMENT DIMMED TO THE GLOW '+second+'/2'})}else{second=0;events.push({type:'judge',label:'SIGHT REFUSED - LENS SMOKED'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'FILAMENT VANISHED TRUE'})}else events.push({type:'judge',label:'MATCHED A FILAMENT STILL BRIGHT'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'TEMPERATURE READ HONEST'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ THE LAMP, NOT THE FURNACE'})}}
+      }
+      last=on};
+    return st}
+
+  function buildTachometer(){
+    const st=modernBase('tachometer','Snake Tachometer Strobe Disc','Mark the shaft, flash the strobe, freeze the mark, count the speed.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x6a1b9a,{emissive:0x2a0a3d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    const disc=add(cyl(1.9,1.9,.35,0x546e7a),-1.8,3.4,-4.2); disc.rotation.x=Math.PI/2; add(box(.45,1.5,.42,0xf5f5f5),-1.8,4.15,-4.2); add(cyl(.4,.4,.6,0xc9a227),-1.8,3.4,-4.2).rotation.x=Math.PI/2; add(box(1,2.6,1,0x37474f),-1.8,1.5,-4.2); add(box(2.2,1.6,1.8,0x263238),2.6,2.4,-4.2); add(sph(.55,0xfff9c4,{emissive:0xf9a825,emissiveIntensity:.85}),2.6,3.6,-4.2); for(let i=0;i<3;i++){add(cyl(.3,.3,.25,0xc9a227),1.9+i*.7,2,-3.25).rotation.x=Math.PI/2;} add(box(8.4,.3,3,0x263238),0,.7,-4.2);
+    const pads=["MARK", "FLASH", "FREEZE", "SPEED"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x2a0a3d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'TACHOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'TACHOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('MARK '+first+'/1 FLASH '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'SHAFT MARKED WHITE '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'STROBE FLASHING EVEN '+second+'/2'})}else{second=0;events.push({type:'judge',label:'MARK REFUSED - SHAFT GREASY'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'MARK FROZEN STILL'})}else events.push({type:'judge',label:'FREEZE CLAIMED ON A BLUR'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'TRUE SPEED COUNTED'});finish(info,events)}else{second=0;events.push({type:'judge',label:'COUNTED A MULTIPLE AS THE SPEED'})}}
+      }
+      last=on};
+    return st}
+
+  function buildPolarimeter(){
+    const st=modernBase('polarimeter','Snake Polarimeter Sugar Tube','Fill the tube, turn the analyzer, find extinction, read the sugar.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x1565c0,{emissive:0xa2a4d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    const tube=add(cyl(.55,.55,6.4,0x81d4fa),0,3.1,-4.2); tube.rotation.z=Math.PI/2; add(cyl(.9,.9,.4,0xc9a227),-3.6,3.1,-4.2).rotation.z=Math.PI/2; add(cyl(.9,.9,.4,0x37474f),3.6,3.1,-4.2).rotation.z=Math.PI/2; add(sph(.6,0xfff9c4,{emissive:0xf9a825,emissiveIntensity:.8}),-4.6,3.1,-4.2); for(const x of[-2,2])add(box(.5,2.2,.5,0x263238),x,1.4,-4.2); add(box(9,.3,3,0x263238),0,.7,-4.2);
+    const pads=["FILL", "TURN", "DARK", "SUGAR"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0xa2a4d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'POLARIMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'POLARIMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('FILL '+first+'/1 TURN '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'TUBE FILLED NO BUBBLES '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'ANALYZER TURNED TO EXTINCTION '+second+'/2'})}else{second=0;events.push({type:'judge',label:'FILL REFUSED - BUBBLE IN THE TUBE'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'FIELD DARK TRUE'})}else events.push({type:'judge',label:'DARK CLAIMED IN BRIGHT FIELD'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'SUGAR ANGLE READ HONEST'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ THE LAMP ANGLE, NOT SUGAR'})}}
+      }
+      last=on};
+    return st}
+
+  function buildViscometer(){
+    const st=modernBase('viscometer','Snake Viscometer Falling Ball','Drop the ball, time the fall, mark the lines, name the thickness.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x6d4c41,{emissive:0x2d1a10,emissiveIntensity:0.18}),0,2.4,-4.2);
+    const tube=add(cyl(1.1,1.1,5.6,0xffcc80),0,3.4,-4.2); add(sph(.55,0x90a4ae),0,5.2,-4.2); for(const y of[4.4,2.6])add(torus(1.15,.07,0xc62828),0,y,-4.2).rotation.x=Math.PI/2; add(box(2.6,.5,2.6,0x37474f),0,.9,-4.2); add(cyl(.35,.35,1.4,0xc9a227),3.2,2.2,-4.2); add(box(8.4,.3,3,0x263238),0,.7,-4.2);
+    const pads=["DROP", "TIME", "MARK", "THICK"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x2d1a10);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'VISCOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'VISCOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('DROP '+first+'/1 TIME '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'BALL DROPPED CENTRED '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'FALL TIMED BETWEEN MARKS '+second+'/2'})}else{second=0;events.push({type:'judge',label:'DROP REFUSED - BALL ON THE WALL'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'LOWER MARK CROSSED'})}else events.push({type:'judge',label:'MARK CLAIMED ABOVE THE LINE'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'THICKNESS NAMED TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'TIMED THE SPLASH, NOT THE FALL'})}}
+      }
+      last=on};
+    return st}
+
+  function buildCalorimeter(){
+    const st=modernBase('calorimeter','Snake Calorimeter Bomb Vessel','Seal the bomb, fire the wire, watch the rise, count the heat.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xb71c1c,{emissive:0x3d0606,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(cyl(2,2,3.4,0x546e7a),0,2.8,-4.2); add(cyl(2.3,2.3,.5,0x37474f),0,4.7,-4.2); add(cyl(.3,.3,1.6,0xc9a227),0,5.6,-4.2); add(box(5.6,1.4,4.6,0x4fc3f7),0,1.1,-4.2); add(cyl(.18,.18,3,0xfff9c4,{emissive:0xf9a825,emissiveIntensity:.6}),3.4,3.4,-4.2); add(box(9,.3,3,0x263238),0,.7,-4.2);
+    const pads=["SEAL", "FIRE", "RISE", "HEAT"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x3d0606);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'CALORIMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'CALORIMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('SEAL '+first+'/1 FIRE '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'BOMB SEALED, NO LEAK '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'WIRE FIRED CLEAN '+second+'/2'})}else{second=0;events.push({type:'judge',label:'SEAL REFUSED - THREAD CROSSED'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'WATER RISE STEADY'})}else events.push({type:'judge',label:'RISE CLAIMED BEFORE FIRING'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'HEAT COUNTED TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'COUNTED THE WIRE AS SAMPLE'})}}
+      }
+      last=on};
+    return st}
+
+  function buildMagnetometer(){
+    const st=modernBase('magnetometer','Snake Magnetometer Torsion Fibre','Zero the fibre, twist the head, let it swing, read the field.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x4527a0,{emissive:0x1a0f3d,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(.4,5.4,.4,0x37474f),-2.6,3.4,-4.2); add(box(.4,5.4,.4,0x37474f),2.6,3.4,-4.2); add(box(5.6,.4,.6,0x263238),0,6.1,-4.2); add(cyl(.06,.06,3.4,0xf5f5f5),0,4.3,-4.2); const mag=add(box(2.6,.45,.7,0xc62828),0,2.5,-4.2); add(box(1.3,.47,.72,0xf5f5f5),-.65,2.5,-4.2); add(cyl(.8,.8,.35,0xc9a227),0,6.5,-4.2); add(box(8.4,.3,3,0x263238),0,.7,-4.2);
+    const pads=["ZERO", "TWIST", "SETTLE", "FIELD"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x1a0f3d);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'MAGNETOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'MAGNETOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('ZERO '+first+'/1 TWIST '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'FIBRE ZEROED STILL '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'HEAD TWISTED TO THE MARK '+second+'/2'})}else{second=0;events.push({type:'judge',label:'ZERO REFUSED - IRON NEARBY'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'SWING SETTLED DOWN'})}else events.push({type:'judge',label:'SETTLE CLAIMED WHILE SWINGING'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'FIELD READ TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'READ THE TWIST BACKWARDS'})}}
+      }
+      last=on};
+    return st}
+
+  function buildNephelometer(){
+    const st=modernBase('nephelometer','Snake Nephelometer Cloud Scatter','Darken the box, send the beam, catch the scatter, judge the haze.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0x695c,{emissive:0x62d26,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(7,3.6,4.4,0x263238),0,2.9,-4.2); add(sph(.55,0xfff9c4,{emissive:0xf9a825,emissiveIntensity:.9}),-3,3.2,-4.2); const beam=add(cyl(.16,.3,5.6,0xfff59d,{emissive:0xf9a825,emissiveIntensity:.7}),0,3.2,-4.2); beam.rotation.z=Math.PI/2; add(cyl(.7,.9,1.2,0x37474f),.6,5.2,-4.2); for(let i=0;i<5;i++)add(sph(.22,0xb2dfdb),-1.6+i*.8,3.9-(i%2)*.7,-4.2); add(box(9,.3,3,0x1b2a30),0,.7,-4.2);
+    const pads=["DARK", "BEAM", "SCATTER", "HAZE"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x62d26);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'NEPHELOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'NEPHELOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('DARK '+first+'/1 BEAM '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'BOX DARK AND SEALED '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'BEAM SENT STRAIGHT '+second+'/2'})}else{second=0;events.push({type:'judge',label:'DARK REFUSED - LID AJAR'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'SCATTER CAUGHT SIDEWAYS'})}else events.push({type:'judge',label:'SCATTER CLAIMED IN ROOM LIGHT'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'HAZE JUDGED TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'JUDGED THE WINDOW, NOT THE AIR'})}}
+      }
+      last=on};
+    return st}
+
+  function buildBolometer(){
+    const st=modernBase('bolometer','Snake Bolometer Heat Strip','Shade the strip, warm it gently, watch the drift, trust the signal.');
+    add(box(17,0.3,17,0x14202a),0,0.15,0);
+    const hero=add(box(11,2.6,5,0xad1457,{emissive:0x38081e,emissiveIntensity:0.18}),0,2.4,-4.2);
+    add(box(4.6,2.8,3.4,0x37474f),0,2.6,-4.2); add(box(.18,1.8,1.4,0x212121),-1.2,2.8,-4.2); add(box(.18,1.8,1.4,0xf5f5f5),.4,2.8,-4.2); add(cyl(1,1,.35,0xc9a227),3.4,3,-4.2).rotation.z=Math.PI/2; add(sph(.6,0xffcc80,{emissive:0xef6c00,emissiveIntensity:.85}),4.6,3,-4.2); add(box(9,.3,3,0x263238),0,.7,-4.2);
+    const pads=["SHADE", "WARM", "DRIFT", "SIGNAL"].map((name,i)=>{const x=-6+i*4;ringAt(x,6,1.7,0x38081e);
+      const t=textSprite(name,'#ffffff',1.0);t.position.set(x,2,6);group.add(t);return{x}});
+    let first=0,second=0,ready=false,done=0,round=0,msg=0,last=-1;
+    const want=()=>round?5:3;
+    const finish=(info,events)=>{done++;
+      if(done>=want()){round++;done=0;
+        events.push({type:'judge',label:'BOLOMETER TRUE, ROUND '+round+'/2'});
+        if(round>=2){round=0;if(st.cool<info.t){st.cool=info.t+8;award(st,events,3,'BOLOMETER TRUE')}}}};
+    st.update=(info,events)=>{const hw=headWorld(info.head);
+      hero.material.emissiveIntensity=0.2;
+      hero.rotation.z=Math.sin(info.t*1.9)*0.04;
+      if(info.t>msg){msg=info.t+7;
+        events.push({type:'judge',label:'DONE '+done+'/'+want()+' '+('SHADE '+first+'/1 WARM '+second+'/2 '+(ready?'READY':'WAITING'))+' ROUND '+(round+1)+'/2'})}
+      let on=-1;pads.forEach((p,i)=>{if(near(hw,p.x,6,1.7))on=i});
+      if(on>=0&&on!==last){msg=0;
+        if(on===0){first=Math.min(1,first+1);events.push({type:'judge',label:'STRIP SHADED TO ZERO '+first+'/1'})}
+        else if(on===1){if(first>=1&&second<2){second++;events.push({type:'judge',label:'STRIP WARMING GENTLY '+second+'/2'})}else{second=0;events.push({type:'judge',label:'SHADE REFUSED - SUN ON THE CASE'})}}
+        else if(on===2){if(second>=2){ready=true;events.push({type:'judge',label:'DRIFT WATCHED PATIENT'})}else events.push({type:'judge',label:'DRIFT CLAIMED AS SIGNAL'})}
+        else if(on===3){if(ready){first=0;second=0;ready=false;events.push({type:'judge',label:'SIGNAL TRUSTED TRUE'});finish(info,events)}else{second=0;events.push({type:'judge',label:'TRUSTED A HAND, NOT THE HEAT'})}}
+      }
+      last=on};
+    return st}
+
   const builders={chess:buildChess,pong:buildPong,maze:buildMaze,
     falling:buildFalling,dice:buildDice,taiko:buildTaiko,
     breakout:buildBreakout,sokoban:buildSokoban,mines:buildMines,
 
 
 
-    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail,dominotopple:buildDominotopple,ikebana:buildIkebana,clepsydra:buildClepsydra,pressedflower:buildPressedflower,divingbell:buildDivingbell,dreamcatcher:buildDreamcatcher,docking:buildDocking,gelbands:buildGelbands,pcrcycle:buildPcrcycle,packetttl:buildPacketttl,planetarium:buildPlanetarium,ropebridge:buildRopebridge,calligraphy:buildCalligraphy, headway:buildHeadway, changering:buildChangering, lifostack:buildLifostack, morsekey:buildMorsekey, tacking:buildTacking, foucault:buildFoucault, braille:buildBraille, knitting:buildKnitting, organstops:buildOrganstops, greenwave:buildGreenwave, harmonics:buildHarmonics, astrolabe:buildAstrolabe, mycelium:buildMycelium, brewery:buildBrewery, falconry:buildFalconry, resurfacer:buildResurfacer, goko:buildGoko, fresnel:buildFresnel, lockstitch:buildLockstitch, hiveframe:buildHiveframe, funicular:buildFunicular, darkroom:buildDarkroom, cablestay:buildCablestay, espresso:buildEspresso, canopyflare:buildCanopyflare, turbineyaw:buildTurbineyaw, pushback:buildPushback, coxswain:buildCoxswain, firstlayer:buildFirstlayer, archerywind:buildArcherywind, deadreckon:buildDeadreckon, zdrag:buildZdrag, siphonhead:buildSiphonhead, seedstrat:buildSeedstrat, affinage:buildAffinage, tidegauge:buildTidegauge, annealing:buildAnnealing, lunardistance:buildLunardistance, reefing:buildReefing, marbling:buildMarbling, electroplate:buildElectroplate, compostheat:buildCompostheat, chocolatetemper:buildChocolatetemper, aquaponics:buildAquaponics, solderreflow:buildSolderreflow, snowmaking:buildSnowmaking, silkreeling:buildSilkreeling, bellfounding:buildBellfounding, fishweir:buildFishweir, seedvaultgerm:buildSeedvaultgerm, frescogiornata:buildFrescogiornata, ropewalklay:buildRopewalklay, reedthatching:buildReedthatching,drystone:buildDrystone, breastwheel:buildBreastwheel, fullingstocks:buildFullingstocks, icehouse:buildIcehouse, ciderpress:buildCiderpress, staddlestones:buildStaddlestones,hurdleweave:buildHurdleweave, saltpan:buildSaltpan, dovecote:buildDovecote, sawpit:buildSawpit, kipperhang:buildKipperhang, warrenmound:buildWarrenmound, parchmentherse:buildParchmentherse, besombind:buildBesombind, wheeltyre:buildWheeltyre, netmend:buildNetmend, rushlight:buildRushlight, saddlestitch:buildSaddlestitch, cooperadze:buildCooperadze, flaxretting:buildFlaxretting, charcoalclamp:buildCharcoalclamp, thatchspar:buildThatchspar, limekiln:buildLimekiln, millfurrow:buildMillfurrow, tinsolder:buildTinsolder, lastpeg:buildLastpeg, watergild:buildWatergild, boltrope:buildBoltrope, horncomb:buildHorncomb, willowsoak:buildWillowsoak, pewtermould:buildPewtermould, fletcher:buildFletcher, oakumdrive:buildOakumdrive, quernstone:buildQuernstone, maltfloor:buildMaltfloor, teaselnap:buildTeaselnap, pigmentstop:buildPigmentstop, madderdips:buildMadderdips, gearmesh:buildGearmesh, reheatwindow:buildReheatwindow, backsplice:buildBacksplice, saggarstack:buildSaggarstack, blackwork:buildBlackwork, balancepans:buildBalancepans, windveer:buildWindveer, canalpaddles:buildCanalpaddles, barkliquor:buildBarkliquor, drydockpump:buildDrydockpump, fretsawpierce:buildFretsawpierce, chainmeasure:buildChainmeasure, diviningfork:buildDiviningfork, skateedges:buildSkateedges, hopcure:buildHopcure, candledippairs:buildCandledippairs, peatbank:buildPeatbank, iceharvest:buildIceharvest, fogsignal:buildFogsignal, woolcard:buildWoolcard, frisketpress:buildFrisketpress, butterchurn:buildButterchurn, etchbite:buildEtchbite, spawnrun:buildSpawnrun, shearing:buildShearing, quillvoice:buildQuillvoice, pouncecartoon:buildPouncecartoon, windpump:buildWindpump, oilpress:buildOilpress, tomatostring:buildTomatostring, slatesplit:buildSlatesplit, potatoridge:buildPotatoridge, bellmethod:buildBellmethod, grindstone:buildGrindstone, coraclepitch:buildCoraclepitch, oysterrelay:buildOysterrelay, flintknap:buildFlintknap, kelpash:buildKelpash, leadcame:buildLeadcame, sundialalign:buildSundialalign, aeolianharp:buildAeolianharp, snowbridge:buildSnowbridge, raingarden:buildRaingarden, theodolite:buildTheodolite, onggi:buildOnggi, tidemill:buildTidemill, solarstill:buildSolarstill, vermibin:buildVermibin, rainbarrel:buildRainbarrel, mycebrick:buildMycebrick, saffron:buildSaffron, espalier:buildEspalier, hugelmound:buildHugelmound, wickbed:buildWickbed, seedtape:buildSeedtape, coldframe:buildColdframe, olla:buildOlla, bokashi:buildBokashi, shibori:buildShibori, kintsugi:buildKintsugi, heliograph:buildHeliograph, cyanotype:buildCyanotype, sashiko:buildSashiko, tatting:buildTatting, kumihimo:buildKumihimo, washi:buildWashi, gyotaku:buildGyotaku, mokuhanga:buildMokuhanga, nerikomi:buildNerikomi, temari:buildTemari, urushi:buildUrushi, cloisonne:buildCloisonne, marquetry:buildMarquetry, scrimshaw:buildScrimshaw, mokume:buildMokume, granulation:buildGranulation, filigree:buildFiligree, niello:buildNiello, repousse:buildRepousse, tarkashi:buildTarkashi, pietradura:buildPietradura, scagliola:buildScagliola, guilloche:buildGuilloche, champleve:buildChampleve, pliqueajour:buildPliqueajour, intaglio:buildIntaglio, cameo:buildCameo, damascene:buildDamascene, ikat:buildIkat, batik:buildBatik, lostwax:buildLostwax, polelathe:buildPolelathe, sgraffito:buildSgraffito, encaustic:buildEncaustic, millefiori:buildMillefiori, lampwork:buildLampwork, hedgelaying:buildHedgelaying, coppice:buildCoppice, basketry:buildBasketry, patedeverre:buildPatedeverre, brickmould:buildBrickmould, corkstrip:buildCorkstrip, feltroll:buildFeltroll, goldpan:buildGoldpan, mapletap:buildMapletap, soapcure:buildSoapcure, indigovat:buildIndigovat, bobbinlace:buildBobbinlace, birchtar:buildBirchtar, rushseat:buildRushseat, scythepeen:buildScythepeen, hornbook:buildHornbook, waxtablet:buildWaxtablet, sprangframe:buildSprangframe, nalbinding:buildNalbinding, tabletweave:buildTabletweave, dropspindle:buildDropspindle, plysplit:buildPlysplit, intarsia:buildIntarsia, micromosaic:buildMicromosaic, tapacloth:buildTapacloth, katazome:buildKatazome, furoshiki:buildFuroshiki, kogin:buildKogin, kumiko:buildKumiko, keumboo:buildKeumboo, suminagashi:buildSuminagashi, trapunto:buildTrapunto, steambend:buildSteambend, hairpinlace:buildHairpinlace, caneweb:buildCaneweb, foredge:buildForedge, eglomise:buildEglomise, quilling:buildQuilling, lithostone:buildLithostone, woodengrave:buildWoodengrave, drypoint:buildDrypoint, mezzotint:buildMezzotint, aquatint:buildAquatint, softground:buildSoftground, collagraph:buildCollagraph, monotype:buildMonotype};
+    pinball:buildPinball,tower:buildTower,timeloop:buildTimeloop,pocket:buildPocket,joker:buildJoker,possess:buildPossess,bomb:buildBomb,stretch:buildStretch,audio:buildAudio,deck:buildDeck,bullet:buildBullet,portalboss:buildPortalBoss,perspective:buildPerspective,impossible:buildImpossible,mathkey:buildMathKey,slingshot:buildSlingshot,sonar:buildSonar,current:buildCurrent,escapement:buildEscapement,magnet:buildMagnet,vine:buildVine,floe:buildFloe,pollinate:buildPollinate,beam:buildBeam,switchyard:buildSwitchyard,vent:buildVent,shadow:buildShadow,sluice:buildSluice,constellation:buildConstellation,oven:buildOven,crevasse:buildCrevasse,sorting:buildSorting,pressure:buildPressure,kite:buildKite,smoker:buildSmoker,canallock:buildCanalLock,spotlight:buildSpotlight,irrigation:buildIrrigation,comet:buildComet,windmill:buildWindmill,mistvents:buildMistvents,domeslit:buildDomeslit,kilncones:buildKilncones,marketscale:buildMarketscale,seeddrill:buildSeeddrill,fireflyjar:buildFireflyjar,calving:buildCalving,marionette:buildMarionette,ladderheights:buildLadderheights,geargap:buildGeargap,ballast:buildBallast,abacus:buildAbacus,semaphore:buildSemaphore,fallow:buildFallow,trebuchet:buildTrebuchet,dyemix:buildDyemix,loom:buildLoom,ferryhaul:buildFerryhaul,curlingsweep:buildCurlingsweep,orrery:buildOrrery,sourdoughfold:buildSourdoughfold,accordion:buildAccordion,tuganchor:buildTuganchor,triangulate:buildTriangulate,pintumbler:buildPintumbler,typewriter:buildTypewriter,elevator:buildElevator,digbrush:buildDigbrush,origami:buildOrigami,pottery:buildPottery,graft:buildGraft,quench:buildQuench,icecore:buildIcecore,seismograph:buildSeismograph,turnstile:buildTurnstile,glassblow:buildGlassblow,centrifuge:buildCentrifuge,bookbinder:buildBookbinder,choir:buildChoir,auction:buildAuction,firebreak:buildFirebreak,sheepdog:buildSheepdog,avalanche:buildAvalanche,pianotune:buildPianotune,roundabout:buildRoundabout,tidalbore:buildTidalbore,bonsai:buildBonsai,boomerang:buildBoomerang,waggle:buildWaggle,tightrope:buildTightrope,echomoth:buildEchomoth,levee:buildLevee,anttrail:buildAnttrail,dominotopple:buildDominotopple,ikebana:buildIkebana,clepsydra:buildClepsydra,pressedflower:buildPressedflower,divingbell:buildDivingbell,dreamcatcher:buildDreamcatcher,docking:buildDocking,gelbands:buildGelbands,pcrcycle:buildPcrcycle,packetttl:buildPacketttl,planetarium:buildPlanetarium,ropebridge:buildRopebridge,calligraphy:buildCalligraphy, headway:buildHeadway, changering:buildChangering, lifostack:buildLifostack, morsekey:buildMorsekey, tacking:buildTacking, foucault:buildFoucault, braille:buildBraille, knitting:buildKnitting, organstops:buildOrganstops, greenwave:buildGreenwave, harmonics:buildHarmonics, astrolabe:buildAstrolabe, mycelium:buildMycelium, brewery:buildBrewery, falconry:buildFalconry, resurfacer:buildResurfacer, goko:buildGoko, fresnel:buildFresnel, lockstitch:buildLockstitch, hiveframe:buildHiveframe, funicular:buildFunicular, darkroom:buildDarkroom, cablestay:buildCablestay, espresso:buildEspresso, canopyflare:buildCanopyflare, turbineyaw:buildTurbineyaw, pushback:buildPushback, coxswain:buildCoxswain, firstlayer:buildFirstlayer, archerywind:buildArcherywind, deadreckon:buildDeadreckon, zdrag:buildZdrag, siphonhead:buildSiphonhead, seedstrat:buildSeedstrat, affinage:buildAffinage, tidegauge:buildTidegauge, annealing:buildAnnealing, lunardistance:buildLunardistance, reefing:buildReefing, marbling:buildMarbling, electroplate:buildElectroplate, compostheat:buildCompostheat, chocolatetemper:buildChocolatetemper, aquaponics:buildAquaponics, solderreflow:buildSolderreflow, snowmaking:buildSnowmaking, silkreeling:buildSilkreeling, bellfounding:buildBellfounding, fishweir:buildFishweir, seedvaultgerm:buildSeedvaultgerm, frescogiornata:buildFrescogiornata, ropewalklay:buildRopewalklay, reedthatching:buildReedthatching,drystone:buildDrystone, breastwheel:buildBreastwheel, fullingstocks:buildFullingstocks, icehouse:buildIcehouse, ciderpress:buildCiderpress, staddlestones:buildStaddlestones,hurdleweave:buildHurdleweave, saltpan:buildSaltpan, dovecote:buildDovecote, sawpit:buildSawpit, kipperhang:buildKipperhang, warrenmound:buildWarrenmound, parchmentherse:buildParchmentherse, besombind:buildBesombind, wheeltyre:buildWheeltyre, netmend:buildNetmend, rushlight:buildRushlight, saddlestitch:buildSaddlestitch, cooperadze:buildCooperadze, flaxretting:buildFlaxretting, charcoalclamp:buildCharcoalclamp, thatchspar:buildThatchspar, limekiln:buildLimekiln, millfurrow:buildMillfurrow, tinsolder:buildTinsolder, lastpeg:buildLastpeg, watergild:buildWatergild, boltrope:buildBoltrope, horncomb:buildHorncomb, willowsoak:buildWillowsoak, pewtermould:buildPewtermould, fletcher:buildFletcher, oakumdrive:buildOakumdrive, quernstone:buildQuernstone, maltfloor:buildMaltfloor, teaselnap:buildTeaselnap, pigmentstop:buildPigmentstop, madderdips:buildMadderdips, gearmesh:buildGearmesh, reheatwindow:buildReheatwindow, backsplice:buildBacksplice, saggarstack:buildSaggarstack, blackwork:buildBlackwork, balancepans:buildBalancepans, windveer:buildWindveer, canalpaddles:buildCanalpaddles, barkliquor:buildBarkliquor, drydockpump:buildDrydockpump, fretsawpierce:buildFretsawpierce, chainmeasure:buildChainmeasure, diviningfork:buildDiviningfork, skateedges:buildSkateedges, hopcure:buildHopcure, candledippairs:buildCandledippairs, peatbank:buildPeatbank, iceharvest:buildIceharvest, fogsignal:buildFogsignal, woolcard:buildWoolcard, frisketpress:buildFrisketpress, butterchurn:buildButterchurn, etchbite:buildEtchbite, spawnrun:buildSpawnrun, shearing:buildShearing, quillvoice:buildQuillvoice, pouncecartoon:buildPouncecartoon, windpump:buildWindpump, oilpress:buildOilpress, tomatostring:buildTomatostring, slatesplit:buildSlatesplit, potatoridge:buildPotatoridge, bellmethod:buildBellmethod, grindstone:buildGrindstone, coraclepitch:buildCoraclepitch, oysterrelay:buildOysterrelay, flintknap:buildFlintknap, kelpash:buildKelpash, leadcame:buildLeadcame, sundialalign:buildSundialalign, aeolianharp:buildAeolianharp, snowbridge:buildSnowbridge, raingarden:buildRaingarden, theodolite:buildTheodolite, onggi:buildOnggi, tidemill:buildTidemill, solarstill:buildSolarstill, vermibin:buildVermibin, rainbarrel:buildRainbarrel, mycebrick:buildMycebrick, saffron:buildSaffron, espalier:buildEspalier, hugelmound:buildHugelmound, wickbed:buildWickbed, seedtape:buildSeedtape, coldframe:buildColdframe, olla:buildOlla, bokashi:buildBokashi, shibori:buildShibori, kintsugi:buildKintsugi, heliograph:buildHeliograph, cyanotype:buildCyanotype, sashiko:buildSashiko, tatting:buildTatting, kumihimo:buildKumihimo, washi:buildWashi, gyotaku:buildGyotaku, mokuhanga:buildMokuhanga, nerikomi:buildNerikomi, temari:buildTemari, urushi:buildUrushi, cloisonne:buildCloisonne, marquetry:buildMarquetry, scrimshaw:buildScrimshaw, mokume:buildMokume, granulation:buildGranulation, filigree:buildFiligree, niello:buildNiello, repousse:buildRepousse, tarkashi:buildTarkashi, pietradura:buildPietradura, scagliola:buildScagliola, guilloche:buildGuilloche, champleve:buildChampleve, pliqueajour:buildPliqueajour, intaglio:buildIntaglio, cameo:buildCameo, damascene:buildDamascene, ikat:buildIkat, batik:buildBatik, lostwax:buildLostwax, polelathe:buildPolelathe, sgraffito:buildSgraffito, encaustic:buildEncaustic, millefiori:buildMillefiori, lampwork:buildLampwork, hedgelaying:buildHedgelaying, coppice:buildCoppice, basketry:buildBasketry, patedeverre:buildPatedeverre, brickmould:buildBrickmould, corkstrip:buildCorkstrip, feltroll:buildFeltroll, goldpan:buildGoldpan, mapletap:buildMapletap, soapcure:buildSoapcure, indigovat:buildIndigovat, bobbinlace:buildBobbinlace, birchtar:buildBirchtar, rushseat:buildRushseat, scythepeen:buildScythepeen, hornbook:buildHornbook, waxtablet:buildWaxtablet, sprangframe:buildSprangframe, nalbinding:buildNalbinding, tabletweave:buildTabletweave, dropspindle:buildDropspindle, plysplit:buildPlysplit, intarsia:buildIntarsia, micromosaic:buildMicromosaic, tapacloth:buildTapacloth, katazome:buildKatazome, furoshiki:buildFuroshiki, kogin:buildKogin, kumiko:buildKumiko, keumboo:buildKeumboo, suminagashi:buildSuminagashi, trapunto:buildTrapunto, steambend:buildSteambend, hairpinlace:buildHairpinlace, caneweb:buildCaneweb, foredge:buildForedge, eglomise:buildEglomise, quilling:buildQuilling, lithostone:buildLithostone, woodengrave:buildWoodengrave, drypoint:buildDrypoint, mezzotint:buildMezzotint, aquatint:buildAquatint, softground:buildSoftground, collagraph:buildCollagraph, monotype:buildMonotype, sextant:buildSextant, linotype:buildLinotype, dryplate:buildDryplate, pianoroll:buildPianoroll, armillary:buildArmillary, planimeter:buildPlanimeter, pantograph:buildPantograph, harmonograph:buildHarmonograph, kaleidoscope:buildKaleidoscope, sliderule:buildSliderule, stereoscope:buildStereoscope, zoetrope:buildZoetrope, thaumatrope:buildThaumatrope, phenakistoscope:buildPhenakistoscope, praxinoscope:buildPraxinoscope, cameraobscura:buildCameraobscura, magiclantern:buildMagiclantern, diorama:buildDiorama, quipu:buildQuipu, barograph:buildBarograph, galvanometer:buildGalvanometer, odometer:buildOdometer, shaduf:buildShaduf, capstan:buildCapstan, hygrometer:buildHygrometer, manometer:buildManometer, gyroscope:buildGyroscope, cottongin:buildCottongin, winnowing:buildWinnowing, treadwheel:buildTreadwheel,anemometer:buildAnemometer,pluviometer:buildPluviometer,heliostat:buildHeliostat,periscope:buildPeriscope,metronome:buildMetronome,tuningfork:buildTuningfork,theremin:buildTheremin,oscilloscope:buildOscilloscope,spectrometer:buildSpectrometer,refractometer:buildRefractometer,pyrometer:buildPyrometer,tachometer:buildTachometer,polarimeter:buildPolarimeter,viscometer:buildViscometer,calorimeter:buildCalorimeter,magnetometer:buildMagnetometer,nephelometer:buildNephelometer,bolometer:buildBolometer};
   return{
     group,
     get state(){return state},

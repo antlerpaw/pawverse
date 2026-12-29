@@ -52,7 +52,7 @@ Dodaj `?seed=2026-12-25` do adresu, żeby dostać deterministyczny układ
 
 ## Tryby: new era handcrafted
 
-**406 trybów łącznie, 396 przepisanych na new era, 10 jeszcze starych.**
+**408 trybów łącznie, 408 przepisanych na new era, 0 jeszcze starych.**
 Przepisane tryby żyją w długich osobnych plikach zasad pod `modes/` - prawie
 osobna gra każdy, z własnymi zasadami, balansem, systemem specjalnym i
 prawdziwymi propsami 3D na łące. Stare tryby zostają widoczne w „Browse all
