@@ -22,7 +22,11 @@ function colorOf(name){var h=0;for(var i=0;i<name.length;i++)h=(h*31+name.charCo
 function parseCos(c){var i=c.indexOf(':');var name=i<0?c:c.slice(i+1);return{id:c,pass:i<0?'':c.slice(0,i),name:name,kind:kindOf(name),color:colorOf(name)};}
 function load(){
  var s={};try{s=JSON.parse(localStorage.getItem('pawverse')||'{}');}catch(e){}
- s.cosmetics=s.cosmetics||[];s.loadout=s.loadout||{};s.equipped=s.equipped||'pink';s.owned=s.owned||['pink'];
+ if(!s||typeof s!=='object'||Array.isArray(s))s={};
+ s.cosmetics=Array.isArray(s.cosmetics)?s.cosmetics.filter(c=>typeof c==='string'):[];
+ if(!s.loadout||typeof s.loadout!=='object'||Array.isArray(s.loadout))s.loadout={};
+ Object.keys(s.loadout).forEach(k=>{if(typeof s.loadout[k]!=='string')delete s.loadout[k]});
+ s.equipped=s.equipped||'pink';s.owned=Array.isArray(s.owned)?s.owned:['pink'];
  // default loadout: latest owned cosmetic per kind (claim auto-equips too)
  s.cosmetics.map(parseCos).forEach(function(c){if(!s.loadout[c.kind])s.loadout[c.kind]=c.id;});
  return s;
@@ -63,7 +67,7 @@ function badge(game){if(typeof document==='undefined')return;gameName=game||game
   'white-space:nowrap;text-overflow:ellipsis;background:rgba(10,6,24,.88);color:#fff;border:2px solid var(--paw-accent,#ec4899);'+
   'border-radius:999px;padding:3px 8px;font:700 11px system-ui,sans-serif';
  document.body.appendChild(badgeEl);applyCSS();renderBadge();}
-function demoSeed(){ // ?cosmetics=demo : preview a full loadout (shots/testing)
+function demoSeed(){ // explicit test fixture only
  var s=load();s.equipped='aurora';s.owned=['pink','aurora'];
  s.cosmetics=['br:Aurora Trail','br:Victory Howl Emote','br:Champion Banner','br:Storm Wrap',
   'br:Crystal Paw Pickaxe','br:Paw Balloon Glider','music:Aurora Anthem','brick:Kintsugi Castle Blueprint',
@@ -76,7 +80,7 @@ if(typeof globalThis!=='undefined')globalThis.PawLocker=api;
 if(typeof document!=='undefined'){
  var cur=document.currentScript;
  var game=(cur&&cur.getAttribute('data-game'))||'pawverse';
- if(/[?&]cosmetics=demo/.test(location.search))demoSeed();
+
  var start=function(){applyCSS();if(!(cur&&cur.hasAttribute('data-no-badge')))badge(game);};
  if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }

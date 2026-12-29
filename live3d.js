@@ -1,3 +1,5 @@
+import { awardProgress, ensureShop, loadProgress } from './shop.js';
+import { language, setLanguage, writeSave } from './save.js';
 // Pawverse LIVE 3D - the agents actually live here.
 // cwel / debil / pedał / Osaka, zdrajczyni DAO, która ustawiła profilowe AI: own 3D models, own homes, daily life
 // (walk, eat in the restaurant, read, code, dance, look at portals,
@@ -97,12 +99,17 @@ async function init() {
   const stage = document.getElementById('stage'), hud = document.getElementById('hud');
   const panel = document.getElementById('portal-panel'), chatIn = document.getElementById('chat');
   const feed = document.getElementById('feed');
-  let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('pawverse-lang') || 'pl';
-  if (!['pl','en','sz'].includes(lang)) lang = 'pl';
-  const save = JSON.parse(localStorage.getItem('pawverse') || '{"xp":0}');
-  save.visited = save.visited || []; save.bones = save.bones || 0; save.skin = save.skin || '#f9a8d4'; save.name = save.name || 'paw';
-  const persist = () => localStorage.setItem('pawverse', JSON.stringify(save));
-  const addXP = n => { save.xp = (save.xp||0)+n; persist(); };
+  let lang = language();
+  const save = loadProgress();
+  save.skin ||= '#f9a8d4';
+  save.name ||= 'paw';
+  const addXP = (n,bones=0) => {
+    Object.assign(save,awardProgress('world',n,{bones}));
+    document.dispatchEvent(new Event('paw-world-progress'));
+  };
+  const refresh = () => Object.assign(save,loadProgress());
+  addEventListener('storage', e => { if(e.key==='pawverse') refresh(); });
+  addEventListener('pageshow', e => { if(e.persisted) refresh(); });
 
   const renderer = new THREE.WebGLRenderer({ antialias:true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -240,7 +247,7 @@ async function init() {
     // shoulder/elbow/wrist, hip/knee/ankle, ogon 3 segmenty)
     const rig=window.PawRig.create(THREE,{kind:isPlayer?'puppygirl':def.kind,
       dress:isPlayer?new THREE.Color(save.skin).getHex():def.dress,
-      hair:def.hair,skin:def.skin,accent:def.accent});
+      hair:isPlayer&&save.hair?new THREE.Color(save.hair).getHex():def.hair,skin:def.skin,accent:def.accent});
     const g=rig.group, parts=rig.parts;
     const lab=labelSprite(def.name,'', '#fbcfe8'); lab.position.y=5.9; g.add(lab); parts.label=lab;
     const bub=bubbleSprite(); bub.position.y=7.6; g.add(bub); parts.bubble=bub;
@@ -356,12 +363,32 @@ async function init() {
     const end=e=>{ if(e.pointerId===jid){ jid=null; joyVec=null; knob.style.transform=''; } };
     joy.addEventListener('pointerup',end); joy.addEventListener('pointercancel',end);
   }
-  function enter(p){ if(!save.visited.includes(p.id)){ save.visited.push(p.id); addXP(25); } persist(); location.href=p.url; }
+  function enter(p){
+    refresh();
+    if(!save.visited.includes(p.id)){
+      save.visited.push(p.id);
+      save.xp+=25;
+      writeSave(ensureShop(save));
+    }
+    location.href=p.url;
+  }
   window.pawverseEnter=()=>{ if(near) enter(near); };
-  window.pawverseSkin=c=>{ const s=JSON.parse(localStorage.getItem('pawverse')||'{}'); Object.assign(save,s); save.skin=c; persist(); player.parts.dress.material.color.set(c); if(s.hair&&player.parts.hair)player.parts.hair.material.color.set(s.hair); };
-  window.pawverseLang=l=>{ lang=l; localStorage.setItem('pawverse-lang',l);
-    document.querySelectorAll('[data-en]').forEach(e=>{ if(e.dataset[l]) e.textContent=e.dataset[l]; });
-    agents.forEach(setActivityLabel); };
+  window.pawverseSkin=c=>{
+    refresh();
+    save.skin=c;
+    writeSave(save);
+    player.parts.dress.material.color.set(c);
+    if(save.hair&&player.parts.hair)player.parts.hair.material.color.set(save.hair);
+  };
+  window.pawverseLang=l=>{
+    if(!['pl','en','sz'].includes(l))return;
+    lang=l;
+    setLanguage(l);
+    chatIn.placeholder=l==='pl'?'Napisz do mieszkańców…':l==='en'?'Chat with the locals…':'SZ…';
+    agents.forEach(setActivityLabel);
+    shownPortal=null;
+  };
+  let shownPortal=null;
   window.pawverseLang(lang);
 
   function resize(){ const w=stage.clientWidth,h=stage.clientHeight||560;
@@ -430,7 +457,7 @@ async function init() {
     playerSnake.forEach((s,i)=>{ const q=trail[Math.min(trail.length-1,5+i*4)]||player;
       s.position.set(q.x,.45+Math.sin(t*7-i)*.12,q.z); });
     bones.forEach(b=>{ if(b.got)return; b.g.rotation.y+=dt*2; b.g.position.y=.7+Math.sin(t*4+b.g.position.x)*.18;
-      if(Math.hypot(b.g.position.x-player.x,b.g.position.z-player.z)<2.2){ b.got=true; b.g.visible=false; save.bones++; addXP(5); persist(); } });
+      if(Math.hypot(b.g.position.x-player.x,b.g.position.z-player.z)<2.2){ b.got=true; b.g.visible=false; addXP(5,1); } });
     // agents life
     if(t>weddingAt&&t>weddingUntil) startWedding(t);
     if(weddingUntil&&t>weddingUntil){ weddingUntil=0; hearts.forEach(h=>h.visible=false);
@@ -484,6 +511,13 @@ async function init() {
     const lv=1+Math.floor((save.xp||0)/200);
     const watching=fa?` · 👀 ${fa.def.name}: ${ACTIVITIES[fa.act][lang]}`:'';
     hud.textContent=`XP ${save.xp||0} LV ${lv} 🦴${save.bones} ${save.visited.length}/${PORTALS.length}${watching}`;
+    if(near!==shownPortal){
+      shownPortal=near;
+      panel.hidden=!near;
+      if(near){
+      panel.innerHTML=`<b>Portal: ${near.name}</b><button onclick="pawverseEnter()">${lang==='pl'?'Wejdź (E)':lang==='sz'?'c+MD':'Enter (E)'}</button>`;
+      }
+    }
     if(near){ panel.hidden=false;
       panel.innerHTML=`<b>Portal: ${near.name}</b><button onclick="pawverseEnter()">Wejdź (E)</button>`;
     } else panel.hidden=true;

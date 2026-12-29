@@ -403,6 +403,7 @@
 
 <script type="module">
 import * as THREE from 'three';
+import { awardProgress } from '../shop.js';
 import {WEATHER_MODES} from './modes-weather.js';
 import {ARENA_MODES} from './modes-arena.js';
 import {CHAOS_MODES} from './modes-chaos.js';
@@ -444,6 +445,7 @@ const SETTINGS=(()=>{try{const s={speed:1,arena:21,quality:'high',ghost:true,ski
   if(!SKINS[s.skin])s.skin='classic';if(!THEMES[s.theme])s.theme='forest';
   if(!TOUCH_MODES.includes(s.touch))s.touch='hybrid';s.hideDpad=s.hideDpad===true;s.haptics=s.haptics!==false;
   s.speed=Math.min(2,Math.max(.5,+s.speed||1));return s}catch(e){return{speed:1,arena:21,quality:'high',ghost:true,skin:'classic',theme:'forest',touch:'hybrid',hideDpad:false,haptics:true}}})();
+const lobbySpeed=new URLSearchParams(location.search).get('speed')==='fast'?1.25:1;
 const saveSettings=()=>localStorage.setItem('snake3d-settings',JSON.stringify(SETTINGS));
 const N=SETTINGS.arena, HALF=(N-1)/2, ASCALE=N/21;
 const $=id=>document.getElementById(id);
@@ -934,7 +936,17 @@ function die(msg){
     if(hazards.some(clearCell)){hazards=hazards.filter(h=>!clearCell(h));syncHazards()}
     dir={x:1,z:0};nextDir={x:1,z:0};dirQueue=[];placeApple();hud();return}
   gameOver(msg)}
-function hud(){$('score').textContent='Score '+score;$('len').textContent='Length '+snake.length;
+// Only new player points count. Replaying a ghost or rewinding cannot pay the same points again.
+let creditedScore=0;
+function creditPoints(){
+  if(state!=='playing'||score<=creditedScore)return;
+  const gain=score-creditedScore;
+  creditedScore=score;
+  if(!autoToggle&&mode!=='autopilot'&&mode!=='evolve')awardProgress('snake',gain*5);
+}
+function hud(){
+  creditPoints();
+  $('score').textContent='Score '+score;$('len').textContent='Length '+snake.length;
   $('modepill').textContent=MODES[mode];$('ai').style.display=(mode==='ai'||mode==='versus'||cfg().ai)?'':'none';$('ai').textContent=(mode==='versus'?'P2 score ':'AI score ')+aiScore;
   $('extra').textContent=mode==='versus'?`P1 WASD score ${score} · P2 arrows score ${aiScore}`
     :mode==='speedrun'?`⏱️ ${Math.ceil(timeLeft)}s · ${score}/10`
@@ -959,11 +971,12 @@ function hud(){$('score').textContent='Score '+score;$('len').textContent='Lengt
     :mode==='falling-bone'?`🍎 jabłko spada co 4 ticki · rząd ${appleCell.z+1}/${N}`
     :(EXTRA[mode]||isInfiniteId(mode))?`${cfg().hud||''} ${cfg().timer?`⏱️ ${Math.ceil(timeLeft)}s`:''} ${cfg().target?`🎯 ${score}/${cfg().target}`:''} ${dna()&&comboCount>1?`🔥 combo x${Math.min(dna().comboCap,comboCount)}`:''} ${shield?'🛡️':''} ${mode==='turf-war'?`🟩 terytorium ${turf.size}`:''} ${hazards.length?`⚠️ ${hazards.length}`:''}`:''}
 function reset(keepEvo){
+  creditedScore=0;
   rewindHistory=[];rewinding=false;
   rng=daily?mulberry32(daily.seed):(dna()?mulberry(dna().seed):Math.random);runRecorded=false;goldenEaten=false;comboMax=1;
   snake=Array.from({length:dna()?dna().startLength:3},(_,i)=>({x:5-i,z:HALF}));prevSnake=snake.map(c=>({...c}));recording=[];ghostIdx=0;
   dir={x:1,z:0};nextDir={x:1,z:0};dirQueue=[];score=0;aiScore=0;acc=0;
-  tickMs=Math.round((cfg().tick||(mode==='speed'?115:mode==='autopilot'?105:mode==='evolve'?85:170))/SETTINGS.speed);
+  tickMs=Math.round((cfg().tick||(mode==='speed'?115:mode==='autopilot'?105:mode==='evolve'?85:170))/(SETTINGS.speed*lobbySpeed));
   aiSnake=mode==='versus'?[{x:N-6,z:HALF},{x:N-5,z:HALF},{x:N-4,z:HALF}]
      :(!isNewEraMode(mode)&&(mode==='ai'||cfg().ai))?[{x:N-6,z:4},{x:N-5,z:4},{x:N-4,z:4}]:[];
   prevAi=aiSnake.map(c=>({...c}));aiDir={x:-1,z:0};p2Dir={x:-1,z:0};p2NextDir={x:-1,z:0};
@@ -997,6 +1010,10 @@ function reset(keepEvo){
   playerMesh.sync(snake,1,prevSnake);if(mode==='ai'||mode==='versus'||cfg().ai)aiMesh.sync(aiSnake,1,prevAi);recordFrame();
 }
 function gameOver(msg){
+  creditPoints();
+  if(!runRecorded&&state==='playing'&&!autoToggle&&mode!=='autopilot'&&mode!=='evolve'){
+    awardProgress('snake',msg.startsWith('🏆')?25:0,{stats:{snake:1}});
+  }
   state='over';document.body.classList.remove('rhythm-playing');saveReplay();ghostMesh.group.visible=false;
   let rankLine='';
   if(!runRecorded){runRecorded=true;
@@ -1089,7 +1106,7 @@ function loadSaveObject(raw){
     SETTINGS.arena=s.arena;saveSettings();
     toast(`📂 Save is on a ${s.arena}×${s.arena} arena — reloading to load it…`);
     setTimeout(()=>location.reload(),450);return true}
-  rewindHistory=[];rewinding=false;applyState(s);
+  rewindHistory=[];rewinding=false;creditedScore=s.score;runRecorded=false;applyState(s);
   $('overlay').style.display='none';state='paused';
   $('pauseStats').textContent=`📂 Loaded ${MODES[mode]} · 🍎 ${score} · 🐍 ${snake.length} · saved ${s.savedAt.slice(0,16).replace('T',' ')}`;
   $('pause').style.display='flex';sfx('click');
@@ -1247,7 +1264,7 @@ function step(){
       lastEatTick=tickCount;
       const mult=Math.min(d.comboCap,comboCount);
       if(mult>1){gain*=mult;comboMax=Math.max(comboMax,mult)}
-      tickMs=Math.max(d.minTick/SETTINGS.speed,tickMs-d.speedRamp/SETTINGS.speed);
+      tickMs=Math.max(d.minTick/(SETTINGS.speed*lobbySpeed),tickMs-d.speedRamp/(SETTINGS.speed*lobbySpeed));
       if(cfg().timer)timeLeft+=d.timerBonus;
       applesEaten++;
       if(cfg().shield&&!shield&&d.shieldRecharge&&applesEaten%d.shieldRecharge===0){shield=true;toast('🛡️ Shield recharged!')}

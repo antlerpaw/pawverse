@@ -58,7 +58,7 @@ test('hybrid mechanics: bone grows the snake, deer chase, deaths, HUD, XP',()=>{
   assert.ok(e.includes("die('WALL!')"));
   assert.ok(e.includes("die('TAIL!')"));
   assert.ok(e.includes('puppyHead'));                      // ears and bow head
-  assert.ok(e.includes("localStorage.getItem('pawverse')"));
+  assert.ok(e.includes("awardProgress('puppy',5,{bones:1})"));
   assert.ok(e.includes('window.hybridState='));
   assert.ok(read('modes/hybrid.html').includes('id="stats"'));
 });

@@ -193,6 +193,7 @@
 
 <script type="module">
 import * as THREE from 'three';
+import { awardProgress } from '../shop.js';
 import { PVJ_MODES, modeConfig, NEW_ERA_IDS, NEW_ERA_LABEL, isNewEraMode } from './pvj-modes.js';
 import { modeOfDay, dailyDateLabel, dailyShareText } from './pvj-daily.js';
 
@@ -211,6 +212,7 @@ let DASH_CD = CFG.dashCd;
 
 // deterministic-ish rng (seed via ?seed=YYYY-MM-DD, default: today)
 const params = new URLSearchParams(location.search);
+const difficulty = params.get('diff') === 'hard' ? 1.2 : 1;
 const seedStr = params.get('seed') || new Date().toISOString().slice(0, 10);
 let seed = 2166136261;
 for (const ch of seedStr) { seed ^= ch.charCodeAt(0); seed = Math.imul(seed, 16777619); }
@@ -1646,6 +1648,7 @@ function updatePlayer(dt, t) {
     if (pos.distanceTo(b.group.position) < 1.7) {
       const val = b.golden ? CFG.goldenValue : 1;
       collected += val;
+      awardProgress('puppy',5*val+(collected>=BONES_TO_WIN?25:0),{bones:val});
       toast(b.golden ? `🌟 Golden bone +${val}!` : `🦴 ${collected}${isFinite(BONES_TO_WIN) ? ' / ' + BONES_TO_WIN : ''}`);
       if (collected >= BONES_TO_WIN) { updateHud(); endGame(true); return; }
       placeBone(b);
@@ -1673,7 +1676,7 @@ function updateDeer(d, dt, t) {
     }
     steer.normalize();
     const ramp = Math.min(1, 0.55 + elapsed / 10); // gentle opening seconds
-    speedNow = d.speed * CFG.deerSpeed * (dist > 18 ? 1.25 : 1) * ramp; // catch up from far away
+    speedNow = d.speed * difficulty * CFG.deerSpeed * (dist > 18 ? 1.25 : 1) * ramp; // catch up from far away
     d.vel.lerp(steer.multiplyScalar(speedNow), 1 - Math.exp(-dt * 3.2));
     if (d.timer <= 0 && dist < 20 && dist > 4 && elapsed > 5) {
       d.state = 'telegraph'; d.timer = elapsed < 12 ? Math.max(1.15, CFG.telegraph) : CFG.telegraph; // slower first charge
@@ -1688,7 +1691,7 @@ function updateDeer(d, dt, t) {
     pos.y = Math.abs(Math.sin(t * 18 + d.phase)) * 0.07;
     if (d.timer <= 0) { d.state = 'charge'; d.timer = 0.85; toast('🦌💨 Charge!'); }
   } else if (d.state === 'charge') {
-    speedNow = (elapsed < 12 ? 13 : 19) * CFG.chargeSpeed; // slower first charges
+    speedNow = (elapsed < 12 ? 13 : 19) * difficulty * CFG.chargeSpeed; // slower first charges
     d.vel.copy(d.chargeDir).multiplyScalar(speedNow);
     d.headG.rotation.x = 0.65;
     if (d.timer <= 0) { d.state = 'tired'; d.timer = 1.4; }

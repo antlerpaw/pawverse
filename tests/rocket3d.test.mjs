@@ -35,7 +35,7 @@ test('cars, ball physics, boost pads, jump and flip exist', () => {
     'boost pads', 'p.timer = 7', 'car.boost = clamp(car.boost + p.amount',
     'second press in the air flips', 'collideCarBall', 'readDeerInput',
     'chase camera behind the player car', 'window.rocketState',
-    "localStorage.getItem('pawverse')", "localStorage.setItem('pawverse'",
+    "awardProgress('rocket', n)", "xp(25)", "xp(100)",
   ]) assert.ok(s.includes(k), k);
 });
 

@@ -86,7 +86,7 @@ test('detailed pass menu: pages, bonus, auto-claim like Fortnite fandom',async()
 
 test('music pass deep link: ?pass=music opens Music Pass, claimed song GRAJ to Paw Rhythm',()=>{
  const lobby=read('modes/lobby.html');
- assert.ok(lobby.includes("q.get('pass')"),'reads ?pass=');
+ assert.ok(lobby.includes("qp.get('pass')"),'reads ?pass=');
  assert.ok(lobby.includes('m.PASSES.some(x=>x.id===pass)'),'validates pass id');
  assert.ok(lobby.includes('S.passTab=pass'),'opens requested pass');
  assert.ok(lobby.includes("show('pass')"),'shows passes panel');

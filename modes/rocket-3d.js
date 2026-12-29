@@ -1,3 +1,4 @@
+import { awardProgress } from '../shop.js';
 // Rocket Paw 3D: original 3D car soccer vs a deer AI driver.
 // Enclosed arena, two goals, ball physics, boost pads, jump and flip.
 // All models are procedural boxes, cylinders and spheres. Zero copied assets.
@@ -15,14 +16,7 @@ const WIN_SCORE = 5; // first to 5 goals wins, or best score when the 2:00 clock
 const MATCH_TIME = 120;
 const GRAVITY = -24;
 
-function xp(n) {
-  try {
-    const s = JSON.parse(localStorage.getItem('pawverse') || '{"xp":0}');
-    s.xp = (s.xp || 0) + n;
-    localStorage.setItem('pawverse', JSON.stringify(s));
-    return s.xp;
-  } catch { return 0; }
-}
+const xp = n => awardProgress('rocket', n).xp;
 
 // ---------- renderer, scene, camera ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -328,7 +322,7 @@ function resetMatch() {
 }
 function endMatch() {
   state.phase = 'over'; state.phaseT = 0;
-  if (state.you > state.deer) { setBanner('CHAMPION PAW!', `You win ${state.you}:${state.deer} - xp +${xp(100)} total - tap Restart or press R`); }
+  if (state.you > state.deer) { setBanner('CHAMPION PAW!', `You win ${state.you}:${state.deer} - +100 XP (${xp(100)} total) - tap Restart or press R`); }
   else setBanner('DEER WINS', `Final score ${state.you}:${state.deer} - tap Restart or press R`);
   updateHud();
 }

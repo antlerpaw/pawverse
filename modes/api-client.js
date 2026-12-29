@@ -35,6 +35,8 @@
     } catch (e) {}
   }
   async function call(method, path, body) {
+    var b = base(); if (!b) throw new Error('no api base (set ?api=https://...)');
+    var r = await root.fetch(b + path, { method: method, keepalive: method === 'PUT' && path === '/api/v1/me/save', headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: body ? JSON.stringify(body) : undefined });
     var b = base(); if (!b) throw new Error('api off (?api=off)');
     var r = await root.fetch(b + path, { method: method, headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: body ? JSON.stringify(body) : undefined });
     var j = await r.json().catch(function () { return {}; });
