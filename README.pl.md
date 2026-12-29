@@ -192,4 +192,5 @@ ani Psyonix.
 
 ## News
 
+- 2026-12-29 Konta i postepy server-side: rejestracja i logowanie w lobby na api.antlerpaw.dynv6.net, cloud save z rewizjami i lokalnym backupem, jednorazowa migracja lokalnych postepow z limitem, server wallet i inventory (coins, skiny, premium passy), zakup w sklepie i equip w lockerze na serwerze, sesje na wielu urzadzeniach, eksport danych i usuwanie konta.
 - 2026-12-29 Purble Paw Place: cukiernia, klienci i bilety, forma i smak, piec na czas, polewa, dodatki, swieczki, posypka, dostawa skuterem, sklep skladnikow, ulepszenia, gwiazdki dnia, wspolne PawCoins i XP. Skorki Purble, PawOS, TempleOS, PL/EN/SZ, telefon poziomo. Lobby READY i portal w hubie 3D.

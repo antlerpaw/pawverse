@@ -16,4 +16,5 @@ c:gap -MP;-backend
 
 ## News
 
+- 2026-12-29 c:ACC SRV api.antlerpaw.dynv6.net, SAVE rev+backup, MIG cap, WALLET/INV SRV, SHOP/LOCKER SRV, SES x5, EXPORT/DELETE
 - 2026-12-29 c:PP LV, KL bilet, PC GRN, DK, DL, SK, UP, XP+$, PawOS+Temple, lobby+hub3D

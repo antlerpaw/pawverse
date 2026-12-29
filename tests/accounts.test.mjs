@@ -69,3 +69,12 @@ test('account save: cosmetics/passes/songs on account, merge never loses claims'
  assert.match(lobby,/loadAccountSave/);assert.match(lobby,/PawAccounts\.putSave\(ME\.name,S\)/);
  assert.match(lobby,/AUTO-SAVE ON/);assert.match(lobby,/beforeunload/);
 });
+test('api client defaults to VPS, lobby server auth wired',()=>{
+ const client=fs.readFileSync(new URL('../modes/api-client.js',import.meta.url),'utf8');
+ assert.match(client,/api\.antlerpaw\.dynv6\.net/);
+ assert.match(client,/me\/shop\/buy/);assert.match(client,/me\/export/);
+ assert.match(client,/baseRev/);assert.match(client,/backupLocal/);
+ assert.match(lobby,/PawAPI\[kind\]\(n,pw\)/);
+ assert.match(lobby,/syncToServer/);assert.match(lobby,/DELETE ACCOUNT/);
+ assert.ok(!/VPS postponed|when the VPS is live/.test(lobby));
+});

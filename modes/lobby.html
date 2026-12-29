@@ -399,25 +399,43 @@ body[data-mode=wot]{background:linear-gradient(#27272a,#4d7c0f 55%,#3f3f46)}body
 <section id="queue" hidden aria-label="Matchmaking"><div><div class="qart" id="qart"></div><h2 id="qtitle">MATCHMAKING</h2><div class="qphase" id="qphase">Searching for players</div><div class="qdots" id="qdots"><span></span><span></span><span></span></div><p class="qsub" id="qsub"></p><div class="qbar"><i id="qfill"></i></div><p class="qtip" id="qtip"></p><button class="qcancel" id="qcancel">CANCEL</button></div></section>
 <section id="panel" hidden><div id="panelbody"></div></section>
 </div>
-<script src="../icons.js?v=1"></script><script src="accounts.js?v=1"></script><script src="api-client.js?v=1"></script><script src="social.js?v=2"></script><script src="matchmaking.js?v=1"></script><script>
+<script src="../icons.js?v=1"></script><script src="accounts.js?v=1"></script><script src="api-client.js?v=2"></script><script src="social.js?v=2"></script><script src="matchmaking.js?v=1"></script><script>
 const S=JSON.parse(localStorage.getItem('pawverse')||'{"xp":0}');S.coins=S.coins??300;S.owned=S.owned||['pink'];S.equipped=S.equipped||'pink';S.claimed=S.claimed||[];
 let ME=null; // PawAccounts profile, null = guest
 // Account save, not link state: every save() also writes cosmetics,
 // passes and songs onto the logged-in account (local registry now,
 // Pawverse API cloud save when a VPS token exists). Leaving the page
 // or opening a plain link never loses progress.
-let apiSaveTimer=null;
+let apiSaveTimer=null, SERVER='local'; // local | server | offline
+window.__pawServer=()=>SERVER;
+// Cloud sync with optimistic rev: on 409 merge server save (union,
+// nothing lost) and retry once. Server overwrites coins/owned/premium.
+async function syncToServer(){if(!window.PawAPI||!PawAPI.base()||!PawAPI.hasToken())return;
+ try{const j=await PawAPI.putSave(S);SERVER='server';
+  if(j.save){S.coins=j.save.coins;S.owned=j.save.owned}
+ }catch(e){if(e.status===409&&e.data&&e.data.save){
+   PawAPI.backupLocal();Object.assign(S,PawAccounts.mergeSave(S,e.data.save));
+   localStorage.setItem('pawverse',JSON.stringify(S));
+   try{await PawAPI.getSave();await PawAPI.putSave(S);SERVER='server'}catch(_){SERVER='offline'}
+  }else SERVER='offline'}}
 const save=()=>{S.savedAt=new Date().toISOString();localStorage.setItem('pawverse',JSON.stringify(S));
  if(ME&&window.PawAccounts){try{PawAccounts.putSave(ME.name,S)}catch(e){}}
  if(window.PawAPI&&PawAPI.base()&&PawAPI.hasToken()){clearTimeout(apiSaveTimer);
-  apiSaveTimer=setTimeout(()=>PawAPI.putSave(S).catch(()=>{}),800)}};
-// On login/session restore: account progress merges into the game
-// (union, nothing claimed is lost) and becomes the live save.
-function loadAccountSave(){if(!ME||!window.PawAccounts)return;
+  apiSaveTimer=setTimeout(()=>syncToServer(),800)}};
+// On login/session restore: backup local, merge account + cloud save
+// into the game (union), then push merged progress to the server.
+async function loadAccountSave(){if(!ME||!window.PawAccounts)return;
+ if(window.PawAPI)PawAPI.backupLocal();
  const merged=PawAccounts.syncSave(ME.name,S);if(merged)Object.assign(S,merged);
  localStorage.setItem('pawverse',JSON.stringify(S));
- if(window.PawAPI&&PawAPI.base()&&PawAPI.hasToken())
-  PawAPI.getSave().then(j=>{if(j&&j.save){Object.assign(S,PawAccounts.mergeSave(S,j.save));save();render();renderMode()}}).catch(()=>{})}
+ if(window.PawAPI&&PawAPI.base()&&PawAPI.hasToken()){
+  try{const j=await PawAPI.getSave();SERVER='server';
+   if(j&&j.save)Object.assign(S,PawAccounts.mergeSave(S,j.save));
+   if(j&&j.progression){S.coins=j.progression.coins;
+    S.owned=[...new Set([...(S.owned||[]),...j.progression.inventory.owned])]}
+   localStorage.setItem('pawverse',JSON.stringify(S));
+   await syncToServer();render();renderMode();
+  }catch(e){SERVER='offline'}}}
 addEventListener('beforeunload',()=>save());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 const SOC=PawSocial.ensure(S);
@@ -431,7 +449,13 @@ document.getElementById('emotebtn').innerHTML=PawIcons.svg('emote',18);
 function syncMe(){if(!ME)return;const soc=PawAccounts.social(ME.name);
  const profs=[ME,...soc.friends,...soc.requestsIn,...soc.requestsOut].map(x=>typeof x==='string'?PawAccounts.profile(x):x).filter(Boolean);
  PawSocial.syncAccounts(SOC,ME.name,soc,profs);save();party()}
-PawAccounts.current().then(p=>{ME=p;loadAccountSave();syncMe();render();renderMode();const b=document.querySelector('[data-tab=account]');if(b)b.innerHTML=PawIcons.svg('account',19)+`<span class="tablabel">${p?p.display:'ACCOUNT'}</span>`}).catch(()=>{});
+(async()=>{let p=null;
+ if(window.PawAPI&&PawAPI.base()&&PawAPI.hasToken()){
+  try{p=await PawAPI.me();SERVER='server'}catch(e){SERVER='offline'}}
+ if(!p)p=await PawAccounts.current().catch(()=>null);
+ ME=p;await loadAccountSave();syncMe();render();renderMode();
+ const b=document.querySelector('[data-tab=account]');
+ if(b)b.innerHTML=PawIcons.svg('account',19)+`<span class="tablabel">${p?p.display:'ACCOUNT'}</span>`})();
 const art=(kind,name)=>window.PawAssets?`<span class="rw-art">${PawAssets.cosmeticSVG(kind,name)}</span>`:'🎁';
 const ITEMS=[['pink','Pink Puppy','🐶','#ec4899',0,'RARE OUTFIT','#7c2d12'],['mint','Mint Puppy','🐕','#34d399',200,'RARE OUTFIT','#064e3b'],['gold','Gold Deer','🦌','#f59e0b',500,'LEGENDARY OUTFIT','#78350f'],['void','Void Osaka, zdrajczyni DAO, która ustawiła profilowe AI','☁️','#7c3aed',800,'EPIC OUTFIT','#e0f2fe'],['bone','Bone Pickaxe','🦴','#e7e5e4',150,'RARE PICKAXE','#a8a29e'],['antler','Antler Glider','🪽','#38bdf8',350,'EPIC GLIDER','#92400e'],['kintsugi','Kintsugi Wrap','🏺','#d97706',400,'LEGENDARY WRAP','#181020'],['aura','Aura Emote','✨','#a855f7',250,'EPIC EMOTE','#f0abfc']];
 const day=Math.floor(Date.now()/864e5);const shop=[...ITEMS].sort((a,b)=>((day*7+a[0].length*13)%9)-((day*7+b[0].length*13)%9)).slice(0,6);
@@ -773,15 +797,15 @@ const PANELS={
  career:()=>{const st=S.stats||{};return `<h2>CAREER</h2><div class="profile-hero"><div class="avatar" style="width:74px;height:74px;display:grid;place-items:center">${PawIcons.svg('puppy',52)}</div><div><span class="rarity">PAWVERSE PROFILE</span><h3>${ME?ME.display:'guest - register in ACCOUNT'}</h3><p>LVL ${1+Math.floor((S.xp||0)/200)} · ${S.xp||0} XP · ${(S.cosmetics||[]).length} cosmetics · ${(S.favs||[]).length} favorite modes</p></div></div><div class="grid">${[ [SOC.self,'puppy',`${S.xp||0} XP · LVL ${1+Math.floor((S.xp||0)/200)}`],['Wins','trophy',st.wins||0],['Top 5','star',st.top5||0],['Harvested','pickaxe',st.harvest||0],['Built','brick',st.build||0],['Coins','coin',S.coins],['Cosmetics','backpack',(S.cosmetics||[]).length],['Snake modes','snake','11,220'],['Puppygirl modes','paw','406']].map(x=>`<div class="card"><div class="art">${PawIcons.svg(x[1],58)}</div><h3>${x[0]}</h3><p>${x[2]}</p></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">🏅 ACHIEVEMENTS</h3><div class="grid">${[['First Steps',(S.xp||0)>0],['Collector',(S.cosmetics||[]).length>=5],['Pass Grinder',Object.values(S.passes||{}).some(p=>(p.claimedFree||[]).length>=5)],['Explorer',(S.recent||[]).length>=4],['Champion',(S.xp||0)>=4000]].map(a=>`<div class="card"><div class="art">${PawIcons.svg(a[1]?'medal':'lock',58)}</div><h3>${a[0]}</h3><p class="small">${a[1]?'Unlocked':'Locked'}</p></div>`).join('')}</div><h3 class="shop-sec" style="max-width:1100px;margin:14px auto 8px">RECENT MATCHES</h3><div class="lb">${(S.history||[]).slice(0,8).map(m=>`<div><b>${m.mode}</b><span>${m.when}</span></div>`).join('')||'<div><b>No matches yet</b><span>READY up in PLAY</span></div>'}</div>`},
  account:()=>ME?`<h2>👤 ${ME.display}</h2><p class="small" style="max-width:820px;margin:auto">@${ME.name} · LVL ${ME.level} · since ${ME.created.slice(0,10)} · friends ${SOC.friends.length}</p>
  <form class="addfriend" onsubmit="return saveProfile(event)"><input id="dispname" value="${ME.display}" maxlength="24" aria-label="Display name"><input id="dispicon" value="${ME.icon}" maxlength="4" aria-label="Icon" style="max-width:70px"><button>SAVE PROFILE</button></form>
- <h3 class="fsec">CLOUD SAVE</h3><p class="small" style="max-width:820px;margin:auto">AUTO-SAVE ON: XP, coins, cosmetics, passes and unlocked songs save onto your account on every claim, buy and equip - no link needed, leaving the page loses nothing. Export code moves it to another device; API cloud save syncs when the VPS is live.</p>
- <div class="frow"><button onclick="cloudPut()">☁️ SAVE TO ACCOUNT</button><button class="ghost" onclick="cloudGet()">LOAD FROM ACCOUNT</button><button class="ghost" onclick="cloudExport()">EXPORT CODE</button></div>
+ <h3 class="fsec">CLOUD SAVE</h3><p class="small" style="max-width:820px;margin:auto">AUTO-SAVE ON: XP, coins, cosmetics, passes and unlocked songs save onto your account on every claim, buy and equip - no link needed, leaving the page loses nothing. Server: ${SERVER==='server'?'☁️ api.antlerpaw.dynv6.net SYNCED':SERVER==='offline'?'⚠️ server offline, local save safe':'local registry'} · coins/owned/premium are server truth after first sync.</p>
+ <div class="frow"><button onclick="cloudPut()">☁️ SAVE TO ACCOUNT</button><button class="ghost" onclick="cloudGet()">LOAD FROM ACCOUNT</button><button class="ghost" onclick="cloudExport()">EXPORT CODE</button><button class="ghost" onclick="serverExport()">EXPORT MY DATA</button><button class="danger" onclick="serverDelete()">DELETE ACCOUNT</button></div>
  <form class="addfriend" onsubmit="return cloudImport(event)"><input id="importcode" placeholder="Paste save code..." aria-label="Save code"><button>IMPORT</button></form>
  <textarea id="exportcode" rows="3" style="width:min(820px,92%);display:block;margin:10px auto" readonly aria-label="Exported save code"></textarea>
  <div class="frow"><button class="danger" onclick="doLogout()">LOG OUT</button></div>`
- :`<h2>👤 PAW ACCOUNTS</h2><p class="small" style="max-width:820px;margin:auto">One account for Pawverse, like Epic: profile, friends by username, cloud save. Password hashed PBKDF2, never stored plain. No hardcoded friends.</p>
+ :`<h2>👤 PAW ACCOUNTS</h2><p class="small" style="max-width:820px;margin:auto">One account for Pawverse, like Epic: profile, friends by username, cloud save on the Pawverse server (api.antlerpaw.dynv6.net). Password hashed PBKDF2, never stored plain. No hardcoded friends.</p>
  <form class="addfriend" onsubmit="return doAuth(event,'register')"><input id="accname" placeholder="username" maxlength="24" aria-label="Username" autocomplete="username"><input id="accpass" type="password" placeholder="password (min 8)" aria-label="Password" autocomplete="new-password"><button>REGISTER</button></form>
  <form class="addfriend" onsubmit="return doAuth(event,'login')"><input id="accname2" placeholder="username" maxlength="24" aria-label="Username" autocomplete="username"><input id="accpass2" type="password" placeholder="password" aria-label="Password" autocomplete="current-password"><button>LOG IN</button></form>
- <p class="small" style="max-width:820px;margin:14px auto">Accounts live in this browser registry + PawSnap Hub API when hub server is live (VPS postponed). Export code in ACCOUNT moves your save.</p>`,
+ <p class="small" style="max-width:820px;margin:14px auto">Server account syncs progress to api.antlerpaw.dynv6.net, local backup kept before every merge, export and delete in ACCOUNT.</p>`,
  create:()=>`<h2>PAWCREATIVE</h2><div class="season-hero"><span class="rarity">CREATIVE · UEFN-LIKE</span><h3>MAKE YOUR<br>OWN MODE</h3><p>Paint an island, script rules in Verse-like PawLang, playtest and publish. Your modes appear in Discover under BY CREATORS.</p><button class="disc-play" onclick="location.href='creative.html'">OPEN EDITOR</button> <button class="disc-play" onclick="show('discover')">DISCOVER</button></div><div class="grid" style="margin-top:14px">${[['coin','Coin Run','Collect and race to goal'],['puppy','Deer Dash','Dodge deer, grab bones'],['bone','Bone Build','Build a path, score big'],['pawlang','PawLang Verse','when start: message, goal, score']].map(x=>`<div class="card"><div class="art">${PawIcons.svg(x[0],58)}</div><h3>${x[1]}</h3><p class="small">${x[2]}</p></div>`).join('')}</div>`
 };
 window.selectSkin=id=>{S.selectedShop=id;save();show('shop');const i=ITEMS.find(x=>x[0]===id);if(i&&window.__skin3d)window.__skin3d.set(i[3],i[6])};
@@ -797,7 +821,12 @@ window.passTab=id=>{S.passTab=id;save();show('pass')};
 window.previewPass=(track,tier)=>{S.passPreview={track,tier};save();render();show('pass')};
 window.claimPass=(tier,track)=>{if(window.PawShop){PawShop.claimTier(S,tier,track,S.passTab||'br');save();render();show('pass')}};
 window.claimAllPass=()=>{if(window.PawShop){for(let t=1;t<=10;t++){try{PawShop.claimTier(S,t,'free',S.passTab||'br')}catch{}try{PawShop.claimTier(S,t,'premium',S.passTab||'br')}catch{}}save();render();show('pass')}};
-window.buyPass=()=>{if(window.PawShop){PawShop.buyPass(S,S.passTab||'br');save();render();show('pass')}};
+window.buyPass=async()=>{const id=S.passTab||'br';
+ if(window.PawAPI&&PawAPI.hasToken()&&!(S.passes&&S.passes[id]&&S.passes[id].premium)){
+  try{const j=await PawAPI.buy('pass:'+id);S.coins=j.coins;
+   if(window.PawShop){PawShop.ensureShop(S);S.passes[id].premium=true}
+   save();render();show('pass');return}catch(e){alert(e.message);return}}
+ if(window.PawShop){PawShop.buyPass(S,id);save();render();show('pass')}};
 window.claimBonus=n=>{if(window.PawShop){PawShop.claimBonus(S,n,S.passTab||'br');save();render();show('pass')}};
 window.toggleAutoClaim=()=>{if(window.PawShop){const id=S.passTab||'br';PawShop.ensureShop(S);PawShop.setAutoClaim(S,id,!S.passes[id].autoClaim);PawShop.autoClaimPass(S,id);save();render();show('pass')}};
 window.buyBundle=()=>{const ids=['mint','bone','aura'];if(ids.every(id=>S.owned.includes(id)))return;if(S.coins>=450){S.coins-=450;ids.forEach(id=>{if(!S.owned.includes(id))S.owned.push(id)})}render();show('shop')};
@@ -814,11 +843,23 @@ window.claimQuest=(id,xp)=>{S.questClaimed=S.questClaimed||[];if(!S.questClaimed
 
 window.doAuth=async(e,kind)=>{e.preventDefault();const n=document.getElementById(kind==='register'?'accname':'accname2').value;
  const pw=document.getElementById(kind==='register'?'accpass':'accpass2').value;
- try{ME=await PawAccounts[kind](n,pw);loadAccountSave();syncMe();render();renderMode();show('account')}catch(err){alert(err.message)}return false};
-window.doLogout=()=>{PawAccounts.logout();ME=null;SOC.self='guest';SOC.friends=[];SOC.requestsIn=[];SOC.requestsOut=[];SOC.party=[];save();party();show('account')};
+ try{ME=await PawAPI[kind](n,pw);SERVER='server';
+  try{await PawAccounts[kind](n,pw)}catch(_){try{await PawAccounts.login(n,pw)}catch(__){}}
+ }catch(err){if(err.status) {alert(err.message);return false}
+  SERVER='offline';try{ME=await PawAccounts[kind](n,pw)}catch(e2){alert(e2.message);return false}}
+ await loadAccountSave();syncMe();render();renderMode();show('account');return false};
+window.doLogout=async()=>{try{await PawAPI.logout()}catch(e){}
+ PawAccounts.logout();ME=null;SERVER='local';SOC.self='guest';SOC.friends=[];SOC.requestsIn=[];SOC.requestsOut=[];SOC.party=[];save();party();show('account')};
+window.serverExport=async()=>{try{const j=await PawAPI.exportData();
+ document.getElementById('exportcode').value=JSON.stringify(j);alert('Export ready below')}catch(e){alert(e.message)}};
+window.serverDelete=async()=>{const pw=prompt('Password to delete server account @'+ME.name);
+ if(!pw)return;try{await PawAPI.deleteAccount(pw);PawAccounts.logout();ME=null;SERVER='local';
+ show('account');alert('Account deleted')}catch(e){alert(e.message)}};
 window.saveProfile=e=>{e.preventDefault();ME=PawAccounts.setProfile(ME.name,{display:document.getElementById('dispname').value,icon:document.getElementById('dispicon').value});syncMe();show('account');return false};
-window.cloudPut=()=>{save();alert('Saved to @'+ME.name+' (auto-save is always on)')};
-window.cloudGet=()=>{const d=PawAccounts.getSave(ME.name);if(!d)return alert('No cloud save yet');Object.assign(S,d);save();render();renderMode();alert('Loaded')};
+window.cloudPut=async()=>{save();await syncToServer();
+ alert(SERVER==='server'?'☁️ Synced to server @'+ME.name:'Saved locally, server offline')};
+window.cloudGet=async()=>{await loadAccountSave();render();renderMode();
+ alert(SERVER==='server'?'☁️ Loaded from server':'Loaded local account save')};
 window.cloudExport=()=>{PawAccounts.putSave(ME.name,S);document.getElementById('exportcode').value=PawAccounts.exportCode(ME.name)};
 window.cloudImport=e=>{e.preventDefault();try{PawAccounts.importCode(ME.name,document.getElementById('importcode').value);syncMe();cloudGet()}catch(err){alert(err.message)}return false};
 function show(tab){if(tab!=='play'&&window.setSheet)setSheet(false);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));

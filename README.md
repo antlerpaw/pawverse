@@ -57,6 +57,12 @@ from schedules. There is no live backend or online multiplayer yet.
 
 ## News
 
+- 2026-12-29 Accounts and progress server-side: lobby register/login
+  against api.antlerpaw.dynv6.net by default, cloud save sync with
+  revision conflicts and local backup, one-time capped migration of
+  local progress, server wallet and inventory (coins, owned skins,
+  premium passes), catalog shop buy and locker equip on the server,
+  multi-device sessions, data export and account delete.
 - 2026-12-29 Purble Paw Place: cake shop district, customers and order
   tickets, pan shape and flavor, oven timing, frosting, toppers, candles,
   tap sprinkles, scooter delivery, ingredient shop, upgrades, day stars,
