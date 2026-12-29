@@ -491,3 +491,8 @@ hc-011460, anemometer, pluviometer, heliostat, periscope, metronome, tuningfork)
 old. Puppygirl unchanged at 406 total, 406 new era, rewrite complete.
 Manifest hashes refreshed for changed files and the six new mode
 files added.
+
+Swarm batch 56 2026-12-29: Snake +6 new mechanics (hc-011461 to
+hc-011466, theremin, oscilloscope, spectrometer, refractometer, pyrometer, tachometer), 11,466 total, 439 new era per-mode files, 11,027 still
+old. Puppygirl +1 new mode glass-armonica-bowl-loft: 407 total, 407 new era.
+Manifest hashes refreshed for changed files and the new mode files added.

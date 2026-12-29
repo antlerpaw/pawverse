@@ -2,17 +2,17 @@
 
 **English** · [Polski](README.pl.md) · [SZ](README.sz.md)
 
-> Part of **Pawverse** - one game, every mode: https://antlerpaw.github.io/pawverse/ (Snake district: `snake/`). The old standalone snake-3d repo is archived and its Pages redirect here; nothing was removed, all 11,460 modes live in Pawverse now.
+> Part of **Pawverse** - one game, every mode: https://antlerpaw.github.io/pawverse/ (Snake district: `snake/`). The old standalone snake-3d repo is archived and its Pages redirect here; nothing was removed, all 11,466 modes live in Pawverse now.
 
 [![Pawverse](https://img.shields.io/badge/Pawverse-one_game_every_mode-purple)](https://antlerpaw.github.io/pawverse/)
-[![Handcrafted modes](https://img.shields.io/badge/handcrafted_modes-11%2C460%20%2F%20100%2C000-brightgreen)](#-mode-catalog-11460-handcrafted--all-explained)
+[![Handcrafted modes](https://img.shields.io/badge/handcrafted_modes-11%2C466%20%2F%20100%2C000-brightgreen)](#-mode-catalog-11466-handcrafted--all-explained)
 [![Play](https://img.shields.io/badge/play-GitHub%20Pages-blue)](https://antlerpaw.github.io/pawverse/snake/)
 [![No build step](https://img.shields.io/badge/build-none%20%28three.js%29-lightgrey)](#-development)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](#-credits)
 
-**11,460 / 100,000 handcrafted modes. One snake. Zero build step.** ✨
+**11,466 / 100,000 handcrafted modes. One snake. Zero build step.** ✨
 
-Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) - a three.js arena with deer, bones, portals, weather, bosses and an intern who occasionally steers for you. Every counted mode is an explicit handcrafted entry in the data files, explained in the [catalog](#-mode-catalog-11460-handcrafted--all-explained) below, searchable in-game, and deep-linkable with `?mode=`. Legacy generated `inf-…` links still play, but **do not count** toward the 100,000 handcrafted target.
+Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) - a three.js arena with deer, bones, portals, weather, bosses and an intern who occasionally steers for you. Every counted mode is an explicit handcrafted entry in the data files, explained in the [catalog](#-mode-catalog-11466-handcrafted--all-explained) below, searchable in-game, and deep-linkable with `?mode=`. Legacy generated `inf-…` links still play, but **do not count** toward the 100,000 handcrafted target.
 
 ### ▶️ [Play now](https://antlerpaw.github.io/pawverse/snake/) · [📅 Daily Challenge](https://antlerpaw.github.io/pawverse/snake/?daily=1) · [👥 2 Players](https://antlerpaw.github.io/pawverse/snake/?mode=versus) · [🧬 Mutation Engine](https://antlerpaw.github.io/pawverse/snake/?mode=mutation-engine)
 
@@ -20,7 +20,7 @@ Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) - a
 
 ## ✨ Features
 
-- 🐍 **11,460 handcrafted modes and counting** - explicit entries in core/batch/debil files plus `packs/handcrafted-*.js` (packs in `packs/handcrafted-*.js`), on the road to **100,000 handcrafted modes**. Search 🔎 by name, ID or description, roll 🎲 Random Handcrafted Mode, or link straight to any of them with `?mode=<id>`. Legacy generated modes remain playable by old links only and do not count.
+- 🐍 **11,466 handcrafted modes and counting** - explicit entries in core/batch/debil files plus `packs/handcrafted-*.js` (packs in `packs/handcrafted-*.js`), on the road to **100,000 handcrafted modes**. Search 🔎 by name, ID or description, roll 🎲 Random Handcrafted Mode, or link straight to any of them with `?mode=<id>`. Legacy generated modes remain playable by old links only and do not count.
 - 👥 **2-player split controls** — Player 1 (green) on WASD vs Player 2
   (purple) on arrow keys, one keyboard, shared apples, head-on goes to the
   longer snake (`?mode=versus`).
@@ -65,13 +65,14 @@ Snake 3D is a web Snake by [Antler & Paw Labs](https://github.com/antlerpaw) - a
 | **C** | Cycle camera (orbit / top / follow / cinematic) |
 | **M** | Mute / unmute sound |
 | **B** or 🐞 button | Report a bug in-game, sent in one tap with a screenshot, no account needed |
-| 🔎 search in the menu | Search all 11,460 handcrafted modes by name, ID or description |
+| 🔎 search in the menu | Search all 11,466 handcrafted modes by name, ID or description |
 | `?mode=<id>` · `?daily=1` | Deep-link a mode or the daily challenge |
 
 Old mode links keep working: renamed IDs resolve through
 `modes-aliases.js` and rewrite to the current English ID.
 
 ## News 2026-12-29
+- ✨ **Swarm new mechanics batch 56, no variants: +6 per-mode file modes (11,466 / 100,000)** - hc-011461 to hc-011466 in `modes/`, each a long separate rules file with its own new 3D hybrid family in hybrid-3d.js: theremin antenna field with touching the rod killing the note, oscilloscope trace graticule with reading a walking trace, spectrometer prism bench with naming lines that were not there, refractometer prism drop with reading the bubble as sugar, pyrometer filament match with reading the lamp not the furnace, tachometer strobe disc with counting a multiple as the speed. No old family variants in this batch. New era handcrafted now lists 439 per-mode files, old modes stay visible under Browse all modes and are never hidden or removed. Honest count: **11,466 total, 439 new era, 11,027 still old**. Catalog regenerated. Play e.g. https://antlerpaw.github.io/pawverse/snake/?mode=hc-011461-snake-theremin-antenna-field
 - ✨ **Swarm new mechanics batch 55, no variants: +6 per-mode file modes (11,460 / 100,000)** - hc-011455 to hc-011460 in `modes/`, each a long separate rules file with its own new 3D hybrid family in hybrid-3d.js: anemometer cup rotor with timing before the vane settles counting a gust, pluviometer rain gauge with measuring before the shower reading yesterday twice, heliostat sun mirror with tracking before bisecting sweeping the beam across the yard, periscope mirror tube with raising before pairing showing a tilted slit, metronome pendulum beat with sliding the weight unwound setting a tempo nothing can hold, tuning fork resonance box with seating a silent fork amplifying nothing. No old family variants in this batch. New era handcrafted now lists 433 per-mode files, old modes stay visible under Browse all modes and are never hidden or removed. Honest count: **11,460 total, 433 new era, 11,027 still old**. Catalog regenerated. Play e.g. https://antlerpaw.github.io/pawverse/snake/?mode=hc-011455-snake-anemometer-cup-rotor
 - ✨ **Swarm new mechanics batch 54, no variants: +6 per-mode file modes (11,454 / 100,000)** - hc-011449 to hc-011454 in `modes/`, each a long separate rules file with its own new 3D hybrid family in hybrid-3d.js: hygrometer hair stretch with tensioning greasy hair sealing the strand, manometer liquid column with zeroing an empty tube levelling air, gyroscope gimbal precession with tilting a slow rotor toppling it like a top, cotton gin seed comb with dropping seed before brushing baling the seed back in, winnowing fan chaff toss with tossing unthreshed ears scattering the harvest, treadwheel crane lift with lowering undogged letting the stone run away. No old family variants in this batch. New era handcrafted now lists 427 per-mode files, old modes stay visible under Browse all modes and are never hidden or removed. Honest count: **11,454 total, 427 new era, 11,027 still old**. Catalog regenerated. Play e.g. https://antlerpaw.github.io/pawverse/snake/?mode=hc-011449-snake-hygrometer-hair-stretch
 - ✨ **Swarm new mechanics batch 53, no variants: +6 per-mode file modes (11,448 / 100,000)** - hc-011443 to hc-011448 in `modes/`, each a long separate rules file with its own new 3D hybrid family in hybrid-3d.js: quipu knot tally with reading before the zero gap turning 407 into 47, barograph pressure trace with inking an unwrapped drum blotting the brass, galvanometer mirror spot with reading unshunted slamming the spot off the scale, odometer wheel counter with counting before the carry dropping the hundreds, shaduf counterweight lift with hanging the bucket before the clay weight leaving the load in the river, capstan rope heave with too few wraps letting the rope slip instead of grip. No old family variants in this batch. New era handcrafted now lists 421 per-mode files, old modes stay visible under Browse all modes and are never hidden or removed. Honest count: **11,448 total, 421 new era, 11,027 still old**. Catalog regenerated. Play e.g. https://antlerpaw.github.io/pawverse/snake/?mode=hc-011443-snake-quipu-knot-tally
@@ -317,15 +318,15 @@ debil's modes (`snake-modes.js`, pick in the menu or via `?mode=`):
 - 🌑 debil's Eclipse — darkness for 10 ticks every 30 ticks
 - 🍎 Bone Gravity — the apple falls every 4 ticks
 
-## 📖 Mode catalog (11460 handcrafted - all explained)
+## 📖 Mode catalog (11466 handcrafted - all explained)
 
-Every handcrafted mode below is an explicit entry in the data files (core, batches, debil rounds, or `packs/handcrafted-*.js`), with a name, a description of how it works, and its parameters. Click a name to play, or use the 🔎 search in the game menu. Progress: **11460 / 100,000 handcrafted modes**.
+Every handcrafted mode below is an explicit entry in the data files (core, batches, debil rounds, or `packs/handcrafted-*.js`), with a name, a description of how it works, and its parameters. Click a name to play, or use the 🔎 search in the game menu. Progress: **11466 / 100,000 handcrafted modes**.
 
 ### ♾️ Legacy generated modes (do not count)
 
 Old `inf-…` links from the former Infinite Engine remain playable for compatibility, but generated/virtual modes **do not count** toward the 100,000 handcrafted target and are not listed as handcrafted modes.
 
-### 🖐️ Handcrafted modes (11460)
+### 🖐️ Handcrafted modes (11466)
 
 | # | Mode | ID | How it works |
 |---|---|---|---|
@@ -11741,54 +11742,60 @@ Old `inf-…` links from the former Infinite Engine remain playable for compatib
 | 11410 | [✨ Snake Periscope Mirror Tube](https://antlerpaw.github.io/pawverse/snake/?mode=hc-011458-snake-periscope-mirror-tube) | `hc-011458-snake-periscope-mirror-tube` | Align the top mirror, align the bottom, raise the tube, see over. _(tick 98 ms, 6 obstacles, ghost (passes through tail), growth +1, time 120 s, goal 15; Rules: 98 ms ticks, speeding up 1 ms per apple (floor 63); start length 4; combo up to x2 inside 55 ticks; power-up star every ~51 ticks; apples spawn at least 4 cells away; 6 obstacles in a clusters layout, shifting every 5 apples; ghost tail (passes through itself); growth +1 per apple; 120 s clock, +3 s per apple; reach 15 to win.)_ |
 | 11411 | [✨ Snake Metronome Pendulum Beat](https://antlerpaw.github.io/pawverse/snake/?mode=hc-011459-snake-metronome-pendulum-beat) | `hc-011459-snake-metronome-pendulum-beat` | Wind the spring, slide the weight, release the rod, hold the tempo. _(tick 92 ms, 4 obstacles, growth +1, time 120 s, goal 15; Rules: 92 ms ticks, speeding up 1 ms per apple (floor 57); start length 4; combo up to x2 inside 55 ticks; power-up star every ~44 ticks; apples spawn at least 4 cells away; 4 obstacles in a rows layout; growth +1 per apple; 120 s clock, +3 s per apple; reach 15 to win.)_ |
 | 11412 | [✨ Snake Tuning Fork Resonance Box](https://antlerpaw.github.io/pawverse/snake/?mode=hc-011460-snake-tuningfork-resonance-box) | `hc-011460-snake-tuningfork-resonance-box` | Strike the fork, seat it on the box, match the string, hear it ring. _(tick 95 ms, 5 obstacles, growth +1, shield, time 120 s, goal 15; Rules: 95 ms ticks, speeding up 1 ms per apple (floor 60); start length 4; combo up to x2 inside 55 ticks; power-up star every ~41 ticks; apples spawn at least 4 cells away; 5 obstacles in a corners layout, shifting every 6 apples; shield, recharges every 6 apples; growth +1 per apple; 120 s clock, +3 s per apple; reach 15 to win.)_ |
-| 11413 | [🦌 Singularity](https://antlerpaw.github.io/pawverse/snake/?mode=singularity) | `singularity` | Controls rotate 90 degrees every 25 ticks. North is a rumor. _(debil round/swarm)_ |
-| 11414 | [🦌 Swarm bones](https://antlerpaw.github.io/pawverse/snake/?mode=swarm-bones) | `swarm-bones` | Five bones at once, each worth less the longer it sits. _(debil round/swarm)_ |
-| 11415 | [🦌 Phase shift](https://antlerpaw.github.io/pawverse/snake/?mode=phase) | `phase` | Every 20 ticks the snake phases: walls wrap, tail is harmless, for 5 ticks. _(debil round/swarm)_ |
-| 11416 | [🦌 Echo snake](https://antlerpaw.github.io/pawverse/snake/?mode=echo) | `echo` | Your ghost from 30 ticks ago is solid. Do not meet yourself. _(debil round/swarm)_ |
-| 11417 | [🦌 Blackout](https://antlerpaw.github.io/pawverse/snake/?mode=blackout) | `blackout` | Lights out except a radius around the head that shrinks with score. _(debil round/swarm)_ |
-| 11418 | [🦌 Stampede](https://antlerpaw.github.io/pawverse/snake/?mode=stampede-snake) | `stampede-snake` | A deer herd crosses the board every 30 ticks. Do not be in the lane. _(debil round/swarm)_ |
-| 11419 | [🦌 Antler maze](https://antlerpaw.github.io/pawverse/snake/?mode=antler-maze) | `antler-maze` | Walls regrow into a new maze after every bone. _(debil round/swarm)_ |
-| 11420 | [🦌 Boss deer](https://antlerpaw.github.io/pawverse/snake/?mode=boss-deer) | `boss-deer` | One giant deer hunts the head; survive 200 ticks to win. _(debil round/swarm)_ |
-| 11421 | [🦌 Nebula](https://antlerpaw.github.io/pawverse/snake/?mode=nebula) | `nebula` | Bones drift like stars toward the nearest gravity well. _(debil round/swarm, tick modifier 5, intensity 1)_ |
-| 11422 | [🦌 Volcano swarm](https://antlerpaw.github.io/pawverse/snake/?mode=volcano-swarm) | `volcano-swarm` | Lava tiles erupt every 40 ticks; the floor is briefly honest. _(debil round/swarm, tick modifier 6, intensity 2)_ |
-| 11423 | [🦌 Tide](https://antlerpaw.github.io/pawverse/snake/?mode=tide) | `tide` | Water rises from the bottom, shrinking safe rows each cycle. _(debil round/swarm, tick modifier 7, intensity 3)_ |
-| 11424 | [🦌 Aurora](https://antlerpaw.github.io/pawverse/snake/?mode=aurora) | `aurora` | Colors cycle and only matching-color bones score double. _(debil round/swarm, tick modifier 8, intensity 4)_ |
-| 11425 | [🦌 Monsoon](https://antlerpaw.github.io/pawverse/snake/?mode=monsoon) | `monsoon` | Rain pushes the snake sideways every 6 ticks. _(debil round/swarm, tick modifier 9, intensity 5)_ |
-| 11426 | [🦌 Desert](https://antlerpaw.github.io/pawverse/snake/?mode=desert) | `desert` | Heat drains score unless you keep eating. _(debil round/swarm, tick modifier 10, intensity 1)_ |
-| 11427 | [🦌 Glacier](https://antlerpaw.github.io/pawverse/snake/?mode=glacier) | `glacier` | Ice expands from corners, one ring per bone. _(debil round/swarm, tick modifier 11, intensity 2)_ |
-| 11428 | [🦌 Jungle](https://antlerpaw.github.io/pawverse/snake/?mode=jungle) | `jungle` | Vines grow walls that rot away after 50 ticks. _(debil round/swarm, tick modifier 12, intensity 3)_ |
-| 11429 | [🦌 Cave](https://antlerpaw.github.io/pawverse/snake/?mode=cave) | `cave` | Darkness with sonar pings revealing bones briefly. _(debil round/swarm, tick modifier 13, intensity 4)_ |
-| 11430 | [🦌 Reef](https://antlerpaw.github.io/pawverse/snake/?mode=reef) | `reef` | Currents rotate the board's drift direction. _(debil round/swarm, tick modifier 14, intensity 5)_ |
-| 11431 | [🦌 Storm swarm](https://antlerpaw.github.io/pawverse/snake/?mode=storm-swarm) | `storm-swarm` | Lightning strikes random rows with a 5-tick warning. _(debil round/swarm, tick modifier 15, intensity 1)_ |
-| 11432 | [🦌 Eclipse swarm](https://antlerpaw.github.io/pawverse/snake/?mode=eclipse-swarm) | `eclipse-swarm` | Dark phases get longer every cycle. _(debil round/swarm, tick modifier 16, intensity 2)_ |
-| 11433 | [🦌 Meteor](https://antlerpaw.github.io/pawverse/snake/?mode=meteor) | `meteor` | Meteors land as temporary walls. _(debil round/swarm, tick modifier 17, intensity 3)_ |
-| 11434 | [🦌 Bloom](https://antlerpaw.github.io/pawverse/snake/?mode=bloom) | `bloom` | Flowers bloom into bonus bones, then wilt. _(debil round/swarm, tick modifier 18, intensity 4)_ |
-| 11435 | [🦌 Frostbite](https://antlerpaw.github.io/pawverse/snake/?mode=frostbite) | `frostbite` | Speed drops unless you eat warm bones. _(debil round/swarm, tick modifier 19, intensity 5)_ |
-| 11436 | [🦌 Wildfire](https://antlerpaw.github.io/pawverse/snake/?mode=wildfire) | `wildfire` | Fire spreads across tiles behind you. _(debil round/swarm, tick modifier 20, intensity 1)_ |
-| 11437 | [🦌 Quicksand](https://antlerpaw.github.io/pawverse/snake/?mode=quicksand) | `quicksand` | Slow tiles sink you if you linger. _(debil round/swarm, tick modifier 21, intensity 2)_ |
-| 11438 | [🦌 Rapids](https://antlerpaw.github.io/pawverse/snake/?mode=rapids) | `rapids` | River lanes carry the snake downstream. _(debil round/swarm, tick modifier 5, intensity 3)_ |
-| 11439 | [🦌 Summit](https://antlerpaw.github.io/pawverse/snake/?mode=summit) | `summit` | Altitude rises; controls get heavier each bone. _(debil round/swarm, tick modifier 6, intensity 4)_ |
-| 11440 | [🦌 Abyss](https://antlerpaw.github.io/pawverse/snake/?mode=abyss) | `abyss` | The center is a pit that grows with score. _(debil round/swarm, tick modifier 7, intensity 5)_ |
-| 11441 | [🦌 Harvest](https://antlerpaw.github.io/pawverse/snake/?mode=harvest) | `harvest` | Seasonal bones worth triple for 30 ticks. _(debil round/swarm, tick modifier 8, intensity 1)_ |
-| 11442 | [🦌 Migration](https://antlerpaw.github.io/pawverse/snake/?mode=migration) | `migration` | Deer lanes sweep the board in formation. _(debil round/swarm, tick modifier 9, intensity 2)_ |
-| 11443 | [🦌 Rut](https://antlerpaw.github.io/pawverse/snake/?mode=rut) | `rut` | Deer charge lanes telegraphed by antler marks. _(debil round/swarm, tick modifier 10, intensity 3)_ |
-| 11444 | [🦌 Fawn](https://antlerpaw.github.io/pawverse/snake/?mode=fawn) | `fawn` | A fawn follows you; protect it from walls. _(debil round/swarm, tick modifier 11, intensity 4)_ |
-| 11445 | [🦌 Pack](https://antlerpaw.github.io/pawverse/snake/?mode=pack) | `pack` | Puppygirls herd bones toward you, badly. _(debil round/swarm, tick modifier 12, intensity 5)_ |
-| 11446 | [🦌 Den](https://antlerpaw.github.io/pawverse/snake/?mode=den) | `den` | Return bones to the den to bank points. _(debil round/swarm, tick modifier 13, intensity 1)_ |
-| 11447 | [🦌 Trail](https://antlerpaw.github.io/pawverse/snake/?mode=trail) | `trail` | Your scent trail attracts deer opponents. _(debil round/swarm, tick modifier 14, intensity 2)_ |
-| 11448 | [🦌 Antler rain](https://antlerpaw.github.io/pawverse/snake/?mode=antler-rain) | `antler-rain` | Antlers fall as spikes with shadows first. _(debil round/swarm, tick modifier 15, intensity 3)_ |
-| 11449 | [🦌 Moonlight](https://antlerpaw.github.io/pawverse/snake/?mode=moonlight) | `moonlight` | Only moonlit tiles are safe at night phase. _(debil round/swarm, tick modifier 16, intensity 4)_ |
-| 11450 | [🦌 Dawn](https://antlerpaw.github.io/pawverse/snake/?mode=dawn) | `dawn` | Sunrise expands safe light from the east. _(debil round/swarm, tick modifier 17, intensity 5)_ |
-| 11451 | [🦌 Dusk](https://antlerpaw.github.io/pawverse/snake/?mode=dusk) | `dusk` | Sunset shrinks safe light from the west. _(debil round/swarm, tick modifier 18, intensity 1)_ |
-| 11452 | [🦌 Solstice](https://antlerpaw.github.io/pawverse/snake/?mode=solstice) | `solstice` | Longest day: double speed, double score. _(debil round/swarm, tick modifier 19, intensity 2)_ |
-| 11453 | [🦌 Equinox](https://antlerpaw.github.io/pawverse/snake/?mode=equinox) | `equinox` | Balance: every bone flips day and night. _(debil round/swarm, tick modifier 20, intensity 3)_ |
-| 11454 | [🦌 Comet](https://antlerpaw.github.io/pawverse/snake/?mode=comet) | `comet` | A comet bone streaks across; catch the tail. _(debil round/swarm, tick modifier 21, intensity 4)_ |
-| 11455 | [🦌 Orbit](https://antlerpaw.github.io/pawverse/snake/?mode=orbit) | `orbit` | Bones orbit the center; time your intercept. _(debil round/swarm, tick modifier 5, intensity 5)_ |
-| 11456 | [🦌 Gravity well](https://antlerpaw.github.io/pawverse/snake/?mode=gravity-well) | `gravity-well` | A well bends your turns toward it. _(debil round/swarm, tick modifier 6, intensity 1)_ |
-| 11457 | [🦌 Wormhole](https://antlerpaw.github.io/pawverse/snake/?mode=wormhole) | `wormhole` | Paired holes relocate you and flip direction. _(debil round/swarm, tick modifier 7, intensity 2)_ |
-| 11458 | [🦌 Timeslip](https://antlerpaw.github.io/pawverse/snake/?mode=timeslip) | `timeslip` | Every 50 ticks you replay your last 10 moves. _(debil round/swarm, tick modifier 8, intensity 3)_ |
-| 11459 | [🦌 Echo chamber](https://antlerpaw.github.io/pawverse/snake/?mode=echo-chamber) | `echo-chamber` | Two echo snakes from different delays. _(debil round/swarm, tick modifier 9, intensity 4)_ |
-| 11460 | [🦌 Mirror maze](https://antlerpaw.github.io/pawverse/snake/?mode=mirror-maze) | `mirror-maze` | A mirrored snake moves opposite; both can die. _(debil round/swarm, tick modifier 10, intensity 5)_ |
+| 11413 | [✨ Snake Theremin Antenna Field](https://antlerpaw.github.io/pawverse/snake/?mode=hc-011461-snake-theremin-antenna-field) | `hc-011461-snake-theremin-antenna-field` | Warm the tubes, raise the pitch hand, close the volume loop, sing untouched. _(tick 96 ms, 5 obstacles, growth +1, golden bones, time 120 s, goal 15; Rules: 96 ms ticks, speeding up 1 ms per apple (floor 61); start length 4; combo up to x2 inside 55 ticks; power-up star every ~51 ticks; apples spawn at least 4 cells away; 5 obstacles in a columns layout, shifting every 4 apples; golden bone +5 every 6 score, gone in 55 ticks; growth +1 per apple; 120 s clock, +3 s per apple; reach 15 to win.)_ |
+| 11414 | [✨ Snake Oscilloscope Trace Graticule](https://antlerpaw.github.io/pawverse/snake/?mode=hc-011462-snake-oscilloscope-trace-graticule) | `hc-011462-snake-oscilloscope-trace-graticule` | Focus the beam, set the volts, lock the trigger, read the wave. _(tick 94 ms, 6 obstacles, growth +1, shield, time 120 s, goal 15; Rules: 94 ms ticks, speeding up 1 ms per apple (floor 59); start length 4; combo up to x2 inside 55 ticks; power-up star every ~45 ticks; apples spawn at least 4 cells away; 6 obstacles in a cross layout, shifting every 5 apples; shield, recharges every 6 apples; growth +1 per apple; 120 s clock, +3 s per apple; reach 15 to win.)_ |
+| 11415 | [✨ Snake Spectrometer Prism Bench](https://antlerpaw.github.io/pawverse/snake/?mode=hc-011463-snake-spectrometer-prism-bench) | `hc-011463-snake-spectrometer-prism-bench` | Light the slit, collimate the beam, turn the prism, name the lines. _(tick 98 ms, 5 obstacles, fog, growth +1, time 120 s, goal 15; Rules: 98 ms ticks, speeding up 1 ms per apple (floor 63); start length 4; combo up to x2 inside 55 ticks; power-up star every ~42 ticks; apples spawn at least 4 cells away; 5 obstacles in a columns layout, shifting every 4 apples; fog radius 5; growth +1 per apple; 120 s clock, +3 s per apple; reach 15 to win.)_ |
+| 11416 | [✨ Snake Refractometer Prism Drop](https://antlerpaw.github.io/pawverse/snake/?mode=hc-011464-snake-refractometer-prism-drop) | `hc-011464-snake-refractometer-prism-drop` | Clean the prism, lay the drop, close the lid, read the shadow line. _(tick 100 ms, 4 obstacles, growth +1, golden bones, time 120 s, goal 15; Rules: 100 ms ticks, speeding up 1 ms per apple (floor 65); start length 4; combo up to x2 inside 55 ticks; power-up star every ~41 ticks; apples spawn at least 4 cells away; 4 obstacles in a scatter layout; golden bone +5 every 6 score, gone in 55 ticks; growth +1 per apple; 120 s clock, +3 s per apple; reach 15 to win.)_ |
+| 11417 | [✨ Snake Pyrometer Filament Match](https://antlerpaw.github.io/pawverse/snake/?mode=hc-011465-snake-pyrometer-filament-match) | `hc-011465-snake-pyrometer-filament-match` | Sight the furnace, dim the filament, match the glow, read the heat. _(tick 92 ms, 7 obstacles, growth +1, shield, time 120 s, goal 15; Rules: 92 ms ticks, speeding up 1 ms per apple (floor 57); start length 4; combo up to x2 inside 55 ticks; power-up star every ~41 ticks; apples spawn at least 4 cells away; 7 obstacles in a diagonal layout, shifting every 5 apples; shield, recharges every 6 apples; growth +1 per apple; 120 s clock, +3 s per apple; reach 15 to win.)_ |
+| 11418 | [✨ Snake Tachometer Strobe Disc](https://antlerpaw.github.io/pawverse/snake/?mode=hc-011466-snake-tachometer-strobe-disc) | `hc-011466-snake-tachometer-strobe-disc` | Mark the shaft, flash the strobe, freeze the mark, count the speed. _(tick 90 ms, 6 obstacles, walls wrap (portals), growth +1, time 120 s, goal 15; Rules: 90 ms ticks, speeding up 1 ms per apple (floor 55); start length 4; combo up to x2 inside 55 ticks; power-up star every ~43 ticks; apples spawn at least 4 cells away; 6 obstacles in a ring layout, shifting every 6 apples; walls wrap, portal pair every ~170 ticks; growth +1 per apple; 120 s clock, +3 s per apple; reach 15 to win.)_ |
+| 11419 | [🦌 Singularity](https://antlerpaw.github.io/pawverse/snake/?mode=singularity) | `singularity` | Controls rotate 90 degrees every 25 ticks. North is a rumor. _(debil round/swarm)_ |
+| 11420 | [🦌 Swarm bones](https://antlerpaw.github.io/pawverse/snake/?mode=swarm-bones) | `swarm-bones` | Five bones at once, each worth less the longer it sits. _(debil round/swarm)_ |
+| 11421 | [🦌 Phase shift](https://antlerpaw.github.io/pawverse/snake/?mode=phase) | `phase` | Every 20 ticks the snake phases: walls wrap, tail is harmless, for 5 ticks. _(debil round/swarm)_ |
+| 11422 | [🦌 Echo snake](https://antlerpaw.github.io/pawverse/snake/?mode=echo) | `echo` | Your ghost from 30 ticks ago is solid. Do not meet yourself. _(debil round/swarm)_ |
+| 11423 | [🦌 Blackout](https://antlerpaw.github.io/pawverse/snake/?mode=blackout) | `blackout` | Lights out except a radius around the head that shrinks with score. _(debil round/swarm)_ |
+| 11424 | [🦌 Stampede](https://antlerpaw.github.io/pawverse/snake/?mode=stampede-snake) | `stampede-snake` | A deer herd crosses the board every 30 ticks. Do not be in the lane. _(debil round/swarm)_ |
+| 11425 | [🦌 Antler maze](https://antlerpaw.github.io/pawverse/snake/?mode=antler-maze) | `antler-maze` | Walls regrow into a new maze after every bone. _(debil round/swarm)_ |
+| 11426 | [🦌 Boss deer](https://antlerpaw.github.io/pawverse/snake/?mode=boss-deer) | `boss-deer` | One giant deer hunts the head; survive 200 ticks to win. _(debil round/swarm)_ |
+| 11427 | [🦌 Nebula](https://antlerpaw.github.io/pawverse/snake/?mode=nebula) | `nebula` | Bones drift like stars toward the nearest gravity well. _(debil round/swarm, tick modifier 5, intensity 1)_ |
+| 11428 | [🦌 Volcano swarm](https://antlerpaw.github.io/pawverse/snake/?mode=volcano-swarm) | `volcano-swarm` | Lava tiles erupt every 40 ticks; the floor is briefly honest. _(debil round/swarm, tick modifier 6, intensity 2)_ |
+| 11429 | [🦌 Tide](https://antlerpaw.github.io/pawverse/snake/?mode=tide) | `tide` | Water rises from the bottom, shrinking safe rows each cycle. _(debil round/swarm, tick modifier 7, intensity 3)_ |
+| 11430 | [🦌 Aurora](https://antlerpaw.github.io/pawverse/snake/?mode=aurora) | `aurora` | Colors cycle and only matching-color bones score double. _(debil round/swarm, tick modifier 8, intensity 4)_ |
+| 11431 | [🦌 Monsoon](https://antlerpaw.github.io/pawverse/snake/?mode=monsoon) | `monsoon` | Rain pushes the snake sideways every 6 ticks. _(debil round/swarm, tick modifier 9, intensity 5)_ |
+| 11432 | [🦌 Desert](https://antlerpaw.github.io/pawverse/snake/?mode=desert) | `desert` | Heat drains score unless you keep eating. _(debil round/swarm, tick modifier 10, intensity 1)_ |
+| 11433 | [🦌 Glacier](https://antlerpaw.github.io/pawverse/snake/?mode=glacier) | `glacier` | Ice expands from corners, one ring per bone. _(debil round/swarm, tick modifier 11, intensity 2)_ |
+| 11434 | [🦌 Jungle](https://antlerpaw.github.io/pawverse/snake/?mode=jungle) | `jungle` | Vines grow walls that rot away after 50 ticks. _(debil round/swarm, tick modifier 12, intensity 3)_ |
+| 11435 | [🦌 Cave](https://antlerpaw.github.io/pawverse/snake/?mode=cave) | `cave` | Darkness with sonar pings revealing bones briefly. _(debil round/swarm, tick modifier 13, intensity 4)_ |
+| 11436 | [🦌 Reef](https://antlerpaw.github.io/pawverse/snake/?mode=reef) | `reef` | Currents rotate the board's drift direction. _(debil round/swarm, tick modifier 14, intensity 5)_ |
+| 11437 | [🦌 Storm swarm](https://antlerpaw.github.io/pawverse/snake/?mode=storm-swarm) | `storm-swarm` | Lightning strikes random rows with a 5-tick warning. _(debil round/swarm, tick modifier 15, intensity 1)_ |
+| 11438 | [🦌 Eclipse swarm](https://antlerpaw.github.io/pawverse/snake/?mode=eclipse-swarm) | `eclipse-swarm` | Dark phases get longer every cycle. _(debil round/swarm, tick modifier 16, intensity 2)_ |
+| 11439 | [🦌 Meteor](https://antlerpaw.github.io/pawverse/snake/?mode=meteor) | `meteor` | Meteors land as temporary walls. _(debil round/swarm, tick modifier 17, intensity 3)_ |
+| 11440 | [🦌 Bloom](https://antlerpaw.github.io/pawverse/snake/?mode=bloom) | `bloom` | Flowers bloom into bonus bones, then wilt. _(debil round/swarm, tick modifier 18, intensity 4)_ |
+| 11441 | [🦌 Frostbite](https://antlerpaw.github.io/pawverse/snake/?mode=frostbite) | `frostbite` | Speed drops unless you eat warm bones. _(debil round/swarm, tick modifier 19, intensity 5)_ |
+| 11442 | [🦌 Wildfire](https://antlerpaw.github.io/pawverse/snake/?mode=wildfire) | `wildfire` | Fire spreads across tiles behind you. _(debil round/swarm, tick modifier 20, intensity 1)_ |
+| 11443 | [🦌 Quicksand](https://antlerpaw.github.io/pawverse/snake/?mode=quicksand) | `quicksand` | Slow tiles sink you if you linger. _(debil round/swarm, tick modifier 21, intensity 2)_ |
+| 11444 | [🦌 Rapids](https://antlerpaw.github.io/pawverse/snake/?mode=rapids) | `rapids` | River lanes carry the snake downstream. _(debil round/swarm, tick modifier 5, intensity 3)_ |
+| 11445 | [🦌 Summit](https://antlerpaw.github.io/pawverse/snake/?mode=summit) | `summit` | Altitude rises; controls get heavier each bone. _(debil round/swarm, tick modifier 6, intensity 4)_ |
+| 11446 | [🦌 Abyss](https://antlerpaw.github.io/pawverse/snake/?mode=abyss) | `abyss` | The center is a pit that grows with score. _(debil round/swarm, tick modifier 7, intensity 5)_ |
+| 11447 | [🦌 Harvest](https://antlerpaw.github.io/pawverse/snake/?mode=harvest) | `harvest` | Seasonal bones worth triple for 30 ticks. _(debil round/swarm, tick modifier 8, intensity 1)_ |
+| 11448 | [🦌 Migration](https://antlerpaw.github.io/pawverse/snake/?mode=migration) | `migration` | Deer lanes sweep the board in formation. _(debil round/swarm, tick modifier 9, intensity 2)_ |
+| 11449 | [🦌 Rut](https://antlerpaw.github.io/pawverse/snake/?mode=rut) | `rut` | Deer charge lanes telegraphed by antler marks. _(debil round/swarm, tick modifier 10, intensity 3)_ |
+| 11450 | [🦌 Fawn](https://antlerpaw.github.io/pawverse/snake/?mode=fawn) | `fawn` | A fawn follows you; protect it from walls. _(debil round/swarm, tick modifier 11, intensity 4)_ |
+| 11451 | [🦌 Pack](https://antlerpaw.github.io/pawverse/snake/?mode=pack) | `pack` | Puppygirls herd bones toward you, badly. _(debil round/swarm, tick modifier 12, intensity 5)_ |
+| 11452 | [🦌 Den](https://antlerpaw.github.io/pawverse/snake/?mode=den) | `den` | Return bones to the den to bank points. _(debil round/swarm, tick modifier 13, intensity 1)_ |
+| 11453 | [🦌 Trail](https://antlerpaw.github.io/pawverse/snake/?mode=trail) | `trail` | Your scent trail attracts deer opponents. _(debil round/swarm, tick modifier 14, intensity 2)_ |
+| 11454 | [🦌 Antler rain](https://antlerpaw.github.io/pawverse/snake/?mode=antler-rain) | `antler-rain` | Antlers fall as spikes with shadows first. _(debil round/swarm, tick modifier 15, intensity 3)_ |
+| 11455 | [🦌 Moonlight](https://antlerpaw.github.io/pawverse/snake/?mode=moonlight) | `moonlight` | Only moonlit tiles are safe at night phase. _(debil round/swarm, tick modifier 16, intensity 4)_ |
+| 11456 | [🦌 Dawn](https://antlerpaw.github.io/pawverse/snake/?mode=dawn) | `dawn` | Sunrise expands safe light from the east. _(debil round/swarm, tick modifier 17, intensity 5)_ |
+| 11457 | [🦌 Dusk](https://antlerpaw.github.io/pawverse/snake/?mode=dusk) | `dusk` | Sunset shrinks safe light from the west. _(debil round/swarm, tick modifier 18, intensity 1)_ |
+| 11458 | [🦌 Solstice](https://antlerpaw.github.io/pawverse/snake/?mode=solstice) | `solstice` | Longest day: double speed, double score. _(debil round/swarm, tick modifier 19, intensity 2)_ |
+| 11459 | [🦌 Equinox](https://antlerpaw.github.io/pawverse/snake/?mode=equinox) | `equinox` | Balance: every bone flips day and night. _(debil round/swarm, tick modifier 20, intensity 3)_ |
+| 11460 | [🦌 Comet](https://antlerpaw.github.io/pawverse/snake/?mode=comet) | `comet` | A comet bone streaks across; catch the tail. _(debil round/swarm, tick modifier 21, intensity 4)_ |
+| 11461 | [🦌 Orbit](https://antlerpaw.github.io/pawverse/snake/?mode=orbit) | `orbit` | Bones orbit the center; time your intercept. _(debil round/swarm, tick modifier 5, intensity 5)_ |
+| 11462 | [🦌 Gravity well](https://antlerpaw.github.io/pawverse/snake/?mode=gravity-well) | `gravity-well` | A well bends your turns toward it. _(debil round/swarm, tick modifier 6, intensity 1)_ |
+| 11463 | [🦌 Wormhole](https://antlerpaw.github.io/pawverse/snake/?mode=wormhole) | `wormhole` | Paired holes relocate you and flip direction. _(debil round/swarm, tick modifier 7, intensity 2)_ |
+| 11464 | [🦌 Timeslip](https://antlerpaw.github.io/pawverse/snake/?mode=timeslip) | `timeslip` | Every 50 ticks you replay your last 10 moves. _(debil round/swarm, tick modifier 8, intensity 3)_ |
+| 11465 | [🦌 Echo chamber](https://antlerpaw.github.io/pawverse/snake/?mode=echo-chamber) | `echo-chamber` | Two echo snakes from different delays. _(debil round/swarm, tick modifier 9, intensity 4)_ |
+| 11466 | [🦌 Mirror maze](https://antlerpaw.github.io/pawverse/snake/?mode=mirror-maze) | `mirror-maze` | A mirrored snake moves opposite; both can die. _(debil round/swarm, tick modifier 10, intensity 5)_ |
 ## 🏗️ Architecture
 
 No build step, no bundler, no assets to download — open `index.html` (or the

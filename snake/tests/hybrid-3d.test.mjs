@@ -93,24 +93,24 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
      'maltfloor','manometer','mapletap','marbling','marionette','marketscale','marquetry','mathkey','maze','metronome','mezzotint','micromosaic','millefiori',
      'millfurrow','mines','mistvents','mokuhanga','mokume','monotype','morsekey','mycebrick','mycelium',
      'nalbinding','nerikomi','netmend','niello','oakumdrive','odometer','oilpress','olla','onggi','organstops',
-     'origami','orrery','oven','oysterrelay','packetttl','pantograph','parchmentherse','patedeverre','pcrcycle',
+     'origami','orrery','oscilloscope','oven','oysterrelay','packetttl','pantograph','parchmentherse','patedeverre','pcrcycle',
      'peatbank','periscope','perspective','pewtermould','phenakistoscope','pianoroll','pianotune','pietradura','pigmentstop','pinball','pintumbler',
      'planetarium','planimeter','pliqueajour','pluviometer','plysplit','pocket','polelathe','pollinate','pong','portalboss','possess',
-     'potatoridge','pottery','pouncecartoon','praxinoscope','pressedflower','pressure','pushback','quench','quernstone',
-     'quilling','quillvoice','quipu','rainbarrel','raingarden','reedthatching','reefing','reheatwindow','repousse','resurfacer',
+     'potatoridge','pottery','pouncecartoon','praxinoscope','pressedflower','pressure','pushback','pyrometer','quench','quernstone',
+     'quilling','quillvoice','quipu','rainbarrel','raingarden','reedthatching','reefing','refractometer','reheatwindow','repousse','resurfacer',
      'ropebridge','ropewalklay','roundabout','rushlight','rushseat','saddlestitch','saffron','saggarstack','saltpan',
      'sashiko','sawpit','scagliola','scrimshaw','scythepeen','seeddrill','seedstrat','seedtape','seedvaultgerm',
      'seismograph','semaphore','sextant','sgraffito','shadow','shaduf','shearing','sheepdog','shibori','silkreeling',
      'siphonhead','skateedges','slatesplit','sliderule','slingshot','sluice','smoker','snowbridge','snowmaking',
-     'soapcure','softground','sokoban','solarstill','solderreflow','sonar','sorting','sourdoughfold','spawnrun','spotlight',
-     'sprangframe','staddlestones','steambend','stereoscope','stretch','suminagashi','sundialalign','switchyard','tabletweave','tacking','taiko','tapacloth','tarkashi','tatting',
-     'teaselnap','temari','thatchspar','thaumatrope','theodolite','tidalbore','tidegauge','tidemill','tightrope',
+     'soapcure','softground','sokoban','solarstill','solderreflow','sonar','sorting','sourdoughfold','spawnrun','spectrometer','spotlight',
+     'sprangframe','staddlestones','steambend','stereoscope','stretch','suminagashi','sundialalign','switchyard','tabletweave','tachometer','tacking','taiko','tapacloth','tarkashi','tatting',
+     'teaselnap','temari','thatchspar','thaumatrope','theodolite','theremin','tidalbore','tidegauge','tidemill','tightrope',
      'timeloop','tinsolder','tomatostring','tower','trapunto','treadwheel','trebuchet','triangulate','tuganchor','tuningfork','turbineyaw',
      'turnstile','typewriter','urushi','vent','vermibin','vine','waggle','warrenmound',
      'washi','watergild','waxtablet','wheeltyre','wickbed','willowsoak','windmill','windpump','windveer','winnowing',
      'woodengrave','woolcard','zdrag','zoetrope'
     ]);
-  assert.equal(Object.keys(HYBRID_KINDS).length,430);
+  assert.equal(Object.keys(HYBRID_KINDS).length,436);
   assert.equal(kindOf('hc-010539-snake-breakout-paddle-queen'),'breakout');
   assert.equal(kindOf('hc-010544-snake-chess-blitz'),'chess');
   assert.equal(kindOf('hc-009684-snake-chess-knight-tour'),'chess');
@@ -515,6 +515,13 @@ test('every non-rhythm new era mode has a 3D hybrid map',()=>{
   assert.equal(kindOf('hc-011458-snake-periscope-mirror-tube'),'periscope');
   assert.equal(kindOf('hc-011459-snake-metronome-pendulum-beat'),'metronome');
   assert.equal(kindOf('hc-011460-snake-tuningfork-resonance-box'),'tuningfork');
+  // swarm batch 56 2026-12-29: six more new families, no variants
+  assert.equal(kindOf('hc-011461-snake-theremin-antenna-field'),'theremin');
+  assert.equal(kindOf('hc-011462-snake-oscilloscope-trace-graticule'),'oscilloscope');
+  assert.equal(kindOf('hc-011463-snake-spectrometer-prism-bench'),'spectrometer');
+  assert.equal(kindOf('hc-011464-snake-refractometer-prism-drop'),'refractometer');
+  assert.equal(kindOf('hc-011465-snake-pyrometer-filament-match'),'pyrometer');
+  assert.equal(kindOf('hc-011466-snake-tachometer-strobe-disc'),'tachometer');
 });
 
 test('hybrid maps are 3D geometry, canvas is HUD only',()=>{

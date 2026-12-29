@@ -2,7 +2,7 @@
 // Original hand-drawn canvas art. Zero copied assets. PL / EN / SZ.
 'use strict';
 const PORTALS = [
-  { id:'snake',    name:'Snake 3D',            icon:'S3', url:'snake/',                 color:'#22c55e', roof:'#14532d', desc:{en:'11,460 / 100,000 handcrafted modes', pl:'11 460 / 100 000 ręcznych trybów', sz:'c:S3 MD=11460'} },
+  { id:'snake',    name:'Snake 3D',            icon:'S3', url:'snake/',                 color:'#22c55e', roof:'#14532d', desc:{en:'11,466 / 100,000 handcrafted modes', pl:'11 466 / 100 000 ręcznych trybów', sz:'c:S3 MD=11466'} },
   { id:'puppy',    name:'Puppygirl vs Jelenie',icon:'PJ', url:'puppy/',                 color:'#f472b6', roof:'#831843', desc:{en:'406 modes, bones vs the herd', pl:'406 trybów, kości kontra stado', sz:'c:PJ MD=406'} },
   { id:'bakery', name:'Bakery',              icon:'BK', url:'puppy/?mode=bakery-dawn-shift', color:'#f59e0b', roof:'#92400e', desc:{en:'Bakery Dawn Shift: croissants, bones, herd at the counter', pl:'Bakery Dawn Shift: croissanty, kości, stado przy ladzie', sz:'c:BK MD=NW'} },
   { id:'tanks', name:'Paw Tanks', icon:'PT', url:'tanks/', color:'#a3e635', roof:'#365314', desc:{en:'Drive and blast 5 deer tanks, touch + WASD', pl:'Jedz i rozwal 5 czolgow jeleni, touch + WASD', sz:'c:PT LV'} },
