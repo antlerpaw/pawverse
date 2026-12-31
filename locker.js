@@ -23,16 +23,19 @@ function parseCos(c){var i=c.indexOf(':');var name=i<0?c:c.slice(i+1);return{id:
 function load(){
  var s={};try{s=JSON.parse(localStorage.getItem('pawverse')||'{}');}catch(e){}
  if(!s||typeof s!=='object'||Array.isArray(s))s={};
- s.cosmetics=Array.isArray(s.cosmetics)?s.cosmetics.filter(c=>typeof c==='string'):[];
+ s.cosmetics=Array.isArray(s.cosmetics)?Array.from(new Set(s.cosmetics.filter(c=>typeof c==='string'&&/^(br|music|brick|snake|puppy|rocket):.+$/.test(c)))):[];
  if(!s.loadout||typeof s.loadout!=='object'||Array.isArray(s.loadout))s.loadout={};
  Object.keys(s.loadout).forEach(k=>{if(typeof s.loadout[k]!=='string')delete s.loadout[k]});
- s.equipped=s.equipped||'pink';s.owned=Array.isArray(s.owned)?s.owned:['pink'];
+ s.equipped=typeof s.equipped==='string'&&Object.prototype.hasOwnProperty.call(SKIN_COLORS,s.equipped)?s.equipped:'pink';
+ s.owned=Array.isArray(s.owned)?Array.from(new Set(s.owned.filter(function(id){return typeof id==='string'&&Object.prototype.hasOwnProperty.call(SKIN_COLORS,id)}))):[];
+ if(s.owned.indexOf('pink')<0)s.owned.push('pink');
+ if(s.owned.indexOf(s.equipped)<0)s.equipped='pink';
  // default loadout: latest owned cosmetic per kind (claim auto-equips too)
  s.cosmetics.map(parseCos).forEach(function(c){if(!s.loadout[c.kind])s.loadout[c.kind]=c.id;});
  return s;
 }
 function store(s){try{localStorage.setItem('pawverse',JSON.stringify(s));}catch(e){}}
-function equip(cosId){var s=load(),c=parseCos(cosId);
+function equip(cosId){if(typeof cosId!=='string')return{ok:false,why:'locked'};var s=load(),c=parseCos(cosId);
  if(s.cosmetics.indexOf(cosId)<0)return{ok:false,why:'locked'};
  s.loadout[c.kind]=cosId;store(s);applyCSS();renderBadge();return{ok:true,kind:c.kind};}
 function loadout(){var s=load(),out={};

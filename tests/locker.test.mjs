@@ -38,3 +38,11 @@ test('shop claim auto-equips + locker slots UI',async()=>{
 test('locker skin colors stay in sync with shop SKINS',async()=>{
  const shop=await import('../shop.js');
  for(const s of shop.SKINS)assert.deepEqual(L.SKIN_COLORS[s.id],[s.dress,s.hair,s.accent],s.id);});
+test('locker drops malformed ids, deduplicates cosmetics, and rejects non-string equip ids',()=>{
+ store.pawverse=JSON.stringify({equipped:'ghost',owned:['ghost','pink','pink'],
+  cosmetics:['br:Aurora Trail','br:Aurora Trail','alien:Unknown',null],
+  loadout:{trail:'alien:Unknown',emote:NaN}});
+ const s=L.load();assert.equal(s.equipped,'pink');assert.deepEqual(s.owned,['pink']);
+ assert.deepEqual(s.cosmetics,['br:Aurora Trail']);assert.equal(L.equip(null).why,'locked');
+ assert.equal(L.equip('alien:Unknown').why,'locked');
+});

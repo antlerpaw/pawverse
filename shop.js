@@ -90,6 +90,8 @@ export function cosmeticKind(name){const n=name.toLowerCase();
  if(/wheels|body|antenna/.test(n))return 'car'; return 'style';}
 export const skinById=id=>SKINS.find(s=>s.id===id)||SKINS[0];
 const count = n => Number.isSafeInteger(n) && n >= 0 ? n : 0;
+const addCount = (a, b) => Math.min(Number.MAX_SAFE_INTEGER, count(a) + count(b));
+const knownSkin = id => typeof id === 'string' && SKINS.some(s => s.id === id);
 function claims(values, max = 10) {
  return Array.isArray(values) ? [...new Set(values.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= max))] : [];
 }
@@ -102,6 +104,9 @@ export function ensureShop(save){
  for(const key of ['owned','cosmetics','songs','visited','questClaimed']){
   save[key]=Array.isArray(save[key]) ? [...new Set(save[key].filter(x=>typeof x==='string'))] : [];
  }
+ save.owned=save.owned.filter(knownSkin);
+ save.cosmetics=save.cosmetics.filter(x=>/^(br|music|brick|snake|puppy|rocket):.+$/.test(x));
+ save.songs=save.songs.filter(x=>['paw-night','mofumofu-rave','aurora-anthem'].includes(x));
  if(!save.owned.includes('pink'))save.owned.push('pink');
  if(!save.owned.includes(save.equipped))save.equipped='pink';
  for(const key of ['modeXp','loadout','passes','stats','lobby']){
@@ -137,8 +142,8 @@ export function ensureShop(save){
  save.passPremium=br.premium;
  if(!PASSES.some(p=>p.id===save.passTab))save.passTab='br';
  // Earn: 1 PawCoin per 10 XP + 2 per bone collected, converted once.
- const target=Math.floor(save.xp/10)+save.bones*2;
- if(target>(save.coinsEarned||0)){save.coins+=target-(save.coinsEarned||0);save.coinsEarned=target;}
+ const target=Math.min(Number.MAX_SAFE_INTEGER,Math.floor(save.xp/10)+save.bones*2);
+ if(target>(save.coinsEarned||0)){save.coins=addCount(save.coins,target-save.coinsEarned);save.coinsEarned=target;}
  return save;
 }
 export const passXp=(save,id='br')=>ensureShop(save).modeXp[passById(id).id]||0;
@@ -146,8 +151,8 @@ export const passTier=(save,id='br')=>Math.min(10,1+Math.floor(passXp(save,id)/T
 export function addModeXp(save,id,n){
  if(!PASSES.some(p=>p.id===id)||!count(n))return save;
  ensureShop(save);
- save.xp+=n;
- save.modeXp[id]=(save.modeXp[id]||0)+n;
+ save.xp=addCount(save.xp,n);
+ save.modeXp[id]=addCount(save.modeXp[id]||0,n);
  ensureShop(save);
  autoClaimPass(save,id);
  return save;
@@ -198,7 +203,7 @@ function grantTier(save,tier,track,id){
  if(track==='premium'&&!st.premium)return{ok:false,why:'premium'};
  const claimed=track==='premium'?st.claimedPremium:st.claimedFree;
  if(claimed.includes(tier))return{ok:false,why:'claimed'};
- if(r.coins)save.coins+=r.coins;
+ if(r.coins)save.coins=addCount(save.coins,r.coins);
  if(r.skin&&!save.owned.includes(r.skin))save.owned.push(r.skin);
  const cos=p.id+':'+r.name; if(!save.cosmetics.includes(cos))save.cosmetics.push(cos);
  if(r.song&&!save.songs.includes(r.song))save.songs.push(r.song);

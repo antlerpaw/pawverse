@@ -107,3 +107,22 @@ test('songs persist in save (account progress, not link state)',()=>{
  const old=ensureShop({xp:0,cosmetics:['music:Aurora Anthem']});
  assert.ok(old.songs.includes('aurora-anthem'));
 });
+
+test('shop repairs malformed balances, duplicate and unknown identifiers, and caps overflow',()=>{
+ const s=ensureShop({xp:NaN,bones:-4,coins:Infinity,coinsEarned:-1,owned:['pink','pink','ghost'],
+  cosmetics:['br:Aurora Trail','br:Aurora Trail','unknown:Thing'],songs:['paw-night','paw-night','other'],
+  modeXp:{br:NaN,music:-9,alien:4}});
+ assert.equal(s.xp,0);assert.equal(s.bones,0);assert.equal(s.coins,0);
+ assert.deepEqual(s.owned,['pink']);assert.deepEqual(s.cosmetics,['br:Aurora Trail']);
+ assert.deepEqual(s.songs,['paw-night']);assert.equal(s.modeXp.br,0);assert.equal(s.modeXp.music,0);
+ addModeXp(s,'br',Number.MAX_SAFE_INTEGER);assert.equal(s.xp,Number.MAX_SAFE_INTEGER);
+ assert.equal(s.modeXp.br,Number.MAX_SAFE_INTEGER);addModeXp(s,'br',1);
+ assert.equal(s.xp,Number.MAX_SAFE_INTEGER);assert.equal(s.modeXp.br,Number.MAX_SAFE_INTEGER);
+});
+
+test('shop rejects unknown skin/pass and invalid tier identifiers without mutations',()=>{
+ const s=ensureShop({xp:0,coins:5000});
+ assert.equal(buySkin(s,'ghost').why,'skin');assert.equal(buyPass(s,'alien').why,'pass');
+ assert.equal(claimTier(s,1,'free','alien').why,'tier');
+ assert.equal(claimTier(s,NaN,'free').why,'tier');assert.equal(s.coins,5000);
+});
