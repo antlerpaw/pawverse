@@ -3,23 +3,49 @@
 let pending = null;
 export const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
+// pex i senis: keep their legacy save fields intact while repairing shared fields.
+const defaults = () => ({ xp: 0, bones: 0, coins: 300, coinsEarned: 0, owned: ['pink'], cosmetics: [], songs: [], visited: [], questClaimed: [], modeXp: {}, loadout: {}, passes: {}, stats: {}, lobby: {} });
+const safeCount = value => Number.isSafeInteger(value) && value >= 0 ? value : 0;
+function normalizeSave(value) {
+  const save = isRecord(value) ? { ...value } : {};
+  const base = defaults();
+  for (const [key, fallback] of Object.entries(base)) {
+    if (save[key] === undefined || save[key] === null) save[key] = fallback;
+  }
+  for (const key of ['xp', 'bones', 'coins', 'coinsEarned']) save[key] = safeCount(save[key]);
+  for (const key of ['owned', 'cosmetics', 'songs', 'visited', 'questClaimed']) {
+    save[key] = Array.isArray(save[key]) ? [...new Set(save[key].filter(item => typeof item === 'string'))] : base[key];
+  }
+  for (const key of ['modeXp', 'loadout', 'passes', 'stats', 'lobby']) {
+    if (!isRecord(save[key])) save[key] = {};
+  }
+  for (const key of Object.keys(save.modeXp)) save.modeXp[key] = safeCount(save.modeXp[key]);
+  for (const key of Object.keys(save.stats)) save.stats[key] = safeCount(save.stats[key]);
+  for (const key of Object.keys(save.loadout)) if (typeof save.loadout[key] !== 'string') delete save.loadout[key];
+  return save;
+}
+
 export function readSave() {
-  if (pending !== null) return JSON.parse(pending);
+  if (pending !== null) {
+    try { return normalizeSave(JSON.parse(pending)); } catch { pending = null; }
+  }
   try {
     const raw = localStorage.getItem('pawverse');
     if (raw === null) return {};
     try {
       const value = JSON.parse(raw);
-      if (isRecord(value)) return value;
+      if (isRecord(value)) return normalizeSave(value);
     } catch { /* preserve the original before replacing a damaged save */ }
     localStorage.setItem('pawverse-recovery', raw);
   } catch {
     pending = '{}';
   }
-  return {};
+  return normalizeSave({});
 }
 
 export function writeSave(save) {
+  if (!isRecord(save)) save = {};
+  save = normalizeSave(save);
   const previous = readSave();
   save.savedAt = new Date().toISOString();
   if (save.coins !== previous.coins || save.coinsEarned !== previous.coinsEarned) {
