@@ -8,6 +8,7 @@ function withStorage(initial = {}, fail = false) {
   globalThis.localStorage = {
     getItem(key) { if (fail) throw new Error('blocked'); return data[key] ?? null; },
     setItem(key, value) { if (fail) throw new Error('blocked'); data[key] = String(value); },
+    removeItem(key) { if (fail) throw new Error('blocked'); delete data[key]; },
   };
   return { data, restore: () => { globalThis.localStorage = prior; } };
 }
@@ -29,6 +30,17 @@ test('damaged JSON is backed up and returns a usable default save', () => {
     const save = readSave();
     assert.equal(storage.data['pawverse-recovery'], '{broken');
     assert.equal(save.xp, 0); assert.deepEqual(save.modeXp, {});
+  } finally { storage.restore(); }
+});
+
+test('a successful save clears stale recovery data after repairing a damaged save', () => {
+  const storage = withStorage({ pawverse: '{broken' });
+  try {
+    assert.equal(readSave().xp, 0);
+    assert.equal(storage.data['pawverse-recovery'], '{broken');
+    assert.equal(writeSave({ xp: 42 }), true);
+    assert.equal(storage.data['pawverse-recovery'], undefined);
+    assert.equal(readSave().xp, 42);
   } finally { storage.restore(); }
 });
 

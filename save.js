@@ -54,6 +54,7 @@ export function writeSave(save) {
   const raw = JSON.stringify(save);
   try {
     localStorage.setItem('pawverse', raw);
+    try { localStorage.removeItem('pawverse-recovery'); } catch { /* recovery copy is optional */ }
     pending = null;
     return true;
   } catch {
