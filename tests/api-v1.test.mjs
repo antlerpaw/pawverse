@@ -36,9 +36,14 @@ test('pawverse api v1: konta friends party creative rooms', async () => {
   [c, j] = await call('GET', '/api/v1/creative'); assert.equal(j.islands[0].code, code);
   [c, j] = await call('POST', `/api/v1/creative/${code}/play`, {}, bob); assert.equal(j.plays, 1);
   [c, j] = await call('POST', '/api/v1/rooms', { mode: 'br', max: 20 }, ala); const rid = j.id;
-  await call('POST', `/api/v1/rooms/${rid}/join`, {}, bob);
+  [c] = await call('GET', `/api/v1/rooms/${rid}`, null, bob); assert.equal(c, 403, 'room state is private to members');
+  [c] = await call('GET', `/api/v1/rooms/${rid}/events`, null, bob); assert.equal(c, 403, 'non-members cannot subscribe to room state');
+  [c, j] = await call('POST', `/api/v1/rooms/${rid}/join`, {}, bob); assert.equal(c, 200);
+  [c, j] = await call('GET', `/api/v1/rooms/${rid}`, null, bob); assert.equal(c, 200); assert.deepEqual(j.players, ['ala', 'bob']);
   [c, j] = await call('POST', `/api/v1/rooms/${rid}/state`, { state: { x: 1, z: 2 } }, bob); assert.equal(j.seq, 1);
   [c, j] = await call('GET', `/api/v1/rooms/${rid}`, null, ala); assert.equal(j.state.bob.x, 1);
+  [c] = await call('POST', `/api/v1/rooms/${rid}/leave`, {}, bob); assert.equal(c, 200);
+  [c] = await call('GET', `/api/v1/rooms/${rid}`, null, bob); assert.equal(c, 403, 'leaving revokes room state access');
   [c, j] = await call('PUT', '/api/v1/me/save', { save: { xp: 42 } }, ala); assert.equal(c, 200);
   [c, j] = await call('GET', '/api/v1/me/save', null, ala); assert.equal(j.save.xp, 42);
   s.closeAllConnections(); s.close();

@@ -453,6 +453,7 @@ export function createServer(opts = {}) {
       const room = db.rooms[r[1]]; if (!room) return err(req, res, 404, 'no such room');
       const act = r[2];
       if (m === 'GET' && act === 'events') {
+        if (!room.players.includes(me.name)) return err(req, res, 403, 'not in room');
         res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive', 'access-control-allow-origin': corsFor(req) });
         res.write(`event: state\ndata: ${JSON.stringify(roomPub(room))}\n\n`);
         if (!sse.has(room.id)) sse.set(room.id, new Set());
@@ -461,7 +462,10 @@ export function createServer(opts = {}) {
         req.on('close', () => { clearInterval(ping); sse.get(room.id)?.delete(res); });
         return;
       }
-      if (m === 'GET' && !act) return send(req, res, 200, roomPub(room));
+      if (m === 'GET' && !act) {
+        if (!room.players.includes(me.name)) return err(req, res, 403, 'not in room');
+        return send(req, res, 200, roomPub(room));
+      }
       if (m === 'POST' && act === 'join') {
         if (room.players.length >= room.max && !room.players.includes(me.name)) return err(req, res, 409, 'room full');
         if (!room.players.includes(me.name)) room.players.push(me.name);
