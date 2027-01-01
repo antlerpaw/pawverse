@@ -27,6 +27,7 @@ const pbkdf2 = (pw, salt, iter) => crypto.pbkdf2Sync(pw, Buffer.from(salt, 'hex'
 const eq = (a, b) => !!a && !!b && a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 const id = (n = 6) => crypto.randomBytes(n).toString('hex');
 const now = () => new Date().toISOString();
+const MAX_BODY_BYTES = 512_000;
 const pub = u => u && ({ name: u.name, display: u.profile?.display || u.name, icon: u.profile?.icon || '🐾', level: u.profile?.level || 1, created: u.created, presence: Date.now() - (u.seen || 0) < 90000 ? 'online' : 'away' });
 // Server shop catalog: prices live here, never trusted from the client.
 // Cosmetic only, PawCoins earned in game, no real money (DAO rule).
@@ -474,12 +475,32 @@ export function createServer(opts = {}) {
     if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': corsFor(req), 'vary': 'origin', 'access-control-allow-headers': 'content-type,authorization', 'access-control-allow-methods': 'GET,POST,PATCH,PUT,DELETE,OPTIONS' }); return res.end(); }
     if (!rate(rateKey(req))) return err(req, res, 429, 'rate limit');
     const url = new URL(req.url, 'http://x');
-    let raw = '', big = false;
-    req.on('data', c => { raw += c; if (raw.length > 512000) { big = true; req.destroy(); } });
+    const declared = req.headers['content-length'];
+    if (declared !== undefined && (!/^\d+$/.test(declared) || Number(declared) > MAX_BODY_BYTES)) {
+      req.resume(); return err(req, res, 413, 'request body too large');
+    }
+    const chunks = []; let bytes = 0, rejected = false;
+    req.on('data', chunk => {
+      if (rejected) return;
+      bytes += chunk.length;
+      if (bytes > MAX_BODY_BYTES) {
+        rejected = true; chunks.length = 0;
+        err(req, res, 413, 'request body too large');
+        // Keep the connection reusable without retaining the oversized body.
+        req.resume();
+        return;
+      }
+      chunks.push(chunk);
+    });
     req.on('end', async () => {
-      if (big) return;
+      if (rejected) return;
       let body = {};
-      if (raw) { try { body = JSON.parse(raw); } catch { return err(req, res, 400, 'bad json'); } }
+      if (bytes) {
+        try { body = JSON.parse(Buffer.concat(chunks, bytes).toString('utf8')); }
+        catch { return err(req, res, 400, 'bad json'); }
+        if (!body || typeof body !== 'object' || Array.isArray(body))
+          return err(req, res, 400, 'json body must be an object');
+      }
       try { await route(req, res, url, body); } catch (e) { if (!res.headersSent) err(req, res, 500, String(e.message || e)); }
     });
   });
