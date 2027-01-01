@@ -20,14 +20,40 @@ var EMOTES=[
  {id:'deer-dodge', name:'Deer Dodge', icon:'🦌', rarity:'RARE', color:'#f59e0b', bpm:132, pattern:'dodge', match:/deer dodge|boost emote|flip reset|aerial/i, notes:[0,7,0,7,5,12,5,7]},
  {id:'kiss-kiss', name:'Kiss Kiss', icon:'💋', rarity:'LEGENDARY', color:'#fb7185', bpm:104, pattern:'kiss', match:/kiss kiss|crown (pup|howl)|blueprint reveal|goal explosion/i, notes:[0,4,9,7,4,9,12,9]},
 ];
-function byId(id){for(var i=0;i<EMOTES.length;i++)if(EMOTES[i].id===id)return EMOTES[i];return EMOTES[0];}
-function save(){try{return JSON.parse(localStorage.getItem('pawverse')||'{}');}catch(e){return{};}}
+// Keep the authored catalog intact, but sanitize the runtime copy so damaged
+// catalog entries cannot break startup, ownership checks, or wheel rendering.
+var DEFAULT_EMOTES=EMOTES.filter(function(e){return e&&typeof e==='object'&&!Array.isArray(e)&&typeof e.id==='string';}).map(function(e){return Object.assign({},e,{notes:Array.isArray(e.notes)?e.notes.slice():[]});});
+function cleanText(value,fallback,max){return typeof value==='string'&&value.length>0?value.slice(0,max):fallback;}
+function normalizeEmotes(values){
+ if(!Array.isArray(values))return DEFAULT_EMOTES.map(function(e){return Object.assign({},e,{notes:e.notes.slice()});});
+ var seen=Object.create(null),out=[];
+ values.slice(0,64).forEach(function(raw,i){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return;
+  var base=DEFAULT_EMOTES.find(function(e){return e.id===raw.id;});
+  var id=cleanText(raw.id,base&&base.id,64);
+  if(!id||seen[id])return;
+  // Only known authored ids are playable; duplicate ids never shadow defaults.
+  if(!base)return;
+  seen[id]=true;
+  var notes=Array.isArray(raw.notes)?raw.notes.slice(0,16).map(function(n){return Number.isFinite(n)?Math.max(-24,Math.min(24,n)):0;}):base.notes.slice();
+  if(!notes.length)notes=base.notes.slice();
+  var bpm=Number.isFinite(raw.bpm)?Math.max(40,Math.min(240,raw.bpm)):base.bpm;
+  out.push(Object.assign({},base,{name:cleanText(raw.name,base.name,80),icon:cleanText(raw.icon,base.icon,16),rarity:cleanText(raw.rarity,base.rarity,24),color:/^#[0-9a-f]{6}$/i.test(raw.color)?raw.color:base.color,pattern:base.pattern,bpm:bpm,notes:notes,free:raw.free===true||base.free,shop:typeof raw.shop==='string'&&raw.shop.length<=64?raw.shop:base.shop,match:base.match}));
+ });
+ return out.length?out:DEFAULT_EMOTES.map(function(e){return Object.assign({},e,{notes:e.notes.slice()});});
+}
+EMOTES=normalizeEmotes(EMOTES);
+function byId(id){if(typeof id!=='string'||id.length>64)return EMOTES[0];for(var i=0;i<EMOTES.length;i++)if(EMOTES[i].id===id)return EMOTES[i];return EMOTES[0];}
+function save(){try{var s=JSON.parse(localStorage.getItem('pawverse')||'{}');return s&&typeof s==='object'&&!Array.isArray(s)?s:{};}catch(e){return{};}}
 function owned(e,s){
  s=s||save();
+ if(!e||typeof e!=='object')return false;
  if(e.free)return true;
  if(typeof location!=='undefined'&&/[?&](cosmetics|emote)=demo/.test(location.search))return true;
- if(e.shop&&(s.owned||[]).indexOf(e.shop)>=0)return true;
- var cos=(s.cosmetics||[]).join(' | ');
+ var skins=Array.isArray(s.owned)?s.owned.filter(function(x){return typeof x==='string'&&x.length<=64;}):[];
+ if(e.shop&&skins.indexOf(e.shop)>=0)return true;
+ var cosmetics=Array.isArray(s.cosmetics)?s.cosmetics.filter(function(x){return typeof x==='string'&&x.length<=512;}):[];
+ var cos=cosmetics.join(' | ');
  return !!(e.match&&e.match.test(cos));
 }
 function unlocked(){var s=save();return EMOTES.map(function(e){return{id:e.id,name:e.name,icon:e.icon,rarity:e.rarity,color:e.color,owned:owned(e,s)};});}
@@ -35,6 +61,7 @@ function unlocked(){var s=save();return EMOTES.map(function(e){return{id:e.id,na
 // {bob:bodyY, spin:addedYawRate integral handled by caller via spinT,
 //  lean, squash, armL:{x,z}, armR:{x,z}, legL, legR, head:{x,z}, tail}
 function pose(id,t){
+ t=Number.isFinite(t)?Math.max(-1000000,Math.min(1000000,t)):0;
  var e=byId(id), beat=t*e.bpm/60, ph=beat*Math.PI*2, s=Math.sin, c=Math.cos;
  var p={bob:0,spin:0,lean:0,squash:1,armL:{x:0,z:.28},armR:{x:0,z:-.28},legL:0,legR:0,head:{x:0,z:0},tail:s(ph*2)*.6,beat:beat};
  switch(e.pattern){
@@ -89,6 +116,7 @@ function pose(id,t){
 // apply to a 3D character parts bag {armL,armR,legL,legR,head,tail}
 // returns {bob,spin,squash} for the group transform (caller owns baseY/yaw)
 function apply3D(parts,p){
+ p=p&&typeof p==='object'?p:pose(EMOTES[0].id,0);
  if(!parts)return p;
  if(parts.bones&&typeof PawRig!=='undefined'){PawRig.dance(parts.bones,p);return p;}
  if(parts.armL){parts.armL.rotation.x=p.armL.x;parts.armL.rotation.z=p.armL.z;}
@@ -101,6 +129,7 @@ function apply3D(parts,p){
 }
 // CSS transform for 2D/SVG podium models (lobby)
 function css(id,t,scale){
+ scale=Number.isFinite(scale)?Math.max(0,Math.min(10,scale)):1;
  var p=pose(id,t), k=scale||1;
  var rot=(p.lean*55+p.head.z*20+(id==='puppy-spin'||id==='aura'?Math.sin(p.spin)*30:0));
  return 'translate('+(p.lean*36*k).toFixed(1)+'px,'+(-p.bob*72*k).toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale(1.14,'+(p.squash*1.14).toFixed(3)+')';

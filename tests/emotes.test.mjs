@@ -47,6 +47,23 @@ test('ownership: free emotes open, pass/shop emotes locked until earned',()=>{
  assert.equal(E.play('dj-paw',{music:false}).ok,true);
  assert.equal(E.active().id,'dj-paw');E.stop();assert.equal(E.active(),null);
 });
+test('emotes tolerate damaged save/catalog inputs and keep safe defaults',()=>{
+ for(const raw of ['null','[]','{"owned":null,"cosmetics":"x"}','{"owned":[null,{},"'+('x'.repeat(2000))+'"],"cosmetics":[{},"'+('y'.repeat(2000))+'"]}']){
+  store.pawverse=raw;
+  assert.doesNotThrow(()=>E.unlocked());
+  assert.equal(E.unlocked().length,8);
+  assert.equal(E.unlocked()[0].owned,true);
+ }
+ for(const id of [null,{},'x'.repeat(10000)])assert.doesNotThrow(()=>E.play(id,{music:false}));
+ assert.doesNotThrow(()=>E.pose('tail-wag',NaN));
+ assert.doesNotThrow(()=>E.css('tail-wag',Infinity,1e100));
+ assert.doesNotThrow(()=>E.apply3D(null,null));
+ const src=read('emotes.js').replace('];\n// Keep the authored catalog intact',
+  ',null,{}, {id:"tail-wag",name:"'+('z'.repeat(5000))+'"}];\n// Keep the authored catalog intact');
+ const sandbox={module:{exports:{}},localStorage:{getItem:()=>'{"owned":null,"cosmetics":null}'},globalThis:{},Math,Date,Number,Object,Array,String,RegExp,JSON,performance:{now:()=>0}};
+ assert.doesNotThrow(()=>Function('window','module','localStorage','globalThis','Math','Date','Number','Object','Array','String','RegExp','JSON','performance',src)(undefined,sandbox.module,sandbox.localStorage,sandbox.globalThis,Math,Date,Number,Object,Array,String,RegExp,JSON,sandbox.performance));
+ assert.equal(sandbox.module.exports.EMOTES.length,8);
+});
 test('wheel + dance wired in lobby, metaverse and BR',()=>{
  for(const p of['index.html','modes/lobby.html','modes/battle-royale.html'])
   assert.ok(read(p).includes('emotes.js'),p);

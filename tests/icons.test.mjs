@@ -22,3 +22,15 @@ test('lobby uses drawn icons, not emoji text wall', () => {
   assert.match(lobby, /#tabs button \.tablabel\{display:none\}/, 'portrait icon-only tabs');
   for (const e of ['🔍','👥','💃 EMOTE','🪙 ']) assert.ok(!lobby.includes(e), 'no ' + e);
 });
+
+test('icons normalize null, non-string, and oversized inputs safely', () => {
+  for (const value of [null, {}, [], 'x'.repeat(10000)]) {
+    assert.doesNotThrow(() => PawIcons.svg(value, value));
+    assert.doesNotThrow(() => PawIcons.modeIcon(value));
+    assert.equal(PawIcons.has(value), false);
+  }
+  assert.match(PawIcons.svg(null, null), /width="22" height="22"/);
+  assert.match(PawIcons.svg('paw', Infinity), /width="22" height="22"/);
+  assert.match(PawIcons.svg('paw', 1e100), /width="256" height="256"/);
+  assert.match(PawIcons.svg('x'.repeat(10000), 22), /<svg/);
+});

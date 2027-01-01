@@ -52,12 +52,16 @@
     bone: '<path d="M7.5 16.5a2.6 2.6 0 1 1 3-3.6L15 8.4a2.6 2.6 0 1 1 3.6 3 2.6 2.6 0 1 1-2 3.9l-4.5 4.5a2.6 2.6 0 1 1-3.9 2 2.6 2.6 0 1 1-.7-5.3Z"/>',
   };
   const MODE = { br: 'island', snake: 'snake', puppy: 'puppy', rocket: 'rocket', hybrid: 'hybrid', music: 'music', brick: 'brick', pawlans: 'pawlans', bedwars: 'bed', skyblock: 'skyblock', aura: 'aura', wot: 'tanks', bakery: 'cake', purble: 'cake', pawlang: 'pawlang' };
+  const MAX_NAME = 64;
+  function safeName(name) { return typeof name === 'string' && name.length <= MAX_NAME ? name : ''; }
+  function safeSize(size) { return Number.isFinite(size) ? Math.max(1, Math.min(256, size)) : 22; }
   function svg(name, size) {
+    name = safeName(name);
     const body = P[name] || P.paw;
-    const s = size || 22;
+    const s = safeSize(size);
     return `<svg class="pawicon" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
   }
-  const api = { svg, names: Object.keys(P), modeIcon: id => svg(MODE[id] || 'paw', 30), has: n => !!P[n] };
+  const api = { svg, names: Object.keys(P), modeIcon: id => svg(MODE[safeName(id)] || 'paw', 30), has: n => { n = safeName(n); return !!P[n]; } };
   root.PawIcons = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
