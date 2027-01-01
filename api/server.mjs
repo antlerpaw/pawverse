@@ -235,7 +235,21 @@ export function createServer(opts = {}) {
         inventory: me.inventory, saveRev: me.saveRev || 0, migrated: !!me.migratedAt };
     };
     if (m === 'GET' && joined === 'me/progression') return send(req, res, 200, progression());
-    if (m === 'GET' && joined === 'me/records') return send(req, res, 200, { records: me.records.slice(-100), ...progression() });
+    if (m === 'GET' && joined === 'me/records') {
+      const rawLimit = url.searchParams.get('limit');
+      const rawBefore = url.searchParams.get('before');
+      if (rawLimit !== null && !/^\d+$/.test(rawLimit)) return err(req, res, 400, 'limit must be an integer from 1 to 100');
+      const limit = rawLimit === null ? 100 : Number(rawLimit);
+      if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100)
+        return err(req, res, 400, 'limit must be an integer from 1 to 100');
+      if (rawBefore !== null && !/^\d+$/.test(rawBefore)) return err(req, res, 400, 'before must be a non-negative record offset');
+      const before = rawBefore === null ? me.records.length : Number(rawBefore);
+      if (!Number.isSafeInteger(before) || before < 0) return err(req, res, 400, 'before must be a non-negative record offset');
+      const end = Math.min(before, me.records.length);
+      const start = Math.max(0, end - limit);
+      const records = me.records.slice(start, end);
+      return send(req, res, 200, { ...progression(), records, nextBefore: start > 0 ? start : null });
+    }
     if (m === 'POST' && joined === 'me/records') {
       const game = String(body.game || '').toLowerCase(), mode = String(body.mode || '').toLowerCase();
       const score = body.score, acc = body.accuracy ?? null, combo = body.combo ?? 0;
@@ -535,7 +549,7 @@ function openapi() {
   add('/api/v1/me', 'get', 'My profile + friends + requests');
   add('/api/v1/me/profile', 'patch', 'Patch {display,icon,level}');
   add('/api/v1/me/save', 'get', 'Cloud save'); add('/api/v1/me/save', 'put', 'Cloud save {save,baseRev} validated, 409 on conflict');
-  add('/api/v1/me/records', 'get', 'My records + best + progression');
+  add('/api/v1/me/records', 'get', 'My records + best + progression; limit=1..100, before=exclusive record offset for older pages');
   add('/api/v1/me/records', 'post', 'Submit record {id,game,mode,score,accuracy,combo,mods} idempotent by id');
   add('/api/v1/me/progression', 'get', 'Server XP/coins/level/passTier + wallet/inventory');
   add('/api/v1/shop', 'get', 'Server shop catalog + balance');

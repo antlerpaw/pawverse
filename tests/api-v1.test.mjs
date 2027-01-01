@@ -74,6 +74,33 @@ test('records + progression server truth, idempotent', async () => {
   s.closeAllConnections(); s.close();
 });
 
+test('record history supports bounded pages from newest to oldest', async () => {
+  const s = createServer({ store: createStore(null) });
+  await new Promise(r => s.listen(0, r));
+  const B = `http://127.0.0.1:${s.address().port}`;
+  const call = async (m, p, body, tok) => {
+    const r = await fetch(B + p, { method: m, headers: { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    return [r.status, await r.json().catch(() => ({}))];
+  };
+  try {
+    const [, account] = await call('POST', '/api/v1/auth/register', { name: 'historycat', password: 'secret123' });
+    for (let i = 1; i <= 5; i++) {
+      const [status] = await call('POST', '/api/v1/me/records', { id: `history-${i}`, game: 'paw-rhythm', mode: 'classic', score: i * 1000 }, account.token);
+      assert.equal(status, 201);
+    }
+    let [status, page] = await call('GET', '/api/v1/me/records?limit=2', null, account.token);
+    assert.equal(status, 200); assert.deepEqual(page.records.map(x => x.id), ['history-4', 'history-5']); assert.equal(page.nextBefore, 3);
+    [, page] = await call('GET', `/api/v1/me/records?limit=2&before=${page.nextBefore}`, null, account.token);
+    assert.deepEqual(page.records.map(x => x.id), ['history-2', 'history-3']); assert.equal(page.nextBefore, 1);
+    [, page] = await call('GET', `/api/v1/me/records?limit=2&before=${page.nextBefore}`, null, account.token);
+    assert.deepEqual(page.records.map(x => x.id), ['history-1']); assert.equal(page.nextBefore, null);
+    for (const query of ['limit=0', 'limit=101', 'limit=2.5', 'before=-1', 'before=nope']) {
+      [status, page] = await call('GET', `/api/v1/me/records?${query}`, null, account.token);
+      assert.equal(status, 400, query); assert.ok(page.error);
+    }
+  } finally { s.closeAllConnections(); s.close(); }
+});
+
 test('accounts v2: sessions, validated save rev, wallet shop, export delete', async () => {
   const s = createServer({ store: createStore(null) });
   await new Promise(r => s.listen(0, r));

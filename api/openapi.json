@@ -114,6 +114,22 @@
         ]
       }
     },
+    "/api/v1/me/records": {
+      "get": {
+        "summary": "My record history; limit=1..100, before=exclusive offset for older pages",
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 100 } },
+          { "name": "before", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 0 } }
+        ],
+        "responses": { "200": { "description": "Page of records and nextBefore cursor" } },
+        "security": [{ "bearer": [] }]
+      },
+      "post": {
+        "summary": "Submit record {id,game,mode,score,accuracy,combo,mods}",
+        "responses": { "201": { "description": "Accepted record" } },
+        "security": [{ "bearer": [] }]
+      }
+    },
     "/api/v1/me/save": {
       "get": {
         "summary": "Cloud save",
