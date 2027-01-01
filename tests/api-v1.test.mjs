@@ -1,5 +1,15 @@
 import test from 'node:test'; import assert from 'node:assert';
-import { createServer, createStore } from '../api/server.mjs';
+import { createServer, createStore, sanitizeSave } from '../api/server.mjs';
+
+test('cloud save sanitizer bounds UTF-8 bytes and tolerates malformed nested shapes', () => {
+  const cyclic = {}; cyclic.self = cyclic;
+  assert.equal(sanitizeSave(cyclic), null);
+  assert.equal(sanitizeSave({ note: '🐾'.repeat(20_000) }), null);
+  const save = sanitizeSave({ passes: [null], modeXp: [], stats: null, loadout: [] });
+  assert.ok(save);
+  assert.deepEqual(save.passes.br, { premium: false, autoClaim: false, claimedFree: [], claimedPremium: [], claimedBonus: [] });
+  assert.deepEqual(save.modeXp, {}); assert.deepEqual(save.stats, {}); assert.deepEqual(save.loadout, {});
+});
 
 test('pawverse api v1: konta friends party creative rooms', async () => {
   const s = createServer({ store: createStore(null) });
@@ -83,6 +93,11 @@ test('accounts v2: sessions, validated save rev, wallet shop, export delete', as
     assert.deepEqual(j.save.passes.music.claimedFree, [1]);
     // stale rev conflict, then server truth: client cannot inflate coins/owned
     [c] = await call('PUT', '/api/v1/me/save', { baseRev: 0, save: { xp: 1 } }, tok1); assert.equal(c, 409);
+    for (const baseRev of [-1, 1.5, '1', Number.MAX_SAFE_INTEGER + 1]) {
+      [c, j] = await call('PUT', '/api/v1/me/save', { baseRev, save: { xp: 1 } }, tok1);
+      assert.equal(c, 400, `invalid baseRev ${baseRev}`);
+      assert.match(j.error, /baseRev/);
+    }
     [c, j] = await call('PUT', '/api/v1/me/save', { baseRev: 1, save: { xp: 5000, coins: 999999, owned: ['pink', 'kintsugi'], passes: { br: { premium: true } } } }, tok1);
     assert.equal(j.save.coins, 20000); assert.ok(!j.save.owned.includes('kintsugi'));
     assert.equal(j.save.passes.br.premium, false);

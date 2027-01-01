@@ -46,7 +46,11 @@ const tierArr = v => Array.isArray(v) ? [...new Set(v.filter(x => Number.isInteg
 // balances (coins/owned/premium are overwritten server-side on sync).
 export function sanitizeSave(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-  if (JSON.stringify(raw).length > 65536) return null;
+  // Bound serialization safely: in-process callers and future adapters can
+  // supply cyclic objects, BigInts, or custom values even though HTTP JSON cannot.
+  let encoded;
+  try { encoded = JSON.stringify(raw); } catch { return null; }
+  if (typeof encoded !== 'string' || Buffer.byteLength(encoded, 'utf8') > 65536) return null;
   const out = { xp: num(raw.xp, 1000000), coins: num(raw.coins, 1000000),
     bones: num(raw.bones, 100000), coinsEarned: num(raw.coinsEarned, 1000000),
     owned: strArr(raw.owned, 64, 32), cosmetics: strArr(raw.cosmetics, 256),
@@ -68,8 +72,10 @@ export function sanitizeSave(raw) {
   if (raw.stats && typeof raw.stats === 'object')
     for (const [k, v] of Object.entries(raw.stats).slice(0, 32))
       if (/^[a-z0-9-]{1,24}$/.test(k) && Number.isFinite(+v)) out.stats[k] = num(v, 1000000);
+  const passes = raw.passes && typeof raw.passes === 'object' && !Array.isArray(raw.passes) ? raw.passes : {};
   for (const pid of PASS_IDS) {
-    const st = (raw.passes || {})[pid] || {};
+    const candidate = passes[pid];
+    const st = candidate && typeof candidate === 'object' && !Array.isArray(candidate) ? candidate : {};
     out.passes[pid] = { premium: !!st.premium, autoClaim: !!st.autoClaim,
       claimedFree: tierArr(st.claimedFree), claimedPremium: tierArr(st.claimedPremium),
       claimedBonus: tierArr(st.claimedBonus) };
@@ -258,9 +264,12 @@ export function createServer(opts = {}) {
     if ((m === 'PUT' || m === 'POST') && joined === 'me/save') {
       const clean = sanitizeSave(body.save);
       if (!clean) return err(req, res, 400, 'save: object max 64KB with known fields');
-      if (body.baseRev !== undefined && body.baseRev !== (me.saveRev || 0))
+      const currentRev = me.saveRev || 0;
+      if (body.baseRev !== undefined && (!Number.isSafeInteger(body.baseRev) || body.baseRev < 0))
+        return err(req, res, 400, 'baseRev must be a non-negative safe integer');
+      if (body.baseRev !== undefined && body.baseRev !== currentRev)
         return send(req, res, 409, { error: 'save conflict, merge and retry',
-          save: me.save, rev: me.saveRev || 0, progression: progression() });
+          save: me.save, rev: currentRev, progression: progression() });
       if (!me.migratedAt) {
         // One-time local-to-server migration, capped (anti-cheat sanity):
         // local progress is preserved, then server becomes the truth
