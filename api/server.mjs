@@ -448,7 +448,7 @@ export function createServer(opts = {}) {
       const title = String(body.title || '').trim().slice(0, 60);
       const data = body.data ?? body.code;
       if (!title || data === undefined) return err(req, res, 400, 'title and data required');
-      if (JSON.stringify(data).length > 200000) return err(req, res, 413, 'island too big (200KB)');
+      if (Buffer.byteLength(JSON.stringify(data), 'utf8') > 200000) return err(req, res, 413, 'island too big (200KB)');
       const code = id(4) + '-' + id(2);
       db.creative[code] = { code, id: code, title, author: me.name, data, plays: 0, likes: [], created: now() };
       store.save(); return send(req, res, 201, { code, id: code, title, author: me.name });
@@ -565,7 +565,7 @@ function openapi() {
   add('/api/v1/party/mine', 'get', 'My parties + invites');
   add('/api/v1/party/{id}', 'get', 'Party'); add('/api/v1/party/{id}', 'patch', 'Leader: {mode,size,fill}');
   for (const a of ['invite', 'join', 'leave', 'ready', 'kick']) add('/api/v1/party/{id}/' + a, 'post', 'Party ' + a);
-  add('/api/v1/creative', 'get', 'Discover islands', false); add('/api/v1/creative', 'post', 'Publish island {title,data}');
+  add('/api/v1/creative', 'get', 'Discover islands', false); add('/api/v1/creative', 'post', 'Publish island {title,data}; serialized data max 200000 UTF-8 bytes');
   add('/api/v1/creative/{code}', 'get', 'Island', false);
   add('/api/v1/creative/{code}/play', 'post', 'Count play'); add('/api/v1/creative/{code}/like', 'post', 'Like');
   add('/api/v1/rooms', 'get', 'Rooms', false); add('/api/v1/rooms', 'post', 'Create room {mode,max}');
