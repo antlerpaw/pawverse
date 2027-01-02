@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert';import fs from 'node:fs';
-import {SKINS,PASSES,PASS_TIERS,PASS_PRICE,ensureShop,buySkin,equipSkin,buyPass,claimTier,passTier,addModeXp} from '../shop.js';
+import {SKINS,PASSES,PASS_TIERS,PASS_PRICE,ensureShop,buySkin,equipSkin,buyPass,claimTier,passTier,addModeXp,matchesLockerName} from '../shop.js';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('shop: earn coins from xp+bones once, welcome grant',()=>{
  const s=ensureShop({xp:1000,bones:10});assert.equal(s.coins,300+100+20);
@@ -125,4 +125,16 @@ test('shop rejects unknown skin/pass and invalid tier identifiers without mutati
  assert.equal(buySkin(s,'ghost').why,'skin');assert.equal(buyPass(s,'alien').why,'pass');
  assert.equal(claimTier(s,1,'free','alien').why,'tier');
  assert.equal(claimTier(s,NaN,'free').why,'tier');assert.equal(s.coins,5000);
+});
+
+
+test('locker name search ignores case, diacritics and surrounding whitespace',()=>{
+ for(const [name,query] of [['Zażółć Gęślą',' ZAZOLC '],['Étoile Trail','etoile'],['Cafe\u0301','CAFÉ'],['Aurora Trail','  ']])
+  assert.equal(matchesLockerName(name,query),true,`${name}: ${query}`);
+ assert.equal(matchesLockerName('Aurora Trail','banner'),false);
+ const ui=read('shop.js');
+ assert.ok(ui.includes('id="locker-search"'));
+ assert.ok(ui.includes("search.addEventListener('input',filter)"));
+ assert.ok(ui.includes('[data-locker-name], [data-cos]'));
+ assert.ok(ui.includes('Brak pasujących przedmiotów.'));
 });

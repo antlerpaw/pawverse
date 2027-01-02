@@ -212,6 +212,11 @@ function grantTier(save,tier,track,id){
  if(p.id==='br'){save.claimedFree=st.claimedFree;save.claimedPremium=st.claimedPremium;}
  return{ok:true,reward:r};
 }
+// Match displayed names regardless of case, accents, or surrounding whitespace.
+export function matchesLockerName(name, query){
+ const normalize=value=>value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l').trim();
+ return normalize(name).includes(normalize(query));
+}
 // ---- browser UI (lobby overlay) ----
 export function initShopUI(){
  if(typeof document==='undefined')return;
@@ -226,6 +231,7 @@ export function initShopUI(){
  style.textContent=`#shop-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px 0}
  #shop-bar button{background:#ec4899;color:#fff}#coins{font-weight:900;background:#f59e0b;color:#451a03;border-radius:999px;padding:6px 14px}
  #shop-panel{margin:12px 14px;background:rgba(10,6,24,.94);border:2px solid #f9a8d4;border-radius:22px;padding:16px}
+ #shop-panel [hidden]{display:none}#locker-search{max-width:100%;margin:0 0 12px}
  #shop-panel h2{margin:0 0 4px}.shop-note{opacity:.85;font-size:13px;margin-bottom:12px}
  .shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
  .skin-card{background:linear-gradient(165deg,var(--rc,#334155),rgba(255,255,255,.08) 72%);border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:12px;text-align:center;transform-style:preserve-3d;transition:transform .25s}.skin-card:hover{transform:perspective(600px) rotateY(-9deg) rotateX(4deg) translateY(-4px)}.skin-card svg{filter:drop-shadow(0 14px 12px #0008)}
@@ -247,11 +253,11 @@ export function initShopUI(){
  const stage=document.getElementById('stage');
  stage.after(panel); stage.after(bar);
  const avatar=s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="${s.accent}33"/><path d="M30 30 C16 34 14 62 22 74 C30 84 38 66 36 46 C35 38 33 32 30 30Z" fill="${s.hair}"/><path d="M70 30 C84 34 86 62 78 74 C70 84 62 66 64 46 C65 38 67 32 70 30Z" fill="${s.hair}"/><circle cx="50" cy="46" r="24" fill="#ffd9b3"/><path d="M26 44 a24 24 0 0 1 48 0 l0 -8 a24 18 0 0 0 -48 0 Z" fill="${s.hair}"/><circle cx="42" cy="48" r="3" fill="#181020"/><circle cx="58" cy="48" r="3" fill="#181020"/><circle cx="36" cy="56" r="4" fill="#f9a8d4"/><circle cx="64" cy="56" r="4" fill="#f9a8d4"/><path d="M34 96 L50 66 L66 96 Z" fill="${s.dress}"/><path d="M36 64 Q50 72 64 64" stroke="#ff2e88" stroke-width="5" fill="none"/><g fill="#ffd97d"><circle cx="45" cy="70" r="3"/><circle cx="45" cy="75" r="3"/><circle cx="55" cy="70" r="3"/><circle cx="55" cy="75" r="3"/><rect x="45" y="70" width="10" height="5" rx="2.5"/></g></svg>`;
- let tab='shop',passId='br';
+ let tab='shop',passId='br',lockerQuery='';
  const lockerSlots=s=>{const kinds=['trail','emote','banner','wrap','pickaxe','glider','car','build','song','style'];
   return `<h2 style="margin-top:18px">🎒 ${tr('Loadout slots','Wyposażenie')}</h2><div class="shop-note">${tr('Claiming a cosmetic equips it automatically.','Odebrany dodatek zostaje automatycznie założony.')}</div>`+
   kinds.map(k=>{const owned=s.cosmetics.filter(c=>cosmeticKind(c.split(':').slice(1).join(':'))===k);
-   return '<div class="tier-row"><b>'+k+'</b><span>'+(s.loadout[k]?s.loadout[k].split(':').slice(1).join(':'):tr('- empty -','- pusto -'))+'</span><span>'+
+   return '<div class="tier-row locker-slot"><b>'+k+'</b><span>'+(s.loadout[k]?s.loadout[k].split(':').slice(1).join(':'):tr('- empty -','- pusto -'))+'</span><span>'+
    owned.map(c=>'<button data-cos="'+c+'" '+(s.loadout[k]===c?'disabled':'')+'>'+c.split(':').slice(1).join(':')+'</button>').join(' ')+'</span></div>';}).join('');};
  function render(){
   save=load();
@@ -279,10 +285,28 @@ export function initShopUI(){
   }else{
    const list=tab==='locker'?SKINS.filter(s=>save.owned.includes(s.id)):SKINS;
    const rc=r=>r.includes('Legendary')?'#b45309':r.includes('Epic')?'#7e22ce':r.includes('Rare')?'#0369a1':r.includes('Pass')?'#be185d':'#475569';
-   const card=s=>{const owned=save.owned.includes(s.id),eq=save.equipped===s.id;const label=eq?tr('Equipped ✓','Założono ✓'):owned?tr('Equip','Załóż'):s.passOnly?s.rarity+tr(' tier 10',' poz. 10'):tr('Buy - ','Kup - ')+s.price+' 🐾';const dis=eq||(!owned&&(s.passOnly||save.coins<s.price));return `<div class="skin-card${eq?' equipped':''}" style="--rc:${rc(s.rarity)}">${avatar(s)}<b>${s.name}</b><span class="rarity">${s.rarity.toUpperCase()}</span><button data-skin="${s.id}" ${dis?'disabled':''}>${label}</button></div>`};
-   panel.innerHTML=`<h2>${tab==='locker'?tr('🎒 Locker','🎒 Szafka'):tr('🛒 Item Shop','🛒 Sklep')}</h2><div class="shop-note">${tr('Cosmetic only. Earn PawCoins from XP and bones, no lootboxes, no pay-to-win, no real money.','Stroje zmieniają tylko wygląd. PawCoins zdobywasz za XP i kości. Nie ma płatności ani losowych skrzynek.')}</div><div class="shop-grid">`+
+   const card=s=>{const owned=save.owned.includes(s.id),eq=save.equipped===s.id;const label=eq?tr('Equipped ✓','Założono ✓'):owned?tr('Equip','Załóż'):s.passOnly?s.rarity+tr(' tier 10',' poz. 10'):tr('Buy - ','Kup - ')+s.price+' 🐾';const dis=eq||(!owned&&(s.passOnly||save.coins<s.price));return `<div class="skin-card${eq?' equipped':''}" data-locker-name="${s.name}" style="--rc:${rc(s.rarity)}">${avatar(s)}<b>${s.name}</b><span class="rarity">${s.rarity.toUpperCase()}</span><button data-skin="${s.id}" ${dis?'disabled':''}>${label}</button></div>`};
+   panel.innerHTML=`<h2>${tab==='locker'?tr('🎒 Locker','🎒 Szafka'):tr('🛒 Item Shop','🛒 Sklep')}</h2><div class="shop-note">${tr('Cosmetic only. Earn PawCoins from XP and bones, no lootboxes, no pay-to-win, no real money.','Stroje zmieniają tylko wygląd. PawCoins zdobywasz za XP i kości. Nie ma płatności ani losowych skrzynek.')}</div>${tab==='locker'?`<label for="locker-search">${tr('Search by name','Szukaj po nazwie')}</label> <input id="locker-search" type="search" autocomplete="off"><p id="locker-search-empty" class="shop-note" role="status" hidden>${tr('No matching items.','Brak pasujących przedmiotów.')}</p>`:''}<div class="shop-grid">`+
     (tab==='locker'?list.map(card).join(''):'')+'</div>'+
     (tab==='locker'?lockerSlots(save):'')+(tab==='shop'?`<h3>⭐ ${tr('FEATURED','POLECANE')}</h3><div class="shop-grid">${list.slice(5,7).map(card).join('')}</div><h3>${tr('DAILY','DZISIAJ')}</h3><div class="shop-grid">${list.filter((_,i)=>![5,6].includes(i)).map(card).join('')}</div>`:'');
+  }
+  if(tab==='locker'){
+   const search=panel.querySelector('#locker-search'), empty=panel.querySelector('#locker-search-empty');
+   const filter=()=>{
+    lockerQuery=search.value;
+    let count=0;
+    panel.querySelectorAll('[data-locker-name], [data-cos]').forEach(el=>{
+     const name=el.hasAttribute('data-cos')?el.dataset.cos.split(':').slice(1).join(':'):el.dataset.lockerName;
+     const match=matchesLockerName(name,lockerQuery);
+     el.hidden=!match;
+     if(match)count++;
+    });
+    panel.querySelectorAll('.locker-slot').forEach(row=>{
+     row.hidden=!!lockerQuery.trim()&&!Array.from(row.querySelectorAll('[data-cos]')).some(el=>!el.hidden);
+    });
+    empty.hidden=count>0;
+   };
+   search.value=lockerQuery; search.addEventListener('input',filter); filter();
   }
   panel.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{
    save=load();
