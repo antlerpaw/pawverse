@@ -217,6 +217,18 @@ export function matchesLockerName(name, query){
  const normalize=value=>value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l').trim();
  return normalize(name).includes(normalize(query));
 }
+// Unknown acquisition dates sort after dated items, with a stable name fallback.
+export function sortLockerItems(items, mode, dates, id, name){
+ const byName=(a,b)=>name(a).localeCompare(name(b), undefined, {sensitivity:'base'}) || id(a).localeCompare(id(b));
+ return [...items].sort((a,b)=>{
+  if(mode==='date'){
+   const time=x=>{const n=Date.parse(dates?.[id(x)]);return Number.isFinite(n)?n:0};
+   return time(b)-time(a)||byName(a,b);
+  }
+  return byName(a,b);
+ });
+}
+export function lockerSortPreference(value){return value==='date'?'date':'name'}
 // ---- browser UI (lobby overlay) ----
 export function initShopUI(){
  if(typeof document==='undefined')return;
@@ -256,7 +268,7 @@ export function initShopUI(){
  let tab='shop',passId='br',lockerQuery='';
  const lockerSlots=s=>{const kinds=['trail','emote','banner','wrap','pickaxe','glider','car','build','song','style'];
   return `<h2 style="margin-top:18px">🎒 ${tr('Loadout slots','Wyposażenie')}</h2><div class="shop-note">${tr('Claiming a cosmetic equips it automatically.','Odebrany dodatek zostaje automatycznie założony.')}</div>`+
-  kinds.map(k=>{const owned=s.cosmetics.filter(c=>cosmeticKind(c.split(':').slice(1).join(':'))===k);
+  kinds.map(k=>{const owned=sortLockerItems(s.cosmetics.filter(c=>cosmeticKind(c.split(':').slice(1).join(':'))===k),lockerSortPreference(s.lockerSort),s.lockerDates,c=>'cosmetics:'+c,c=>c.split(':').slice(1).join(':'));
    return '<div class="tier-row locker-slot"><b>'+k+'</b><span>'+(s.loadout[k]?s.loadout[k].split(':').slice(1).join(':'):tr('- empty -','- pusto -'))+'</span><span>'+
    owned.map(c=>'<button data-cos="'+c+'" '+(s.loadout[k]===c?'disabled':'')+'>'+c.split(':').slice(1).join(':')+'</button>').join(' ')+'</span></div>';}).join('');};
  function render(){
@@ -283,15 +295,17 @@ export function initShopUI(){
    if(bp)bp.onclick=()=>{save=load();if(buyPass(save,p.id).ok)store(save);render();};
    panel.querySelectorAll('[data-pass]').forEach(b=>b.onclick=()=>{passId=b.dataset.pass;render();});
   }else{
-   const list=tab==='locker'?SKINS.filter(s=>save.owned.includes(s.id)):SKINS;
+   const list=tab==='locker'?sortLockerItems(SKINS.filter(s=>save.owned.includes(s.id)),lockerSortPreference(save.lockerSort),save.lockerDates,s=>'owned:'+s.id,s=>s.name):SKINS;
    const rc=r=>r.includes('Legendary')?'#b45309':r.includes('Epic')?'#7e22ce':r.includes('Rare')?'#0369a1':r.includes('Pass')?'#be185d':'#475569';
    const card=s=>{const owned=save.owned.includes(s.id),eq=save.equipped===s.id;const label=eq?tr('Equipped ✓','Założono ✓'):owned?tr('Equip','Załóż'):s.passOnly?s.rarity+tr(' tier 10',' poz. 10'):tr('Buy - ','Kup - ')+s.price+' 🐾';const dis=eq||(!owned&&(s.passOnly||save.coins<s.price));return `<div class="skin-card${eq?' equipped':''}" data-locker-name="${s.name}" style="--rc:${rc(s.rarity)}">${avatar(s)}<b>${s.name}</b><span class="rarity">${s.rarity.toUpperCase()}</span><button data-skin="${s.id}" ${dis?'disabled':''}>${label}</button></div>`};
-   panel.innerHTML=`<h2>${tab==='locker'?tr('🎒 Locker','🎒 Szafka'):tr('🛒 Item Shop','🛒 Sklep')}</h2><div class="shop-note">${tr('Cosmetic only. Earn PawCoins from XP and bones, no lootboxes, no pay-to-win, no real money.','Stroje zmieniają tylko wygląd. PawCoins zdobywasz za XP i kości. Nie ma płatności ani losowych skrzynek.')}</div>${tab==='locker'?`<label for="locker-search">${tr('Search by name','Szukaj po nazwie')}</label> <input id="locker-search" type="search" autocomplete="off"><p id="locker-search-empty" class="shop-note" role="status" hidden>${tr('No matching items.','Brak pasujących przedmiotów.')}</p>`:''}<div class="shop-grid">`+
+   panel.innerHTML=`<h2>${tab==='locker'?tr('🎒 Locker','🎒 Szafka'):tr('🛒 Item Shop','🛒 Sklep')}</h2><div class="shop-note">${tr('Cosmetic only. Earn PawCoins from XP and bones, no lootboxes, no pay-to-win, no real money.','Stroje zmieniają tylko wygląd. PawCoins zdobywasz za XP i kości. Nie ma płatności ani losowych skrzynek.')}</div>${tab==='locker'?`<label for="locker-sort">${tr('Sort by','Sortuj według')}</label> <select id="locker-sort"><option value="name">${tr('Name','Nazwa')}</option><option value="date">${tr('Newest acquired','Ostatnio zdobyte')}</option></select> <label for="locker-search">${tr('Search by name','Szukaj po nazwie')}</label> <input id="locker-search" type="search" autocomplete="off"><p id="locker-search-empty" class="shop-note" role="status" hidden>${tr('No matching items.','Brak pasujących przedmiotów.')}</p>`:''}<div class="shop-grid">`+
     (tab==='locker'?list.map(card).join(''):'')+'</div>'+
     (tab==='locker'?lockerSlots(save):'')+(tab==='shop'?`<h3>⭐ ${tr('FEATURED','POLECANE')}</h3><div class="shop-grid">${list.slice(5,7).map(card).join('')}</div><h3>${tr('DAILY','DZISIAJ')}</h3><div class="shop-grid">${list.filter((_,i)=>![5,6].includes(i)).map(card).join('')}</div>`:'');
   }
   if(tab==='locker'){
    const search=panel.querySelector('#locker-search'), empty=panel.querySelector('#locker-search-empty');
+   const sort=panel.querySelector('#locker-sort'); sort.value=lockerSortPreference(save.lockerSort);
+   sort.onchange=()=>{save=load();save.lockerSort=lockerSortPreference(sort.value);store(save);render()};
    const filter=()=>{
     lockerQuery=search.value;
     let count=0;

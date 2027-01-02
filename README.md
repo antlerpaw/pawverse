@@ -137,6 +137,8 @@ tracks (premium unlocks with earned PawCoins), locker equip visible
 in the lobby world and in Battle Royale. No lootboxes, no
 pay-to-win, no real money.
 
+Locker sorting by name or newest acquisition is remembered locally. Items acquired before date tracking have no recorded date and appear after dated items, sorted by name.
+
 Deep links: `?shop=shop`, `?shop=pass`, `?shop=locker`.
 
 | Shop | Battle pass |

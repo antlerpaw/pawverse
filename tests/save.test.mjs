@@ -63,3 +63,20 @@ test('writeSave sanitizes nested values and remains JSON serializable', () => {
     assert.deepEqual(restored.owned, ['pink']);
   } finally { storage.restore(); }
 });
+
+test('locker acquisition dates and sort choice survive later saves without dating legacy items', () => {
+  const storage = withStorage({pawverse: JSON.stringify({owned:['pink','sky'], cosmetics:['br:Old Trail']})});
+  try {
+    const save = readSave();
+    save.owned.push('mint'); save.cosmetics.push('br:New Trail'); save.lockerSort='date';
+    assert.equal(writeSave(save), true);
+    const first = readSave();
+    assert.equal(first.lockerSort, 'date');
+    assert.ok(Date.parse(first.lockerDates['owned:mint']));
+    assert.equal(first.lockerDates['owned:sky'], undefined);
+    assert.equal(first.lockerDates['cosmetics:br:Old Trail'], undefined);
+    assert.ok(Date.parse(first.lockerDates['cosmetics:br:New Trail']));
+    assert.equal(writeSave(save), true);
+    assert.deepEqual(readSave().lockerDates, first.lockerDates);
+  } finally { storage.restore(); }
+});

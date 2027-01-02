@@ -48,6 +48,16 @@ export function writeSave(save) {
   save = normalizeSave(save);
   const previous = readSave();
   save.savedAt = new Date().toISOString();
+  // Keep legacy items undated; record only additions observed during a save.
+  const dates = { ...(isRecord(previous.lockerDates) ? previous.lockerDates : {}), ...(isRecord(save.lockerDates) ? save.lockerDates : {}) };
+  for (const key of ['owned', 'cosmetics']) {
+    const before = Array.isArray(previous[key]) ? previous[key] : [];
+    for (const id of save[key]) {
+      const dateKey = key + ':' + id;
+      if (!before.includes(id) && !Object.hasOwn(dates, dateKey)) dates[dateKey] = save.savedAt;
+    }
+  }
+  save.lockerDates = dates;
   if (save.coins !== previous.coins || save.coinsEarned !== previous.coinsEarned) {
     save.walletAt = save.savedAt;
   }

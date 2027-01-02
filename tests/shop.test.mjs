@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert';import fs from 'node:fs';
-import {SKINS,PASSES,PASS_TIERS,PASS_PRICE,ensureShop,buySkin,equipSkin,buyPass,claimTier,passTier,addModeXp,matchesLockerName} from '../shop.js';
+import {SKINS,PASSES,PASS_TIERS,PASS_PRICE,ensureShop,buySkin,equipSkin,buyPass,claimTier,passTier,addModeXp,matchesLockerName,sortLockerItems,lockerSortPreference} from '../shop.js';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('shop: earn coins from xp+bones once, welcome grant',()=>{
  const s=ensureShop({xp:1000,bones:10});assert.equal(s.coins,300+100+20);
@@ -137,4 +137,15 @@ test('locker name search ignores case, diacritics and surrounding whitespace',()
  assert.ok(ui.includes("search.addEventListener('input',filter)"));
  assert.ok(ui.includes('[data-locker-name], [data-cos]'));
  assert.ok(ui.includes('Brak pasujących przedmiotów.'));
+});
+
+
+test('locker sorting uses names or newest known acquisition with deterministic legacy fallback',()=>{
+ const items=[{id:'a',name:'Zebra'},{id:'b',name:'Apple'},{id:'c',name:'Berry'},{id:'d',name:'Apricot'}];
+ const dates={a:'2027-01-01T00:00:00.000Z',c:'2027-01-02T00:00:00.000Z',d:'invalid'};
+ const sort=mode=>sortLockerItems(items,mode,dates,x=>x.id,x=>x.name).map(x=>x.id);
+ assert.deepEqual(sort('name'),['b','d','c','a']);
+ assert.deepEqual(sort('date'),['c','a','b','d']);
+ assert.deepEqual(items.map(x=>x.id),['a','b','c','d']);
+ assert.equal(lockerSortPreference('date'),'date');assert.equal(lockerSortPreference('invalid'),'name');
 });
