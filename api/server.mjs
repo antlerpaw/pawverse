@@ -87,6 +87,7 @@ export function createServer(opts = {}) {
   const dataFile = opts.dataFile || process.env.PAWVERSE_DB || path.join(process.env.DATA_DIR || path.join(ROOT, '..', 'api-data'), 'pawverse.json');
   const store = opts.store || createStore(dataFile);
   const db = store.db;
+  const userByName = name => Object.hasOwn(db.users, name) ? db.users[name] : undefined;
   const corsList = String(opts.cors || process.env.CORS_ORIGIN ||
     'https://antlerpaw.github.io,http://localhost:8000,http://127.0.0.1:8000,http://localhost:8787,http://127.0.0.1:8787')
     .split(',').map(x => x.trim()).filter(Boolean);
@@ -166,18 +167,18 @@ export function createServer(opts = {}) {
       const name = String(body.name || '').trim().toLowerCase();
       if (!NAME_RE.test(name)) return err(req, res, 400, 'username: 3-24 chars a-z0-9_-');
       if (!body.password || String(body.password).length < 8) return err(req, res, 400, 'password: min 8 chars');
-      if (db.users[name]) return err(req, res, 409, 'username taken');
+      if (userByName(name)) return err(req, res, 409, 'username taken');
       const salt = crypto.randomBytes(16).toString('hex'), iter = 120000;
       db.users[name] = { name, salt, iter, hash: pbkdf2(String(body.password), salt, iter), created: now(), profile: { display: String(body.display || name).slice(0, 24), icon: '🐾', level: 1 }, friends: [], requestsIn: [], requestsOut: [], save: null, saveRev: 0, records: [], wallet: { spent: 0, purchases: {} }, inventory: { owned: ['pink'], cosmetics: [], passesPremium: [] }, seen: Date.now() };
       return send(req, res, 201, session(db.users[name]));
     }
     if (m === 'POST' && joined === 'auth/login') {
-      const u = db.users[String(body.name || '').trim().toLowerCase()];
+      const u = userByName(String(body.name || '').trim().toLowerCase());
       if (!u || !eq(pbkdf2(String(body.password || ''), u.salt, u.iter), u.hash)) return err(req, res, 401, 'wrong username or password');
       return send(req, res, 200, session(u));
     }
     if (m === 'GET' && r[0] === 'players' && r[1]) {
-      const u = db.users[decodeURIComponent(r[1]).toLowerCase()];
+      const u = userByName(decodeURIComponent(r[1]).toLowerCase());
       return u ? send(req, res, 200, pub(u)) : err(req, res, 404, 'no such account');
     }
     if (m === 'GET' && joined === 'creative') {
@@ -381,9 +382,9 @@ export function createServer(opts = {}) {
     }
     if (m === 'POST' && joined === 'presence') return send(req, res, 200, { ok: true, presence: 'online' });
 
-    if (m === 'GET' && joined === 'friends') return send(req, res, 200, { friends: me.friends.map(n => pub(db.users[n])).filter(Boolean), requestsIn: me.requestsIn, requestsOut: me.requestsOut });
+    if (m === 'GET' && joined === 'friends') return send(req, res, 200, { friends: me.friends.map(n => pub(userByName(n))).filter(Boolean), requestsIn: me.requestsIn, requestsOut: me.requestsOut });
     if (m === 'POST' && r[0] === 'friends' && r[1]) {
-      const target = db.users[String(body.name || '').trim().toLowerCase()];
+      const target = userByName(String(body.name || '').trim().toLowerCase());
       if (!target) return err(req, res, 404, 'no such account');
       if (target.name === me.name) return err(req, res, 400, 'cannot friend yourself');
       target.friends = target.friends || []; target.requestsIn = target.requestsIn || []; target.requestsOut = target.requestsOut || [];
@@ -418,7 +419,7 @@ export function createServer(opts = {}) {
       const act = r[2];
       if (m === 'POST' && act === 'invite') {
         if (!party.members.includes(me.name)) return err(req, res, 403, 'not in party');
-        const t = db.users[String(body.name || '').toLowerCase()]; if (!t) return err(req, res, 404, 'no such account');
+        const t = userByName(String(body.name || '').toLowerCase()); if (!t) return err(req, res, 404, 'no such account');
         if (!party.invites.includes(t.name) && !party.members.includes(t.name)) party.invites.push(t.name);
       } else if (m === 'POST' && act === 'join') {
         if (!party.invites.includes(me.name) && party.leader !== me.name) return err(req, res, 403, 'no invite');
